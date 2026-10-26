@@ -2,8 +2,8 @@
   "openapi": "3.0.3",
   "info": {
     "title": "空间与弹道目标可见性完整HTTP合同",
-    "version": "A02-ba5821a",
-    "description": "当前正式扫描35活动操作：24空间+6原弹道+5辅助。Java8/Spring Boot2.7.18/Orekit12.0。A01实际HTTP与源码交叉核验；无统一包装、无新增身份认证。"
+    "version": "C06",
+    "description": "实际静态合同51操作/43paths/103schemas；Java8/Spring Boot2.7.18/Orekit12.0。保留35旧操作，新增16目录操作；唯一demo显式写门控，生产新目录读无身份401/写关闭403，未实现生产认证。"
   },
   "servers": [
     {
@@ -396,7 +396,7 @@
         "tags": [
           "空间"
         ],
-        "description": "真实活动HTTP合同。请求/响应完整字段见组件；以下example来自A01非生产隔离验收，动态ID/服务器路径已过期，不可直接复用。",
+        "description": "真实活动HTTP合同。请求/响应完整字段见组件；以下example来自A01非生产隔离验收，动态ID/服务器路径已过期，不可直接复用。 C06：仅唯一活动demo profile且显式space.catalog.demo-allow-anonymous-write=true允许写，固定DEMO_USER身份；不依赖import.enabled，生产/缺配置403 CATALOG_WRITE_DISABLED。原请求与成功响应不变。 C06：仅唯一活动demo profile且显式space.catalog.demo-allow-anonymous-write=true允许写，固定DEMO_USER身份；不依赖import.enabled，生产/缺配置403 CATALOG_WRITE_DISABLED。原请求与成功响应不变。",
         "responses": {
           "200": {
             "description": "原成功结构；普通可空引用保留null，仅明确NON_NULL/NON_EMPTY字段省略；手写窗口null保留。",
@@ -443,6 +443,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/CodeError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CATALOG_WRITE_DISABLED：生产或缺显式demo授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
                 }
               }
             }
@@ -607,7 +617,7 @@
         "tags": [
           "空间"
         ],
-        "description": "真实活动HTTP合同。请求/响应完整字段见组件；以下example来自A01非生产隔离验收，动态ID/服务器路径已过期，不可直接复用。",
+        "description": "真实活动HTTP合同。请求/响应完整字段见组件；以下example来自A01非生产隔离验收，动态ID/服务器路径已过期，不可直接复用。 C06：仅唯一活动demo profile且显式space.catalog.demo-allow-anonymous-write=true允许写，固定DEMO_USER身份；不依赖import.enabled，生产/缺配置403 CATALOG_WRITE_DISABLED。原请求与成功响应不变。 C06：仅唯一活动demo profile且显式space.catalog.demo-allow-anonymous-write=true允许写，固定DEMO_USER身份；不依赖import.enabled，生产/缺配置403 CATALOG_WRITE_DISABLED。原请求与成功响应不变。",
         "responses": {
           "200": {
             "description": "原成功结构；普通可空引用保留null，仅明确NON_NULL/NON_EMPTY字段省略；手写窗口null保留。",
@@ -660,6 +670,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/CodeError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CATALOG_WRITE_DISABLED：生产或缺显式demo授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
                 }
               }
             }
@@ -4079,6 +4099,2345 @@
           }
         ]
       }
+    },
+    "/api/v1/space/catalog/capabilities": {
+      "get": {
+        "operationId": "catalogCapabilities",
+        "summary": "Capabilities",
+        "tags": [
+          "空间目录管理"
+        ],
+        "description": "公开能力信息，不查询目录大表或创建运行资源。 新JSON响应精确数值使用文本，旧计算JSON不变。",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "正常返回",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogCapabilities"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/space/catalog/imports": {
+      "post": {
+        "operationId": "catalogUpload",
+        "summary": "Upload",
+        "tags": [
+          "空间目录管理"
+        ],
+        "description": "权限 SPACE_CATALOG_WRITE。feature关闭404；唯一活动profile=demo可读，仅显式demo写开关true可写/删，固定DEMO_USER/演示操作人；生产读401、写403，忽略自报身份头/Cookie；不宣称生产认证已实现。 新JSON响应精确数值使用文本，旧计算JSON不变。",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 128
+            },
+            "description": "可选opaque原值，不trim；按可信actor作用域。"
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "正常返回；202仅保证可靠保存并已调度，不承诺仍在PARSING。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogBatch"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "非法枚举/分页/时间/JSON类型/字段/空文件/文件名",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED：生产无可信身份读取",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CATALOG_WRITE_DISABLED：生产或缺显式demo授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "功能关闭或批次/目录对象不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "版本/幂等/动作/最近批次冲突，conflictKeys最多20键",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "实际目录流超过20MiB/行数或容器multipart超限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "ERROR或未确认WARN等业务校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "IMPORT_BUSY队列已满",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "受控保存失败或意外异常，安全错误不含SQL/路径",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "catalogType": {
+                    "type": "string",
+                    "enum": [
+                      "SATELLITE",
+                      "TARGET",
+                      "STATION"
+                    ]
+                  },
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "TLE",
+                      "CSV",
+                      "JSON",
+                      "EXCEL"
+                    ]
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "UPSERT",
+                      "UPDATE_ONLY"
+                    ],
+                    "default": "UPSERT"
+                  },
+                  "defaultBelong": {
+                    "type": "string",
+                    "maxLength": 50
+                  },
+                  "sourceNote": {
+                    "type": "string",
+                    "maxLength": 512
+                  }
+                },
+                "required": [
+                  "file",
+                  "catalogType",
+                  "format"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "catalogHistory",
+        "summary": "History",
+        "tags": [
+          "空间目录管理"
+        ],
+        "description": "权限 SPACE_CATALOG_READ。feature关闭404；唯一活动profile=demo可读，仅显式demo写开关true可写/删，固定DEMO_USER/演示操作人；生产读401、写403，忽略自报身份头/Cookie；不宣称生产认证已实现。 新JSON响应精确数值使用文本，旧计算JSON不变。",
+        "parameters": [
+          {
+            "name": "catalogType",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SATELLITE",
+                "TARGET",
+                "STATION"
+              ]
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "UPLOADED",
+                "PARSING",
+                "PARSED",
+                "VALIDATING",
+                "VALIDATED",
+                "VALIDATION_FAILED",
+                "COMMITTING",
+                "COMMIT_FAILED",
+                "COMMITTED",
+                "ROLLED_BACK",
+                "SYSTEM"
+              ]
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "UTC ISO Instant，闭区间。"
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "UTC ISO Instant，闭区间。"
+          },
+          {
+            "name": "operatorId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pageNumber",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "正常返回",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogBatchPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "非法枚举/分页/时间/JSON类型/字段/空文件/文件名",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED：生产无可信身份读取",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CATALOG_WRITE_DISABLED：生产或缺显式demo授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "功能关闭或批次/目录对象不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "版本/幂等/动作/最近批次冲突，conflictKeys最多20键",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "实际目录流超过20MiB/行数或容器multipart超限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "ERROR或未确认WARN等业务校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "IMPORT_BUSY队列已满",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "受控保存失败或意外异常，安全错误不含SQL/路径",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/space/catalog/imports/template": {
+      "get": {
+        "operationId": "catalogTemplate",
+        "summary": "Template",
+        "tags": [
+          "空间目录管理"
+        ],
+        "description": "权限 SPACE_CATALOG_READ。feature关闭404；唯一活动profile=demo可读，仅显式demo写开关true可写/删，固定DEMO_USER/演示操作人；生产读401、写403，忽略自报身份头/Cookie；不宣称生产认证已实现。 新JSON响应精确数值使用文本，旧计算JSON不变。",
+        "parameters": [
+          {
+            "name": "catalogType",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SATELLITE",
+                "TARGET",
+                "STATION"
+              ]
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "CSV",
+                "EXCEL"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "正常返回",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            },
+            "headers": {
+              "Content-Disposition": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "固定安全附件名catalog-errors.csv或catalog-template.csv/.xlsx；CSV UTF-8带BOM，Excel MIME正确。"
+              }
+            }
+          },
+          "400": {
+            "description": "非法枚举/分页/时间/JSON类型/字段/空文件/文件名",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED：生产无可信身份读取",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CATALOG_WRITE_DISABLED：生产或缺显式demo授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "功能关闭或批次/目录对象不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "版本/幂等/动作/最近批次冲突，conflictKeys最多20键",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "实际目录流超过20MiB/行数或容器multipart超限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "ERROR或未确认WARN等业务校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "IMPORT_BUSY队列已满",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "受控保存失败或意外异常，安全错误不含SQL/路径",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/space/catalog/imports/{batchId}": {
+      "get": {
+        "operationId": "catalogBatch",
+        "summary": "Batch",
+        "tags": [
+          "空间目录管理"
+        ],
+        "description": "权限 SPACE_CATALOG_READ。feature关闭404；唯一活动profile=demo可读，仅显式demo写开关true可写/删，固定DEMO_USER/演示操作人；生产读401、写403，忽略自报身份头/Cookie；不宣称生产认证已实现。 新JSON响应精确数值使用文本，旧计算JSON不变。",
+        "parameters": [
+          {
+            "name": "batchId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "正常返回",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogBatch"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "非法枚举/分页/时间/JSON类型/字段/空文件/文件名",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED：生产无可信身份读取",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CATALOG_WRITE_DISABLED：生产或缺显式demo授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "功能关闭或批次/目录对象不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "版本/幂等/动作/最近批次冲突，conflictKeys最多20键",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "实际目录流超过20MiB/行数或容器multipart超限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "ERROR或未确认WARN等业务校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "IMPORT_BUSY队列已满",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "受控保存失败或意外异常，安全错误不含SQL/路径",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/space/catalog/imports/{batchId}/rows": {
+      "get": {
+        "operationId": "catalogRows",
+        "summary": "Rows",
+        "tags": [
+          "空间目录管理"
+        ],
+        "description": "权限 SPACE_CATALOG_READ。feature关闭404；唯一活动profile=demo可读，仅显式demo写开关true可写/删，固定DEMO_USER/演示操作人；生产读401、写403，忽略自报身份头/Cookie；不宣称生产认证已实现。 新JSON响应精确数值使用文本，旧计算JSON不变。",
+        "parameters": [
+          {
+            "name": "batchId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "VALID",
+                "WARN",
+                "ERROR"
+              ]
+            }
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pageNumber",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "正常返回",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogRowPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "非法枚举/分页/时间/JSON类型/字段/空文件/文件名",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED：生产无可信身份读取",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CATALOG_WRITE_DISABLED：生产或缺显式demo授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "功能关闭或批次/目录对象不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "版本/幂等/动作/最近批次冲突，conflictKeys最多20键",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "实际目录流超过20MiB/行数或容器multipart超限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "ERROR或未确认WARN等业务校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "IMPORT_BUSY队列已满",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "受控保存失败或意外异常，安全错误不含SQL/路径",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/space/catalog/imports/{batchId}/errors.csv": {
+      "get": {
+        "operationId": "catalogErrorsCsv",
+        "summary": "ErrorsCsv",
+        "tags": [
+          "空间目录管理"
+        ],
+        "description": "权限 SPACE_CATALOG_READ。feature关闭404；唯一活动profile=demo可读，仅显式demo写开关true可写/删，固定DEMO_USER/演示操作人；生产读401、写403，忽略自报身份头/Cookie；不宣称生产认证已实现。 新JSON响应精确数值使用文本，旧计算JSON不变。",
+        "parameters": [
+          {
+            "name": "batchId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "正常返回",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            },
+            "headers": {
+              "Content-Disposition": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "固定安全附件名catalog-errors.csv或catalog-template.csv/.xlsx；CSV UTF-8带BOM，Excel MIME正确。"
+              }
+            }
+          },
+          "400": {
+            "description": "非法枚举/分页/时间/JSON类型/字段/空文件/文件名",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED：生产无可信身份读取",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CATALOG_WRITE_DISABLED：生产或缺显式demo授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "功能关闭或批次/目录对象不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "版本/幂等/动作/最近批次冲突，conflictKeys最多20键",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "实际目录流超过20MiB/行数或容器multipart超限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "ERROR或未确认WARN等业务校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "IMPORT_BUSY队列已满",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "受控保存失败或意外异常，安全错误不含SQL/路径",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/space/catalog/imports/{batchId}/validate": {
+      "post": {
+        "operationId": "catalogRevalidate",
+        "summary": "Revalidate",
+        "tags": [
+          "空间目录管理"
+        ],
+        "description": "权限 SPACE_CATALOG_WRITE。feature关闭404；唯一活动profile=demo可读，仅显式demo写开关true可写/删，固定DEMO_USER/演示操作人；生产读401、写403，忽略自报身份头/Cookie；不宣称生产认证已实现。 新JSON响应精确数值使用文本，旧计算JSON不变。",
+        "parameters": [
+          {
+            "name": "batchId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "正常返回；202仅保证可靠保存并已调度，不承诺仍在PARSING。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogBatch"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "非法枚举/分页/时间/JSON类型/字段/空文件/文件名",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED：生产无可信身份读取",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CATALOG_WRITE_DISABLED：生产或缺显式demo授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "功能关闭或批次/目录对象不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "版本/幂等/动作/最近批次冲突，conflictKeys最多20键",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "实际目录流超过20MiB/行数或容器multipart超限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "ERROR或未确认WARN等业务校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "IMPORT_BUSY队列已满",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "受控保存失败或意外异常，安全错误不含SQL/路径",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/space/catalog/imports/{batchId}/commit": {
+      "post": {
+        "operationId": "catalogCommit",
+        "summary": "Commit",
+        "tags": [
+          "空间目录管理"
+        ],
+        "description": "权限 SPACE_CATALOG_WRITE。feature关闭404；唯一活动profile=demo可读，仅显式demo写开关true可写/删，固定DEMO_USER/演示操作人；生产读401、写403，忽略自报身份头/Cookie；不宣称生产认证已实现。 新JSON响应精确数值使用文本，旧计算JSON不变。",
+        "parameters": [
+          {
+            "name": "batchId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 128
+            },
+            "description": "可选opaque原值，不trim；按可信actor作用域。"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "正常返回",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogBatch"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "非法枚举/分页/时间/JSON类型/字段/空文件/文件名",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED：生产无可信身份读取",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CATALOG_WRITE_DISABLED：生产或缺显式demo授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "功能关闭或批次/目录对象不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "版本/幂等/动作/最近批次冲突，conflictKeys最多20键",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "实际目录流超过20MiB/行数或容器multipart超限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "ERROR或未确认WARN等业务校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "IMPORT_BUSY队列已满",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "受控保存失败或意外异常，安全错误不含SQL/路径",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CatalogCommitRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/space/catalog/imports/{batchId}/rollback": {
+      "post": {
+        "operationId": "catalogRollback",
+        "summary": "Rollback",
+        "tags": [
+          "空间目录管理"
+        ],
+        "description": "权限 SPACE_CATALOG_DELETE。feature关闭404；唯一活动profile=demo可读，仅显式demo写开关true可写/删，固定DEMO_USER/演示操作人；生产读401、写403，忽略自报身份头/Cookie；不宣称生产认证已实现。 新JSON响应精确数值使用文本，旧计算JSON不变。",
+        "parameters": [
+          {
+            "name": "batchId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "正常返回",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogBatch"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "非法枚举/分页/时间/JSON类型/字段/空文件/文件名",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED：生产无可信身份读取",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CATALOG_WRITE_DISABLED：生产或缺显式demo授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "功能关闭或批次/目录对象不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "版本/幂等/动作/最近批次冲突，conflictKeys最多20键",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "实际目录流超过20MiB/行数或容器multipart超限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "ERROR或未确认WARN等业务校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "IMPORT_BUSY队列已满",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "受控保存失败或意外异常，安全错误不含SQL/路径",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CatalogRollbackRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/space/catalog/items/{catalogType}": {
+      "get": {
+        "operationId": "catalogItems",
+        "summary": "Items",
+        "tags": [
+          "空间目录管理"
+        ],
+        "description": "权限 SPACE_CATALOG_READ。feature关闭404；唯一活动profile=demo可读，仅显式demo写开关true可写/删，固定DEMO_USER/演示操作人；生产读401、写403，忽略自报身份头/Cookie；不宣称生产认证已实现。 新JSON响应精确数值使用文本，旧计算JSON不变。",
+        "parameters": [
+          {
+            "name": "catalogType",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "satellites",
+                "targets",
+                "stations"
+              ]
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ACTIVE",
+                "DELETED",
+                "ALL"
+              ],
+              "default": "ACTIVE"
+            }
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "source",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "modelType",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "belong",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pageNumber",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "正常返回",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogItemPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "非法枚举/分页/时间/JSON类型/字段/空文件/文件名",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED：生产无可信身份读取",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CATALOG_WRITE_DISABLED：生产或缺显式demo授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "功能关闭或批次/目录对象不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "版本/幂等/动作/最近批次冲突，conflictKeys最多20键",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "实际目录流超过20MiB/行数或容器multipart超限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "ERROR或未确认WARN等业务校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "IMPORT_BUSY队列已满",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "受控保存失败或意外异常，安全错误不含SQL/路径",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/space/catalog/items/{catalogType}/{catalogKey}": {
+      "get": {
+        "operationId": "catalogItem",
+        "summary": "Item",
+        "tags": [
+          "空间目录管理"
+        ],
+        "description": "权限 SPACE_CATALOG_READ。feature关闭404；唯一活动profile=demo可读，仅显式demo写开关true可写/删，固定DEMO_USER/演示操作人；生产读401、写403，忽略自报身份头/Cookie；不宣称生产认证已实现。 新JSON响应精确数值使用文本，旧计算JSON不变。",
+        "parameters": [
+          {
+            "name": "catalogType",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "satellites",
+                "targets",
+                "stations"
+              ]
+            }
+          },
+          {
+            "name": "catalogKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "includeDeleted",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "正常返回",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogItem"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "非法枚举/分页/时间/JSON类型/字段/空文件/文件名",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED：生产无可信身份读取",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CATALOG_WRITE_DISABLED：生产或缺显式demo授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "功能关闭或批次/目录对象不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "版本/幂等/动作/最近批次冲突，conflictKeys最多20键",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "实际目录流超过20MiB/行数或容器multipart超限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "ERROR或未确认WARN等业务校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "IMPORT_BUSY队列已满",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "受控保存失败或意外异常，安全错误不含SQL/路径",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "catalogEdit",
+        "summary": "Edit",
+        "tags": [
+          "空间目录管理"
+        ],
+        "description": "权限 SPACE_CATALOG_WRITE。feature关闭404；唯一活动profile=demo可读，仅显式demo写开关true可写/删，固定DEMO_USER/演示操作人；生产读401、写403，忽略自报身份头/Cookie；不宣称生产认证已实现。 新JSON响应精确数值使用文本，旧计算JSON不变。",
+        "parameters": [
+          {
+            "name": "catalogType",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "satellites",
+                "targets",
+                "stations"
+              ]
+            }
+          },
+          {
+            "name": "catalogKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "正常返回",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogItem"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "非法枚举/分页/时间/JSON类型/字段/空文件/文件名",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED：生产无可信身份读取",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CATALOG_WRITE_DISABLED：生产或缺显式demo授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "功能关闭或批次/目录对象不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "版本/幂等/动作/最近批次冲突，conflictKeys最多20键",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "实际目录流超过20MiB/行数或容器multipart超限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "ERROR或未确认WARN等业务校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "IMPORT_BUSY队列已满",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "受控保存失败或意外异常，安全错误不含SQL/路径",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CatalogEditRequest"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "catalogDelete",
+        "summary": "Delete",
+        "tags": [
+          "空间目录管理"
+        ],
+        "description": "权限 SPACE_CATALOG_DELETE。feature关闭404；唯一活动profile=demo可读，仅显式demo写开关true可写/删，固定DEMO_USER/演示操作人；生产读401、写403，忽略自报身份头/Cookie；不宣称生产认证已实现。 新JSON响应精确数值使用文本，旧计算JSON不变。",
+        "parameters": [
+          {
+            "name": "catalogType",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "satellites",
+                "targets",
+                "stations"
+              ]
+            }
+          },
+          {
+            "name": "catalogKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "正常返回",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogItem"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "非法枚举/分页/时间/JSON类型/字段/空文件/文件名",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED：生产无可信身份读取",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CATALOG_WRITE_DISABLED：生产或缺显式demo授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "功能关闭或批次/目录对象不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "版本/幂等/动作/最近批次冲突，conflictKeys最多20键",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "实际目录流超过20MiB/行数或容器multipart超限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "ERROR或未确认WARN等业务校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "IMPORT_BUSY队列已满",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "受控保存失败或意外异常，安全错误不含SQL/路径",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CatalogDeleteRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/space/catalog/items/{catalogType}/{catalogKey}/restore": {
+      "post": {
+        "operationId": "catalogRestore",
+        "summary": "Restore",
+        "tags": [
+          "空间目录管理"
+        ],
+        "description": "权限 SPACE_CATALOG_DELETE。feature关闭404；唯一活动profile=demo可读，仅显式demo写开关true可写/删，固定DEMO_USER/演示操作人；生产读401、写403，忽略自报身份头/Cookie；不宣称生产认证已实现。 新JSON响应精确数值使用文本，旧计算JSON不变。",
+        "parameters": [
+          {
+            "name": "catalogType",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "satellites",
+                "targets",
+                "stations"
+              ]
+            }
+          },
+          {
+            "name": "catalogKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "正常返回",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogItem"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "非法枚举/分页/时间/JSON类型/字段/空文件/文件名",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED：生产无可信身份读取",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CATALOG_WRITE_DISABLED：生产或缺显式demo授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "功能关闭或批次/目录对象不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "版本/幂等/动作/最近批次冲突，conflictKeys最多20键",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "实际目录流超过20MiB/行数或容器multipart超限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "ERROR或未确认WARN等业务校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "IMPORT_BUSY队列已满",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "受控保存失败或意外异常，安全错误不含SQL/路径",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CatalogRestoreRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/space/catalog/changes": {
+      "get": {
+        "operationId": "catalogChanges",
+        "summary": "Changes",
+        "tags": [
+          "空间目录管理"
+        ],
+        "description": "权限 SPACE_CATALOG_READ。feature关闭404；唯一活动profile=demo可读，仅显式demo写开关true可写/删，固定DEMO_USER/演示操作人；生产读401、写403，忽略自报身份头/Cookie；不宣称生产认证已实现。 新JSON响应精确数值使用文本，旧计算JSON不变。",
+        "parameters": [
+          {
+            "name": "catalogType",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SATELLITE",
+                "TARGET",
+                "STATION"
+              ]
+            }
+          },
+          {
+            "name": "catalogKey",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "batchId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "operatorId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "action",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "CREATE",
+                "UPDATE",
+                "DELETE",
+                "RESTORE"
+              ]
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "UTC ISO Instant，闭区间。"
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "UTC ISO Instant，闭区间。"
+          },
+          {
+            "name": "pageNumber",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "正常返回",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogChangePage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "非法枚举/分页/时间/JSON类型/字段/空文件/文件名",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED：生产无可信身份读取",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CATALOG_WRITE_DISABLED：生产或缺显式demo授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "功能关闭或批次/目录对象不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "版本/幂等/动作/最近批次冲突，conflictKeys最多20键",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "实际目录流超过20MiB/行数或容器multipart超限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "ERROR或未确认WARN等业务校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "IMPORT_BUSY队列已满",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "受控保存失败或意外异常，安全错误不含SQL/路径",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -4752,7 +7111,35 @@
             ]
           }
         ],
-        "x-source": "backend/src/main/java/com/runisys/orbit/spacevisibility/api/SpaceApiModels.java"
+        "x-source": "backend/src/main/java/com/runisys/orbit/spacevisibility/api/SpaceApiModels.java",
+        "properties": {
+          "snapshotSchemaVersion": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true,
+            "description": "新快照1.0；旧NULL不按当前目录重算。"
+          },
+          "catalogVersions": {
+            "type": "object",
+            "nullable": true,
+            "additionalProperties": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "readOnly": true
+          },
+          "catalogSnapshotJson": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true,
+            "description": "完整冻结输入JSON原文，独立于requestJson/resultJson/selectionJson。"
+          },
+          "catalogSnapshotAvailable": {
+            "type": "boolean",
+            "readOnly": true,
+            "description": "支持schema且快照/版本列齐全才true；历史NULL为false。"
+          }
+        }
       },
       "VisibilityTaskResultRemarkRequest": {
         "type": "object",
@@ -9872,6 +12259,1917 @@
         "required": [
           "file"
         ]
+      },
+      "CatalogError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "conflictKeys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20
+          }
+        },
+        "required": [
+          "code",
+          "error",
+          "requestId"
+        ]
+      },
+      "CatalogCapabilities": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "readAllowed": {
+            "type": "boolean"
+          },
+          "writeAllowed": {
+            "type": "boolean"
+          },
+          "deleteAllowed": {
+            "type": "boolean"
+          },
+          "legacyPayloadWriteAllowed": {
+            "type": "boolean"
+          },
+          "identityMode": {
+            "type": "string",
+            "enum": [
+              "DISABLED",
+              "DEMO_READ_ONLY",
+              "DEMO_ANONYMOUS",
+              "PRODUCTION_CLOSED"
+            ]
+          },
+          "operatorName": {
+            "type": "string",
+            "nullable": true
+          },
+          "maxFileSizeBytes": {
+            "type": "integer",
+            "example": 20971520
+          },
+          "maxRows": {
+            "type": "integer",
+            "example": 20000
+          }
+        },
+        "required": [
+          "enabled",
+          "readAllowed",
+          "writeAllowed",
+          "deleteAllowed",
+          "legacyPayloadWriteAllowed",
+          "identityMode",
+          "operatorName",
+          "maxFileSizeBytes",
+          "maxRows"
+        ]
+      },
+      "CatalogIssue": {
+        "type": "object",
+        "properties": {
+          "level": {
+            "type": "string",
+            "enum": [
+              "ERROR",
+              "WARN",
+              "INFO"
+            ]
+          },
+          "field": {
+            "type": "string",
+            "nullable": true
+          },
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "CatalogBatch": {
+        "type": "object",
+        "properties": {
+          "batchId": {
+            "type": "string",
+            "nullable": true
+          },
+          "fileName": {
+            "type": "string",
+            "nullable": true
+          },
+          "fileSha256": {
+            "type": "string",
+            "nullable": true
+          },
+          "defaultBelong": {
+            "type": "string",
+            "nullable": true
+          },
+          "operatorId": {
+            "type": "string",
+            "nullable": true
+          },
+          "operatorName": {
+            "type": "string",
+            "nullable": true
+          },
+          "sourceNote": {
+            "type": "string",
+            "nullable": true
+          },
+          "rollbackOf": {
+            "type": "string",
+            "nullable": true
+          },
+          "snapshotSha256": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "validatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "committedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "rolledBackAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "version": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "非负long版本；请求可用合法整数文本（0..9223372036854775807），响应安全范围为数字，超JS安全整数为十进制文本。",
+            "nullable": true
+          },
+          "baseCatalogVersion": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "非负long版本；请求可用合法整数文本（0..9223372036854775807），响应安全范围为数字，超JS安全整数为十进制文本。",
+            "nullable": true
+          },
+          "committedCatalogVersion": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "非负long版本；请求可用合法整数文本（0..9223372036854775807），响应安全范围为数字，超JS安全整数为十进制文本。",
+            "nullable": true
+          },
+          "fileSize": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "totalRows": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "validRows": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "errorRows": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "warnRows": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "insertRows": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "updateRows": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "unchangedRows": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "deleteRows": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "catalogType": {
+            "type": "string",
+            "enum": [
+              "SATELLITE",
+              "TARGET",
+              "STATION"
+            ]
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "TLE",
+              "CSV",
+              "JSON",
+              "EXCEL",
+              "SYSTEM"
+            ]
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "UPSERT",
+              "UPDATE_ONLY",
+              "SYSTEM"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "UPLOADED",
+              "PARSING",
+              "PARSED",
+              "VALIDATING",
+              "VALIDATED",
+              "VALIDATION_FAILED",
+              "COMMITTING",
+              "COMMIT_FAILED",
+              "COMMITTED",
+              "ROLLED_BACK",
+              "SYSTEM"
+            ]
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogIssue"
+            }
+          }
+        },
+        "required": [
+          "batchId",
+          "catalogType",
+          "status",
+          "version"
+        ],
+        "description": "历史摘要省略issues；上传/批次详情及写入结果使用此小视图，异步状态不承诺停留PARSING。操作人为提交时实际确认人，非不可变上传人。"
+      },
+      "CatalogSnapshot": {
+        "type": "object",
+        "properties": {
+          "catalogKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "objectId": {
+            "type": "string",
+            "nullable": true
+          },
+          "modelType": {
+            "type": "string",
+            "nullable": true
+          },
+          "epochTime": {
+            "type": "string",
+            "nullable": true
+          },
+          "firstOrbit": {
+            "type": "string",
+            "nullable": true
+          },
+          "secondOrbit": {
+            "type": "string",
+            "nullable": true
+          },
+          "country": {
+            "type": "string",
+            "nullable": true
+          },
+          "launchDate": {
+            "type": "string",
+            "nullable": true
+          },
+          "rcsSize": {
+            "type": "string",
+            "nullable": true
+          },
+          "comment": {
+            "type": "string",
+            "nullable": true
+          },
+          "belong": {
+            "type": "string",
+            "nullable": true
+          },
+          "type": {
+            "type": "string",
+            "nullable": true
+          },
+          "objectName": {
+            "type": "string",
+            "nullable": true
+          },
+          "source": {
+            "type": "string",
+            "nullable": true
+          },
+          "sourceBatchId": {
+            "type": "string",
+            "nullable": true
+          },
+          "deletedAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "deletedBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "deleteReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "createTime": {
+            "type": "string",
+            "nullable": true
+          },
+          "updateBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "updateTime": {
+            "type": "string",
+            "nullable": true
+          },
+          "createBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "createOrgId": {
+            "type": "string",
+            "nullable": true
+          },
+          "payloadJson": {
+            "type": "string",
+            "nullable": true
+          },
+          "semiMajorAxisM": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "eccentricity": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "inclinationDeg": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "meanAnomalyDeg": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "raanDeg": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "argPeriapsisDeg": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "weightKg": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "longitudeDeg": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "latitudeDeg": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "heightM": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "minElevationDeg": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "maxElevationDeg": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "period": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "inclination": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "apogee": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "perigee": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "rcsValue": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "scid": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "noradCatId": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "libraryModelId": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "rowVersion": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "id": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "nullable": true
+          },
+          "deleted": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "payload": {
+            "type": "object",
+            "nullable": true,
+            "additionalProperties": true,
+            "description": "原语义JSON，递归精确数值文本；三态与null保留。"
+          }
+        },
+        "description": "行预览/审计canonical前后像，semiMajorAxisM单位米，deleted是内部0/1；仅适配HTTP副本，不改变提交快照。",
+        "additionalProperties": true,
+        "nullable": true
+      },
+      "CatalogItem": {
+        "type": "object",
+        "properties": {
+          "catalogKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "objectId": {
+            "type": "string",
+            "nullable": true
+          },
+          "modelType": {
+            "type": "string",
+            "nullable": true
+          },
+          "epochTime": {
+            "type": "string",
+            "nullable": true
+          },
+          "firstOrbit": {
+            "type": "string",
+            "nullable": true
+          },
+          "secondOrbit": {
+            "type": "string",
+            "nullable": true
+          },
+          "country": {
+            "type": "string",
+            "nullable": true
+          },
+          "launchDate": {
+            "type": "string",
+            "nullable": true
+          },
+          "rcsSize": {
+            "type": "string",
+            "nullable": true
+          },
+          "comment": {
+            "type": "string",
+            "nullable": true
+          },
+          "belong": {
+            "type": "string",
+            "nullable": true
+          },
+          "type": {
+            "type": "string",
+            "nullable": true
+          },
+          "objectName": {
+            "type": "string",
+            "nullable": true
+          },
+          "source": {
+            "type": "string",
+            "nullable": true
+          },
+          "sourceBatchId": {
+            "type": "string",
+            "nullable": true
+          },
+          "deletedAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "deletedBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "deleteReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "createTime": {
+            "type": "string",
+            "nullable": true
+          },
+          "updateBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "updateTime": {
+            "type": "string",
+            "nullable": true
+          },
+          "createBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "createOrgId": {
+            "type": "string",
+            "nullable": true
+          },
+          "payloadJson": {
+            "type": "string",
+            "nullable": true
+          },
+          "eccentricity": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "inclinationDeg": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "meanAnomalyDeg": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "raanDeg": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "argPeriapsisDeg": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "weightKg": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "longitudeDeg": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "latitudeDeg": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "heightM": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "minElevationDeg": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "maxElevationDeg": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "period": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "inclination": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "apogee": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "perigee": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "rcsValue": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "scid": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "noradCatId": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "libraryModelId": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "rowVersion": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "id": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "nullable": true
+          },
+          "deleted": {
+            "type": "boolean"
+          },
+          "payload": {
+            "type": "object",
+            "nullable": true,
+            "additionalProperties": true,
+            "description": "原语义JSON，递归精确数值文本；三态与null保留。"
+          },
+          "semiMajorAxis": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "半长轴，米（A_）；响应为精确十进制文本。编辑补丁须换算为semiMajorAxisKm公里精确文本。",
+            "nullable": true
+          },
+          "catalogVersion": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "非负long版本；请求可用合法整数文本（0..9223372036854775807），响应安全范围为数字，超JS安全整数为十进制文本。",
+            "nullable": true
+          },
+          "batchId": {
+            "type": "string"
+          },
+          "unchanged": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "catalogKey",
+          "rowVersion",
+          "catalogVersion",
+          "deleted"
+        ],
+        "description": "管理对象按目录类型返回各自字段；半长轴只叫semiMajorAxis，单位米；无semiMajorAxisM别名。",
+        "additionalProperties": false
+      },
+      "CatalogImportRow": {
+        "type": "object",
+        "properties": {
+          "rowNo": {
+            "type": "integer"
+          },
+          "catalogKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "INSERT",
+              "UPDATE",
+              "UNCHANGED",
+              "DELETE",
+              "RESTORE"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "VALID",
+              "WARN",
+              "ERROR"
+            ]
+          },
+          "baseRowVersion": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "非负long版本；请求可用合法整数文本（0..9223372036854775807），响应安全范围为数字，超JS安全整数为十进制文本。",
+            "nullable": true
+          },
+          "rowVersionAfter": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "非负long版本；请求可用合法整数文本（0..9223372036854775807），响应安全范围为数字，超JS安全整数为十进制文本。",
+            "nullable": true
+          },
+          "rowVersionBefore": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "非负long版本；请求可用合法整数文本（0..9223372036854775807），响应安全范围为数字，超JS安全整数为十进制文本。",
+            "nullable": true
+          },
+          "changedFields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "clearedFields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "raw": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "原文件三态值，嵌套精确数值文本。"
+          },
+          "normalized": {
+            "$ref": "#/components/schemas/CatalogSnapshot"
+          },
+          "before": {
+            "$ref": "#/components/schemas/CatalogSnapshot"
+          },
+          "after": {
+            "$ref": "#/components/schemas/CatalogSnapshot"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogIssue"
+            }
+          }
+        }
+      },
+      "CatalogChange": {
+        "type": "object",
+        "properties": {
+          "catalogKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "batchId": {
+            "type": "string",
+            "nullable": true
+          },
+          "operatorId": {
+            "type": "string",
+            "nullable": true
+          },
+          "operatorName": {
+            "type": "string",
+            "nullable": true
+          },
+          "reason": {
+            "type": "string",
+            "nullable": true
+          },
+          "id": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "catalogType": {
+            "type": "string",
+            "enum": [
+              "SATELLITE",
+              "TARGET",
+              "STATION"
+            ]
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "CREATE",
+              "UPDATE",
+              "DELETE",
+              "RESTORE"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "before": {
+            "$ref": "#/components/schemas/CatalogSnapshot"
+          },
+          "after": {
+            "$ref": "#/components/schemas/CatalogSnapshot"
+          },
+          "changedFields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "CatalogBatchPage": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "pageNumber": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogBatch"
+            }
+          }
+        },
+        "required": [
+          "total",
+          "pageNumber",
+          "pageSize",
+          "records"
+        ]
+      },
+      "CatalogRowPage": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "pageNumber": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogImportRow"
+            }
+          }
+        },
+        "required": [
+          "total",
+          "pageNumber",
+          "pageSize",
+          "records"
+        ]
+      },
+      "CatalogItemPage": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "pageNumber": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogItem"
+            }
+          },
+          "catalogVersion": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "非负long版本；请求可用合法整数文本（0..9223372036854775807），响应安全范围为数字，超JS安全整数为十进制文本。",
+            "nullable": true
+          }
+        },
+        "required": [
+          "total",
+          "pageNumber",
+          "pageSize",
+          "records"
+        ]
+      },
+      "CatalogChangePage": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "pageNumber": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogChange"
+            }
+          }
+        },
+        "required": [
+          "total",
+          "pageNumber",
+          "pageSize",
+          "records"
+        ]
+      },
+      "CatalogCommitRequest": {
+        "type": "object",
+        "properties": {
+          "confirmText": {
+            "type": "string",
+            "enum": [
+              "确认导入"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 200,
+            "description": "去两端Unicode空白后10..200字符，不得含NUL。"
+          },
+          "allowWarnings": {
+            "type": "boolean",
+            "default": false
+          },
+          "expectedVersion": {
+            "$ref": "#/components/schemas/CatalogRequestVersion"
+          },
+          "baseCatalogVersion": {
+            "$ref": "#/components/schemas/CatalogRequestVersion"
+          }
+        },
+        "required": [
+          "confirmText",
+          "reason",
+          "expectedVersion",
+          "baseCatalogVersion"
+        ],
+        "additionalProperties": false
+      },
+      "CatalogRollbackRequest": {
+        "type": "object",
+        "properties": {
+          "confirmText": {
+            "type": "string",
+            "enum": [
+              "确认回滚"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 200,
+            "description": "去两端Unicode空白后10..200字符，不得含NUL。"
+          },
+          "expectedVersion": {
+            "$ref": "#/components/schemas/CatalogRequestVersion"
+          },
+          "expectedCatalogVersion": {
+            "$ref": "#/components/schemas/CatalogRequestVersion"
+          }
+        },
+        "required": [
+          "confirmText",
+          "reason",
+          "expectedVersion",
+          "expectedCatalogVersion"
+        ],
+        "additionalProperties": false
+      },
+      "CatalogPatch": {
+        "type": "object",
+        "properties": {
+          "catalogKey": {
+            "type": "string",
+            "nullable": true,
+            "description": "只能保持原稳定键，不允许更换。"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "objectId": {
+            "type": "string",
+            "nullable": true
+          },
+          "modelType": {
+            "type": "string",
+            "nullable": true
+          },
+          "epochTime": {
+            "type": "string",
+            "nullable": true
+          },
+          "firstOrbit": {
+            "type": "string",
+            "nullable": true
+          },
+          "secondOrbit": {
+            "type": "string",
+            "nullable": true
+          },
+          "country": {
+            "type": "string",
+            "nullable": true
+          },
+          "launchDate": {
+            "type": "string",
+            "nullable": true
+          },
+          "rcsSize": {
+            "type": "string",
+            "nullable": true
+          },
+          "comment": {
+            "type": "string",
+            "nullable": true
+          },
+          "belong": {
+            "type": "string",
+            "nullable": true
+          },
+          "semiMajorAxisKm": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "公里；三态补丁，无键保留/null清空/有值设置，精确文本输入支持大数。",
+            "nullable": true
+          },
+          "eccentricity": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "inclinationDeg": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "meanAnomalyDeg": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "raanDeg": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "argPeriapsisDeg": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "weightKg": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "longitudeDeg": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "latitudeDeg": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "heightM": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "minElevationDeg": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "maxElevationDeg": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          },
+          "noradCatId": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+              }
+            ],
+            "description": "精确数值；响应DECIMAL/浮点为十进制文本，超过JS安全整数范围的整数也为文本；禁止经浏览器double回写。",
+            "nullable": true
+          }
+        },
+        "additionalProperties": true,
+        "description": "原三态文件字段；未知业务字段触发WARN且需allowWarnings，身份/只读控制字段拒绝，半长轴仅semiMajorAxisKm公里。"
+      },
+      "CatalogEditRequest": {
+        "type": "object",
+        "properties": {
+          "patch": {
+            "$ref": "#/components/schemas/CatalogPatch"
+          },
+          "expectedRowVersion": {
+            "$ref": "#/components/schemas/CatalogRequestVersion"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 200,
+            "description": "去两端Unicode空白后10..200字符，不得含NUL。"
+          },
+          "allowWarnings": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "patch",
+          "expectedRowVersion",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "CatalogDeleteRequest": {
+        "type": "object",
+        "properties": {
+          "confirmText": {
+            "type": "string",
+            "enum": [
+              "确认删除"
+            ]
+          },
+          "expectedRowVersion": {
+            "$ref": "#/components/schemas/CatalogRequestVersion"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 200,
+            "description": "去两端Unicode空白后10..200字符，不得含NUL。"
+          }
+        },
+        "required": [
+          "confirmText",
+          "expectedRowVersion",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "CatalogRestoreRequest": {
+        "type": "object",
+        "properties": {
+          "expectedRowVersion": {
+            "$ref": "#/components/schemas/CatalogRequestVersion"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 200,
+            "description": "去两端Unicode空白后10..200字符，不得含NUL。"
+          }
+        },
+        "required": [
+          "expectedRowVersion",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "CatalogRequestVersion": {
+        "oneOf": [
+          {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "maximum": 9223372036854775807
+          },
+          {
+            "type": "string",
+            "pattern": "^[0-9]+$",
+            "description": "仅十进制数字；表示的整数须在0..9223372036854775807内（含边界），允许前导零；超long上界拒绝。"
+          }
+        ],
+        "nullable": false,
+        "description": "必填非空非负long版本；可用精确整数文本，不允许负数、小数、null或超long值。"
       }
     }
   }

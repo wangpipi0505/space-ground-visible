@@ -23,6 +23,12 @@ public class ApiCorsConfiguration implements WebMvcConfigurer {
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         if (allowedOrigins.length > 0) {
+            // 目录上传/提交的幂等键是独立HTTP头；仅该前缀扩展预检白名单，OPTIONS不执行写动作。
+            registry.addMapping("/api/v1/space/catalog/**")
+                    .allowedOrigins(allowedOrigins)
+                    .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
+                    .allowedHeaders("Content-Type", "Idempotency-Key")
+                    .exposedHeaders("Content-Disposition");
             registry.addMapping("/api/**").allowedOrigins(allowedOrigins)
                     .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
                     .allowedHeaders("Content-Type").exposedHeaders("Content-Disposition");

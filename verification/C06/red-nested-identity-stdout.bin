@@ -1,0 +1,306 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------< com.runisys.orbit:space-target-visible >---------------
+[INFO] Building space-target-visible 1.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.2.0:resources (default-resources) @ space-target-visible ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] Copying 2 resources
+[INFO] Copying 9 resources
+[INFO] 
+[INFO] --- compiler:3.10.1:compile (default-compile) @ space-target-visible ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.2.0:testResources (default-testResources) @ space-target-visible ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] Copying 3 resources
+[INFO] 
+[INFO] --- compiler:3.10.1:testCompile (default-testCompile) @ space-target-visible ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 106 source files to G:\5-YG\space-ground-visible\backend\target\test-classes
+[INFO] /G:/5-YG/space-ground-visible/backend/src/test/java/com/runisys/orbit/spacevisibility/infrastructure/common/web/Nio2ShutdownRaceTest.java: G:\5-YG\space-ground-visible\backend\src\test\java\com\runisys\orbit\spacevisibility\infrastructure\common\web\Nio2ShutdownRaceTest.java使用或覆盖了已过时的 API。
+[INFO] /G:/5-YG/space-ground-visible/backend/src/test/java/com/runisys/orbit/spacevisibility/infrastructure/common/web/Nio2ShutdownRaceTest.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] 
+[INFO] --- surefire:2.22.2:test (default-test) @ space-target-visible ---
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.runisys.orbit.spacevisibility.api.space.catalog.CatalogHttpTest
+05:50:12.693 [main] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating CacheAwareContextLoaderDelegate from class [org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate]
+05:50:12.698 [main] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating BootstrapContext using constructor [public org.springframework.test.context.support.DefaultBootstrapContext(java.lang.Class,org.springframework.test.context.CacheAwareContextLoaderDelegate)]
+05:50:12.711 [main] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating TestContextBootstrapper for test class [com.runisys.orbit.spacevisibility.api.space.catalog.CatalogHttpTest] from class [org.springframework.boot.test.context.SpringBootTestContextBootstrapper]
+05:50:12.711 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Neither @ContextConfiguration nor @ContextHierarchy found for test class [com.runisys.orbit.spacevisibility.api.space.catalog.CatalogHttpTest], using SpringBootContextLoader
+05:50:12.711 [main] DEBUG org.springframework.test.context.support.AbstractContextLoader - Did not detect default resource location for test class [com.runisys.orbit.spacevisibility.api.space.catalog.CatalogHttpTest]: class path resource [com/runisys/orbit/spacevisibility/api/space/catalog/CatalogHttpTest-context.xml] does not exist
+05:50:12.711 [main] DEBUG org.springframework.test.context.support.AbstractContextLoader - Did not detect default resource location for test class [com.runisys.orbit.spacevisibility.api.space.catalog.CatalogHttpTest]: class path resource [com/runisys/orbit/spacevisibility/api/space/catalog/CatalogHttpTestContext.groovy] does not exist
+05:50:12.711 [main] INFO org.springframework.test.context.support.AbstractContextLoader - Could not detect default resource locations for test class [com.runisys.orbit.spacevisibility.api.space.catalog.CatalogHttpTest]: no resource found for suffixes {-context.xml, Context.groovy}.
+05:50:12.711 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.runisys.orbit.spacevisibility.api.space.catalog.CatalogHttpTest]: CatalogHttpTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+05:50:12.799 [main] DEBUG org.springframework.context.annotation.ClassPathScanningCandidateComponentProvider - Identified candidate component class: file [G:\5-YG\space-ground-visible\backend\target\classes\com\runisys\orbit\spacevisibility\SpaceTargetVisibleApplication.class]
+05:50:12.799 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.runisys.orbit.spacevisibility.SpaceTargetVisibleApplication for test class com.runisys.orbit.spacevisibility.api.space.catalog.CatalogHttpTest
+05:50:12.844 [main] DEBUG org.springframework.boot.test.context.SpringBootTestContextBootstrapper - @TestExecutionListeners is not present for class [com.runisys.orbit.spacevisibility.api.space.catalog.CatalogHttpTest]: using defaults.
+05:50:12.844 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener, org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+05:50:12.844 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@1787f2a0, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@7de62196, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@163370c2, org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener@51bf5add, org.springframework.boot.test.autoconfigure.SpringBootDependencyInjectionTestExecutionListener@7905a0b8, org.springframework.test.context.support.DirtiesContextTestExecutionListener@35a3d49f, org.springframework.test.context.transaction.TransactionalTestExecutionListener@389b0789, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@13d9cbf5, org.springframework.test.context.event.EventPublishingTestExecutionListener@478db956, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener@6ca18a14, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener@c667f46, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener@51bd8b5c, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener@7b50df34, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener@1b410b60, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener@2462cb01]
+05:50:12.844 [main] DEBUG org.springframework.test.context.support.AbstractDirtiesContextTestExecutionListener - Before test class: context [DefaultTestContext@19976a65 testClass = CatalogHttpTest, testInstance = [null], testMethod = [null], testException = [null], mergedContextConfiguration = [WebMergedContextConfiguration@a1f72f5 testClass = CatalogHttpTest, locations = '{}', classes = '{class com.runisys.orbit.spacevisibility.SpaceTargetVisibleApplication}', contextInitializerClasses = '[]', activeProfiles = '{demo}', propertySourceLocations = '{}', propertySourceProperties = '{space.catalog.import.enabled=true, space.catalog.demo-allow-anonymous-write=true, org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true}', contextCustomizers = set[[ImportsContextCustomizer@4b2c5e02 key = [org.springframework.boot.test.autoconfigure.web.servlet.MockMvcWebDriverAutoConfiguration, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcAutoConfiguration, org.springframework.boot.autoconfigure.security.oauth2.client.servlet.OAuth2ClientAutoConfiguration, org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration, org.springframework.boot.autoconfigure.security.servlet.SecurityFilterAutoConfiguration, org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration, org.springframework.boot.autoconfigure.security.oauth2.resource.servlet.OAuth2ResourceServerAutoConfiguration, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcSecurityConfiguration, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcWebClientAutoConfiguration, org.springframework.boot.test.autoconfigure.web.reactive.WebTestClientAutoConfiguration]], org.springframework.boot.test.context.filter.ExcludeFilterContextCustomizer@394df057, org.springframework.boot.test.json.DuplicateJsonObjectContextCustomizerFactory$DuplicateJsonObjectContextCustomizer@75db5df9, org.springframework.boot.test.mock.mockito.MockitoContextCustomizer@0, org.springframework.boot.test.web.client.TestRestTemplateContextCustomizer@ed7f8b4, org.springframework.boot.test.autoconfigure.actuate.metrics.MetricsExportContextCustomizerFactory$DisableMetricExportContextCustomizer@1dac5ef, org.springframework.boot.test.autoconfigure.properties.PropertyMappingContextCustomizer@4b3fa0b3, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverContextCustomizerFactory$Customizer@d21a74c, org.springframework.test.context.support.DynamicPropertiesContextCustomizer@237d9ea5, org.springframework.boot.test.context.SpringBootTestArgs@1, org.springframework.boot.test.context.SpringBootTestWebEnvironment@4b952a2d], resourceBasePath = 'src/main/webapp', contextLoader = 'org.springframework.boot.test.context.SpringBootContextLoader', parent = [null]], attributes = map['org.springframework.test.context.web.ServletTestExecutionListener.activateListener' -> true]], class annotated with @DirtiesContext [false] with mode [null].
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::               (v2.7.18)
+
+2026-10-27 05:50:13.052  INFO 20464 --- [           main] c.r.o.s.a.space.catalog.CatalogHttpTest  : Starting CatalogHttpTest using Java 1.8.0_472 on WIN-REJ8TF34DM4 with PID 20464 (started by Administrator in G:\5-YG\space-ground-visible\backend)
+2026-10-27 05:50:13.052  INFO 20464 --- [           main] c.r.o.s.a.space.catalog.CatalogHttpTest  : The following 1 profile is active: "demo"
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.5.5 
+2026-10-27 05:50:14.077  INFO 20464 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-10-27 05:50:14.175  INFO 20464 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-10-27 05:50:14.191  INFO 20464 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 05:50:14.191  INFO 20464 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c06_0b3edd2a-2625-497e-871a-cb1969f66d3e (H2 1.4)
+2026-10-27 05:50:14.234  INFO 20464 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 14 migrations (execution time 00:00.015s)
+2026-10-27 05:50:14.241  INFO 20464 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-10-27 05:50:14.264  INFO 20464 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-10-27 05:50:14.268  INFO 20464 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - create space visibility tables"
+2026-10-27 05:50:14.282  INFO 20464 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys"
+2026-10-27 05:50:14.302  INFO 20464 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields"
+2026-10-27 05:50:14.344  INFO 20464 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - AddSatelliteWeight"
+2026-10-27 05:50:14.344  INFO 20464 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - create visibility task result"
+2026-10-27 05:50:14.352  INFO 20464 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - normalize space payload distance unit"
+2026-10-27 05:50:14.352  INFO 20464 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - add skipped pairs to visibility task result"
+2026-10-27 05:50:14.366  INFO 20464 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - align wintool space payload rate markers"
+2026-10-27 05:50:14.371  INFO 20464 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - add selection json to visibility task result"
+2026-10-27 05:50:14.376  INFO 20464 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - align station max elevation with wintool"
+2026-10-27 05:50:14.378  INFO 20464 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - catalog import and audit"
+2026-10-27 05:50:14.415  INFO 20464 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - catalog upload metadata"
+2026-10-27 05:50:14.418  INFO 20464 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - catalog commit idempotency"
+2026-10-27 05:50:14.435  INFO 20464 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - task catalog snapshot"
+2026-10-27 05:50:14.441  INFO 20464 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 14 migrations to schema "PUBLIC", now at version v14 (execution time 00:00.182s)
+2026-10-27 05:50:15.059  INFO 20464 --- [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-10-27 05:50:15.268  INFO 20464 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-10-27 05:50:15.269  INFO 20464 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-10-27 05:50:15.269  INFO 20464 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-10-27 05:50:15.278  INFO 20464 --- [           main] c.r.o.s.a.space.catalog.CatalogHttpTest  : Started CatalogHttpTest in 2.416 seconds (JVM running for 3.128)
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/v1/space/catalog/items/SATELLITE
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = com.runisys.orbit.spacevisibility.api.space.catalog.CatalogController
+           Method = com.runisys.orbit.spacevisibility.api.space.catalog.CatalogController#items(String, String, String, String, String, String, int, int)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = com.runisys.orbit.spacevisibility.application.space.catalog.CatalogModels$CatalogException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 400
+    Error message = null
+          Headers = [Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"code":"INVALID_PARAMETER","error":"请求参数或JSON字段无效","requestId":"72e71267-56c8-4ccd-8b7f-83972704a412"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/v1/space/catalog/imports
+       Parameters = {pageSize=[oops]}
+          Headers = []
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = com.runisys.orbit.spacevisibility.api.space.catalog.CatalogController
+           Method = com.runisys.orbit.spacevisibility.api.space.catalog.CatalogController#history(String, String, String, String, String, int, int)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.method.annotation.MethodArgumentTypeMismatchException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 400
+    Error message = null
+          Headers = [Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"code":"INVALID_PARAMETER","error":"请求参数或JSON字段无效","requestId":"55dd78c6-cf19-4e6d-ae4a-4f51af13bab8"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/v1/space/catalog/changes
+       Parameters = {from=[yesterday]}
+          Headers = []
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = com.runisys.orbit.spacevisibility.api.space.catalog.CatalogController
+           Method = com.runisys.orbit.spacevisibility.api.space.catalog.CatalogController#changes(String, String, String, String, String, String, String, int, int)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = com.runisys.orbit.spacevisibility.application.space.catalog.CatalogModels$CatalogException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 400
+    Error message = null
+          Headers = [Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"code":"INVALID_PARAMETER","error":"请求参数或JSON字段无效","requestId":"2a5806ce-7b5d-4a98-a4bb-e8562c98ea87"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = PUT
+      Request URI = /api/v1/space/catalog/items/stations/any
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"54"]
+             Body = {"patch":{},"operatorId":"ADMIN","allowWarnings":true}
+    Session Attrs = {}
+
+Handler:
+             Type = com.runisys.orbit.spacevisibility.api.space.catalog.CatalogController
+           Method = com.runisys.orbit.spacevisibility.api.space.catalog.CatalogController#edit(String, String, String)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = com.runisys.orbit.spacevisibility.application.space.catalog.CatalogModels$CatalogException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 400
+    Error message = null
+          Headers = [Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"code":"INVALID_PARAMETER","error":"请求参数或JSON字段无效","requestId":"6663c6b8-aac7-4d59-8fe0-23e99e80f408"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = PUT
+      Request URI = /api/v1/space/catalog/items/stations/any
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"128"]
+             Body = {"patch":{"roles":["ADMIN"]},"expectedRowVersion":0,"reason":"为目录HTTP回归验证进行本次修改","allowWarnings":true}
+    Session Attrs = {}
+
+Handler:
+             Type = com.runisys.orbit.spacevisibility.api.space.catalog.CatalogController
+           Method = com.runisys.orbit.spacevisibility.api.space.catalog.CatalogController#edit(String, String, String)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = com.runisys.orbit.spacevisibility.application.space.catalog.CatalogModels$CatalogException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = null
+          Headers = [Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"code":"CATALOG_NOT_FOUND","error":"目录记录不存在","requestId":"71b9c020-ca85-4047-86d5-11b0ae376c44"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 3.081 s <<< FAILURE! - in com.runisys.orbit.spacevisibility.api.space.catalog.CatalogHttpTest
+[ERROR] bindingAndUntrustedFieldsAreBadRequests  Time elapsed: 0.234 s  <<< FAILURE!
+java.lang.AssertionError: Status expected:<400> but was:<404>
+	at com.runisys.orbit.spacevisibility.api.space.catalog.CatalogHttpTest.bindingAndUntrustedFieldsAreBadRequests(CatalogHttpTest.java:77)
+
+2026-10-27 05:50:15.574  INFO 20464 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-10-27 05:50:15.575  INFO 20464 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   CatalogHttpTest.bindingAndUntrustedFieldsAreBadRequests:77 Status expected:<400> but was:<404>
+[INFO] 
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.209 s
+[INFO] Finished at: 2026-10-27T05:50:16+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.2:test (default-test) on project space-target-visible: There are test failures.
+[ERROR] 
+[ERROR] Please refer to G:\5-YG\space-ground-visible\backend\target\surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

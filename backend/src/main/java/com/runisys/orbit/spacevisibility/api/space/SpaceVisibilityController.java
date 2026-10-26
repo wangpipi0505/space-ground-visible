@@ -33,13 +33,19 @@ public class SpaceVisibilityController {
     private final ReferenceDataService referenceDataService;
     private final PlanningFacadeService planningFacadeService;
     private final PayloadConstraintFactory payloadConstraintFactory;
+    private final com.runisys.orbit.spacevisibility.application.space.catalog.CatalogAccessPolicy
+            catalogAccessPolicy;
 
-    public SpaceVisibilityController(ReferenceDataService referenceDataService,
-                                     PlanningFacadeService planningFacadeService,
-                                     PayloadConstraintFactory payloadConstraintFactory) {
+    public SpaceVisibilityController(
+            ReferenceDataService referenceDataService,
+            PlanningFacadeService planningFacadeService,
+            PayloadConstraintFactory payloadConstraintFactory,
+            com.runisys.orbit.spacevisibility.application.space.catalog.CatalogAccessPolicy
+                    catalogAccessPolicy) {
         this.referenceDataService = referenceDataService;
         this.planningFacadeService = planningFacadeService;
         this.payloadConstraintFactory = payloadConstraintFactory;
+        this.catalogAccessPolicy = catalogAccessPolicy;
     }
 
     /**
@@ -111,8 +117,11 @@ public class SpaceVisibilityController {
     public SpacePlanningModels.SpacePayloadConfigurationResponse saveSatellitePayload(
             @PathVariable Long satelliteId,
             @RequestBody SpacePlanningModels.SpacePayloadConfigurationRequest request) {
+        // 旧载荷仍保留原字段，写入身份由显式demo策略提供，客户端不能自报操作人。
+        com.runisys.orbit.spacevisibility.application.space.catalog.CatalogImportModels.Actor
+                actor = catalogAccessPolicy.requireLegacyPayloadWrite();
         String payloadJson = createSpacePayloadJson(request);
-        referenceDataService.updateSatellitePayloadJson(satelliteId, payloadJson);
+        referenceDataService.updateSatellitePayloadJson(satelliteId, payloadJson, actor);
         return toSpacePayloadResponse(referenceDataService.requireSatellite(satelliteId));
     }
 
@@ -133,9 +142,12 @@ public class SpaceVisibilityController {
     public SpacePlanningModels.PayloadProfilesResponse saveSatellitePayloadProfile(
             @PathVariable Long satelliteId,
             @RequestBody SpacePlanningModels.PayloadProfileRequest request) {
+        // 与旧单载荷共用同一授权和可信演示身份，沿用C05目录事务及审计。
+        com.runisys.orbit.spacevisibility.application.space.catalog.CatalogImportModels.Actor
+                actor = catalogAccessPolicy.requireLegacyPayloadWrite();
         PayloadConstraintFactory.PayloadDefinition definition = createPayloadProfileDefinition(request);
         referenceDataService.updateSatellitePayloadProfile(
-                satelliteId, definition, payloadConstraintFactory);
+                satelliteId, definition, payloadConstraintFactory, actor);
         return toPayloadProfilesResponse(referenceDataService.requireSatellite(satelliteId));
     }
 

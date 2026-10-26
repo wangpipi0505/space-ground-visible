@@ -1,0 +1,244 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------< com.runisys.orbit:space-target-visible >---------------
+[INFO] Building space-target-visible 1.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.2.0:resources (default-resources) @ space-target-visible ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] Copying 2 resources
+[INFO] Copying 9 resources
+[INFO] 
+[INFO] --- compiler:3.10.1:compile (default-compile) @ space-target-visible ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.2.0:testResources (default-testResources) @ space-target-visible ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] Copying 3 resources
+[INFO] 
+[INFO] --- compiler:3.10.1:testCompile (default-testCompile) @ space-target-visible ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 106 source files to G:\5-YG\space-ground-visible\backend\target\test-classes
+[INFO] /G:/5-YG/space-ground-visible/backend/src/test/java/com/runisys/orbit/spacevisibility/infrastructure/common/web/Nio2ShutdownRaceTest.java: G:\5-YG\space-ground-visible\backend\src\test\java\com\runisys\orbit\spacevisibility\infrastructure\common\web\Nio2ShutdownRaceTest.java使用或覆盖了已过时的 API。
+[INFO] /G:/5-YG/space-ground-visible/backend/src/test/java/com/runisys/orbit/spacevisibility/infrastructure/common/web/Nio2ShutdownRaceTest.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] 
+[INFO] --- surefire:2.22.2:test (default-test) @ space-target-visible ---
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.runisys.orbit.spacevisibility.api.space.SpaceVisibilityControllerIntegrationTest
+05:48:50.465 [main] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating CacheAwareContextLoaderDelegate from class [org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate]
+05:48:50.474 [main] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating BootstrapContext using constructor [public org.springframework.test.context.support.DefaultBootstrapContext(java.lang.Class,org.springframework.test.context.CacheAwareContextLoaderDelegate)]
+05:48:50.490 [main] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating TestContextBootstrapper for test class [com.runisys.orbit.spacevisibility.api.space.SpaceVisibilityControllerIntegrationTest] from class [org.springframework.boot.test.context.SpringBootTestContextBootstrapper]
+05:48:50.490 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Neither @ContextConfiguration nor @ContextHierarchy found for test class [com.runisys.orbit.spacevisibility.api.space.SpaceVisibilityControllerIntegrationTest], using SpringBootContextLoader
+05:48:50.490 [main] DEBUG org.springframework.test.context.support.AbstractContextLoader - Did not detect default resource location for test class [com.runisys.orbit.spacevisibility.api.space.SpaceVisibilityControllerIntegrationTest]: class path resource [com/runisys/orbit/spacevisibility/api/space/SpaceVisibilityControllerIntegrationTest-context.xml] does not exist
+05:48:50.490 [main] DEBUG org.springframework.test.context.support.AbstractContextLoader - Did not detect default resource location for test class [com.runisys.orbit.spacevisibility.api.space.SpaceVisibilityControllerIntegrationTest]: class path resource [com/runisys/orbit/spacevisibility/api/space/SpaceVisibilityControllerIntegrationTestContext.groovy] does not exist
+05:48:50.490 [main] INFO org.springframework.test.context.support.AbstractContextLoader - Could not detect default resource locations for test class [com.runisys.orbit.spacevisibility.api.space.SpaceVisibilityControllerIntegrationTest]: no resource found for suffixes {-context.xml, Context.groovy}.
+05:48:50.490 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.runisys.orbit.spacevisibility.api.space.SpaceVisibilityControllerIntegrationTest]: SpaceVisibilityControllerIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+05:48:50.523 [main] DEBUG org.springframework.test.context.support.ActiveProfilesUtils - Could not find an 'annotation declaring class' for annotation type [org.springframework.test.context.ActiveProfiles] and class [com.runisys.orbit.spacevisibility.api.space.SpaceVisibilityControllerIntegrationTest]
+05:48:50.568 [main] DEBUG org.springframework.context.annotation.ClassPathScanningCandidateComponentProvider - Identified candidate component class: file [G:\5-YG\space-ground-visible\backend\target\classes\com\runisys\orbit\spacevisibility\SpaceTargetVisibleApplication.class]
+05:48:50.568 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.runisys.orbit.spacevisibility.SpaceTargetVisibleApplication for test class com.runisys.orbit.spacevisibility.api.space.SpaceVisibilityControllerIntegrationTest
+05:48:50.615 [main] DEBUG org.springframework.boot.test.context.SpringBootTestContextBootstrapper - @TestExecutionListeners is not present for class [com.runisys.orbit.spacevisibility.api.space.SpaceVisibilityControllerIntegrationTest]: using defaults.
+05:48:50.615 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener, org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+05:48:50.625 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@769a1df5, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@41f69e84, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@7975d1d8, org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener@2438dcd, org.springframework.boot.test.autoconfigure.SpringBootDependencyInjectionTestExecutionListener@24105dc5, org.springframework.test.context.support.DirtiesContextTestExecutionListener@5167f57d, org.springframework.test.context.transaction.TransactionalTestExecutionListener@64b0598, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@18f8cd79, org.springframework.test.context.event.EventPublishingTestExecutionListener@3e2055d6, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener@50029372, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener@e3b3b2f, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener@50f6ac94, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener@6cc4cdb9, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener@28194a50, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener@7f2cfe3f]
+05:48:50.627 [main] DEBUG org.springframework.test.context.support.AbstractDirtiesContextTestExecutionListener - Before test class: context [DefaultTestContext@68878f6d testClass = SpaceVisibilityControllerIntegrationTest, testInstance = [null], testMethod = [null], testException = [null], mergedContextConfiguration = [WebMergedContextConfiguration@41488b16 testClass = SpaceVisibilityControllerIntegrationTest, locations = '{}', classes = '{class com.runisys.orbit.spacevisibility.SpaceTargetVisibleApplication}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true}', contextCustomizers = set[[ImportsContextCustomizer@a8ef162 key = [org.springframework.boot.test.autoconfigure.web.servlet.MockMvcWebDriverAutoConfiguration, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcAutoConfiguration, org.springframework.boot.autoconfigure.security.oauth2.client.servlet.OAuth2ClientAutoConfiguration, org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration, org.springframework.boot.autoconfigure.security.servlet.SecurityFilterAutoConfiguration, org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration, org.springframework.boot.autoconfigure.security.oauth2.resource.servlet.OAuth2ResourceServerAutoConfiguration, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcSecurityConfiguration, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcWebClientAutoConfiguration, org.springframework.boot.test.autoconfigure.web.reactive.WebTestClientAutoConfiguration]], org.springframework.boot.test.context.filter.ExcludeFilterContextCustomizer@26794848, org.springframework.boot.test.json.DuplicateJsonObjectContextCustomizerFactory$DuplicateJsonObjectContextCustomizer@367ffa75, org.springframework.boot.test.mock.mockito.MockitoContextCustomizer@0, org.springframework.boot.test.web.client.TestRestTemplateContextCustomizer@544fa968, org.springframework.boot.test.autoconfigure.actuate.metrics.MetricsExportContextCustomizerFactory$DisableMetricExportContextCustomizer@77f1baf5, org.springframework.boot.test.autoconfigure.properties.PropertyMappingContextCustomizer@4b3fa0b3, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverContextCustomizerFactory$Customizer@63475ace, org.springframework.boot.test.context.SpringBootTestArgs@1, org.springframework.boot.test.context.SpringBootTestWebEnvironment@57fffcd7], resourceBasePath = 'src/main/webapp', contextLoader = 'org.springframework.boot.test.context.SpringBootContextLoader', parent = [null]], attributes = map['org.springframework.test.context.web.ServletTestExecutionListener.activateListener' -> true]], class annotated with @DirtiesContext [false] with mode [null].
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::               (v2.7.18)
+
+2026-10-27 05:48:50.818  INFO 66856 --- [           main] SpaceVisibilityControllerIntegrationTest : Starting SpaceVisibilityControllerIntegrationTest using Java 1.8.0_472 on WIN-REJ8TF34DM4 with PID 66856 (started by Administrator in G:\5-YG\space-ground-visible\backend)
+2026-10-27 05:48:50.819  INFO 66856 --- [           main] SpaceVisibilityControllerIntegrationTest : No active profile set, falling back to 1 default profile: "default"
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.5.5 
+2026-10-27 05:48:52.055  INFO 66856 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-10-27 05:48:52.153  INFO 66856 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-10-27 05:48:52.157  INFO 66856 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 05:48:52.157  INFO 66856 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:space_target_visible (H2 1.4)
+2026-10-27 05:48:52.207  INFO 66856 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 14 migrations (execution time 00:00.013s)
+2026-10-27 05:48:52.213  INFO 66856 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-10-27 05:48:52.228  INFO 66856 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-10-27 05:48:52.241  INFO 66856 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create space visibility tables"
+2026-10-27 05:48:52.256  INFO 66856 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - ReplaceNameUniqueKeys"
+2026-10-27 05:48:52.277  INFO 66856 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - AddSpaceTrackCatalogFields"
+2026-10-27 05:48:52.320  INFO 66856 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - AddSatelliteWeight"
+2026-10-27 05:48:52.326  INFO 66856 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - create visibility task result"
+2026-10-27 05:48:52.329  INFO 66856 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "6 - normalize space payload distance unit"
+2026-10-27 05:48:52.334  INFO 66856 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "7 - add skipped pairs to visibility task result"
+2026-10-27 05:48:52.343  INFO 66856 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "8 - align wintool space payload rate markers"
+2026-10-27 05:48:52.348  INFO 66856 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "9 - add selection json to visibility task result"
+2026-10-27 05:48:52.355  INFO 66856 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "10 - align station max elevation with wintool"
+2026-10-27 05:48:52.361  INFO 66856 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "11 - catalog import and audit"
+2026-10-27 05:48:52.390  INFO 66856 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "12 - catalog upload metadata"
+2026-10-27 05:48:52.406  INFO 66856 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "13 - catalog commit idempotency"
+2026-10-27 05:48:52.412  INFO 66856 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "14 - task catalog snapshot"
+2026-10-27 05:48:52.417  INFO 66856 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 14 migrations to schema "public", now at version v14 (execution time 00:00.184s)
+2026-10-27 05:48:53.000  INFO 66856 --- [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-10-27 05:48:53.240  INFO 66856 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-10-27 05:48:53.240  INFO 66856 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-10-27 05:48:53.240  INFO 66856 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-10-27 05:48:53.257  INFO 66856 --- [           main] SpaceVisibilityControllerIntegrationTest : Started SpaceVisibilityControllerIntegrationTest in 2.615 seconds (JVM running for 3.133)
+2026-10-27 05:48:53.499  INFO 66856 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标筛选完成：显式目标数=0，国籍条件数=1，最小质量=50，最大质量=null，历元约束=null，兼容历元上限=2001-12-31T23:59:59Z，已设置名称排除规则=true，页码=1，每页记录数=50，命中目标数=0
+2026-10-27 05:48:53.624  INFO 66856 --- [           main] c.r.o.s.d.s.orbit.OrekitDataInitializer  : 已挂载 Orekit 数据目录：G:\5-YG\space-ground-visible\backend\orekit-data
+2026-10-27 05:48:53.690  INFO 66856 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 下传规划开始：卫星数=1，地面站数=1，站星关系数=1，时段=2000-01-01T12:00:00Z~2000-01-01T12:01:00Z，粗选步长=1.0s，精选步长=1.0s，卫星光照约束=ANY
+2026-10-27 05:48:53.790  INFO 66856 --- [ce-visibility-1] c.r.o.s.d.s.orbit.OrekitDataInitializer  : 已确认 WinTool 太阳星历：JPL DE405，文件=G:\5-YG\space-ground-visible\backend\orekit-data\DE-405-ephemerides\unxp2000.405，大小=4666512字节，SHA-256前缀=83EB7159D065
+2026-10-27 05:48:53.854  INFO 66856 --- [           main] c.r.o.s.a.space.DownlinkPlanningService  : 同步下传规划完成：组合数=1，批次数=1，正常链路数=1，跳过链路数=0，跳过分类={}，扫描次数=1，采样次数=61，递归探针=0，精选区间=0，耗时=162ms
+2026-10-27 05:48:53.857  INFO 66856 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 下传规划完成：站星关系数=1，原始窗口数=1，连续覆盖窗口数=1，跳过链路数=0，耗时=169ms
+2026-10-27 05:48:53.923  INFO 66856 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标筛选完成：显式目标数=0，国籍条件数=0，最小质量=250，最大质量=null，历元约束=23340，兼容历元上限=null，已设置名称排除规则=false，页码=1，每页记录数=50，命中目标数=1
+2026-10-27 05:48:53.952  INFO 66856 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标观测规划开始：目标来源=前端筛选结果，观测星数=1，筛选后目标数=1，星历时效风险数=0，建议近似时长=14天，组合约束数=1，时段=2000-01-01T12:00:00Z~2000-01-01T12:00:05Z，粗选步长=1.0s，精选步长=1.0s，光照模式=ANY
+2026-10-27 05:48:53.960  INFO 66856 --- [           main] c.r.o.s.a.s.VisibilityPlanningService    : 同步目标观测规划完成：组合数=1，批次数=1，有效组合数=0，跳过组合数=0，跳过分类={}，扫描次数=1，采样次数=6，递归探针=0，精选区间=0，耗时=7ms
+2026-10-27 05:48:53.960  INFO 66856 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标观测规划完成：观测星数=1，筛选目标数=1，有效单星组合数=0，输出观测结果数=0，跳过组合数=0，耗时=19ms
+2026-10-27 05:48:53.993  WARN 66856 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 预检跳过空间目标：目标=4，名称=测试目标二号，观测星数=1，原因=TLE 两行根数格式无效
+2026-10-27 05:48:53.993  INFO 66856 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标观测规划开始：目标来源=前端筛选结果，观测星数=1，筛选后目标数=0，星历时效风险数=1，建议近似时长=14天，组合约束数=1，时段=2000-01-01T12:00:00Z~2000-01-01T12:00:05Z，粗选步长=1.0s，精选步长=1.0s，光照模式=ANY
+2026-10-27 05:48:53.993  INFO 66856 --- [           main] c.r.o.s.a.s.VisibilityPlanningService    : 同步目标观测规划完成：组合数=0，批次数=0，有效组合数=0，跳过组合数=0，跳过分类={}，扫描次数=0，采样次数=0，递归探针=0，精选区间=0，耗时=0ms
+2026-10-27 05:48:53.993  INFO 66856 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标观测规划完成：观测星数=1，筛选目标数=0，有效单星组合数=0，输出观测结果数=0，跳过组合数=1，耗时=3ms
+2026-10-27 05:48:54.006  INFO 66856 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 下传规划开始：卫星数=2，地面站数=2，站星关系数=2，时段=2000-01-01T12:00:00Z~2000-01-01T12:00:05Z，粗选步长=1.0s，精选步长=1.0s，卫星光照约束=ANY
+2026-10-27 05:48:54.008  INFO 66856 --- [           main] c.r.o.s.a.space.DownlinkPlanningService  : 同步下传规划完成：组合数=2，批次数=1，正常链路数=2，跳过链路数=0，跳过分类={}，扫描次数=2，采样次数=12，递归探针=0，精选区间=0，耗时=1ms
+2026-10-27 05:48:54.008  INFO 66856 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 下传规划完成：站星关系数=2，原始窗口数=0，连续覆盖窗口数=0，跳过链路数=0，耗时=1ms
+2026-10-27 05:48:54.146  INFO 66856 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标筛选完成：显式目标数=0，国籍条件数=0，最小质量=120，最大质量=null，历元约束=null，兼容历元上限=null，已设置名称排除规则=false，页码=1，每页记录数=50，命中目标数=0
+2026-10-27 05:48:54.157  INFO 66856 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 下传规划开始：卫星数=1，地面站数=1，站星关系数=1，时段=2000-01-01T12:00:00Z~2000-01-01T12:00:05Z，粗选步长=1.0s，精选步长=1.0s，卫星光照约束=ANY
+2026-10-27 05:48:54.158  INFO 66856 --- [           main] c.r.o.s.a.space.DownlinkPlanningService  : 同步下传规划完成：组合数=1，批次数=1，正常链路数=1，跳过链路数=0，跳过分类={}，扫描次数=1，采样次数=6，递归探针=0，精选区间=0，耗时=1ms
+2026-10-27 05:48:54.159  INFO 66856 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 下传规划完成：站星关系数=1，原始窗口数=0，连续覆盖窗口数=0，跳过链路数=0，耗时=1ms
+2026-10-27 05:48:54.173  INFO 66856 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标筛选完成：显式目标数=0，国籍条件数=0，最小质量=null，最大质量=null，历元约束=null，兼容历元上限=null，已设置名称排除规则=false，页码=1，每页记录数=50，命中目标数=2
+2026-10-27 05:48:54.179  INFO 66856 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标筛选完成：显式目标数=0，国籍条件数=0，最小质量=null，最大质量=null，历元约束=null，兼容历元上限=null，已设置名称排除规则=false，页码=1，每页记录数=50，命中目标数=2
+2026-10-27 05:48:54.242  INFO 66856 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标观测规划开始：目标来源=前端筛选结果，观测星数=1，筛选后目标数=1，星历时效风险数=0，建议近似时长=14天，组合约束数=1，时段=2000-01-01T12:00:00Z~2000-01-01T12:00:05Z，粗选步长=1.0s，精选步长=1.0s，光照模式=ANY
+2026-10-27 05:48:54.245  INFO 66856 --- [           main] c.r.o.s.a.s.VisibilityPlanningService    : 同步目标观测规划完成：组合数=1，批次数=1，有效组合数=1，跳过组合数=0，跳过分类={}，扫描次数=1，采样次数=6，递归探针=0，精选区间=0，耗时=2ms
+2026-10-27 05:48:54.248  INFO 66856 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标观测规划完成：观测星数=1，筛选目标数=1，有效单星组合数=1，输出观测结果数=1，跳过组合数=0，耗时=7ms
+
+MockHttpServletRequest:
+      HTTP Method = PUT
+      Request URI = /api/v1/space/satellites/1/payload
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"208"]
+             Body = {"minDistanceKm":1000,"maxDistanceKm":4000,"azimuthMinDeg":90,"azimuthMaxDeg":270,"elevationMinDeg":-4,"elevationMaxDeg":60,"angleRateDegPerSec":0.3,"sunAvoidHalfAngleDeg":25,"startupAngleRateDegPerSec":0.07}
+    Session Attrs = {}
+
+Handler:
+             Type = null
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 403
+    Error message = null
+          Headers = [Content-Type:"application/json;charset=UTF-8"]
+     Content type = application/json;charset=UTF-8
+             Body = {"code":"CATALOG_WRITE_DISABLED","error":"目录写入未启用","requestId":"8848e6db-f606-41dc-9bfb-0952b6b0083a"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+2026-10-27 05:48:54.278  INFO 66856 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标观测规划开始：目标来源=服务端兼容筛选，观测星数=1，筛选后目标数=1，星历时效风险数=0，建议近似时长=14天，组合约束数=1，时段=2000-01-01T12:00:00Z~2000-01-01T12:00:05Z，粗选步长=1.0s，精选步长=1.0s，光照模式=ANY
+2026-10-27 05:48:54.280  INFO 66856 --- [           main] c.r.o.s.a.s.VisibilityPlanningService    : 同步目标观测规划完成：组合数=1，批次数=1，有效组合数=0，跳过组合数=0，跳过分类={}，扫描次数=1，采样次数=6，递归探针=0，精选区间=0，耗时=1ms
+2026-10-27 05:48:54.280  INFO 66856 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标观测规划完成：观测星数=1，筛选目标数=1，有效单星组合数=0，输出观测结果数=0，跳过组合数=0，耗时=2ms
+2026-10-27 05:48:54.297  INFO 66856 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标筛选完成：显式目标数=0，国籍条件数=0，最小质量=null，最大质量=null，历元约束=null，兼容历元上限=null，已设置名称排除规则=false，页码=1，每页记录数=1，命中目标数=2
+2026-10-27 05:48:54.318  INFO 66856 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标观测规划开始：目标来源=前端筛选结果，观测星数=1，筛选后目标数=1，星历时效风险数=1，建议近似时长=0天，组合约束数=1，时段=2000-01-01T12:00:00Z~2000-01-01T12:00:05Z，粗选步长=1.0s，精选步长=1.0s，光照模式=ANY
+2026-10-27 05:48:54.320  INFO 66856 --- [           main] c.r.o.s.a.s.VisibilityPlanningService    : 同步目标观测规划完成：组合数=1，批次数=1，有效组合数=1，跳过组合数=0，跳过分类={}，扫描次数=1，采样次数=6，递归探针=0，精选区间=0，耗时=1ms
+2026-10-27 05:48:54.320  INFO 66856 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标观测规划完成：观测星数=1，筛选目标数=1，有效单星组合数=1，输出观测结果数=1，跳过组合数=0，耗时=2ms
+2026-10-27 05:48:54.329  INFO 66856 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标筛选完成：显式目标数=0，国籍条件数=0，最小质量=null，最大质量=null，历元约束=null，兼容历元上限=2000-12-31T23:59:59Z，已设置名称排除规则=false，页码=1，每页记录数=50，命中目标数=1
+
+MockHttpServletRequest:
+      HTTP Method = PUT
+      Request URI = /api/v1/space/satellites/1/payload-profiles
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"228"]
+             Body = {"payloadType":"GROUND","minDistanceKm":800,"maxDistanceKm":3500,"azimuthMinDeg":null,"azimuthMaxDeg":null,"elevationMinDeg":-91,"elevationMaxDeg":0,"angleRateDegPerSec":1,"sunAvoidHalfAngleDeg":45,"startupAngleRateDegPerSec":1}
+    Session Attrs = {}
+
+Handler:
+             Type = null
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 403
+    Error message = null
+          Headers = [Content-Type:"application/json;charset=UTF-8"]
+     Content type = application/json;charset=UTF-8
+             Body = {"code":"CATALOG_WRITE_DISABLED","error":"目录写入未启用","requestId":"e921082f-80cd-4c0b-a29f-4f890db10173"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+2026-10-27 05:48:54.355  INFO 66856 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 下传规划开始：卫星数=1，地面站数=1，站星关系数=1，时段=2000-01-01T12:00:00Z~2000-01-01T12:00:05Z，粗选步长=1.0s，精选步长=1.0s，卫星光照约束=ANY
+2026-10-27 05:48:54.356  INFO 66856 --- [           main] c.r.o.s.a.space.DownlinkPlanningService  : 同步下传规划完成：组合数=1，批次数=1，正常链路数=1，跳过链路数=0，跳过分类={}，扫描次数=1，采样次数=6，递归探针=0，精选区间=0，耗时=0ms
+2026-10-27 05:48:54.356  INFO 66856 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 下传规划完成：站星关系数=1，原始窗口数=1，连续覆盖窗口数=1，跳过链路数=0，耗时=1ms
+2026-10-27 05:48:54.357  INFO 66856 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 下传时段校验完成：时段=2000-01-01T12:00:00Z~2000-01-01T12:00:05Z，覆盖满足=false
+2026-10-27 05:48:54.357  INFO 66856 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 下传规划开始：卫星数=1，地面站数=1，站星关系数=1，时段=2000-01-01T12:00:00Z~2000-01-01T12:00:05Z，粗选步长=1.0s，精选步长=1.0s，卫星光照约束=ANY
+2026-10-27 05:48:54.357  INFO 66856 --- [           main] c.r.o.s.a.space.DownlinkPlanningService  : 同步下传规划完成：组合数=1，批次数=1，正常链路数=1，跳过链路数=0，跳过分类={}，扫描次数=1，采样次数=6，递归探针=0，精选区间=0，耗时=0ms
+2026-10-27 05:48:54.357  INFO 66856 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 下传规划完成：站星关系数=1，原始窗口数=0，连续覆盖窗口数=0，跳过链路数=0，耗时=0ms
+2026-10-27 05:48:54.375  INFO 66856 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标观测规划开始：目标来源=前端筛选结果，观测星数=1，筛选后目标数=1，星历时效风险数=0，建议近似时长=14天，组合约束数=1，时段=2000-01-01T12:00:00Z~2000-01-01T12:00:05Z，粗选步长=1.0s，精选步长=0.001s，光照模式=ANY
+2026-10-27 05:48:54.377  INFO 66856 --- [           main] c.r.o.s.a.s.VisibilityPlanningService    : 同步目标观测规划完成：组合数=1，批次数=1，有效组合数=1，跳过组合数=0，跳过分类={}，扫描次数=1，采样次数=6，递归探针=0，精选区间=0，耗时=2ms
+2026-10-27 05:48:54.378  INFO 66856 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标观测规划完成：观测星数=1，筛选目标数=1，有效单星组合数=1，输出观测结果数=1，跳过组合数=0，耗时=3ms
+2026-10-27 05:48:54.389  INFO 66856 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标筛选完成：显式目标数=0，国籍条件数=0，最小质量=null，最大质量=null，历元约束=null，兼容历元上限=null，已设置名称排除规则=false，页码=1，每页记录数=50，命中目标数=2
+[ERROR] Tests run: 32, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 3.941 s <<< FAILURE! - in com.runisys.orbit.spacevisibility.api.space.SpaceVisibilityControllerIntegrationTest
+[ERROR] savesSpacePayloadConfigurationForSatellite  Time elapsed: 0 s  <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<403>
+	at com.runisys.orbit.spacevisibility.api.space.SpaceVisibilityControllerIntegrationTest.savesSpacePayloadConfigurationForSatellite(SpaceVisibilityControllerIntegrationTest.java:450)
+
+[ERROR] preservesBothPayloadProfilesWhenSwitchingActivePayloadType  Time elapsed: 0.005 s  <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<403>
+	at com.runisys.orbit.spacevisibility.api.space.SpaceVisibilityControllerIntegrationTest.preservesBothPayloadProfilesWhenSwitchingActivePayloadType(SpaceVisibilityControllerIntegrationTest.java:484)
+
+2026-10-27 05:48:54.424  INFO 66856 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-10-27 05:48:54.424  INFO 66856 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   SpaceVisibilityControllerIntegrationTest.preservesBothPayloadProfilesWhenSwitchingActivePayloadType:484 Status expected:<200> but was:<403>
+[ERROR]   SpaceVisibilityControllerIntegrationTest.savesSpacePayloadConfigurationForSatellite:450 Status expected:<200> but was:<403>
+[INFO] 
+[ERROR] Tests run: 32, Failures: 2, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  9.084 s
+[INFO] Finished at: 2026-10-27T05:48:55+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.2:test (default-test) on project space-target-visible: There are test failures.
+[ERROR] 
+[ERROR] Please refer to G:\5-YG\space-ground-visible\backend\target\surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

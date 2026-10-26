@@ -742,3 +742,7 @@ OrbitCalculator.LaunchSearchResultV2 result =
   "trajectoryPoints": []
 }
 ```
+
+## C06 目录管理与演示写入边界
+
+目录管理HTTP根路径为`/api/v1/space/catalog`，完整参数、DTO和精确数值类型见[静态OpenAPI](openapi/openapi.json)与[空间目录HTTP使用说明](空间目录HTTP使用说明.md)。新增16操作，旧35操作保留；两个旧载荷PUT现在仅唯一demo profile加显式写开关允许，生产写入关闭。旧成功字段、计算响应与单位保持。任务详情新增snapshotSchemaVersion/catalogVersions/catalogSnapshotJson/catalogSnapshotAvailable，旧NULL快照不可按当前目录重算。

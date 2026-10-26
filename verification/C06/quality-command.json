@@ -1,0 +1,195 @@
+{
+  "command": [
+    "git",
+    "diff",
+    "--check",
+    "--",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/api/common/ApiCorsConfiguration.java",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/api/space/SpaceVisibilityController.java",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/api/space/catalog/CatalogAccessFilter.java",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/api/space/catalog/CatalogController.java",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/api/space/catalog/CatalogExceptionAdvice.java",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/api/space/catalog/CatalogHttpErrors.java",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/api/space/catalog/CatalogJson.java",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/api/space/catalog/CatalogMultipartExceptionResolver.java",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/catalog/CatalogAccessPolicy.java",
+    "backend/src/test/java/com/runisys/orbit/spacevisibility/api/space/SpaceVisibilityControllerIntegrationTest.java",
+    "backend/src/test/java/com/runisys/orbit/spacevisibility/api/space/catalog/CatalogDisabledHttpTest.java",
+    "backend/src/test/java/com/runisys/orbit/spacevisibility/api/space/catalog/CatalogHttpTest.java",
+    "backend/src/test/java/com/runisys/orbit/spacevisibility/api/space/catalog/CatalogMultipartHttpTest.java",
+    "backend/src/test/java/com/runisys/orbit/spacevisibility/api/space/catalog/CatalogOpenApiTest.java",
+    "docs/openapi/openapi.json",
+    "docs/ORBIT_VISIBILITY_API.md",
+    "docs/空间目录导入与管理方案.md",
+    "docs/空间目录HTTP使用说明.md"
+  ],
+  "startUtc": "2026-10-26T21:54:49.029843+00:00",
+  "endUtc": "2026-10-26T21:54:49.070110+00:00",
+  "exitCode": 0,
+  "sources": {
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/api/common/ApiCorsConfiguration.java": "adeff32ddeb293056fafb0cc057f8958effc8ca845e8c62a43bd2f52121322a0",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/api/space/SpaceVisibilityController.java": "89d197bb9017bd1049263844d1250f91dc757eb70fbf14b40f34091d7359b9da",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/api/space/catalog/CatalogAccessFilter.java": "0e2a86979978bb19e763d4c9921b9b7de9da9a0ba525e8068fa796ee3a485acb",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/api/space/catalog/CatalogController.java": "71faaae367748c60f95044f125b7c9a8c5e14820572d6f911391f374df4e2d6a",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/api/space/catalog/CatalogExceptionAdvice.java": "921130c9fa944af6dcd49123992512be807e51e183f6160d5b9fb6193c8ae6e0",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/api/space/catalog/CatalogHttpErrors.java": "2b9002b6c256ee7494e226096eb84dbb8ecd60a2355692e0c046b29793acc52f",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/api/space/catalog/CatalogJson.java": "379b3663fc9831167cc6992076e8436f10aa37845af33dee27bb10fd70d29f3d",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/api/space/catalog/CatalogMultipartExceptionResolver.java": "948cc4b70923c96a3ee961a82dd13e57eb30592d9ddd20889c1b5b1ac7ef8162",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/catalog/CatalogAccessPolicy.java": "125f769eed50c0c74b1cf6b96e4ab3efa9b5f2e64234d7e57271153a190e1948",
+    "backend/src/test/java/com/runisys/orbit/spacevisibility/api/space/SpaceVisibilityControllerIntegrationTest.java": "5dccda34ffe986df5c1a61803d2c50db801e04fad4bb4c866b7244bca3cd701f",
+    "backend/src/test/java/com/runisys/orbit/spacevisibility/api/space/catalog/CatalogDisabledHttpTest.java": "f296afae8dc4c67fa47d9d88a9ab085b4df9bd84758c57d06b9de43bac94886e",
+    "backend/src/test/java/com/runisys/orbit/spacevisibility/api/space/catalog/CatalogHttpTest.java": "fcfa883b953870721f5da82f834e52b89485380082e9ceba8329a61d091cc9b9",
+    "backend/src/test/java/com/runisys/orbit/spacevisibility/api/space/catalog/CatalogMultipartHttpTest.java": "4ef115262898c07146f26a42cf8ac01b8d1fb2bfbaa2fab74496a76aedf4cb6c",
+    "backend/src/test/java/com/runisys/orbit/spacevisibility/api/space/catalog/CatalogOpenApiTest.java": "79680e83c89456688da656a24e86105bb6375db8e6a4dde6348292daa81b3eda",
+    "docs/openapi/openapi.json": "80619f614cf8b75df4ef63de6011376344c57f307e9ba315a55a5d83c86ef08d",
+    "docs/ORBIT_VISIBILITY_API.md": "bfc0b73f715fa73fa479c282b2df61b9a5b2554b9ea72fb082bd3208ed227669",
+    "docs/空间目录导入与管理方案.md": "e29630ae1572cd373f0ac094168712305599a9891ae338ab57cf1ec3c12b8018",
+    "docs/空间目录HTTP使用说明.md": "cb1339a9a07b14f66e6566ab1d0094504b538612fde960635da0c6b4284f1bef"
+  },
+  "checks": [
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/api/common/ApiCorsConfiguration.java",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "finalNewline": true,
+      "noTrailingWhitespace": true
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/api/space/SpaceVisibilityController.java",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "finalNewline": true,
+      "noTrailingWhitespace": true
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/api/space/catalog/CatalogAccessFilter.java",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "finalNewline": true,
+      "noTrailingWhitespace": true
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/api/space/catalog/CatalogController.java",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "finalNewline": true,
+      "noTrailingWhitespace": true
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/api/space/catalog/CatalogExceptionAdvice.java",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "finalNewline": true,
+      "noTrailingWhitespace": true
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/api/space/catalog/CatalogHttpErrors.java",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "finalNewline": true,
+      "noTrailingWhitespace": true
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/api/space/catalog/CatalogJson.java",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "finalNewline": true,
+      "noTrailingWhitespace": true
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/api/space/catalog/CatalogMultipartExceptionResolver.java",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "finalNewline": true,
+      "noTrailingWhitespace": true
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/catalog/CatalogAccessPolicy.java",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "finalNewline": true,
+      "noTrailingWhitespace": true
+    },
+    {
+      "path": "backend/src/test/java/com/runisys/orbit/spacevisibility/api/space/SpaceVisibilityControllerIntegrationTest.java",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "finalNewline": true,
+      "noTrailingWhitespace": true
+    },
+    {
+      "path": "backend/src/test/java/com/runisys/orbit/spacevisibility/api/space/catalog/CatalogDisabledHttpTest.java",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "finalNewline": true,
+      "noTrailingWhitespace": true
+    },
+    {
+      "path": "backend/src/test/java/com/runisys/orbit/spacevisibility/api/space/catalog/CatalogHttpTest.java",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "finalNewline": true,
+      "noTrailingWhitespace": true
+    },
+    {
+      "path": "backend/src/test/java/com/runisys/orbit/spacevisibility/api/space/catalog/CatalogMultipartHttpTest.java",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "finalNewline": true,
+      "noTrailingWhitespace": true
+    },
+    {
+      "path": "backend/src/test/java/com/runisys/orbit/spacevisibility/api/space/catalog/CatalogOpenApiTest.java",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "finalNewline": true,
+      "noTrailingWhitespace": true
+    },
+    {
+      "path": "docs/openapi/openapi.json",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "finalNewline": true,
+      "noTrailingWhitespace": true
+    },
+    {
+      "path": "docs/ORBIT_VISIBILITY_API.md",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "finalNewline": true,
+      "noTrailingWhitespace": true
+    },
+    {
+      "path": "docs/空间目录导入与管理方案.md",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "finalNewline": true,
+      "noTrailingWhitespace": true
+    },
+    {
+      "path": "docs/空间目录HTTP使用说明.md",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "finalNewline": true,
+      "noTrailingWhitespace": true
+    }
+  ]
+}

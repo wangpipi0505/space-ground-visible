@@ -1,5 +1,18 @@
 package com.runisys.orbit.spacevisibility.api.space;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.runisys.orbit.spacevisibility.application.space.OrbitStateProviderFactory;
+import com.runisys.orbit.spacevisibility.domain.geometry.Vector3;
+import com.runisys.orbit.spacevisibility.domain.space.geometry.GroundStationGeometry;
 import com.runisys.orbit.spacevisibility.infrastructure.space.persistence.entity.SatelliteEntity;
 import com.runisys.orbit.spacevisibility.infrastructure.space.persistence.entity.StationEntity;
 import com.runisys.orbit.spacevisibility.infrastructure.space.persistence.entity.VisibilityTaskResultEntity;
@@ -7,11 +20,9 @@ import com.runisys.orbit.spacevisibility.infrastructure.space.persistence.mapper
 import com.runisys.orbit.spacevisibility.infrastructure.space.persistence.mapper.StationMapper;
 import com.runisys.orbit.spacevisibility.infrastructure.space.persistence.mapper.TargetMapper;
 import com.runisys.orbit.spacevisibility.infrastructure.space.persistence.mapper.VisibilityTaskResultMapper;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.runisys.orbit.spacevisibility.application.space.OrbitStateProviderFactory;
-import com.runisys.orbit.spacevisibility.domain.space.geometry.GroundStationGeometry;
-import com.runisys.orbit.spacevisibility.domain.geometry.Vector3;
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.time.LocalDateTime;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,21 +31,29 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
-import java.math.BigDecimal;
-import java.time.Instant;
-import java.time.LocalDateTime;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
-
-@SpringBootTest
+@SpringBootTest(properties = "space.catalog.demo-allow-anonymous-write=true")
+@org.springframework.test.context.ActiveProfiles("demo")
 @AutoConfigureMockMvc
 class SpaceVisibilityControllerIntegrationTest {
+
+    /** 显式授权旧载荷demo回归，所有运行资源覆盖为JUnit临时根，禁止加载demo默认文件库。 */
+    @org.junit.jupiter.api.io.TempDir static java.nio.file.Path isolatedRoot;
+
+    @org.springframework.test.context.DynamicPropertySource
+    static void isolatedRuntime(org.springframework.test.context.DynamicPropertyRegistry p) {
+        String db =
+                "jdbc:h2:mem:c06_legacy_"
+                        + java.util.UUID.randomUUID()
+                        + ";MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1";
+        p.add("spring.datasource.url", () -> db);
+        p.add("spring.datasource.driver-class-name", () -> "org.h2.Driver");
+        p.add("spring.datasource.username", () -> "sa");
+        p.add("spring.datasource.password", () -> "");
+        p.add("ballistic.files.root", () -> isolatedRoot.resolve("ballistic").toString());
+        p.add(
+                "space.catalog.import.storage-root",
+                () -> isolatedRoot.resolve("catalog").toString());
+    }
 
     @Autowired
     private MockMvc mockMvc;
