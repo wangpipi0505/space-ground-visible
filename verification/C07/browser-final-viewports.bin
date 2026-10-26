@@ -1,0 +1,48 @@
+### Result
+{"batchId":"a26aa852-24fc-4796-b033-0ae173eaa1aa","backNavigationExtraUploads":0,"templateFilename":"catalog-template.csv","escapeFocusRestored":"查看第1行差异","mobileStatsColumns":2,"realFinalCommit":true}
+### Ran Playwright code
+```js
+await (async (page) => {
+ await page.getByText('VALIDATED · 批次版本',{exact:false}).waitFor();
+ const batchId=await page.locator('.catalog-batch-summary strong').innerText();
+ let uploads=0; const capture=r=>{if(r.method()==='POST' && /\/catalog\/imports$/.test(r.url())) uploads++}; page.on('request',capture);
+ await page.getByRole('button',{name:'上一步',exact:true}).click();
+ const downloadPromise=page.waitForEvent('download');
+ await page.getByRole('button',{name:'下载CSV模板',exact:true}).click();
+ const download=await downloadPromise; await download.saveAs('verification/runtime/C07/template-download.csv');
+ await page.getByRole('button',{name:'上传并解析',exact:true}).click();
+ const reusedId=await page.locator('.catalog-batch-summary strong').innerText();
+ page.off('request',capture);
+ if(uploads!==0 || reusedId!==batchId) throw new Error('返回上一步造成重复上传');
+ await page.getByRole('button',{name:'查看第1行差异',exact:true}).click();
+ await page.getByRole('dialog',{name:'导入行字段差异'}).getByRole('cell',{name:'最终视口检查的待清空原始备注',exact:true}).waitFor();
+ await page.setViewportSize({width:390,height:844});
+ await page.screenshot({path:'output/playwright/c07-final-390-diff.png',fullPage:true});
+ await page.keyboard.press('Escape');
+ await page.getByRole('dialog',{name:'导入行字段差异'}).waitFor({state:'hidden'});
+ const restoredFocus = await page.evaluate(()=>document.activeElement?.textContent?.trim());
+ if(restoredFocus!=='查看第1行差异') throw new Error('关闭后焦点未恢复:'+restoredFocus);
+ await page.getByRole('button',{name:'下一步',exact:true}).click();
+ for(const width of [1440,1024,390]) {
+   await page.setViewportSize({width,height:width===390?844:1000});
+   await page.screenshot({path:`output/playwright/c07-final-${width}-validation.png`,fullPage:true});
+ }
+ const cols=await page.locator('.catalog-stats').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
+ if(cols!==2) throw new Error('移动统计非两列');
+ await page.getByRole('button',{name:'下一步',exact:true}).click();
+ await page.getByRole('textbox',{name:'导入变更原因'}).fill('最终核对原备注清空差异及文件警告后提交目录');
+ await page.getByRole('textbox',{name:'导入确认文字'}).fill('确认导入');
+ await page.getByRole('checkbox',{name:'我已核对新增/更新/删除数量与将清空字段'}).check();
+ if(!(await page.getByRole('button',{name:'提交导入',exact:true}).isDisabled())) throw new Error('最终WARN门禁未生效');
+ await page.getByRole('checkbox',{name:'我已逐项阅读并明确认可 WARN 警告'}).check();
+ await page.getByRole('button',{name:'提交导入',exact:true}).scrollIntoViewIfNeeded();
+ await page.screenshot({path:'output/playwright/c07-final-390-confirm-controls.png',fullPage:false});
+ await page.getByRole('button',{name:'提交导入',exact:true}).click();
+ await page.getByText('导入已提交，目录版本',{exact:false}).waitFor();
+ return {batchId,backNavigationExtraUploads:uploads,templateFilename:download.suggestedFilename(),escapeFocusRestored:restoredFocus,mobileStatsColumns:cols,realFinalCommit:true};
+}
+)(page);
+```
+### Events
+- Downloading file catalog-template.csv ...
+- Downloaded file catalog-template.csv to ".playwright-cli\catalog-template.csv"

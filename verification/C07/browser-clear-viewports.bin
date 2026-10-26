@@ -1,0 +1,26 @@
+### Result
+{"clearOriginalVisible":true,"viewports":[1440,1024,390],"mobileStatsColumns":2,"documentOverflow":false}
+### Ran Playwright code
+```js
+await (async (page) => {
+ await page.getByRole('button',{name:'查看第1行差异',exact:true}).click();
+ const dialog = page.getByRole('dialog',{name:'导入行字段差异'});
+ await dialog.getByRole('cell',{name:'将清空',exact:true}).waitFor();
+ await dialog.getByRole('cell',{name:'浏览器精度回归原始备注',exact:true}).waitFor();
+ await page.setViewportSize({width:1440,height:1000});
+ await page.screenshot({path:'output/playwright/c07-clear-field-diff.png',fullPage:true});
+ await page.getByRole('button',{name:'Close this dialog',exact:true}).click();
+ await page.getByRole('button',{name:'下一步',exact:true}).click();
+ await page.setViewportSize({width:1024,height:900});
+ await page.screenshot({path:'output/playwright/c07-1024-validation.png',fullPage:true});
+ await page.setViewportSize({width:390,height:844});
+ await page.screenshot({path:'output/playwright/c07-390-validation.png',fullPage:true});
+ const stats=await page.locator('.catalog-stats').evaluate(el=>getComputedStyle(el).gridTemplateColumns);
+ const columns = stats.split(' ').length;
+ if(columns !== 2) throw new Error('390统计未两列:'+stats);
+ const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth);
+ if(overflow) throw new Error('390整页溢出');
+ return {clearOriginalVisible:true,viewports:[1440,1024,390],mobileStatsColumns:columns,documentOverflow:overflow};
+}
+)(page);
+```

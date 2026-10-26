@@ -1,0 +1,17 @@
+### Result
+{"url":"http://127.0.0.1:5187/api/v1/space/catalog/imports/2ed4bcf3-c09f-458d-b193-b4e009ca6e45/errors.csv","status":200,"length":0,"prefix":"","suffix":""}
+### Ran Playwright code
+```js
+await (async (page) => {
+ const response=page.waitForResponse(r=>r.url().includes('/errors.csv'));
+ await page.getByRole('region',{name:'导入行预览'}).getByRole('button',{name:'下载完整错误报告',exact:true}).click();
+ const result=await response; const text=await result.text();
+ return {url:result.url(),status:result.status(),length:text.length,prefix:text.slice(0,150),suffix:text.slice(-350)};
+}
+)(page);
+```
+### Events
+- Downloading file catalog-errors.csv ...
+- Downloaded file catalog-errors.csv to ".playwright-cli\catalog-errors.csv"
+- Downloading file catalog-errors.csv ...
+- Downloaded file catalog-errors.csv to ".playwright-cli\catalog-errors.csv"

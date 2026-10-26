@@ -1,0 +1,38 @@
+$ vitest run "src/components/catalog/CatalogManagement.spec.ts"
+
+ RUN  v4.1.10 G:/5-YG/space-ground-visible/frontend
+
+ ❯ src/components/catalog/CatalogManagement.spec.ts (6 tests | 1 failed) 75ms
+     × 关闭/未知不加载数据，读取失败显示重试；只读模式禁止写入口 23ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/catalog/CatalogManagement.spec.ts > 目录页面真实组件 > 关闭/未知不加载数据，读取失败显示重试；只读模式禁止写入口
+AssertionError: expected undefined to match object { …(2) }
+
+- Expected:
+{
+  "enabled": false,
+  "legacyPayloadWriteAllowed": true,
+}
+
++ Received:
+undefined
+
+ ❯ src/components/catalog/CatalogManagement.spec.ts:19:58
+     17|     expect(catalogApi.items).not.toHaveBeenCalled()
+     18|     expect(wrapper.text()).toContain('目录管理未开放')
+     19|     expect(wrapper.emitted('capabilities')?.at(-1)?.[0]).toMatchObject…
+       |                                                          ^
+     20|     vi.mocked(catalogApi.capabilities).mockResolvedValue(caps)
+     21|     vi.mocked(catalogApi.items).mockRejectedValue(new Error('读取失败'))
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  06:38:30
+   Duration  1.26s (transform 274ms, setup 0ms, import 876ms, tests 75ms, environment 196ms)
+
+[ELIFECYCLE] Test failed. See above for more details.

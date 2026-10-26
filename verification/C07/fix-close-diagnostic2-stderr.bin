@@ -1,0 +1,29 @@
+$ vitest run "src/components/catalog/CatalogManagement.spec.ts" "-t" "保存期间"
+stderr | src/components/catalog/CatalogManagement.spec.ts > 目录页面真实组件 > C07修复：保存期间不关闭或跨目录卸载详情，成功仍刷新父级后恢复关闭
+BEFORE-CLOSE-UID 33 40
+
+stderr | src/components/catalog/CatalogManagement.spec.ts > 目录页面真实组件 > C07修复：保存期间不关闭或跨目录卸载详情，成功仍刷新父级后恢复关闭
+AFTER-CLOSE-UID 33 40
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/catalog/CatalogManagement.spec.ts > 目录页面真实组件 > C07修复：保存期间不关闭或跨目录卸载详情，成功仍刷新父级后恢复关闭
+AssertionError: expected 40 to be 33 // Object.is equality
+
+- Expected
++ Received
+
+- 33
++ 40
+
+ ❯ src/components/catalog/CatalogManagement.spec.ts:101:63
+     99|     expect(dialog.props('showClose')).toBe(false)
+    100|     expect(wrapper.text()).toContain('等待完成后再关闭或切换目录')
+    101|     expect(wrapper.findComponent(CatalogItemDetail).vm.$.uid).toBe(det…
+       |                                                               ^
+    102|     expect(wrapper.findComponent(CatalogItemDetail).findAll('button').…
+    103|     detail.vm.$emit('audit', 'shared-key'); await flushPromises()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

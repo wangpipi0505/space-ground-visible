@@ -13,6 +13,7 @@ const props = defineProps<{
   forms: Record<number, PayloadProfileConfiguration>
   loadingSatelliteIds: number[]
   savingSatelliteId: number | null
+  saveAllowed?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -88,7 +89,8 @@ function isLegacyGroundProfile(satelliteId: number): boolean {
           @update:model-value="forms[satellite.id] = $event"
           @select-type="emit('selectType', satellite.id, $event)"
         />
-        <div class="payload-action"><span>对空与对地配置独立保存；保存的类型会成为后续规划的活动载荷</span><el-button :data-test="`save-payload-${satellite.id}`" type="primary" size="small" :loading="savingSatelliteId === satellite.id" :disabled="isLoading(satellite.id) || validateStandardPayload(forms[satellite.id]).length > 0" @click="emit('save', satellite.id)">保存并启用</el-button></div>
+        <p v-if="!saveAllowed" role="status">当前身份仅可查看载荷，保存权限未开放。</p>
+        <div class="payload-action"><span>对空与对地配置独立保存；保存的类型会成为后续规划的活动载荷</span><el-button :data-test="`save-payload-${satellite.id}`" type="primary" size="small" :loading="savingSatelliteId === satellite.id" :disabled="!saveAllowed || isLoading(satellite.id) || validateStandardPayload(forms[satellite.id]).length > 0" @click="emit('save', satellite.id)">保存并启用</el-button></div>
       </el-collapse-item>
     </el-collapse>
   </el-card>

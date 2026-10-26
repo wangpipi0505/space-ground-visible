@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /** 空间规划入口：连接卫星、载荷、站星链路、目录与后台任务状态，并切换历史结果视图。 */
-import { computed, onMounted, ref } from 'vue'
+import { computed, defineAsyncComponent, onMounted, ref } from 'vue'
 import './styles/ballistic-workspace.css'
 import BallisticPayloadConfigurationView from './views/BallisticPayloadConfigurationView.vue'
 import BallisticFitView from './views/BallisticFitView.vue'
@@ -19,6 +19,8 @@ import VisibilityPlanningStep from './components/VisibilityPlanningStep.vue'
 import WindowSelectionPanel from './components/WindowSelectionPanel.vue'
 import { useVisibilityWorkbench } from './composables/useVisibilityWorkbench'
 
+const CatalogManagement = defineAsyncComponent(() => import('./components/catalog/CatalogManagement.vue'))
+
 const {
   addObservationConstraint,
   belongOptions,
@@ -32,6 +34,9 @@ const {
   formatDuration,
   formatTime,
   initialize,
+  refreshCatalogReferences,
+  legacyPayloadWriteAllowed,
+  catalogSelectionIssue,
   loadingReference,
   observationConstraintDraft,
   pendingAction,
@@ -78,7 +83,7 @@ const {
 } = useVisibilityWorkbench()
 
 /** 原工作台始终由 tabs 保留挂载；弹道草稿首次打开后同样保留，不重置任务、目录选择或草稿。 */
-const activeView = ref<'workbench' | 'records' | 'ballistic-payloads' | 'ballistic-fit'>('workbench')
+const activeView = ref<'workbench' | 'records' | 'catalog' | 'ballistic-payloads' | 'ballistic-fit'>('workbench')
 /** 拟合父页只管理三个子入口；各子页首次访问后保留挂载和真实生成引用。 */
 const activeFitView = ref<'package102' | 'simulation' | 'retime'>('package102')
 /** 三种来源独立撤销，仅合并真实201引用并按fileId去重；刷新不持久化，不复制卫星载荷草稿。 */
@@ -102,6 +107,8 @@ onMounted(() => {
 
     <el-tabs v-model="activeView" class="workspace-tabs">
       <el-tab-pane label="规划工作台" name="workbench">
+        <el-alert v-if="catalogSelectionIssue" :title="catalogSelectionIssue" type="warning" :closable="false" />
+        <button v-if="catalogSelectionIssue" class="catalog-button" @click="refreshCatalogReferences">重新核对已选目录对象</button>
         <section class="planning-workbench">
           <section class="workbench-column selection-column" data-test="satellite-station-selection" aria-label="卫星与地面站选择">
             <div class="column-guide">
@@ -129,6 +136,7 @@ onMounted(() => {
           :forms="satellitePayloadForms"
           :loading-satellite-ids="loadingSatellitePayloadIds"
           :saving-satellite-id="savingSatellitePayloadId"
+          :save-allowed="legacyPayloadWriteAllowed"
           @save="saveSatellitePayload"
           @select-type="selectSatellitePayloadType"
         />
@@ -228,6 +236,9 @@ onMounted(() => {
 
       <el-tab-pane label="任务结果记录" name="records" lazy>
         <TaskResultRecordsPanel :format-time="formatTime" />
+      </el-tab-pane>
+      <el-tab-pane label="目录管理" name="catalog" lazy>
+        <CatalogManagement @changed="refreshCatalogReferences" @capabilities="legacyPayloadWriteAllowed = $event?.legacyPayloadWriteAllowed === true" />
       </el-tab-pane>
       <el-tab-pane label="可视窗口计算" name="ballistic-payloads" lazy>
         <BallisticPayloadConfigurationView :satellites="payloadSatelliteOptions" :generated-results="generatedBallisticResults" />

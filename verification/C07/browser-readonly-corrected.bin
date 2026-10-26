@@ -1,0 +1,18 @@
+### Result
+{"actualIdentity":"DEMO_READ_ONLY","importDisabled":true,"editDisabled":true,"deleteDisabled":true,"legacyPayloadDisabled":true}
+### Ran Playwright code
+```js
+await (async (page) => {
+ if(!(await page.getByRole('button',{name:'保存并启用',exact:true}).isDisabled())) throw new Error('只读载荷保存未关闭');
+ await page.screenshot({path:'output/playwright/c07-readonly-legacy-payload.png',fullPage:true});
+ await page.getByRole('tab',{name:'目录管理',exact:true}).click();
+ if(!(await page.getByRole('button',{name:'新建导入',exact:true}).isDisabled())) throw new Error('只读导入未关闭');
+ await page.getByRole('button',{name:'查看详情',exact:true}).first().click();
+ if(!(await page.getByRole('button',{name:'编辑对象',exact:true}).isDisabled())) throw new Error('只读编辑未关闭');
+ if(!(await page.getByRole('button',{name:'软删除',exact:true}).isDisabled())) throw new Error('只读删除未关闭');
+ await page.screenshot({path:'output/playwright/c07-readonly-detail.png',fullPage:true});
+ await page.getByRole('button',{name:'Close this dialog',exact:true}).click();
+ return {actualIdentity:'DEMO_READ_ONLY',importDisabled:true,editDisabled:true,deleteDisabled:true,legacyPayloadDisabled:true};
+}
+)(page);
+```

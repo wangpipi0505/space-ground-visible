@@ -1,0 +1,32 @@
+$ vitest run "src/components/catalog/CatalogManagement.spec.ts" "-t" "保存期间"
+stderr | src/components/catalog/CatalogManagement.spec.ts > 目录页面真实组件 > C07修复：保存期间不关闭或跨目录卸载详情，成功仍刷新父级后恢复关闭
+CLOSE-DIAGNOSTIC 33 40 [
+  [ '查看该对象审计', undefined ],
+  [ '重新读取详情', undefined ],
+  [ '编辑对象', undefined ],
+  [ '软删除', '' ],
+  [ '取消编辑', undefined ],
+  [ '保存更改', undefined ]
+] [
+  [
+    'SATELLITE',
+    'shared-key',
+    {
+      patch: [Object],
+      expectedRowVersion: 1,
+      reason: '核对目录名称更改后保存并关闭详情',
+      allowWarnings: false
+    }
+  ]
+]
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/catalog/CatalogManagement.spec.ts > 目录页面真实组件 > C07修复：保存期间不关闭或跨目录卸载详情，成功仍刷新父级后恢复关闭
+AssertionError: expected undefined to be defined
+ ❯ src/components/catalog/CatalogManagement.spec.ts:100:140
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

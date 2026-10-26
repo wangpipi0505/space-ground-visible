@@ -1,0 +1,16 @@
+$ vitest run "src/components/catalog" "src/api/catalog.spec.ts" "src/composables/catalogRefresh.spec.ts" "src/composables/useVisibilityWorkbench.spec.ts" "src/App.spec.ts"
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/composables/catalogRefresh.spec.ts > 目录刷新边界 > 刷新可选目录与目标但保留载荷草稿/约束/窗口/运行任务；已选删除对象阻止新提交
+AssertionError: expected "vi.fn()" to be called 2 times, but got 13 times
+ ❯ src/composables/catalogRefresh.spec.ts:109:21
+    107|     expect(w.visibilityTask.value?.taskId).toBe('old')
+    108|     expect(w.catalogSelectionIssue.value).toContain('星甲')
+    109|     expect(postApi).toHaveBeenCalledTimes(2)
+       |                     ^
+    110|     await w.runVisibilityPlan()
+    111|     expect(postApi).toHaveBeenCalledTimes(2)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

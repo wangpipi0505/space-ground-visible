@@ -1,0 +1,35 @@
+$ vitest run "src/App.spec.ts"
+
+ RUN  v4.1.10 G:/5-YG/space-ground-visible/frontend
+
+ ❯ src/App.spec.ts (12 tests | 1 failed) 70344ms
+     × 目录首次懒加载并保留挂载，变更只刷新引用且保留弹道草稿与保护参数 7166ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.spec.ts > App > 目录首次懒加载并保留挂载，变更只刷新引用且保留弹道草稿与保护参数
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/App.spec.ts:91:30
+     89|     await wrapper.get('#tab-catalog').trigger('click'); await flushPro…
+     90|     const catalog = wrapper.findComponent({ name: 'CatalogManagement' …
+     91|     expect(catalog.exists()).toBe(true)
+       |                              ^
+     92|     const defaultsCalls = vi.mocked(getApi).mock.calls.filter(([path])…
+     93|     catalog.vm.$emit('changed'); await flushPromises()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  06:34:36
+   Duration  71.87s (transform 649ms, setup 0ms, import 1.21s, tests 70.34s, environment 210ms)
+
+[ELIFECYCLE] Test failed. See above for more details.

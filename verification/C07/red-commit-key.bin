@@ -1,0 +1,28 @@
+$ vitest run "src/components/catalog/catalogRules.spec.ts"
+
+ RUN  v4.1.10 G:/5-YG/space-ground-visible/frontend
+
+ ❯ src/components/catalog/catalogRules.spec.ts (9 tests | 1 failed) 11ms
+     × 提交内容变化生成新幂等键，同内容网络重试沿用 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/catalog/catalogRules.spec.ts > 导入会话 > 提交内容变化生成新幂等键，同内容网络重试沿用
+AssertionError: expected '3a991e0c-c580-422d-b63c-143905c26e43' not to be '3a991e0c-c580-422d-b63c-143905c26e43' // Object.is equality
+ ❯ src/components/catalog/catalogRules.spec.ts:77:42
+     75|     flow.confirmation.reason = '重新核对过本次目录更新差异'
+     76|     await flow.submit()
+     77|     expect(commit.mock.calls[2]![2]).not.toBe(commit.mock.calls[1]![2])
+       |                                          ^
+     78|     scope.stop()
+     79|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  06:24:17
+   Duration  398ms (transform 42ms, setup 0ms, import 87ms, tests 11ms, environment 194ms)
+
+[ELIFECYCLE] Test failed. See above for more details.

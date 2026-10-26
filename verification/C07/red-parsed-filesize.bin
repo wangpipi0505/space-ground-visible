@@ -1,0 +1,52 @@
+$ vitest run "src/components/catalog"
+
+ RUN  v4.1.10 G:/5-YG/space-ground-visible/frontend
+
+ ❯ src/components/catalog/catalogRules.spec.ts (12 tests | 1 failed) 14ms
+     × 轮询PARSED有间隔、失败停止、手动重试及scope销毁清理 3ms
+ ❯ src/components/catalog/CatalogManagement.spec.ts (6 tests | 1 failed) 70ms
+     × 替换文件超过字节上限时保留明确错误并禁用上传 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/catalog/CatalogManagement.spec.ts > 目录页面真实组件 > 替换文件超过字节上限时保留明确错误并禁用上传
+AssertionError: expected '导入目录关闭向导1 · 选择类型与文件2 · 解析预览3 · 校验结果4 …' to contain '文件超过10字节上限'
+
+Expected: "文件超过10字节上限"
+Received: "导入目录关闭向导1 · 选择类型与文件2 · 解析预览3 · 校验结果4 · 确认提交目录类型卫星目标地面站文件格式TLECSVJSONExcel导入模式新增或更新 UPSERT仅更新 UPDATE_ONLY目标默认归属 defaultBelong来源说明原文件（最多20MiB / 20000行）TLE defaultBelong 仅新建目标需要；更新目标可以留空，保留已有归属。CSV / Excel 按模板中的精确表头映射；未知列请下载模板，在原文件中修正后重新选择。页面不会改写已上传原文件，SHA与审计保持一致。字段与模板说明catalogKey 为稳定键；name 为名称；modelType 为 TLE_SGP4 或 KEPLER_6。TLE 使用 firstOrbit / secondOrbit 两行；KEPLER 使用 epochTime、semiMajorAxisKm（公里）、eccentricity、inclinationDeg、raanDeg、argPeriapsisDeg、meanAnomalyDeg。地面站使用 longitudeDeg、latitudeDeg、heightM、minElevationDeg、maxElevationDeg。目标另有 belong。省略字段/整列保留；JSON null 或 CSV / Excel 已提供列中的空白单元格表示显式清空。可选元数据 country、weightKg、launchDate、rcsSize、comment。下载CSV/Excel模板核对全部表头，不支持任意别名。下载CSV模板下载Excel模板上传并解析"
+
+ ❯ src/components/catalog/CatalogManagement.spec.ts:73:28
+     71|     Object.defineProperty(input.element, 'files', { configurable: true…
+     72|     await input.trigger('change')
+     73|     expect(wrapper.text()).toContain('文件超过10字节上限')
+       |                            ^
+     74|     expect(wrapper.findAll('button').find(button => button.text() === …
+     75|     wrapper.unmount()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/components/catalog/catalogRules.spec.ts > 导入会话 > 轮询PARSED有间隔、失败停止、手动重试及scope销毁清理
+AssertionError: expected '' to contain '网络失败'
+
+- Expected
++ Received
+
+- 网络失败
+
+ ❯ src/components/catalog/catalogRules.spec.ts:89:30
+     87|     expect(getBatch).not.toHaveBeenCalled()
+     88|     await vi.advanceTimersByTimeAsync(1000)
+     89|     expect(flow.error.value).toContain('网络失败')
+       |                              ^
+     90|     await vi.advanceTimersByTimeAsync(5000)
+     91|     expect(getBatch).toHaveBeenCalledTimes(1)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 16 passed (18)
+   Start at  06:37:53
+   Duration  1.27s (transform 309ms, setup 0ms, import 975ms, tests 83ms, environment 424ms)
+
+[ELIFECYCLE] Test failed. See above for more details.

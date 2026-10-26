@@ -1,0 +1,35 @@
+### Result
+{"versionConflict":"目录行已变化，请重新校验 [ROW_VERSION_CONFLICT] 请求号：61c654fa-a29c-4704-be93-aa2715a2c9e6 冲突键：C07-PRECISE；可重新读取批次、重新校验或新建导入，不提供强制覆盖。","revalidationCommitPassed":true,"fileWarnGate":true}
+### Ran Playwright code
+```js
+await (async (page) => {
+ await page.getByRole('button',{name:'下一步',exact:true}).click();
+ await page.getByRole('textbox',{name:'导入变更原因'}).fill('浏览器核对清空备注的旧值与文件警告确认导入');
+ await page.getByRole('textbox',{name:'导入确认文字'}).fill('确认导入');
+ await page.getByRole('checkbox',{name:'我已核对新增/更新/删除数量与将清空字段'}).check();
+ if (!(await page.getByRole('button',{name:'提交导入',exact:true}).isDisabled())) throw new Error('文件WARN没有阻止提交');
+ await page.getByRole('checkbox',{name:'我已逐项阅读并明确认可 WARN 警告'}).check();
+ await page.getByRole('button',{name:'提交导入',exact:true}).click();
+ const alert=page.getByRole('alert').filter({hasText:'请求号'});
+ await alert.waitFor();
+ const error=await alert.innerText();
+ if (!error.includes('C07-PRECISE') || !error.includes('冲突键')) throw new Error('冲突上下文缺失:'+error);
+ await page.screenshot({path:'output/playwright/c07-390-version-conflict.png',fullPage:true});
+ await page.getByRole('button',{name:'重新校验',exact:true}).click();
+ await page.getByText('VALIDATED · 批次版本', {exact:false}).waitFor();
+ await page.getByRole('button',{name:'下一步',exact:true}).click();
+ await page.getByRole('checkbox',{name:'我已核对新增/更新/删除数量与将清空字段'}).check();
+ await page.getByRole('checkbox',{name:'我已逐项阅读并明确认可 WARN 警告'}).check();
+ await page.getByRole('button',{name:'提交导入',exact:true}).click();
+ await page.getByText('导入已提交，目录版本',{exact:false}).waitFor();
+ await page.screenshot({path:'output/playwright/c07-390-commit-success.png',fullPage:true});
+ return {versionConflict:error,revalidationCommitPassed:true,fileWarnGate:true};
+}
+)(page);
+```
+### Page
+- Page URL: http://127.0.0.1:5187/
+- Page Title: 空间目标可见窗口规划
+- Console: 1 errors, 1 warnings
+### Events
+- New console entries: .playwright-cli\console-2026-10-26T22-26-12-979Z.log#L14

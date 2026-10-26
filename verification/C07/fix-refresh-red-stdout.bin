@@ -1,0 +1,17 @@
+
+ RUN  v4.1.10 G:/5-YG/space-ground-visible/frontend
+
+ ❯ src/composables/catalogRefresh.spec.ts (8 tests | 4 failed | 4 skipped) 25ms
+     × C07修复：重叠刷新仅最新代次发布，旧刷新先完成不能清除删除告警或提前解除屏障 6ms
+     × C07修复：重叠刷新仅最新代次发布，新刷新先完成不能清除删除告警或提前解除屏障 2ms
+     × C07修复：刷新中阻止新的下传和观测HTTP，既有运行任务/窗口/草稿保留 15ms
+     × C07修复：刷新之前已发出的旧分页及目标查询也不能覆盖最新目录与目标快照 1ms
+ ❯ src/App.spec.ts (13 tests | 1 failed | 12 skipped) 1436ms
+     × C07修复：目录changed父事件建立刷新屏障，真实规划组件不能在引用核对前提交 1435ms
+
+ Test Files  2 failed (2)
+      Tests  5 failed | 16 skipped (21)
+   Start at  06:58:10
+   Duration  2.97s (transform 682ms, setup 0ms, import 1.94s, tests 1.46s, environment 432ms)
+
+[ELIFECYCLE] Test failed. See above for more details.

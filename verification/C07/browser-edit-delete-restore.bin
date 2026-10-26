@@ -1,0 +1,50 @@
+### Ran Playwright code
+```js
+await (async (page) => {
+  await page.getByRole('cell',{name:'9007199254740993.123456',exact:true}).waitFor();
+  await page.getByRole('button',{name:'编辑对象',exact:true}).click();
+  const semi = await page.getByRole('textbox',{name:'半长轴（公里）',exact:true}).inputValue();
+  if (semi !== '9007199254740.993123456') throw new Error('精确公里值错误');
+  await page.getByRole('textbox',{name:'名称',exact:true}).fill('精确轨道验收星-名称复核');
+  await page.getByRole('textbox',{name:'对象变更原因'}).fill('再次核对名称编辑只发变更字段保留半长轴');
+  const req = page.waitForRequest(r => r.method()==='PUT' && r.url().includes('/catalog/items/'));
+  const res = page.waitForResponse(r => r.request().method()==='PUT' && r.url().includes('/catalog/items/'));
+  await page.getByRole('button',{name:'保存更改',exact:true}).click();
+  const body = (await req).postDataJSON(); await res;
+  if (Object.keys(body.patch).join(',') !== 'name') throw new Error('非白名单变更回传');
+  await page.getByRole('cell',{name:'精确轨道验收星-名称复核',exact:true}).waitFor();
+  await page.getByRole('cell',{name:'9007199254740993.123456',exact:true}).waitFor();
+  console.log('PASS precise roundtrip; km='+semi+'; actual PUT='+JSON.stringify(body));
+  await page.getByRole('button',{name:'软删除',exact:true}).click();
+  await page.getByRole('textbox',{name:'对象变更原因'}).fill('浏览器验证软删除从当前规划目录隐藏对象');
+  await page.getByRole('textbox',{name:'删除确认文字'}).fill('确认删除');
+  await page.getByRole('button',{name:'确认软删除',exact:true}).click();
+  await page.getByRole('button',{name:'恢复对象',exact:true}).waitFor();
+  console.log('PASS real soft delete, restore control visible');
+  await page.getByRole('button',{name:'恢复对象',exact:true}).click();
+  await page.getByRole('textbox',{name:'对象变更原因'}).fill('浏览器验证恢复目录对象无需额外手工口令');
+  await page.getByRole('button',{name:'确认恢复',exact:true}).click();
+  await page.getByRole('button',{name:'软删除',exact:true}).waitFor();
+  console.log('PASS real restore with reason only');
+  await page.getByRole('button',{name:'Close this dialog',exact:true}).click();
+  await page.getByRole('button',{name:'导入历史',exact:true}).click();
+  await page.getByRole('button',{name:'查看批次与回滚条件',exact:true}).first().click();
+  await page.getByRole('button',{name:'回滚当前批次',exact:true}).waitFor();
+  if(await page.getByRole('button',{name:'回滚当前批次',exact:true}).isDisabled()) throw new Error('最新系统批次不能回滚');
+  await page.getByRole('button',{name:'回滚当前批次',exact:true}).click();
+  await page.getByRole('textbox',{name:'回滚原因'}).fill('浏览器核对最新系统恢复批次执行反向回滚');
+  await page.getByRole('textbox',{name:'回滚确认文字'}).fill('确认回滚');
+  await page.getByRole('button',{name:'确认回滚并打开反向批次',exact:true}).click();
+  await page.getByText('反向批次来源',{exact:false}).waitFor();
+  if(await page.getByRole('button',{name:'回滚当前批次',exact:true}).isDisabled()) throw new Error('反向批次不可再次回滚');
+  await page.screenshot({path:'output/playwright/c07-1440-inverse-batch.png',fullPage:true});
+  console.log('PASS latest SYSTEM rollback opens inverse and supports inverse rollback');
+  await page.getByRole('button',{name:'Close this dialog',exact:true}).click();
+  await page.getByRole('button',{name:'变更审计',exact:true}).click();
+  await page.getByRole('button',{name:'查看前后像',exact:true}).first().click();
+  await page.getByRole('dialog',{name:'变更审计前后像'}).waitFor();
+  await page.screenshot({path:'output/playwright/c07-audit-before-after.png',fullPage:true});
+  console.log('PASS audit before/after rendered');
+}
+)(page);
+```

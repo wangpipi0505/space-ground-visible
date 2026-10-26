@@ -161,6 +161,14 @@ export function useVisibilityWorkbench() {
   const satellitePayloadForms = reactive<Record<number, PayloadProfileConfiguration>>({})
   const loadingSatellitePayloadIds = shallowRef<number[]>([])
   const savingSatellitePayloadId = ref<number | null>(null)
+  /** 能力未知时拒绝旧载荷写；该能力独立于新目录导入开关。 */
+  const legacyPayloadWriteAllowed = ref(false)
+  const catalogSelectionIssue = ref('')
+  let targetsQueried = false
+  /** 目录写入后的引用核对是一个发布屏障；只有最新代次可解除，旧分页/筛选请求同步失效。 */
+  const catalogRefreshing = ref(false)
+  let catalogRefreshGeneration = 0, satelliteQueryGeneration = 0, targetQueryGeneration = 0
+
 
   const stations = shallowRef<Station[]>([])
   const defaultSettings = ref<PlanningDefaults>(createDefaultSettings())
@@ -296,40 +304,49 @@ export function useVisibilityWorkbench() {
     }
   }
 
-  /** 加载我方卫星目录的指定页，保留跨页选择结果。 */
-  async function loadSatellitePage(pageNumber: number): Promise<void> {
+  /** 请求与发布分离：刷新事务先收齐所有引用，不能让单个分页响应提前写入共享目录。 */
+  function requestSatellitePage(pageNumber: number): Promise<PageResponse<Satellite>> {
     const keyword = satelliteKeyword.value.trim()
     const suffix = keyword ? `&keyword=${encodeURIComponent(keyword)}` : ''
-    const response = await getApi<PageResponse<Satellite>>(
-      `/satellites/page?pageNumber=${pageNumber}&pageSize=${satellitePageSize.value}${suffix}`,
-    )
+    return getApi<PageResponse<Satellite>>(`/satellites/page?pageNumber=${pageNumber}&pageSize=${satellitePageSize.value}${suffix}`)
+  }
+  function applySatellitePage(response: PageResponse<Satellite>): void {
     satellites.value = response.records
     satelliteTotal.value = response.total
     satellitePageNumber.value = response.pageNumber
     satellitePageSize.value = response.pageSize
   }
+  /** 普通分页也记录目录代次；目录变更前发出的旧请求不能覆盖核对后的活动列表。 */
+  async function loadSatellitePage(pageNumber: number): Promise<void> {
+    if (catalogRefreshing.value) return
+    const token = ++satelliteQueryGeneration, epoch = catalogRefreshGeneration
+    const response = await requestSatellitePage(pageNumber)
+    if (token === satelliteQueryGeneration && epoch === catalogRefreshGeneration) applySatellitePage(response)
+  }
 
   /** 从第一页执行我方卫星关键字筛选。 */
   async function queryTaskSatellites(): Promise<void> {
+    const epoch = catalogRefreshGeneration
     loadingReference.value = true
     try {
       await loadSatellitePage(1)
     } catch (error) {
-      ElMessage.error(failureMessage(error))
+      if (epoch === catalogRefreshGeneration) ElMessage.error(failureMessage(error))
     } finally {
-      loadingReference.value = false
+      if (epoch === catalogRefreshGeneration && !catalogRefreshing.value) loadingReference.value = false
     }
   }
 
   /** 切换我方卫星目录页，不影响已经跨页选中的卫星。 */
   async function changeSatellitePage(pageNumber: number): Promise<void> {
+    const epoch = catalogRefreshGeneration
     loadingReference.value = true
     try {
       await loadSatellitePage(pageNumber)
     } catch (error) {
-      ElMessage.error(failureMessage(error))
+      if (epoch === catalogRefreshGeneration) ElMessage.error(failureMessage(error))
     } finally {
-      loadingReference.value = false
+      if (epoch === catalogRefreshGeneration && !catalogRefreshing.value) loadingReference.value = false
     }
   }
 
@@ -353,6 +370,7 @@ export function useVisibilityWorkbench() {
       delete nextConfigurations[satellite.id]
       satellitePayloadConfigurations.value = nextConfigurations
       delete satellitePayloadForms[satellite.id]
+      if (catalogSelectionIssue.value) void refreshCatalogReferences()
     }
   }
 
@@ -390,6 +408,7 @@ export function useVisibilityWorkbench() {
    * @param satelliteId 当前任务卫星主键
    */
   async function saveSatellitePayload(satelliteId: number): Promise<void> {
+    if (!legacyPayloadWriteAllowed.value) { ElMessage.warning('当前身份不允许保存长期载荷。'); return }
     const form = satellitePayloadForms[satelliteId]
     if (!form) return
     const errors = validateStandardPayload(form)
@@ -506,6 +525,7 @@ function createStationConstraint(stationId: string): StationConstraintForm {
 
   /** 对用户互选的每一条站星关系并行规划独立下传窗口。 */
   async function runDownlinkPlan(): Promise<void> {
+    if (catalogRefreshing.value || catalogSelectionIssue.value) { ElMessage.warning(catalogSelectionIssue.value || '目录正在核对，请稍后再提交。'); return }
     if (selectedTaskSatelliteIds.value.length === 0 || downlinkForm.stations.length === 0
       || downlinkForm.links.length === 0 || !validateTimeRange(downlinkTimeRange.value)) {
       ElMessage.warning('请先选择任务卫星、地面站、站星下传关系并设置有效规划时段。')
@@ -595,34 +615,44 @@ function createStationConstraint(stationId: string): StationConstraintForm {
    * 依据当前条件分页显示目标目录，并保存响应携带的完整命中 ID。
    * 分页只影响界面展示；保存的 ID 集合才是后续规划的唯一目标输入。
    */
-  async function queryTargets(pageNumber = 1): Promise<void> {
+  function requestTargetPage(pageNumber: number): Promise<TargetQueryResponse> {
+    return postApi<TargetQueryResponse>('/targets/query', {
+      belongs: [...targetForm.belongs], minWeight: targetForm.minWeight,
+      // 历元下限属于目录筛选，建议近似时长只用于规划风险提示。
+      minTleEpochCode: targetForm.minTleEpochCode.trim(), excludeNameRegex: toExcludedNameRegex(),
+      pageNumber, pageSize: targetPageSize.value,
+    })
+  }
+  /** 完整目标ID与可见页必须同一次发布，避免页面与后续规划快照来自不同目录响应。 */
+  function applyTargetPage(response: TargetQueryResponse): void {
+    targetsQueried = true
+    targets.value = response.targets
+    targetFilterBreakdown.value = response.filterBreakdown
+    selectedTargetIds.value = Array.isArray(response.targetIds) ? [...response.targetIds] : []
+    targetTotal.value = response.total
+    targetPageNumber.value = response.pageNumber
+    targetPageSize.value = response.pageSize
+  }
+  async function queryTargets(pageNumber = 1): Promise<boolean> {
+    if (catalogRefreshing.value) return false
+    const token = ++targetQueryGeneration, epoch = catalogRefreshGeneration
     pendingAction.value = 'query-targets'
     try {
-      const response = await postApi<TargetQueryResponse>('/targets/query', {
-        belongs: [...targetForm.belongs],
-        minWeight: targetForm.minWeight,
-        // 历元下限是目标目录条件；建议近似时长仅用于规划风险提示，不参与筛选。
-        minTleEpochCode: targetForm.minTleEpochCode.trim(),
-        excludeNameRegex: toExcludedNameRegex(),
-        pageNumber,
-        pageSize: targetPageSize.value,
-      })
-      targets.value = response.targets
-      targetFilterBreakdown.value = response.filterBreakdown
-      // 兼容升级期间仍可能连接到旧后端：缺少完整 ID 时禁止规划，绝不退化成全库二次筛选。
-      selectedTargetIds.value = Array.isArray(response.targetIds) ? [...response.targetIds] : []
-      targetTotal.value = response.total
-      targetPageNumber.value = response.pageNumber
-      targetPageSize.value = response.pageSize
+      const response = await requestTargetPage(pageNumber)
+      if (token !== targetQueryGeneration || epoch !== catalogRefreshGeneration) return false
+      applyTargetPage(response)
+      return true
     } catch (error) {
-      ElMessage.error(failureMessage(error))
+      if (token === targetQueryGeneration && epoch === catalogRefreshGeneration) ElMessage.error(failureMessage(error))
+      return false
     } finally {
-      pendingAction.value = ''
+      if (token === targetQueryGeneration && epoch === catalogRefreshGeneration) pendingAction.value = ''
     }
   }
 
   /** 校验可见性规划前置条件（任务卫星、观测窗口、载荷配置与光照组合），不通过时提示原因。 */
   function validateVisibilityInputs(): boolean {
+    if (catalogRefreshing.value || catalogSelectionIssue.value) { ElMessage.warning(catalogSelectionIssue.value || '目录正在核对，请稍后再提交。'); return false }
     if (selectedTaskSatelliteIds.value.length === 0 || !selectedWindowLabel.value || !validateTimeRange(visibilityTimeRange.value)) {
       ElMessage.warning('请先选择任务卫星，并选择或校验下传窗口。')
       return false
@@ -808,8 +838,56 @@ function createStationConstraint(stationId: string): StationConstraintForm {
     }
   }
 
+  /** 目录变化仅刷新引用，不调用初始化，不覆盖保护约束、载荷草稿、窗口或正在运行的任务快照。 */
+  async function refreshCatalogReferences(): Promise<void> {
+    const token = ++catalogRefreshGeneration
+    satelliteQueryGeneration++; targetQueryGeneration++
+    catalogRefreshing.value = true; loadingReference.value = true
+    catalogSelectionIssue.value = '目录已变更，正在重新核对已选对象，请等待核对完成后再提交新规划；已有任务继续运行。'
+    // 只撤销旧目录查询的加载标记，不改正在提交/运行的规划任务状态。
+    if (pendingAction.value === 'query-targets') pendingAction.value = ''
+    try {
+      const [satellitePage, activeSatellites, stationData, belongs, targetPage] = await Promise.all([
+        requestSatellitePage(satellitePageNumber.value),
+        getApi<Array<{ id: number; name: string }>>('/satellites/options'),
+        getApi<Station[]>('/stations'),
+        getApi<BelongOption[]>('/targets/belong-options'),
+        targetsQueried ? requestTargetPage(targetPageNumber.value) : Promise.resolve(undefined),
+      ])
+      if (token !== catalogRefreshGeneration) return
+      const ids = new Set(activeSatellites.map(item => String(item.id)))
+      const stationIds = new Set(stationData.map(item => item.id))
+      const invalid = selectedTaskSatellites.value.filter(item => !ids.has(String(item.id))).map(item => item.name)
+      const invalidStations = downlinkForm.stations.filter(item => !stationIds.has(item.stationId)).map(item => item.stationId)
+      // 所有网络请求完成且代次仍有效后才一起发布；不触碰草稿、约束、窗口和任务快照。
+      applySatellitePage(satellitePage)
+      selectedTaskSatellites.value = selectedTaskSatellites.value.map(selected => ({ ...selected, ...activeSatellites.find(active => String(active.id) === String(selected.id)) }))
+      stations.value = stationData
+      belongOptions.value = belongs ?? []
+      if (targetPage) applyTargetPage(targetPage)
+      catalogSelectionIssue.value = [...invalid, ...invalidStations].length
+        ? `已选对象已从规划目录隐藏：${[...invalid, ...invalidStations].join('、')}。请取消失效对象后再提交新规划；已有任务继续运行。` : ''
+    } catch (error) {
+      if (token !== catalogRefreshGeneration) return
+      catalogSelectionIssue.value = '目录刷新失败，请重新刷新并核对已选对象后再提交新规划。'
+      ElMessage.error(failureMessage(error))
+    } finally {
+      if (token === catalogRefreshGeneration) { catalogRefreshing.value = false; loadingReference.value = false }
+    }
+  }
+
+  /** 旧载荷保存能力由服务器独立声明，读失败或未知模式一律保持关闭。 */
+  async function refreshCapabilities(): Promise<void> {
+    legacyPayloadWriteAllowed.value = false
+    try {
+      const capabilities = await getApi<{ legacyPayloadWriteAllowed?: boolean }>('/catalog/capabilities')
+      legacyPayloadWriteAllowed.value = capabilities?.legacyPayloadWriteAllowed === true
+    } catch { /* 能力查询失败时保持禁止写入；目录管理页提供显式错误与重试入口。 */ }
+  }
+
   /** 初始化健康检查及工作台需要的基础数据。 */
   function initialize(): void {
+    void refreshCapabilities()
     void checkHealth()
     void refreshReferenceData()
   }
@@ -830,6 +908,10 @@ function createStationConstraint(stationId: string): StationConstraintForm {
     formatDuration,
     formatTime,
     initialize,
+    refreshCatalogReferences,
+    refreshCapabilities,
+    legacyPayloadWriteAllowed,
+    catalogSelectionIssue,
     loadingReference,
     observationConstraintDraft,
     pendingAction,

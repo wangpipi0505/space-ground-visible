@@ -1,0 +1,23 @@
+$ vitest run "src/components/catalog/CatalogManagement.spec.ts" "-t" "保存期间"
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/catalog/CatalogManagement.spec.ts > 目录页面真实组件 > C07修复：保存期间不关闭或跨目录卸载详情，成功仍刷新父级后恢复关闭
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/components/catalog/CatalogManagement.spec.ts:94:63
+     92|     const dialog = wrapper.findAllComponents({ name: 'ElDialog' }).fin…
+     93|     dialog.vm.$emit('close'); await flushPromises()
+     94|     expect(wrapper.findComponent(CatalogItemDetail).exists()).toBe(tru…
+       |                                                               ^
+     95|     expect(dialog.props('closeOnPressEscape')).toBe(false)
+     96|     expect(dialog.props('closeOnClickModal')).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

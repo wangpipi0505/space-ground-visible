@@ -1,0 +1,31 @@
+import { describe, it, expect, vi } from 'vitest'
+import { mount, flushPromises } from '@vue/test-utils'
+import ElementPlus from 'element-plus'
+import CatalogManagement from '../../../src/components/catalog/CatalogManagement.vue'
+import CatalogItemDetail from '../../../src/components/catalog/CatalogItemDetail.vue'
+import { catalogApi } from '../../../src/api/catalog'
+vi.mock('../../../src/api/catalog', async original => ({ ...await original<typeof import('../../../src/api/catalog')>(), catalogApi: { capabilities: vi.fn(), items: vi.fn(), item: vi.fn(), edit: vi.fn() } }))
+describe('关闭保存中的对象详情探针', () => {
+ it('服务成功后父级仍收到changed', async () => {
+  const item = { catalogKey: 'shared-key', rowVersion: 1, name: '旧名', modelType: 'TLE_SGP4' }
+  vi.mocked(catalogApi.capabilities).mockResolvedValue({ enabled: true, readAllowed: true, writeAllowed: true, deleteAllowed: true, legacyPayloadWriteAllowed: true, identityMode: 'DEMO_ANONYMOUS', maxFileSizeBytes: 1000, maxRows: 100, operatorName: '演示' })
+  vi.mocked(catalogApi.items).mockResolvedValue({ records: [item], total: 1, pageNumber: 1, pageSize: 50 })
+  vi.mocked(catalogApi.item).mockResolvedValue(item)
+  let finish!: (value: typeof item) => void
+  vi.mocked(catalogApi.edit).mockImplementationOnce(() => new Promise(resolve => { finish = resolve }))
+  const wrapper = mount(CatalogManagement, { global: { plugins: [ElementPlus], stubs: { teleport: true } } })
+  await flushPromises()
+  await wrapper.findAll('button').find(button => button.text() === '查看详情')!.trigger('click'); await flushPromises()
+  const detail = wrapper.findComponent(CatalogItemDetail)
+  await detail.findAll('button').find(button => button.text() === '编辑对象')!.trigger('click')
+  await detail.get('input[aria-label="名称"]').setValue('新名')
+  await detail.get('textarea[aria-label="对象变更原因"]').setValue('核对目录名称更改后保存并关闭详情')
+  await detail.findAll('button').find(button => button.text() === '保存更改')!.trigger('click')
+  expect(catalogApi.edit).toHaveBeenCalledTimes(1)
+  wrapper.findAllComponents({ name: 'ElDialog' }).find(dialog => dialog.props('title') === '目录对象详情')!.vm.$emit('close'); await flushPromises()
+  expect(wrapper.findComponent(CatalogItemDetail).exists()).toBe(false)
+  finish({ ...item, name: '新名', rowVersion: 2 }); await flushPromises()
+  expect(wrapper.emitted('changed')).toHaveLength(1)
+  wrapper.unmount()
+ })
+})

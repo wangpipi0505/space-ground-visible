@@ -1,0 +1,25 @@
+### Result
+{"httpStatus":200,"navigatedTo":"目标目录","lateSatelliteDetailSuppressed":true}
+### Ran Playwright code
+```js
+await (async (page) => {
+ await page.unrouteAll();
+ let release, requested;
+ const gate = new Promise(resolve => { release=resolve });
+ const started = new Promise(resolve => { requested=resolve });
+ const path='**/catalog/items/satellites/C07-PRECISE?*';
+ await page.route(path, async route => { requested(); await gate; await route.continue(); });
+ const responsePromise=page.waitForResponse(r=>r.url().includes('/catalog/items/satellites/C07-PRECISE?'));
+ await page.getByRole('row').filter({hasText:'C07-PRECISE'}).getByRole('button',{name:'查看详情',exact:true}).click();
+ await started;
+ await page.getByRole('button',{name:'目标目录',exact:true}).click();
+ release(); const response=await responsePromise; await response.finished();
+ await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+ if(await page.getByRole('dialog',{name:'目录对象详情',exact:true}).isVisible()) throw new Error('迟到详情跨导航打开');
+ await page.setViewportSize({width:1024,height:900});
+ await page.screenshot({path:'output/playwright/c07-fix-navigation-late-response.png',fullPage:true,animations:'disabled'});
+ await page.unroute(path);
+ return {httpStatus:response.status(),navigatedTo:'目标目录',lateSatelliteDetailSuppressed:true};
+}
+)(page);
+```

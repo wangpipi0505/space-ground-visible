@@ -1,0 +1,28 @@
+$ vitest run "src/components/catalog/CatalogManagement.spec.ts" "src/components/catalog/catalogRules.spec.ts"
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/catalog/CatalogManagement.spec.ts > 目录页面真实组件 > 向导提交响应丢失后重新读取成功批次向父级只发一次changed
+AssertionError: Target cannot be null or undefined.
+ ❯ src/components/catalog/CatalogManagement.spec.ts:117:40
+    115|     await button('重新读取批次').trigger('click'); await flushPromises()
+    116|     expect(wrapper.text()).toContain('导入已提交')
+    117|     expect(wrapper.emitted('changed')).toHaveLength(1)
+       |                                        ^
+    118|     await button('重新读取批次').trigger('click'); await flushPromises()
+    119|     expect(wrapper.emitted('changed')).toHaveLength(1)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/components/catalog/catalogRules.spec.ts > 导入会话 > 提交响应丢失后重读COMMITTED统一通知一次，重复重读不重复刷新
+AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
+ ❯ src/components/catalog/catalogRules.spec.ts:108:21
+    106|     await flow.resume()
+    107|     expect(flow.batch.value?.status).toBe('COMMITTED')
+    108|     expect(changed).toHaveBeenCalledTimes(1)
+       |                     ^
+    109|     await flow.resume(); await flow.resume()
+    110|     expect(changed).toHaveBeenCalledTimes(1)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

@@ -1,0 +1,35 @@
+$ vitest run "src/components/catalog/catalogRules.spec.ts" "src/api/catalog.spec.ts" "src/composables/catalogRefresh.spec.ts"
+
+ RUN  v4.1.10 G:/5-YG/space-ground-visible/frontend
+
+ ❯ frontend/src/components/catalog/catalogRules.spec.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  frontend/src/components/catalog/catalogRules.spec.ts [ frontend/src/components/catalog/catalogRules.spec.ts ]
+Error: Failed to resolve import "./useCatalogImport" from "frontend/src/components/catalog/catalogRules.spec.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: G:/5-YG/space-ground-visible/frontend/frontend/src/components/catalog/catalogRules.spec.ts:4:33
+  2  |  import { effectScope } from "vue";
+  3  |  import { buildPatch, editableValues, canCommit, canRollback, shiftDecimal } from "./catalogRules";
+  4  |  import { useCatalogImport } from "./useCatalogImport";
+     |                                    ^
+  5  |  const batch = (extra = {}) => ({
+  6  |  	batchId: "b1",
+ ❯ TransformPluginContext._formatLog node_modules/.pnpm/vite@8.2.1_@types+node@24.13.3/node_modules/vite/dist/node/chunks/node.js:31066:39
+ ❯ TransformPluginContext.error node_modules/.pnpm/vite@8.2.1_@types+node@24.13.3/node_modules/vite/dist/node/chunks/node.js:31063:14
+ ❯ normalizeUrl node_modules/.pnpm/vite@8.2.1_@types+node@24.13.3/node_modules/vite/dist/node/chunks/node.js:28008:18
+ ❯ node_modules/.pnpm/vite@8.2.1_@types+node@24.13.3/node_modules/vite/dist/node/chunks/node.js:28076:30
+ ❯ TransformPluginContext.transform node_modules/.pnpm/vite@8.2.1_@types+node@24.13.3/node_modules/vite/dist/node/chunks/node.js:28044:4
+ ❯ EnvironmentPluginContainer.transform node_modules/.pnpm/vite@8.2.1_@types+node@24.13.3/node_modules/vite/dist/node/chunks/node.js:30851:14
+ ❯ loadAndTransform node_modules/.pnpm/vite@8.2.1_@types+node@24.13.3/node_modules/vite/dist/node/chunks/node.js:20619:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  06:18:49
+   Duration  3.01s (transform 0ms, setup 0ms, import 0ms, tests 0ms, environment 2.53s)
+
+[ELIFECYCLE] Test failed. See above for more details.

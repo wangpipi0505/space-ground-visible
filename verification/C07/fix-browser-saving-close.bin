@@ -1,0 +1,45 @@
+### Result
+{"serverStatus":200,"escapeBlockedWhileSaving":true,"closeButtonBlockedWhileSaving":true,"auditDisabled":true,"parentReferenceRefresh":true,"closedAfterSuccess":true,"actualRequest":{"patch":{"comment":"C07关闭保护浏览器专项验证"},"expectedRowVersion":11,"reason":"验证保存中关闭保护及成功目录刷新完整事件","allowWarnings":false}}
+### Ran Playwright code
+```js
+await (async (page) => {
+ await page.unrouteAll();
+ await page.getByRole('button',{name:'卫星目录',exact:true}).click();
+ await page.getByRole('row').filter({hasText:'C07-PRECISE'}).getByRole('button',{name:'查看详情',exact:true}).click();
+ const dialog = page.getByRole('dialog',{name:'目录对象详情',exact:true});
+ await dialog.getByRole('button',{name:'编辑对象',exact:true}).click();
+ await dialog.getByRole('textbox',{name:'备注',exact:true}).fill('C07关闭保护浏览器专项验证');
+ await dialog.getByRole('textbox',{name:'对象变更原因',exact:true}).fill('验证保存中关闭保护及成功目录刷新完整事件');
+ let release, confirmServer; const gate=new Promise(resolve=>{release=resolve}); const serverSaved=new Promise(resolve=>{confirmServer=resolve});
+ const path=/\/catalog\/items\/satellites\/C07-PRECISE(?:\?|$)/;
+ let actualPatch;
+ await page.route(path,async route=>{
+  if(route.request().method()!=='PUT') { await route.continue(); return; }
+  actualPatch=route.request().postDataJSON();
+  const response=await route.fetch(); const body=await response.body();
+  confirmServer(response.status()); await gate; await route.fulfill({response,body});
+ });
+ try {
+  const completed=page.waitForResponse(response=>response.request().method()==='PUT' && response.url().includes('/catalog/items/satellites/C07-PRECISE'));
+  const referenceRefresh=page.waitForRequest(request=>request.url().includes('/satellites/options'));
+  await dialog.getByRole('button',{name:'保存更改',exact:true}).click();
+  const serverStatus=await serverSaved;
+  if(serverStatus!==200) throw new Error('实际demo写入未成功:'+serverStatus);
+  await page.keyboard.press('Escape');
+  if(!(await dialog.isVisible())) throw new Error('保存中Esc关闭了详情');
+  await dialog.getByRole('button',{name:'Close this dialog',exact:true}).click();
+  if(!(await dialog.isVisible())) throw new Error('保存中关闭按钮卸载了详情');
+  if(!(await dialog.getByRole('button',{name:'查看该对象审计',exact:true}).isDisabled())) throw new Error('保存中审计入口未保护');
+  if(!(await dialog.getByRole('button',{name:'保存中…',exact:true}).isDisabled())) throw new Error('没有保留保存状态');
+  await page.setViewportSize({width:1024,height:900});
+  await page.screenshot({path:'output/playwright/c07-fix-saving-close-blocked.png',fullPage:true,animations:'disabled'});
+  release(); await completed; await referenceRefresh;
+  await dialog.getByRole('cell',{name:'C07关闭保护浏览器专项验证',exact:true}).waitFor();
+  await dialog.getByRole('cell',{name:'9007199254740993.123456',exact:true}).waitFor();
+  await dialog.getByRole('button',{name:'Close this dialog',exact:true}).click();
+  await dialog.waitFor({state:'hidden'});
+  return {serverStatus,escapeBlockedWhileSaving:true,closeButtonBlockedWhileSaving:true,auditDisabled:true,parentReferenceRefresh:true,closedAfterSuccess:true,actualRequest:actualPatch};
+ } finally { release(); await page.unrouteAll(); }
+}
+)(page);
+```

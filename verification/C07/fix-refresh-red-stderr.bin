@@ -1,0 +1,111 @@
+$ vitest run "src/composables/catalogRefresh.spec.ts" "src/App.spec.ts" "-t" "C07修复"
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.spec.ts > App > C07修复：目录changed父事件建立刷新屏障，真实规划组件不能在引用核对前提交
+AssertionError: expected [ …(2) ] to have a length of +0 but got 2
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ src/App.spec.ts:123:89
+    121|     planning.vm.$emit('plan'); await flushPromises()
+    122|     downlink.vm.$emit('plan'); await flushPromises()
+    123|     expect(vi.mocked(postApi).mock.calls.filter(([path]) => path !== '…
+       |                                                                                         ^
+    124|     expect(wrapper.text()).toContain('核对')
+    125|     expect(downlink.props('form').preGuardSec).toBe(777)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/composables/catalogRefresh.spec.ts > 目录刷新边界 > C07修复：重叠刷新仅最新代次发布，旧刷新先完成不能清除删除告警或提前解除屏障
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/composables/catalogRefresh.spec.ts:33:40
+     31|     if (order === '旧刷新先完成') {
+     32|       finishOld(); await first
+     33|       expect(w.loadingReference.value).toBe(true)
+       |                                        ^
+     34|       expect(w.catalogSelectionIssue.value).toContain('核对')
+     35|       finishNew(); await second
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/composables/catalogRefresh.spec.ts > 目录刷新边界 > C07修复：重叠刷新仅最新代次发布，新刷新先完成不能清除删除告警或提前解除屏障
+AssertionError: expected [ { id: 1, name: '旧响应名称', …(1) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "id": 1,
++     "modelType": "KEPLER_6",
++     "name": "旧响应名称",
++   },
++ ]
+
+ ❯ src/composables/catalogRefresh.spec.ts:41:32
+     39|       finishOld(); await first
+     40|     }
+     41|     expect(w.satellites.value).toEqual([])
+       |                                ^
+     42|     expect(w.catalogSelectionIssue.value).toContain('星甲')
+     43|     expect(w.selectedTaskSatellites.value[0]?.name).toBe('星甲')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/composables/catalogRefresh.spec.ts > 目录刷新边界 > C07修复：刷新中阻止新的下传和观测HTTP，既有运行任务/窗口/草稿保留
+AssertionError: expected [ …(2) ] to have a length of +0 but got 2
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ src/composables/catalogRefresh.spec.ts:67:89
+     65|     const refreshing = w.refreshCatalogReferences()
+     66|     await w.runVisibilityPlan(); await w.runDownlinkPlan()
+     67|     expect(vi.mocked(postApi).mock.calls.filter(([path]) => path !== '…
+       |                                                                                         ^
+     68|     expect(w.visibilityTask.value).toMatchObject({ taskId: 'running-ol…
+     69|     expect(w.visibilityTaskRunning.value).toBe(true)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/composables/catalogRefresh.spec.ts > 目录刷新边界 > C07修复：刷新之前已发出的旧分页及目标查询也不能覆盖最新目录与目标快照
+AssertionError: expected [ { id: 1, name: '旧分页', …(1) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "id": 1,
++     "modelType": "KEPLER_6",
++     "name": "旧分页",
++   },
++ ]
+
+ ❯ src/composables/catalogRefresh.spec.ts:87:32
+     85|     oldSatellite.resolve(satellitePage([{ id: 1, name: '旧分页', modelTyp…
+     86|     await Promise.all([oldPageRequest, oldTargetRequest])
+     87|     expect(w.satellites.value).toEqual([])
+       |                                ^
+     88|     expect(w.selectedTargetIds.value).toEqual([20])
+     89|     expect(w.targets.value[0]?.id).toBe(20)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+

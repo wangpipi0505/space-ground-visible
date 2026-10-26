@@ -1,0 +1,35 @@
+$ vitest run "src/components/catalog/catalogRules.spec.ts" "src/api/catalog.spec.ts" "src/composables/catalogRefresh.spec.ts" "src/components/catalog/CatalogManagement.spec.ts"
+
+ RUN  v4.1.10 G:/5-YG/space-ground-visible/frontend
+
+ ❯ src/components/catalog/CatalogManagement.spec.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/catalog/CatalogManagement.spec.ts [ src/components/catalog/CatalogManagement.spec.ts ]
+Error: Failed to resolve import "./CatalogManagement.vue" from "src/components/catalog/CatalogManagement.spec.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: G:/5-YG/space-ground-visible/frontend/src/components/catalog/CatalogManagement.spec.ts:4:0
+  11 |  const __vi_import_0__ = await import("@vue/test-utils");
+  12 |  const __vi_import_1__ = await import("element-plus");
+  13 |  const __vi_import_2__ = await import("./CatalogManagement.vue");
+     |                                       ^
+  14 |  const __vi_import_3__ = await import("./CatalogImportWizard.vue");
+  15 |  const __vi_import_4__ = await import("../../api/catalog");
+ ❯ TransformPluginContext._formatLog node_modules/.pnpm/vite@8.2.1_@types+node@24.13.3/node_modules/vite/dist/node/chunks/node.js:31066:39
+ ❯ TransformPluginContext.error node_modules/.pnpm/vite@8.2.1_@types+node@24.13.3/node_modules/vite/dist/node/chunks/node.js:31063:14
+ ❯ normalizeUrl node_modules/.pnpm/vite@8.2.1_@types+node@24.13.3/node_modules/vite/dist/node/chunks/node.js:28008:18
+ ❯ node_modules/.pnpm/vite@8.2.1_@types+node@24.13.3/node_modules/vite/dist/node/chunks/node.js:28076:30
+ ❯ TransformPluginContext.transform node_modules/.pnpm/vite@8.2.1_@types+node@24.13.3/node_modules/vite/dist/node/chunks/node.js:28044:4
+ ❯ EnvironmentPluginContainer.transform node_modules/.pnpm/vite@8.2.1_@types+node@24.13.3/node_modules/vite/dist/node/chunks/node.js:30851:14
+ ❯ loadAndTransform node_modules/.pnpm/vite@8.2.1_@types+node@24.13.3/node_modules/vite/dist/node/chunks/node.js:20619:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  12 passed (12)
+   Start at  06:20:54
+   Duration  1.07s (transform 253ms, setup 0ms, import 927ms, tests 31ms, environment 949ms)
+
+[ELIFECYCLE] Test failed. See above for more details.

@@ -1,0 +1,19 @@
+### Result
+{"inverseRollbackPassed":true}
+### Ran Playwright code
+```js
+await (async (page) => {
+ await page.getByRole('button',{name:'Close this dialog',exact:true}).click();
+ await page.getByRole('button',{name:'导入历史',exact:true}).click();
+ await page.getByRole('button',{name:'查看批次与回滚条件',exact:true}).first().click();
+ await page.getByRole('button',{name:'回滚当前批次',exact:true}).click();
+ await page.getByRole('textbox',{name:'回滚原因'}).fill('浏览器再次反向回滚以恢复精度验收目录对象');
+ await page.getByRole('textbox',{name:'回滚确认文字'}).fill('确认回滚');
+ await page.getByRole('button',{name:'确认回滚并打开反向批次',exact:true}).click();
+ await page.getByText('反向批次来源',{exact:false}).waitFor();
+ await page.getByRole('button',{name:'Close this dialog',exact:true}).click();
+ await page.getByRole('button',{name:'新建导入',exact:true}).click();
+ return {inverseRollbackPassed:true};
+}
+)(page);
+```

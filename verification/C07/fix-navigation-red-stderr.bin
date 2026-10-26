@@ -1,0 +1,43 @@
+$ vitest run "src/components/catalog/CatalogManagement.spec.ts"
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/catalog/CatalogManagement.spec.ts > 目录页面真实组件 > 迟到卫星详情不能在切换到目标目录后打开或使用另一目录类型
+ FAIL  src/components/catalog/CatalogManagement.spec.ts > 目录页面真实组件 > 迟到卫星详情不能在切换到导入历史后打开或使用另一目录类型
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/components/catalog/CatalogManagement.spec.ts:59:63
+     57|     await wrapper.findAll('button').find(button => button.text() === d…
+     58|     finish(satellite); await flushPromises()
+     59|     expect(wrapper.findComponent(CatalogItemDetail).exists()).toBe(fal…
+       |                                                               ^
+     60|     expect(wrapper.text()).not.toContain('正在读取详情')
+     61|     expect(catalogApi.edit).not.toHaveBeenCalled()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/components/catalog/CatalogManagement.spec.ts > 目录页面真实组件 > 详情使用请求捕获的卫星类型，导航关闭已打开详情
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/components/catalog/CatalogManagement.spec.ts:74:63
+     72|     expect(wrapper.findComponent(CatalogItemDetail).props('type')).toB…
+     73|     await wrapper.findAll('button').find(button => button.text() === '…
+     74|     expect(wrapper.findComponent(CatalogItemDetail).exists()).toBe(fal…
+       |                                                               ^
+     75|     wrapper.unmount()
+     76|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+

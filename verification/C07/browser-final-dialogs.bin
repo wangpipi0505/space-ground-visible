@@ -1,0 +1,29 @@
+### Result
+{"diffDialogBox":{"x":0,"y":0,"width":1440,"height":1000},"animationsDisabledForVisualCapture":true,"realData":true}
+### Ran Playwright code
+```js
+await (async (page) => {
+ await page.getByRole('button',{name:'上一步',exact:true}).click();
+ await page.getByRole('button',{name:'查看第1行差异',exact:true}).click();
+ const dialog=page.getByRole('dialog',{name:'导入行字段差异'});
+ await dialog.getByRole('cell',{name:'最终视口检查的待清空原始备注',exact:true}).waitFor();
+ await page.setViewportSize({width:390,height:844});
+ await page.screenshot({path:'output/playwright/c07-final-390-diff-visible.png',fullPage:false,animations:'disabled'});
+ await page.setViewportSize({width:1440,height:1000});
+ await page.screenshot({path:'output/playwright/c07-final-1440-diff-visible.png',fullPage:false,animations:'disabled'});
+ const box=await dialog.boundingBox();
+ await page.keyboard.press('Escape');
+ await page.getByRole('button',{name:'关闭向导',exact:true}).click();
+ await page.getByRole('button',{name:'导入历史',exact:true}).click();
+ await page.getByRole('button',{name:'查看批次与回滚条件',exact:true}).filter({visible:true}).first().click();
+ await page.getByRole('dialog',{name:'导入批次详情'}).waitFor();
+ await page.screenshot({path:'output/playwright/c07-final-batch-detail-visible.png',fullPage:false,animations:'disabled'});
+ await page.getByRole('button',{name:'Close this dialog',exact:true}).click();
+ await page.getByRole('button',{name:'变更审计',exact:true}).click();
+ await page.getByRole('button',{name:'查看前后像',exact:true}).first().click();
+ await page.getByRole('dialog',{name:'变更审计前后像'}).waitFor();
+ await page.screenshot({path:'output/playwright/c07-final-audit-visible.png',fullPage:false,animations:'disabled'});
+ return {diffDialogBox:box,animationsDisabledForVisualCapture:true,realData:true};
+}
+)(page);
+```

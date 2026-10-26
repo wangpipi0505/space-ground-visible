@@ -1,6 +1,6 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import ElementPlus from 'element-plus'
-import { describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 vi.mock('./api/client', () => ({
   ApiRequestError: class ApiRequestError extends Error {},
@@ -14,9 +14,11 @@ import App from './App.vue'
 import { getApi, postApi } from './api/client'
 
 describe('App', () => {
+  // 每个入口测试独立观察HTTP调用，目录变更刷新不能污染后续初始化的分页回归断言。
+  beforeEach(() => vi.clearAllMocks())
   it('A06 弹道仅两个一级入口且拟合下三子页保留空间入口', async () => {
     const wrapper = mount(App, { global: { plugins: [ElementPlus] } })
-    expect(wrapper.findAll('.workspace-tabs > .el-tabs__header [role=tab]').map(tab => tab.text())).toEqual(['规划工作台','任务结果记录','可视窗口计算','目标弹道拟合'])
+    expect(wrapper.findAll('.workspace-tabs > .el-tabs__header [role=tab]').map(tab => tab.text())).toEqual(['规划工作台','任务结果记录','目录管理','可视窗口计算','目标弹道拟合'])
     await wrapper.get('#tab-ballistic-fit').trigger('click'); await flushPromises()
     expect(wrapper.findAll('.ballistic-fit-tabs [role=tab]').map(tab => tab.text())).toEqual(['102包轨迹拟合','模拟弹道','弹道重定时'])
   })
@@ -72,6 +74,58 @@ describe('App', () => {
     await flushPromises()
     expect(wrapper.findComponent({ name: 'BallisticPayloadConfigurationView' }).find('[data-payload-id]').attributes('data-payload-id')).toBe(identity)
     expect(wrapper.find('[data-test="satellite-station-selection"]').exists()).toBe(true)
+  })
+
+  it('目录首次懒加载并保留挂载，变更只刷新引用且保留弹道草稿与保护参数', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify({ enabled: false, readAllowed: false, writeAllowed: false, deleteAllowed: false, legacyPayloadWriteAllowed: false, identityMode: 'DISABLED' }))))
+    vi.mocked(getApi).mockImplementation(path => Promise.resolve(path.includes('/satellites/page') ? { total: 1, pageNumber: 1, pageSize: 50, records: [{ id: 1, name: '星甲', modelType: 'TLE_SGP4' }] } : path === '/defaults' ? { preGuardSec: 300, postGuardSec: 0, allowedGapSec: 0 } : []) as never)
+    const wrapper = mount(App, { global: { plugins: [ElementPlus] } })
+    await flushPromises()
+    expect(wrapper.findComponent({ name: 'CatalogManagement' }).exists()).toBe(false)
+    await wrapper.get('#tab-ballistic-payloads').trigger('click'); await flushPromises()
+    const ballistic = wrapper.findComponent({ name: 'BallisticPayloadConfigurationView' })
+    ballistic.findComponent({ name: 'ElSelect' }).vm.$emit('update:modelValue', [1]); await flushPromises()
+    const identity = ballistic.find('[data-payload-id]').attributes('data-payload-id')
+    const form = wrapper.findComponent({ name: 'DownlinkPlanningStep' }).props('form')
+    form.preGuardSec = 777
+    await wrapper.get('#tab-catalog').trigger('click'); await vi.dynamicImportSettled(); await flushPromises()
+    const catalog = wrapper.findComponent({ name: 'CatalogManagement' })
+    expect(catalog.exists()).toBe(true)
+    const defaultsCalls = vi.mocked(getApi).mock.calls.filter(([path]) => path === '/defaults').length
+    catalog.vm.$emit('changed'); await flushPromises()
+    expect(form.preGuardSec).toBe(777)
+    expect(vi.mocked(getApi).mock.calls.filter(([path]) => path === '/defaults')).toHaveLength(defaultsCalls)
+    await wrapper.get('#tab-ballistic-payloads').trigger('click'); await flushPromises()
+    expect(wrapper.findComponent({ name: 'CatalogManagement' }).exists()).toBe(true)
+    expect(ballistic.find('[data-payload-id]').attributes('data-payload-id')).toBe(identity)
+    wrapper.unmount(); vi.unstubAllGlobals()
+  })
+
+  it('C07修复：目录changed父事件建立刷新屏障，真实规划组件不能在引用核对前提交', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify({ enabled: false, readAllowed: false, writeAllowed: false, deleteAllowed: false, legacyPayloadWriteAllowed: false, identityMode: 'DISABLED' }))))
+    let finishOptions!: (value: unknown) => void
+    vi.mocked(getApi).mockImplementation(path => path === '/satellites/options' ? new Promise(resolve => { finishOptions = resolve }) as never : Promise.resolve(path.includes('/satellites/page') ? { total: 1, pageNumber: 1, pageSize: 50, records: [{ id: 1, name: '星甲', modelType: 'TLE_SGP4' }] } : path === '/defaults' ? { preGuardSec: 300, postGuardSec: 0, allowedGapSec: 0 } : path.endsWith('/payload-profiles') ? { activePayloadType: 'SPACE', profiles: [{ payloadType: 'SPACE' }] } : []) as never)
+    vi.mocked(postApi).mockImplementation(path => Promise.resolve(path === '/targets/query' ? { targets: [], targetIds: [2], total: 1, pageNumber: 1, pageSize: 50 } : { results: [], coverageWindows: [], satelliteStationWindows: [] }) as never)
+    const wrapper = mount(App, { global: { plugins: [ElementPlus] } })
+    await flushPromises()
+    wrapper.findComponent({ name: 'TaskSatelliteSelectionStep' }).vm.$emit('toggle', { id: 1, name: '星甲', modelType: 'TLE_SGP4' }, true); await flushPromises()
+    wrapper.findComponent({ name: 'TargetSelectionStep' }).vm.$emit('query'); await flushPromises()
+    wrapper.findComponent({ name: 'WindowSelectionPanel' }).vm.$emit('selectPlanned','2026-07-01T00:00:00Z','2026-07-01T01:00:00Z','保留窗口'); await flushPromises()
+    const downlink = wrapper.findComponent({ name: 'DownlinkPlanningStep' })
+    Object.assign(downlink.props('form'), { stations: [{ stationId: 'D' }], links: [{ satelliteId: 1, stationId: 'D' }], preGuardSec: 777 })
+    const planning = wrapper.findComponent({ name: 'VisibilityPlanningStep' })
+    planning.vm.$emit('update:mode','sync'); await flushPromises()
+    await wrapper.get('#tab-catalog').trigger('click'); await vi.dynamicImportSettled(); await flushPromises()
+    wrapper.findComponent({ name: 'CatalogManagement' }).vm.$emit('changed'); await flushPromises()
+    await wrapper.get('#tab-workbench').trigger('click')
+    planning.vm.$emit('plan'); await flushPromises()
+    downlink.vm.$emit('plan'); await flushPromises()
+    expect(vi.mocked(postApi).mock.calls.filter(([path]) => path !== '/targets/query')).toHaveLength(0)
+    expect(wrapper.text()).toContain('核对')
+    expect(downlink.props('form').preGuardSec).toBe(777)
+    expect(planning.props('selectedWindowLabel')).toBe('保留窗口')
+    finishOptions([{ id: 1, name: '星甲' }]); await flushPromises()
+    wrapper.unmount(); vi.unstubAllGlobals()
   })
 
   it('loads only the first satellite catalog page and sends target pagination parameters', async () => {

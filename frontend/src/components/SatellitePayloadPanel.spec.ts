@@ -25,6 +25,7 @@ describe('SatellitePayloadPanel', () => {
         },
         loadingSatelliteIds: [],
         savingSatelliteId: null,
+        saveAllowed: true,
       },
       global: { plugins: [ElementPlus] },
     })
@@ -45,6 +46,7 @@ describe('SatellitePayloadPanel', () => {
         forms: { 1: { payloadType: 'GROUND' } },
         loadingSatelliteIds: [],
         savingSatelliteId: null,
+        saveAllowed: true,
       },
       global: { plugins: [ElementPlus] },
     })
@@ -78,6 +80,7 @@ describe('SatellitePayloadPanel', () => {
         forms: { 1: { payloadType: 'GROUND' } },
         loadingSatelliteIds: [],
         savingSatelliteId: null,
+        saveAllowed: true,
       },
       global: { plugins: [ElementPlus] },
     })

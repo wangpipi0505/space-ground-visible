@@ -1,0 +1,35 @@
+$ vitest run "src/api/catalog.spec.ts"
+
+ RUN  v4.1.10 G:/5-YG/space-ground-visible/frontend
+
+ ❯ src/api/catalog.spec.ts (2 tests | 1 failed) 6ms
+     × 上传原文件不更改字节，幂等头及严格类型映射 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/api/catalog.spec.ts > 目录HTTP合同 > 上传原文件不更改字节，幂等头及严格类型映射
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/api/catalog.spec.ts:23:47
+     21|     expect(options.body.get('file')).toBe(file)
+     22|     expect(options.body.get('catalogType')).toBe('TARGET')
+     23|     expect(options.body.has('defaultBelong')).toBe(false)
+       |                                               ^
+     24|   })
+     25| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  06:27:03
+   Duration  360ms (transform 30ms, setup 0ms, import 40ms, tests 6ms, environment 209ms)
+
+[ELIFECYCLE] Test failed. See above for more details.

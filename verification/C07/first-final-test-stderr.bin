@@ -1,0 +1,341 @@
+$ vitest run
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.spec.ts > App > loads only the first satellite catalog page and sends target pagination parameters
+AssertionError: expected "vi.fn()" to not be called with arguments: [ '/satellites/options' ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/catalog/capabilities",
+  ]
+
+  2nd vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/health",
+  ]
+
+  3rd vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/satellites/page?pageNumber=1&pageSize=50",
+  ]
+
+  4th vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/stations",
+  ]
+
+  5th vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/defaults",
+  ]
+
+  6th vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/targets/belong-options",
+  ]
+
+  7th vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/catalog/capabilities",
+  ]
+
+  8th vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/health",
+  ]
+
+  9th vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/satellites/page?pageNumber=1&pageSize=50",
+  ]
+
+  10th vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/stations",
+  ]
+
+  11th vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/defaults",
+  ]
+
+  12th vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/targets/belong-options",
+  ]
+
+  13th vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/catalog/capabilities",
+  ]
+
+  14th vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/health",
+  ]
+
+  15th vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/satellites/page?pageNumber=1&pageSize=50",
+  ]
+
+  16th vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/stations",
+  ]
+
+  17th vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/defaults",
+  ]
+
+  18th vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/targets/belong-options",
+  ]
+
+  19th vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/catalog/capabilities",
+  ]
+
+  20th vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/health",
+  ]
+
+  21st vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/satellites/page?pageNumber=1&pageSize=50",
+  ]
+
+  22nd vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/stations",
+  ]
+
+  23rd vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/defaults",
+  ]
+
+  24th vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/targets/belong-options",
+  ]
+
+  25th vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/catalog/capabilities",
+  ]
+
+  26th vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/health",
+  ]
+
+  27th vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/satellites/page?pageNumber=1&pageSize=50",
+  ]
+
+  28th vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/stations",
+  ]
+
+  29th vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/defaults",
+  ]
+
+  30th vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/targets/belong-options",
+  ]
+
+  31st vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/catalog/capabilities",
+  ]
+
+  32nd vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/health",
+  ]
+
+  33rd vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/satellites/page?pageNumber=1&pageSize=50",
+  ]
+
+  34th vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/stations",
+  ]
+
+  35th vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/defaults",
+  ]
+
+  36th vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/targets/belong-options",
+  ]
+
+  37th vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/satellites/page?pageNumber=1&pageSize=50",
+  ]
+
+  38th vi.fn() call:
+
+Compared values have no visual difference.
+
+  39th vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/stations",
+  ]
+
+  40th vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/targets/belong-options",
+  ]
+
+  41st vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/catalog/capabilities",
+  ]
+
+  42nd vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/health",
+  ]
+
+  43rd vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/satellites/page?pageNumber=1&pageSize=50",
+  ]
+
+  44th vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/stations",
+  ]
+
+  45th vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/defaults",
+  ]
+
+  46th vi.fn() call:
+
+  [
+-   "/satellites/options",
++   "/targets/belong-options",
+  ]
+
+
+Number of calls: 46
+
+ ❯ src/App.spec.ts:122:28
+    120|
+    121|     expect(getApiMock).toHaveBeenCalledWith('/satellites/page?pageNumb…
+    122|     expect(getApiMock).not.toHaveBeenCalledWith('/satellites/options')
+       |                            ^
+    123|
+    124|     await wrapper.get('[data-test="query-targets"]').trigger('click')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

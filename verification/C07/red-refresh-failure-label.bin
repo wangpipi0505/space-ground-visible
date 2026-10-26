@@ -1,0 +1,52 @@
+$ vitest run "src/composables/catalogRefresh.spec.ts" "src/components/catalog/CatalogManagement.spec.ts"
+
+ RUN  v4.1.10 G:/5-YG/space-ground-visible/frontend
+
+ ❯ src/composables/catalogRefresh.spec.ts (4 tests | 1 failed) 31ms
+     × 目录刷新时目标读取失败阻止新规划，不能沿用已删除目标的旧快照 6ms
+ ❯ src/components/catalog/CatalogManagement.spec.ts (5 tests | 1 failed) 65ms
+     × 关闭/未知不加载数据，读取失败显示重试；只读模式禁止写入口 28ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/composables/catalogRefresh.spec.ts > 目录刷新边界 > 目录刷新时目标读取失败阻止新规划，不能沿用已删除目标的旧快照
+AssertionError: expected '' to contain '目录刷新失败'
+
+- Expected
++ Received
+
+- 目录刷新失败
+
+ ❯ src/composables/catalogRefresh.spec.ts:32:43
+     30|     await w.queryTargets()
+     31|     await w.refreshCatalogReferences()
+     32|     expect(w.catalogSelectionIssue.value).toContain('目录刷新失败')
+       |                                           ^
+     33|   })
+     34|   it('旧载荷能力独立于导入开关，显式允许时按原合同实际保存', async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/components/catalog/CatalogManagement.spec.ts > 目录页面真实组件 > 关闭/未知不加载数据，读取失败显示重试；只读模式禁止写入口
+AssertionError: expected '目录管理维护规划输入 · 预览差异 · 追溯每次变更DEMO_READ_O…' to contain '演示只读'
+
+Expected: "演示只读"
+Received: "目录管理维护规划输入 · 预览差异 · 追溯每次变更DEMO_READ_ONLY · 只读身份刷新能力与目录新建导入读取失败；请重试读取，当前结果不可视为成功的空目录。当前目录为只读模式，导入、编辑、删除和回滚入口已关闭。卫星目录目标目录地面站目录导入历史变更审计记录状态有效 ACTIVE已删除 DELETED全部 ALL名称或目录键来源模型全部KEPLER_6TLE_SGP4查询"
+
+ ❯ src/components/catalog/CatalogManagement.spec.ts:23:28
+     21|     await wrapper.get('[data-test="retry-catalog"]').trigger('click');…
+     22|     expect(wrapper.text()).toContain('读取失败')
+     23|     expect(wrapper.text()).toContain('演示只读')
+       |                            ^
+     24|     expect(wrapper.text()).not.toContain('DEMO_READ_ONLY')
+     25|     expect(wrapper.get('[data-test="new-import"]').attributes('disable…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 7 passed (9)
+   Start at  06:33:54
+   Duration  1.34s (transform 412ms, setup 0ms, import 1.70s, tests 96ms, environment 439ms)
+
+[ELIFECYCLE] Test failed. See above for more details.

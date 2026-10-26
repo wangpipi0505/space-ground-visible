@@ -56,6 +56,7 @@ describe('useVisibilityWorkbench', () => {
   /** 旧记录接口的无后缀时间也是 UTC；北京浏览器不能再把它解释为本地时间。 */
   it('按UTC解析无后缀历史时刻，保留Z与显式偏移的原时刻', () => {
     const workbench = useVisibilityWorkbench()
+    workbench.legacyPayloadWriteAllowed.value = true
     const utc = workbench.formatTime('2026-07-01T10:00:00.000Z')
     expect(workbench.formatTime('2026-07-01T10:00:00.000')).toBe(utc)
     expect(workbench.formatTime('2026-07-01T18:00:00.000+08:00')).toBe(utc)
@@ -64,6 +65,7 @@ describe('useVisibilityWorkbench', () => {
 
   it('maps the new payload fields into the editable form', async () => {
     const workbench = useVisibilityWorkbench()
+    workbench.legacyPayloadWriteAllowed.value = true
 
     workbench.toggleTaskSatellite({ id: 1, name: '观测卫星一号', modelType: 'TLE_SGP4' }, true)
     await vi.advanceTimersByTimeAsync(0)
@@ -85,6 +87,7 @@ describe('useVisibilityWorkbench', () => {
   /** 单边清空姿态与非法数值必须在 HTTP 前拦截，不能交给 JSON.stringify 变成 null。 */
   it('阻止非法载荷保存并保护已保存配置', async () => {
     const workbench = useVisibilityWorkbench()
+    workbench.legacyPayloadWriteAllowed.value = true
     workbench.toggleTaskSatellite({ id: 1, name: '观测卫星一号', modelType: 'TLE_SGP4' }, true)
     await vi.advanceTimersByTimeAsync(0)
     const original = JSON.stringify(workbench.satellitePayloadConfigurations.value[1])
@@ -101,6 +104,7 @@ describe('useVisibilityWorkbench', () => {
   /** 模拟持久化服务按类型更新；两次真实保存的请求必须只有十个标准字段。 */
   it('两类独立保存后切换回显原零负一与姿态空值', async () => {
     const workbench = useVisibilityWorkbench()
+    workbench.legacyPayloadWriteAllowed.value = true
     workbench.toggleTaskSatellite({ id: 1, name: '观测卫星一号', modelType: 'TLE_SGP4' }, true)
     await vi.advanceTimersByTimeAsync(0)
     const profiles = [...configuredPayload.profiles]
@@ -142,6 +146,7 @@ describe('useVisibilityWorkbench', () => {
     }
     vi.mocked(getApi).mockResolvedValue(groundPayload as never)
     const workbench = useVisibilityWorkbench()
+    workbench.legacyPayloadWriteAllowed.value = true
 
     workbench.toggleTaskSatellite({ id: 1, name: '观测卫星一号', modelType: 'TLE_SGP4' }, true)
     await vi.advanceTimersByTimeAsync(0)
@@ -165,6 +170,7 @@ describe('useVisibilityWorkbench', () => {
       angleRateDegPerSec: 0, sunAvoidHalfAngleDeg: 0,
     }] } as never)
     const workbench = useVisibilityWorkbench()
+    workbench.legacyPayloadWriteAllowed.value = true
     workbench.toggleTaskSatellite({ id: 1, name: '旧星', modelType: 'KEPLER_6' }, true)
     await vi.advanceTimersByTimeAsync(0)
     expect(workbench.satellitePayloadForms[1]).toMatchObject({ minDistanceKm: 100, maxDistanceKm: 8000, minDistanceM: 100000, maxDistanceM: 8000000 })
@@ -179,6 +185,7 @@ describe('useVisibilityWorkbench', () => {
 
   it('submits the selected target IDs without repeating target filters during planning', async () => {
     const workbench = useVisibilityWorkbench()
+    workbench.legacyPayloadWriteAllowed.value = true
     workbench.targetForm.minTleEpochCode = '23340'
     workbench.targetForm.maxApproximationDays = 14
     vi.mocked(postApi).mockResolvedValueOnce({
@@ -223,6 +230,7 @@ describe('useVisibilityWorkbench', () => {
       return Promise.resolve(responses[path]) as never
     })
     const workbench = useVisibilityWorkbench()
+    workbench.legacyPayloadWriteAllowed.value = true
     await preparePlanning(workbench)
     workbench.visibilityPlanMode.value = 'task'
 
@@ -254,6 +262,7 @@ describe('useVisibilityWorkbench', () => {
       return Promise.resolve(responses[path]) as never
     })
     const workbench = useVisibilityWorkbench()
+    workbench.legacyPayloadWriteAllowed.value = true
     await preparePlanning(workbench)
     workbench.visibilityPlanMode.value = 'task'
     vi.mocked(postApi).mockResolvedValue({ taskId: 'task-1' } as never)
@@ -275,6 +284,7 @@ describe('useVisibilityWorkbench', () => {
       return Promise.resolve(responses[path]) as never
     })
     const workbench = useVisibilityWorkbench()
+    workbench.legacyPayloadWriteAllowed.value = true
     await preparePlanning(workbench)
     workbench.visibilityPlanMode.value = 'task'
     vi.mocked(postApi).mockResolvedValue({ taskId: 'task-1' } as never)
@@ -299,6 +309,7 @@ describe('useVisibilityWorkbench', () => {
     vi.mocked(getApi).mockImplementation((path) => Promise.resolve(path.endsWith('/payload-profiles')
       ? configuredPayload : { taskId: 'task-1', status, totalPairs: 1, completedPairs: 0 }) as never)
     const workbench = useVisibilityWorkbench()
+    workbench.legacyPayloadWriteAllowed.value = true
     await preparePlanning(workbench)
     vi.mocked(postApi).mockResolvedValueOnce({ taskId: 'task-1' } as never)
     await workbench.runVisibilityPlan()
@@ -320,6 +331,7 @@ describe('useVisibilityWorkbench', () => {
       ? configuredPayload : path.endsWith('/result') ? { results: [] }
         : { taskId: 'task-1', status: 'RUNNING', totalPairs: 1, completedPairs: 0 }) as never)
     const workbench = useVisibilityWorkbench()
+    workbench.legacyPayloadWriteAllowed.value = true
     await preparePlanning(workbench)
     vi.mocked(postApi).mockResolvedValueOnce({ taskId: 'task-1' } as never)
     await workbench.runVisibilityPlan()
@@ -338,6 +350,7 @@ describe('useVisibilityWorkbench', () => {
       ? configuredPayload : path.endsWith('/result') ? { results: [] }
         : { taskId: 'task-1', status, totalPairs: 1, completedPairs: 0 }) as never)
     const workbench = useVisibilityWorkbench()
+    workbench.legacyPayloadWriteAllowed.value = true
     await preparePlanning(workbench)
     vi.mocked(postApi).mockResolvedValueOnce({ taskId: 'task-1' } as never)
     await workbench.runVisibilityPlan()
@@ -358,6 +371,7 @@ describe('useVisibilityWorkbench', () => {
   /** 前一个任务GET仍在传输时DELETE先确认CANCELLED，旧GET随后RUNNING不得恢复运行。 */
   it('迟到轮询响应不能回退取消终态', async () => {
     const workbench = useVisibilityWorkbench()
+    workbench.legacyPayloadWriteAllowed.value = true
     await preparePlanning(workbench)
     let finishPoll!: (value: unknown) => void
     vi.mocked(getApi).mockImplementationOnce(() => new Promise((resolve) => { finishPoll = resolve }) as never)
@@ -376,6 +390,7 @@ describe('useVisibilityWorkbench', () => {
     vi.mocked(getApi).mockImplementation((path) => Promise.resolve(path.endsWith('/payload-profiles')
       ? configuredPayload : { taskId: path.endsWith('task-2') ? 'task-2' : 'task-1', status: 'RUNNING', totalPairs: 1, completedPairs: 0 }) as never)
     const workbench = useVisibilityWorkbench()
+    workbench.legacyPayloadWriteAllowed.value = true
     await preparePlanning(workbench)
     vi.mocked(postApi).mockResolvedValueOnce({ taskId: 'task-1' } as never)
     await workbench.runVisibilityPlan()

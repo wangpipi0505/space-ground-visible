@@ -1,0 +1,20 @@
+### Result
+{"actualIdentity":"DISABLED","writeDisabled":true,"itemsRequests":0}
+### Ran Playwright code
+```js
+await (async (page) => {
+ let itemsRequests=0;
+ const capture = r => {if(r.url().includes('/catalog/items/')) itemsRequests++}; page.on('request',capture);
+ await page.getByRole('button',{name:'刷新能力与目录',exact:true}).click();
+ await page.getByText('目录管理未开放，请启用演示目录后刷新能力。',{exact:true}).waitFor();
+ if(!(await page.getByRole('button',{name:'新建导入',exact:true}).isDisabled())) throw new Error('关闭模式导入仍开放');
+ if(itemsRequests!==0) throw new Error('关闭模式仍读取目录');
+ await page.setViewportSize({width:390,height:844});
+ await page.screenshot({path:'output/playwright/c07-disabled-390.png',fullPage:true});
+ await page.setViewportSize({width:1440,height:1000});
+ await page.screenshot({path:'output/playwright/c07-disabled-1440.png',fullPage:true});
+ page.off('request',capture);
+ return {actualIdentity:'DISABLED',writeDisabled:true,itemsRequests};
+}
+)(page);
+```

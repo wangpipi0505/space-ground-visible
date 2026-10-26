@@ -1,0 +1,16 @@
+### Result
+{"filename":"catalog-errors.csv","saved":"verification/runtime/C07/errors-download.csv","failure":null}
+### Ran Playwright code
+```js
+await (async (page) => {
+ const resultPromise=page.waitForEvent('download');
+ await page.getByRole('region',{name:'导入行预览'}).getByRole('button',{name:'下载完整错误报告',exact:true}).click();
+ const download=await resultPromise;
+ await download.saveAs('verification/runtime/C07/errors-download.csv');
+ return {filename:download.suggestedFilename(),saved:'verification/runtime/C07/errors-download.csv',failure:await download.failure()};
+}
+)(page);
+```
+### Events
+- Downloading file catalog-errors.csv ...
+- Downloaded file catalog-errors.csv to ".playwright-cli\catalog-errors.csv"
