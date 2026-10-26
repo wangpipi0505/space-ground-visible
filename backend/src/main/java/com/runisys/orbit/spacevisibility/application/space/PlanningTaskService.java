@@ -13,11 +13,7 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-/**
- * 管理异步空间目标可见性规划任务的内存任务表。
- * 任务统一提交到独立的单线程调度器串行执行，避免多个全目标遍历规划同时挤占共享计算线程池；
- * 已完成任务按存活时间在访问时惰性清理。
- */
+/** 管理异步空间目标可见性规划任务的内存任务表。 任务统一提交到独立的单线程调度器串行执行，避免多个全目标遍历规划同时挤占共享计算线程池； 已完成任务按存活时间在提交或访问时惰性清理。 */
 @Service
 public class PlanningTaskService {
 
@@ -67,12 +63,27 @@ public class PlanningTaskService {
      * @return 已登记的任务，调用方通过任务标识轮询状态和结果
      */
     public PlanningTask submit(String taskId, PlanningTaskWork work, PlanningTaskListener terminalListener) {
-        cleanupExpiredTasks();
         PlanningTask task = new PlanningTask(taskId);
-        tasks.put(task.getTaskId(), task);
-        taskExecutor.execute(() -> runTask(task, work, terminalListener));
+        dispatch(task, work, terminalListener);
         LOGGER.info("异步可见性规划任务已提交：taskId={}", task.getTaskId());
         return task;
+    }
+
+    /** 实际提交后才登记内存任务与投递；队列满时落终态并向提交边界返回安全503。 */
+    public void dispatch(
+            PlanningTask task, PlanningTaskWork work, PlanningTaskListener terminalListener) {
+        // 所有提交路径共用登记入口，持续只提交而不轮询时也及时释放过期终态及其完整结果。
+        cleanupExpiredTasks();
+        task.terminalListener = terminalListener;
+        tasks.put(task.getTaskId(), task);
+        try {
+            taskExecutor.execute(() -> runTask(task, work, terminalListener));
+        } catch (java.util.concurrent.RejectedExecutionException e) {
+            task.markFailed("规划任务繁忙，请稍后重新提交");
+            notifyTerminal(task, terminalListener);
+            throw new com.runisys.orbit.spacevisibility.application.space.catalog.CatalogModels
+                    .CatalogException("PLANNING_BUSY", "规划任务繁忙，请稍后重新提交", 503);
+        }
     }
 
     /**
@@ -96,6 +107,8 @@ public class PlanningTaskService {
         PlanningTask task = find(taskId);
         if (task != null) {
             task.requestCancellation();
+            if (task.getStatus() == PlanningTask.Status.CANCELLED)
+                notifyTerminal(task, task.terminalListener);
         }
         return task;
     }
@@ -127,7 +140,7 @@ public class PlanningTaskService {
 
     /** 任务进入终态后触发回调；回调失败只记日志，不改变任务自身状态。 */
     private void notifyTerminal(PlanningTask task, PlanningTaskListener terminalListener) {
-        if (terminalListener == null) {
+        if (terminalListener == null || !task.claimTerminalNotification()) {
             return;
         }
         try {

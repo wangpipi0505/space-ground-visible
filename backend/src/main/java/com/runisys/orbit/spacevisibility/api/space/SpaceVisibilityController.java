@@ -111,7 +111,6 @@ public class SpaceVisibilityController {
     public SpacePlanningModels.SpacePayloadConfigurationResponse saveSatellitePayload(
             @PathVariable Long satelliteId,
             @RequestBody SpacePlanningModels.SpacePayloadConfigurationRequest request) {
-        referenceDataService.requireSatellite(satelliteId);
         String payloadJson = createSpacePayloadJson(request);
         referenceDataService.updateSatellitePayloadJson(satelliteId, payloadJson);
         return toSpacePayloadResponse(referenceDataService.requireSatellite(satelliteId));
@@ -134,10 +133,9 @@ public class SpaceVisibilityController {
     public SpacePlanningModels.PayloadProfilesResponse saveSatellitePayloadProfile(
             @PathVariable Long satelliteId,
             @RequestBody SpacePlanningModels.PayloadProfileRequest request) {
-        SatelliteEntity satellite = referenceDataService.requireSatellite(satelliteId);
         PayloadConstraintFactory.PayloadDefinition definition = createPayloadProfileDefinition(request);
-        String payloadJson = payloadConstraintFactory.replaceActiveProfile(satellite.getPayloadJson(), definition);
-        referenceDataService.updateSatellitePayloadJson(satelliteId, payloadJson);
+        referenceDataService.updateSatellitePayloadProfile(
+                satelliteId, definition, payloadConstraintFactory);
         return toPayloadProfilesResponse(referenceDataService.requireSatellite(satelliteId));
     }
 

@@ -6,7 +6,6 @@ import com.runisys.orbit.spacevisibility.domain.payload.PayloadConstraint;
 import com.runisys.orbit.spacevisibility.domain.payload.PayloadType;
 import com.runisys.orbit.spacevisibility.domain.space.downlink.DownlinkPair;
 import com.runisys.orbit.spacevisibility.domain.space.downlink.DownlinkPairResult;
-import com.runisys.orbit.spacevisibility.domain.space.downlink.DownlinkPlanner;
 import com.runisys.orbit.spacevisibility.domain.space.downlink.IlluminationRequirement;
 import com.runisys.orbit.spacevisibility.domain.space.geometry.GroundStationCoordinate;
 import com.runisys.orbit.spacevisibility.domain.space.illumination.IlluminationConstraint;
@@ -58,6 +57,7 @@ public class PlanningFacadeService {
     private static final int MAX_SKIPPED_REASON_LENGTH = 200;
 
     private final ReferenceDataService referenceDataService;
+    private final PlanningCatalogSnapshotService catalogSnapshots;
     private final OrbitStateProviderFactory orbitStateProviderFactory;
     private final PayloadConstraintFactory payloadConstraintFactory;
     private final VisibilityPlanningService visibilityPlanningService;
@@ -74,21 +74,30 @@ public class PlanningFacadeService {
     /** 页面默认显示的 YYDDD 历元下限；实际任务可在前端按次覆盖。 */
     private final String defaultMinTleEpochCode;
 
-    public PlanningFacadeService(ReferenceDataService referenceDataService,
-                                 OrbitStateProviderFactory orbitStateProviderFactory,
-                                 PayloadConstraintFactory payloadConstraintFactory,
-                                 VisibilityPlanningService visibilityPlanningService,
-                                 DownlinkPlanningService downlinkPlanningService,
-                                 PlanningTaskService planningTaskService,
-                                 VisibilityTaskResultService visibilityTaskResultService,
-                                 @Value("${space.visibility.downlink.default-pre-guard-sec}") double defaultPreGuardSec,
-                                 @Value("${space.visibility.downlink.default-post-guard-sec}") double defaultPostGuardSec,
-                                 @Value("${space.visibility.downlink.default-allowed-gap-sec}") double defaultAllowedGapSec,
-                                 @Value("${space.visibility.downlink.default-station-min-elevation-deg:10}") double defaultStationMinElevationDeg,
-                                 @Value("${space.visibility.downlink.default-station-max-elevation-deg:90}") double defaultStationMaxElevationDeg,
-                                 @Value("${space.visibility.orbit.max-approximation-days:14}") long maxOrbitApproximationDays,
-                                 @Value("${space.visibility.target-filter.default-min-tle-epoch-code:23340}") String defaultMinTleEpochCode) {
+    public PlanningFacadeService(
+            ReferenceDataService referenceDataService,
+            PlanningCatalogSnapshotService catalogSnapshots,
+            OrbitStateProviderFactory orbitStateProviderFactory,
+            PayloadConstraintFactory payloadConstraintFactory,
+            VisibilityPlanningService visibilityPlanningService,
+            DownlinkPlanningService downlinkPlanningService,
+            PlanningTaskService planningTaskService,
+            VisibilityTaskResultService visibilityTaskResultService,
+            @Value("${space.visibility.downlink.default-pre-guard-sec}") double defaultPreGuardSec,
+            @Value("${space.visibility.downlink.default-post-guard-sec}")
+                    double defaultPostGuardSec,
+            @Value("${space.visibility.downlink.default-allowed-gap-sec}")
+                    double defaultAllowedGapSec,
+            @Value("${space.visibility.downlink.default-station-min-elevation-deg:10}")
+                    double defaultStationMinElevationDeg,
+            @Value("${space.visibility.downlink.default-station-max-elevation-deg:90}")
+                    double defaultStationMaxElevationDeg,
+            @Value("${space.visibility.orbit.max-approximation-days:14}")
+                    long maxOrbitApproximationDays,
+            @Value("${space.visibility.target-filter.default-min-tle-epoch-code:23340}")
+                    String defaultMinTleEpochCode) {
         this.referenceDataService = referenceDataService;
+        this.catalogSnapshots = catalogSnapshots;
         this.orbitStateProviderFactory = orbitStateProviderFactory;
         this.payloadConstraintFactory = payloadConstraintFactory;
         this.visibilityPlanningService = visibilityPlanningService;
@@ -116,7 +125,12 @@ public class PlanningFacadeService {
      * @return 每条已选站星关系的可建链窗口
      */
     public SpacePlanningModels.DownlinkPlanResponse planDownlink(SpacePlanningModels.DownlinkPlanRequest request) {
-        long startedNanos = System.nanoTime();
+        validateDownlinkCapture(request);
+        return planDownlink(catalogSnapshots.downlink(request));
+    }
+
+    /** 原纯请求预检须在目录捕获前执行；保留错误顺序及空站点400合同，不访问数据库或构造轨道。 */
+    private void validateDownlinkCapture(SpacePlanningModels.DownlinkPlanRequest request) {
         validateTimeRange(request.getStartTime(), request.getEndTime(), request.getCoarseStepSec(), request.getFineStepSec());
         if (request.getStations() == null || request.getStations().isEmpty()) {
             throw new IllegalArgumentException("请至少选择一个地面站");
@@ -130,16 +144,25 @@ public class PlanningFacadeService {
             throw new IllegalArgumentException("我方卫星不能重复选择");
         }
         validateSatelliteStationLinks(request.getLinks(), selectedSatelliteIds, request.getStations());
-        Map<Long, SatelliteEntity> satellites = referenceDataService.findSatellites(selectedSatelliteIds).stream()
-                .collect(Collectors.toMap(SatelliteEntity::getId, satellite -> satellite));
+    }
+
+    /** 仅使用锁外重建的冻结对象，provider构建与扫描完全不占目录锁。 */
+    private SpacePlanningModels.DownlinkPlanResponse planDownlink(PlanningInputSnapshot frozen) {
+        SpacePlanningModels.DownlinkPlanRequest request = frozen.downlinkRequest();
+        long startedNanos = System.nanoTime();
+        List<Long> selectedSatelliteIds = request.getSatelliteIds();
+        Map<Long, SatelliteEntity> satellites =
+                frozen.satellites().stream()
+                        .collect(Collectors.toMap(SatelliteEntity::getId, satellite -> satellite));
         if (satellites.size() != selectedSatelliteIds.size()) {
             throw new IllegalArgumentException("存在未找到的我方卫星");
         }
         List<String> stationIds = request.getStations().stream()
                 .map(SpacePlanningModels.StationConstraintRequest::getStationId)
                 .collect(Collectors.toList());
-        Map<String, StationEntity> stations = referenceDataService.findStations(stationIds).stream()
-                .collect(Collectors.toMap(StationEntity::getId, station -> station));
+        Map<String, StationEntity> stations =
+                frozen.stations().stream()
+                        .collect(Collectors.toMap(StationEntity::getId, station -> station));
         if (stations.size() != stationIds.size()) {
             throw new IllegalArgumentException("存在未找到的地面站");
         }
@@ -210,7 +233,10 @@ public class PlanningFacadeService {
      * @return 覆盖是否满足的判定和完整规划结果
      */
     public SpacePlanningModels.WindowValidationResponse validateWindow(SpacePlanningModels.DownlinkPlanRequest request) {
-        SpacePlanningModels.DownlinkPlanResponse plan = planDownlink(request);
+        validateDownlinkCapture(request);
+        PlanningInputSnapshot frozen = catalogSnapshots.downlink(request);
+        request = frozen.downlinkRequest();
+        SpacePlanningModels.DownlinkPlanResponse plan = planDownlink(frozen);
         boolean satisfied = DownlinkWindowValidator.isSatisfied(plan, request.getStartTime(), request.getEndTime());
         LOGGER.info("下传时段校验完成：时段={}~{}，覆盖满足={}",
                 request.getStartTime(), request.getEndTime(), satisfied);
@@ -252,26 +278,89 @@ public class PlanningFacadeService {
      * @return 每个观测星与目标对应的可见弧段
      */
     public SpacePlanningModels.VisibilityPlanResponse planVisibility(SpacePlanningModels.VisibilityPlanRequest request) {
-        return planVisibility(request, null, null);
+        validateVisibilityCapture(request);
+        return planVisibility(
+                catalogSnapshots.visibility(request, captureEpochStart(request), null), null, null);
     }
 
     /**
-     * 提交一次异步可见性规划任务，复用同步规划的参数校验与目标筛选逻辑。
-     * 提交记录与终态结果由任务结果持久化服务落库，持久化失败不影响任务本身。
+     * 提交一次异步可见性规划任务，复用同步规划的参数校验与目标筛选逻辑。 原请求与完整目录输入在同一捕获事务可靠落库，实际提交后才投递。终态大结果保留既有降级。
      *
      * @param request 与同步规划接口一致的规划请求
      * @return 已登记的异步任务，调用方通过任务标识轮询状态和结果
      */
     public PlanningTask submitVisibilityTask(SpacePlanningModels.VisibilityPlanRequest request) {
+        String inputError = null;
+        Instant epochStart = null;
+        try {
+            validateVisibilityCapture(request);
+            epochStart = captureEpochStart(request);
+        } catch (IllegalArgumentException e) {
+            inputError = e.getMessage();
+        }
         String taskId = java.util.UUID.randomUUID().toString();
-        visibilityTaskResultService.recordSubmitted(taskId, request);
-        int observerCount = Math.max(1, request.getObserverSatelliteIds().size());
-        return planningTaskService.submit(taskId, currentTask -> planVisibility(request,
-                (completedPairs, totalPairs) -> {
-                    currentTask.reportProgress(completedPairs, totalPairs);
-                    // 进度按筛选后的目标数量展示：配对数 = 目标数 × 观测星数
-                    currentTask.reportTargetProgress(completedPairs / observerCount, totalPairs / observerCount);
-                }, currentTask::isCancellationRequested), visibilityTaskResultService);
+        PlanningInputSnapshot frozen =
+                catalogSnapshots.visibility(
+                        request,
+                        epochStart,
+                        input ->
+                                visibilityTaskResultService.recordSubmitted(
+                                        taskId, input.visibilityRequest(), input),
+                        inputError);
+        PlanningTask task = new PlanningTask(taskId);
+        int observerCount =
+                Math.max(1, sizeOf(frozen.visibilityRequest().getObserverSatelliteIds()));
+        Runnable dispatch =
+                () ->
+                        planningTaskService.dispatch(
+                                task,
+                                currentTask ->
+                                        planVisibility(
+                                                frozen,
+                                                (completedPairs, totalPairs) -> {
+                                                    currentTask.reportProgress(
+                                                            completedPairs, totalPairs);
+                                                    currentTask.reportTargetProgress(
+                                                            completedPairs / observerCount,
+                                                            totalPairs / observerCount);
+                                                },
+                                                currentTask::isCancellationRequested),
+                                visibilityTaskResultService);
+        // 加入上层事务时必须等实际提交；回滚既不登记内存，也不投递执行器。
+        if (org.springframework.transaction.support.TransactionSynchronizationManager
+                .isActualTransactionActive()) {
+            org.springframework.transaction.support.TransactionSynchronizationManager
+                    .registerSynchronization(
+                            new org.springframework.transaction.support
+                                    .TransactionSynchronization() {
+                                @Override
+                                public void afterCommit() {
+                                    dispatch.run();
+                                }
+                            });
+        } else dispatch.run();
+        return task;
+    }
+
+    /** 只校验请求，不提前读取目录；显式目标ID继续忽略兼容筛选字段。 */
+    private void validateVisibilityCapture(SpacePlanningModels.VisibilityPlanRequest r) {
+        validateTimeRange(
+                r.getStartTime(), r.getEndTime(), r.getCoarseStepSec(), r.getFineStepSec());
+        if (r.getObserverSatelliteIds() == null || r.getObserverSatelliteIds().isEmpty())
+            throw new IllegalArgumentException("请至少选择一颗观测卫星");
+        if (new HashSet<Long>(r.getObserverSatelliteIds()).size()
+                != r.getObserverSatelliteIds().size())
+            throw new IllegalArgumentException("观测卫星不能重复选择");
+        resolveMaxApproximationDays(r.getMaxApproximationDays());
+        if (r.getTargetIds() == null || r.getTargetIds().isEmpty())
+            validateTargetFilters(
+                    r.getMinWeight(), r.getMaxWeight(), r.getEpochStartTime(), r.getEpochEndTime());
+    }
+
+    private Instant captureEpochStart(SpacePlanningModels.VisibilityPlanRequest r) {
+        return r.getTargetIds() != null && !r.getTargetIds().isEmpty()
+                ? null
+                : resolveEpochStart(r.getEpochStartTime(), r.getMinTleEpochCode());
     }
 
     /**
@@ -282,51 +371,28 @@ public class PlanningFacadeService {
      * @param cancellationCheck 批次边界取消检查，同步调用为空
      * @return 每个观测星与目标对应的可见弧段
      */
-    private SpacePlanningModels.VisibilityPlanResponse planVisibility(SpacePlanningModels.VisibilityPlanRequest request,
-                                                                 java.util.function.BiConsumer<Long, Long> progressCallback,
-                                                                 java.util.function.Supplier<Boolean> cancellationCheck) {
+    private SpacePlanningModels.VisibilityPlanResponse planVisibility(
+            PlanningInputSnapshot frozen,
+            java.util.function.BiConsumer<Long, Long> progressCallback,
+            java.util.function.Supplier<Boolean> cancellationCheck) {
+        if (frozen.validationError() != null)
+            throw new IllegalArgumentException(frozen.validationError());
+        SpacePlanningModels.VisibilityPlanRequest request = frozen.visibilityRequest();
         long startedNanos = System.nanoTime();
-        validateTimeRange(request.getStartTime(), request.getEndTime(), request.getCoarseStepSec(), request.getFineStepSec());
-        if (request.getObserverSatelliteIds() == null || request.getObserverSatelliteIds().isEmpty()) {
-            throw new IllegalArgumentException("请至少选择一颗观测卫星");
-        }
-        if (new HashSet<Long>(request.getObserverSatelliteIds()).size() != request.getObserverSatelliteIds().size()) {
-            throw new IllegalArgumentException("观测卫星不能重复选择");
-        }
-        List<SatelliteEntity> satelliteEntities = referenceDataService.findSatellites(request.getObserverSatelliteIds());
-        if (satelliteEntities.size() != request.getObserverSatelliteIds().size()) {
-            throw new IllegalArgumentException("存在未找到的观测卫星");
-        }
-        validateExplicitTargetIdsExist(request.getTargetIds());
-        long effectiveMaxApproximationDays = resolveMaxApproximationDays(request.getMaxApproximationDays());
-        boolean usesTargetSelectionSnapshot = request.getTargetIds() != null && !request.getTargetIds().isEmpty();
-        List<TargetEntity> targetEntities;
-        if (usesTargetSelectionSnapshot) {
-            // 页面已完成筛选时，ID 列表是唯一输入；绝不能再次叠加旧筛选字段。
-            targetEntities = referenceDataService.findTargetsByIds(request.getTargetIds());
-        } else {
-            // 保留直接调用规划接口的兼容路径；前端工作台不会走这里，而是先完成目标筛选。
-            validateTargetFilters(request.getMinWeight(), request.getMaxWeight(), request.getEpochStartTime(), request.getEpochEndTime());
-            Instant effectiveEpochStart = resolveEpochStart(request.getEpochStartTime(), request.getMinTleEpochCode());
-            targetEntities = referenceDataService.findTargetsForPlanning(null, request.getBelongs(),
-                    request.getMinWeight(), request.getMaxWeight(), effectiveEpochStart,
-                    request.getEpochEndTime(), request.getExcludeNameRegex());
-        }
-        List<SpacePlanningModels.EphemerisWarningResponse> ephemerisWarnings = ephemerisWarnings(targetEntities,
-                request.getStartTime(), request.getEndTime(), effectiveMaxApproximationDays);
-        SpacePlanningModels.TargetFilterBreakdownResponse targetFilterBreakdown;
-        if (usesTargetSelectionSnapshot) {
-            long selectedTargetCount = targetEntities.size();
-            // 这些数量描述的是已确认快照，不再伪装成一次服务端重复筛选的统计。
-            targetFilterBreakdown = new SpacePlanningModels.TargetFilterBreakdownResponse(selectedTargetCount,
-                    selectedTargetCount, selectedTargetCount, selectedTargetCount, ephemerisWarnings.size(),
-                    effectiveMaxApproximationDays);
-        } else {
-            Instant effectiveEpochStart = resolveEpochStart(request.getEpochStartTime(), request.getMinTleEpochCode());
-            targetFilterBreakdown = referenceDataService.buildTargetFilterBreakdown(null, request.getBelongs(),
-                    request.getMinWeight(), request.getMaxWeight(), effectiveEpochStart, request.getEpochEndTime(),
-                    targetEntities.size(), ephemerisWarnings.size(), effectiveMaxApproximationDays);
-        }
+        List<SatelliteEntity> satelliteEntities = frozen.satellites();
+        List<TargetEntity> targetEntities = frozen.targets();
+        long effectiveMaxApproximationDays =
+                resolveMaxApproximationDays(request.getMaxApproximationDays());
+        boolean usesTargetSelectionSnapshot =
+                request.getTargetIds() != null && !request.getTargetIds().isEmpty();
+        List<SpacePlanningModels.EphemerisWarningResponse> ephemerisWarnings =
+                ephemerisWarnings(
+                        targetEntities,
+                        request.getStartTime(),
+                        request.getEndTime(),
+                        effectiveMaxApproximationDays);
+        SpacePlanningModels.TargetFilterBreakdownResponse targetFilterBreakdown =
+                frozen.breakdown(ephemerisWarnings.size(), effectiveMaxApproximationDays);
         IlluminationConstraint illuminationConstraint = toIlluminationConstraint(request.getIlluminationConstraint());
         List<VisibilityObserver> observers = new ArrayList<VisibilityObserver>();
         for (SatelliteEntity satellite : satelliteEntities) {
@@ -654,24 +720,6 @@ public class PlanningFacadeService {
     /** 空集合和空值都按 0 处理，保证摘要日志不会因调用方省略可选条件而失败。 */
     private static int sizeOf(Collection<?> values) {
         return values == null ? 0 : values.size();
-    }
-
-    /**
-     * 仅校验“显式 ID 是否存在”，不能拿任务时间筛选后的数量判断存在性。
-     * 例如目标在 2024 年尚未发射时，它确实存在于目录中，只是本次任务不具备传播资格，
-     * 不应被错误提示为“空间目标不存在”。
-     */
-    private void validateExplicitTargetIdsExist(List<Long> targetIds) {
-        if (targetIds == null || targetIds.isEmpty()) {
-            return;
-        }
-        if (targetIds.contains(null)) {
-            throw new IllegalArgumentException("空间目标标识无效");
-        }
-        List<TargetEntity> existingTargets = referenceDataService.findTargets(targetIds, null, null, null, null);
-        if (existingTargets.size() != new HashSet<Long>(targetIds).size()) {
-            throw new IllegalArgumentException("存在未找到的空间目标");
-        }
     }
 
     /** 日志仅记录是否启用名称排除规则，不记录正则原文，以免不必要地暴露调用方策略。 */

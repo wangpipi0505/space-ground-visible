@@ -1,0 +1,124 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------< com.runisys.orbit:space-target-visible >---------------
+[INFO] Building space-target-visible 1.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.2.0:resources (default-resources) @ space-target-visible ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] Copying 2 resources
+[INFO] Copying 9 resources
+[INFO] 
+[INFO] --- compiler:3.10.1:compile (default-compile) @ space-target-visible ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.2.0:testResources (default-testResources) @ space-target-visible ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] Copying 3 resources
+[INFO] 
+[INFO] --- compiler:3.10.1:testCompile (default-testCompile) @ space-target-visible ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 101 source files to G:\5-YG\space-ground-visible\backend\target\test-classes
+[INFO] /G:/5-YG/space-ground-visible/backend/src/test/java/com/runisys/orbit/spacevisibility/infrastructure/common/web/Nio2ShutdownRaceTest.java: G:\5-YG\space-ground-visible\backend\src\test\java\com\runisys\orbit\spacevisibility\infrastructure\common\web\Nio2ShutdownRaceTest.java使用或覆盖了已过时的 API。
+[INFO] /G:/5-YG/space-ground-visible/backend/src/test/java/com/runisys/orbit/spacevisibility/infrastructure/common/web/Nio2ShutdownRaceTest.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] 
+[INFO] --- surefire:2.22.2:test (default-test) @ space-target-visible ---
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.runisys.orbit.spacevisibility.application.space.PlanningCatalogSnapshotTest
+05:11:49.800 [main] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating CacheAwareContextLoaderDelegate from class [org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate]
+05:11:49.805 [main] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating BootstrapContext using constructor [public org.springframework.test.context.support.DefaultBootstrapContext(java.lang.Class,org.springframework.test.context.CacheAwareContextLoaderDelegate)]
+05:11:49.809 [main] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating TestContextBootstrapper for test class [com.runisys.orbit.spacevisibility.application.space.PlanningCatalogSnapshotTest] from class [org.springframework.boot.test.context.SpringBootTestContextBootstrapper]
+05:11:49.828 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Neither @ContextConfiguration nor @ContextHierarchy found for test class [com.runisys.orbit.spacevisibility.application.space.PlanningCatalogSnapshotTest], using SpringBootContextLoader
+05:11:49.830 [main] DEBUG org.springframework.test.context.support.AbstractContextLoader - Did not detect default resource location for test class [com.runisys.orbit.spacevisibility.application.space.PlanningCatalogSnapshotTest]: class path resource [com/runisys/orbit/spacevisibility/application/space/PlanningCatalogSnapshotTest-context.xml] does not exist
+05:11:49.830 [main] DEBUG org.springframework.test.context.support.AbstractContextLoader - Did not detect default resource location for test class [com.runisys.orbit.spacevisibility.application.space.PlanningCatalogSnapshotTest]: class path resource [com/runisys/orbit/spacevisibility/application/space/PlanningCatalogSnapshotTestContext.groovy] does not exist
+05:11:49.830 [main] INFO org.springframework.test.context.support.AbstractContextLoader - Could not detect default resource locations for test class [com.runisys.orbit.spacevisibility.application.space.PlanningCatalogSnapshotTest]: no resource found for suffixes {-context.xml, Context.groovy}.
+05:11:49.831 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.runisys.orbit.spacevisibility.application.space.PlanningCatalogSnapshotTest]: PlanningCatalogSnapshotTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+05:11:49.843 [main] DEBUG org.springframework.test.context.support.ActiveProfilesUtils - Could not find an 'annotation declaring class' for annotation type [org.springframework.test.context.ActiveProfiles] and class [com.runisys.orbit.spacevisibility.application.space.PlanningCatalogSnapshotTest]
+05:11:49.909 [main] DEBUG org.springframework.context.annotation.ClassPathScanningCandidateComponentProvider - Identified candidate component class: file [G:\5-YG\space-ground-visible\backend\target\classes\com\runisys\orbit\spacevisibility\SpaceTargetVisibleApplication.class]
+05:11:49.909 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.runisys.orbit.spacevisibility.SpaceTargetVisibleApplication for test class com.runisys.orbit.spacevisibility.application.space.PlanningCatalogSnapshotTest
+05:11:49.958 [main] DEBUG org.springframework.boot.test.context.SpringBootTestContextBootstrapper - @TestExecutionListeners is not present for class [com.runisys.orbit.spacevisibility.application.space.PlanningCatalogSnapshotTest]: using defaults.
+05:11:49.958 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener, org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+05:11:49.967 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@475c9c31, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@5c86a017, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@5c7bfdc1, org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener@5276d6ee, org.springframework.boot.test.autoconfigure.SpringBootDependencyInjectionTestExecutionListener@71687585, org.springframework.test.context.support.DirtiesContextTestExecutionListener@1807f5a7, org.springframework.test.context.transaction.TransactionalTestExecutionListener@1b919693, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@7fb4f2a9, org.springframework.test.context.event.EventPublishingTestExecutionListener@4dc27487, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener@6a4f1a55, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener@7dfd3c81, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener@2584b82d, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener@7bbc8656, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener@6933b6c6, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener@7d3e8655]
+05:11:49.969 [main] DEBUG org.springframework.test.context.support.AbstractDirtiesContextTestExecutionListener - Before test class: context [DefaultTestContext@12591ac8 testClass = PlanningCatalogSnapshotTest, testInstance = [null], testMethod = [null], testException = [null], mergedContextConfiguration = [WebMergedContextConfiguration@5a7fe64f testClass = PlanningCatalogSnapshotTest, locations = '{}', classes = '{class com.runisys.orbit.spacevisibility.SpaceTargetVisibleApplication}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{spring.datasource.url=jdbc:h2:mem:c05_snapshot;MODE=MySQL;DB_CLOSE_DELAY=-1, org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true}', contextCustomizers = set[org.springframework.boot.test.context.filter.ExcludeFilterContextCustomizer@799f10e1, org.springframework.boot.test.json.DuplicateJsonObjectContextCustomizerFactory$DuplicateJsonObjectContextCustomizer@4562e04d, org.springframework.boot.test.mock.mockito.MockitoContextCustomizer@0, org.springframework.boot.test.web.client.TestRestTemplateContextCustomizer@71d44a3, org.springframework.boot.test.autoconfigure.actuate.metrics.MetricsExportContextCustomizerFactory$DisableMetricExportContextCustomizer@1bb5a082, org.springframework.boot.test.autoconfigure.properties.PropertyMappingContextCustomizer@0, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverContextCustomizerFactory$Customizer@1d296da, org.springframework.boot.test.context.SpringBootTestArgs@1, org.springframework.boot.test.context.SpringBootTestWebEnvironment@e25b2fe], resourceBasePath = 'src/main/webapp', contextLoader = 'org.springframework.boot.test.context.SpringBootContextLoader', parent = [null]], attributes = map['org.springframework.test.context.web.ServletTestExecutionListener.activateListener' -> true]], class annotated with @DirtiesContext [false] with mode [null].
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::               (v2.7.18)
+
+2026-10-27 05:11:50.164  INFO 33628 --- [           main] c.r.o.s.a.s.PlanningCatalogSnapshotTest  : Starting PlanningCatalogSnapshotTest using Java 1.8.0_472 on WIN-REJ8TF34DM4 with PID 33628 (started by Administrator in G:\5-YG\space-ground-visible\backend)
+2026-10-27 05:11:50.165  INFO 33628 --- [           main] c.r.o.s.a.s.PlanningCatalogSnapshotTest  : No active profile set, falling back to 1 default profile: "default"
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.5.5 
+2026-10-27 05:11:51.356  INFO 33628 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-10-27 05:11:51.483  INFO 33628 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-10-27 05:11:51.492  INFO 33628 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 05:11:51.492  INFO 33628 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c05_snapshot (H2 1.4)
+2026-10-27 05:11:51.541  INFO 33628 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 14 migrations (execution time 00:00.013s)
+2026-10-27 05:11:51.543  INFO 33628 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-10-27 05:11:51.570  INFO 33628 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-10-27 05:11:51.574  INFO 33628 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - create space visibility tables"
+2026-10-27 05:11:51.576  INFO 33628 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys"
+2026-10-27 05:11:51.605  INFO 33628 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields"
+2026-10-27 05:11:51.654  INFO 33628 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - AddSatelliteWeight"
+2026-10-27 05:11:51.662  INFO 33628 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - create visibility task result"
+2026-10-27 05:11:51.666  INFO 33628 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - normalize space payload distance unit"
+2026-10-27 05:11:51.671  INFO 33628 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - add skipped pairs to visibility task result"
+2026-10-27 05:11:51.676  INFO 33628 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - align wintool space payload rate markers"
+2026-10-27 05:11:51.676  INFO 33628 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - add selection json to visibility task result"
+2026-10-27 05:11:51.689  INFO 33628 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - align station max elevation with wintool"
+2026-10-27 05:11:51.694  INFO 33628 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - catalog import and audit"
+2026-10-27 05:11:51.731  INFO 33628 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - catalog upload metadata"
+2026-10-27 05:11:51.736  INFO 33628 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - catalog commit idempotency"
+2026-10-27 05:11:51.743  INFO 33628 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - task catalog snapshot"
+2026-10-27 05:11:51.748  INFO 33628 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 14 migrations to schema "PUBLIC", now at version v14 (execution time 00:00.183s)
+2026-10-27 05:11:52.364  INFO 33628 --- [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-10-27 05:11:52.579  INFO 33628 --- [           main] c.r.o.s.a.s.PlanningCatalogSnapshotTest  : Started PlanningCatalogSnapshotTest in 2.593 seconds (JVM running for 3.098)
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 3.05 s <<< FAILURE! - in com.runisys.orbit.spacevisibility.application.space.PlanningCatalogSnapshotTest
+[ERROR] capturesFullObjectsVersionsAndDeepRequestOnce  Time elapsed: 0.234 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: "SAT-C05"
+ but was: null
+	at com.runisys.orbit.spacevisibility.application.space.PlanningCatalogSnapshotTest.capturesFullObjectsVersionsAndDeepRequestOnce(PlanningCatalogSnapshotTest.java:26)
+
+2026-10-27 05:11:52.848  INFO 33628 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-10-27 05:11:52.849  INFO 33628 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   PlanningCatalogSnapshotTest.capturesFullObjectsVersionsAndDeepRequestOnce:26 
+expected: "SAT-C05"
+ but was: null
+[INFO] 
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.167 s
+[INFO] Finished at: 2026-10-27T05:11:53+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.2:test (default-test) on project space-target-visible: There are test failures.
+[ERROR] 
+[ERROR] Please refer to G:\5-YG\space-ground-visible\backend\target\surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

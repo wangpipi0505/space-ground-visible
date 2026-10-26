@@ -20,10 +20,20 @@ public class CatalogWriteRepository {
     private final TransactionTemplate failureTx;
     private final ObjectMapper mapper;
     private final CatalogRepository reads;
+    private final boolean h2;
 
     public CatalogWriteRepository(
             JdbcTemplate j, PlatformTransactionManager manager, ObjectMapper m) {
         jdbc = j;
+        h2 =
+                Boolean.TRUE.equals(
+                        j.execute(
+                                (ConnectionCallback<Boolean>)
+                                        c ->
+                                                "H2"
+                                                        .equals(
+                                                                c.getMetaData()
+                                                                        .getDatabaseProductName())));
         tx = new TransactionTemplate(manager);
         failureTx = new TransactionTemplate(manager);
         failureTx.setPropagationBehavior(
@@ -87,6 +97,17 @@ public class CatalogWriteRepository {
                     part.toArray());
         }
         return out;
+    }
+
+    /** 旧载荷入口先持类型锁再按真实ID锁定卫星；完整前像仍由唯一canonical映射读回。 */
+    public ObjectNode satelliteById(Long id) {
+        List<String> keys =
+                jdbc.queryForList(
+                        "SELECT CATALOG_KEY_ FROM ZG_XZ_MANAGE WHERE ID_=? FOR UPDATE",
+                        String.class,
+                        id);
+        if (keys.isEmpty()) throw new CatalogException("CATALOG_NOT_FOUND", "我方卫星不存在", 404);
+        return records(CatalogType.SATELLITE, keys, false).get(keys.get(0));
     }
 
     /** 复用C03候选身份、活动名称/归属和最终合并快照；已有类型锁会加入当前事务。 */
@@ -184,6 +205,8 @@ public class CatalogWriteRepository {
 
     private Object sql(String field, JsonNode value) {
         if (value == null || value.isNull()) return null;
+        if ("payload".equals(field) && h2)
+            return value.asText().getBytes(java.nio.charset.StandardCharsets.UTF_8);
         if ("epochTime".equals(field))
             return Timestamp.valueOf(
                     LocalDateTime.ofInstant(Instant.parse(value.asText()), ZoneOffset.UTC));

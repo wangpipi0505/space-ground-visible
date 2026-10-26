@@ -1,0 +1,335 @@
+{
+  "command": [
+    "git",
+    "diff",
+    "--check",
+    "--",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/api/common/ApiExceptionHandler.java",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/api/space/PlanningTaskController.java",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/api/space/SpaceVisibilityController.java",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/PlanningCatalogSnapshotService.java",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/PlanningFacadeService.java",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/PlanningInputSnapshot.java",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/PlanningTask.java",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/PlanningTaskService.java",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/ReferenceDataService.java",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/VisibilityExecutorConfiguration.java",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/VisibilityTaskResultService.java",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/catalog/CatalogWriteService.java",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/contract/SpacePlanningModels.java",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/infrastructure/space/catalog/CatalogWriteRepository.java",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/infrastructure/space/persistence/entity/SatelliteEntity.java",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/infrastructure/space/persistence/entity/StationEntity.java",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/infrastructure/space/persistence/entity/TargetEntity.java",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/infrastructure/space/persistence/entity/VisibilityTaskResultEntity.java",
+    "backend/src/main/java/db/migration/V14__task_catalog_snapshot.java",
+    "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/ActiveReferenceQueriesTest.java",
+    "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/PlanningCatalogSnapshotTest.java",
+    "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/PlanningFacadeServiceLoggingTest.java",
+    "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/PlanningFacadeServicePayloadTest.java",
+    "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/PlanningFrozenSubmissionTest.java",
+    "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/PlanningRecoveryTest.java",
+    "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/PlanningStartupRecoveryTest.java",
+    "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/PlanningSubmissionReliabilityTest.java",
+    "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/catalog/CatalogPayloadWriteTest.java",
+    "backend/src/test/java/com/runisys/orbit/spacevisibility/testsupport/ExpectedServiceLogs.java"
+  ],
+  "utcStart": "2026-10-26T21:17:48.488109+00:00",
+  "utcEnd": "2026-10-26T21:17:48.562720+00:00",
+  "javaVersion": "openjdk version \"1.8.0_472\"\r\nOpenJDK Runtime Environment (Temurin)(build 1.8.0_472-b08)\r\nOpenJDK 64-Bit Server VM (Temurin)(build 25.472-b08, mixed mode)\r\n",
+  "exitCode": 0,
+  "sources": {
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/api/common/ApiExceptionHandler.java": "1e90e5a860b8a926ff10a7b4cc89990c680a9df4c054e5ef19d65b1695cc34f4",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/api/space/PlanningTaskController.java": "237ec9a5ae067d3258a0274ee8bc19d117871f31aa3afe9ae2191ade94ba5c98",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/api/space/SpaceVisibilityController.java": "db3f356a78eb94392e5cf20e4d41275c2e0d48ede4798d410bb5f6e144812ac5",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/PlanningCatalogSnapshotService.java": "de7a08524a9231c56473cdc614c5841b74a077b81fcb6845d0f2985b06f860db",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/PlanningFacadeService.java": "9095cc6aaecc54f51389f3df6e6c480d595dfcd6c07a2aa7004e7e4d88fc5cb4",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/PlanningInputSnapshot.java": "eceb4a6613a5102f79d2c6c2a273d644b38dd148420e4a2b0644858d65f57178",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/PlanningTask.java": "250d801cf78bfb56f97677d63250b655b4f524d7026f227e732d5928ba83db17",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/PlanningTaskService.java": "b09b0481ae2cbeca47574d0c7fddca6277202df7c44e7d4bc382636e7bdf64c8",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/ReferenceDataService.java": "ed673fa8d801ff66e9a3074ad21d3193221a63718973242a4725412093f785a0",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/VisibilityExecutorConfiguration.java": "d54f9a39b3a41a1fe2d1206004a09cdeea0791e2a887fbac3708bc7051a3a8df",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/VisibilityTaskResultService.java": "caabccc7c2b81bab9e5f083e91153e04a9f4cf27aa7bfd91fdd93469781bf0f7",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/catalog/CatalogWriteService.java": "2f0ab1621589ae37201263b989c060c887aa8b201ff8c5cf9bb0b1bb74c320c4",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/contract/SpacePlanningModels.java": "a074e424d4e233102a27b1658cc7f1da3f578dc4ff999d339b7dd6e4beddf6ee",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/infrastructure/space/catalog/CatalogWriteRepository.java": "2711ba8056fbd3f50f96fdbcb72a79030c734db1fefb8fc711e6e5737b0611e4",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/infrastructure/space/persistence/entity/SatelliteEntity.java": "5f2d585ebd9373da881538ed8d24f2df5a87a2849e02922cbbc24c191ff5ccb4",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/infrastructure/space/persistence/entity/StationEntity.java": "6819aed630de546b8ff01f795f9d1feac4b6a2556be44f12ced65971471aac36",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/infrastructure/space/persistence/entity/TargetEntity.java": "eab0109a57c3591b58b12f75fd44b52dce3ea8e6a415c0c241bd0e295781ce33",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/infrastructure/space/persistence/entity/VisibilityTaskResultEntity.java": "1d129c0f70bde69f66b14811badd2cd809ba128100b9ceb38b3b5c1da59ce308",
+    "backend/src/main/java/db/migration/V14__task_catalog_snapshot.java": "bf320441a49a6e006b1e632ebe842c50edd642cea240df4f96f476c514a9d438",
+    "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/ActiveReferenceQueriesTest.java": "d2b624065a6748ed42bcd38cd9f93592e1659832fc7a00475cce715e560c89d3",
+    "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/PlanningCatalogSnapshotTest.java": "2ba9dff01e0fb6c0d10615452f48083755a40feba608286516e65da4d2757aa4",
+    "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/PlanningFacadeServiceLoggingTest.java": "33588d9a890f12242033652d8e6586a4867d8b92c45047c4df7d18f128904416",
+    "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/PlanningFacadeServicePayloadTest.java": "4f069f79e08ab14dca8be77359bba796c488aefabd277acdf797a2dbacb9b6b2",
+    "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/PlanningFrozenSubmissionTest.java": "b8bd807e24c6c2f2e544007f29af2da2f20c5bbad412ca843281a04c8f780161",
+    "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/PlanningRecoveryTest.java": "3db256d698404d9e93dcd035cd796682e9926c076ec01b08378f2014e130590a",
+    "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/PlanningStartupRecoveryTest.java": "283c0bf334caf4a0c437c4f38ec0562558501ffb6c4742af68cc869211fbc3a5",
+    "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/PlanningSubmissionReliabilityTest.java": "f68d056d25defed029a0a1d44f9412bab96a74c2b24f9205e46646305e52303c",
+    "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/catalog/CatalogPayloadWriteTest.java": "eaeafa225b186a1464d69f29b2ee6871e53251a662d506ad25c2e43e7cf79820",
+    "backend/src/test/java/com/runisys/orbit/spacevisibility/testsupport/ExpectedServiceLogs.java": "b9b6f3d82cae29b621fc960dad898170be6c878d8b3820aaafa2dd4890c338d5"
+  },
+  "checks": [
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/api/common/ApiExceptionHandler.java",
+      "sha256": "1e90e5a860b8a926ff10a7b4cc89990c680a9df4c054e5ef19d65b1695cc34f4",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "noTrailingWhitespace": true,
+      "finalNewline": true
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/api/space/PlanningTaskController.java",
+      "sha256": "237ec9a5ae067d3258a0274ee8bc19d117871f31aa3afe9ae2191ade94ba5c98",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "noTrailingWhitespace": true,
+      "finalNewline": true
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/api/space/SpaceVisibilityController.java",
+      "sha256": "db3f356a78eb94392e5cf20e4d41275c2e0d48ede4798d410bb5f6e144812ac5",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "noTrailingWhitespace": true,
+      "finalNewline": true
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/PlanningCatalogSnapshotService.java",
+      "sha256": "de7a08524a9231c56473cdc614c5841b74a077b81fcb6845d0f2985b06f860db",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "noTrailingWhitespace": true,
+      "finalNewline": true
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/PlanningFacadeService.java",
+      "sha256": "9095cc6aaecc54f51389f3df6e6c480d595dfcd6c07a2aa7004e7e4d88fc5cb4",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "noTrailingWhitespace": true,
+      "finalNewline": true
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/PlanningInputSnapshot.java",
+      "sha256": "eceb4a6613a5102f79d2c6c2a273d644b38dd148420e4a2b0644858d65f57178",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "noTrailingWhitespace": true,
+      "finalNewline": true
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/PlanningTask.java",
+      "sha256": "250d801cf78bfb56f97677d63250b655b4f524d7026f227e732d5928ba83db17",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "noTrailingWhitespace": true,
+      "finalNewline": true
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/PlanningTaskService.java",
+      "sha256": "b09b0481ae2cbeca47574d0c7fddca6277202df7c44e7d4bc382636e7bdf64c8",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "noTrailingWhitespace": true,
+      "finalNewline": true
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/ReferenceDataService.java",
+      "sha256": "ed673fa8d801ff66e9a3074ad21d3193221a63718973242a4725412093f785a0",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "noTrailingWhitespace": true,
+      "finalNewline": true
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/VisibilityExecutorConfiguration.java",
+      "sha256": "d54f9a39b3a41a1fe2d1206004a09cdeea0791e2a887fbac3708bc7051a3a8df",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "noTrailingWhitespace": true,
+      "finalNewline": true
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/VisibilityTaskResultService.java",
+      "sha256": "caabccc7c2b81bab9e5f083e91153e04a9f4cf27aa7bfd91fdd93469781bf0f7",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "noTrailingWhitespace": true,
+      "finalNewline": true
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/catalog/CatalogWriteService.java",
+      "sha256": "2f0ab1621589ae37201263b989c060c887aa8b201ff8c5cf9bb0b1bb74c320c4",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "noTrailingWhitespace": true,
+      "finalNewline": true
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/contract/SpacePlanningModels.java",
+      "sha256": "a074e424d4e233102a27b1658cc7f1da3f578dc4ff999d339b7dd6e4beddf6ee",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "noTrailingWhitespace": true,
+      "finalNewline": true
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/infrastructure/space/catalog/CatalogWriteRepository.java",
+      "sha256": "2711ba8056fbd3f50f96fdbcb72a79030c734db1fefb8fc711e6e5737b0611e4",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "noTrailingWhitespace": true,
+      "finalNewline": true
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/infrastructure/space/persistence/entity/SatelliteEntity.java",
+      "sha256": "5f2d585ebd9373da881538ed8d24f2df5a87a2849e02922cbbc24c191ff5ccb4",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "noTrailingWhitespace": true,
+      "finalNewline": true
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/infrastructure/space/persistence/entity/StationEntity.java",
+      "sha256": "6819aed630de546b8ff01f795f9d1feac4b6a2556be44f12ced65971471aac36",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "noTrailingWhitespace": true,
+      "finalNewline": true
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/infrastructure/space/persistence/entity/TargetEntity.java",
+      "sha256": "eab0109a57c3591b58b12f75fd44b52dce3ea8e6a415c0c241bd0e295781ce33",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "noTrailingWhitespace": true,
+      "finalNewline": true
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/infrastructure/space/persistence/entity/VisibilityTaskResultEntity.java",
+      "sha256": "1d129c0f70bde69f66b14811badd2cd809ba128100b9ceb38b3b5c1da59ce308",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "noTrailingWhitespace": true,
+      "finalNewline": true
+    },
+    {
+      "path": "backend/src/main/java/db/migration/V14__task_catalog_snapshot.java",
+      "sha256": "bf320441a49a6e006b1e632ebe842c50edd642cea240df4f96f476c514a9d438",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "noTrailingWhitespace": true,
+      "finalNewline": true
+    },
+    {
+      "path": "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/ActiveReferenceQueriesTest.java",
+      "sha256": "d2b624065a6748ed42bcd38cd9f93592e1659832fc7a00475cce715e560c89d3",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "noTrailingWhitespace": true,
+      "finalNewline": true
+    },
+    {
+      "path": "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/PlanningCatalogSnapshotTest.java",
+      "sha256": "2ba9dff01e0fb6c0d10615452f48083755a40feba608286516e65da4d2757aa4",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "noTrailingWhitespace": true,
+      "finalNewline": true
+    },
+    {
+      "path": "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/PlanningFacadeServiceLoggingTest.java",
+      "sha256": "33588d9a890f12242033652d8e6586a4867d8b92c45047c4df7d18f128904416",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "noTrailingWhitespace": true,
+      "finalNewline": true
+    },
+    {
+      "path": "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/PlanningFacadeServicePayloadTest.java",
+      "sha256": "4f069f79e08ab14dca8be77359bba796c488aefabd277acdf797a2dbacb9b6b2",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "noTrailingWhitespace": true,
+      "finalNewline": true
+    },
+    {
+      "path": "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/PlanningFrozenSubmissionTest.java",
+      "sha256": "b8bd807e24c6c2f2e544007f29af2da2f20c5bbad412ca843281a04c8f780161",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "noTrailingWhitespace": true,
+      "finalNewline": true
+    },
+    {
+      "path": "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/PlanningRecoveryTest.java",
+      "sha256": "3db256d698404d9e93dcd035cd796682e9926c076ec01b08378f2014e130590a",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "noTrailingWhitespace": true,
+      "finalNewline": true
+    },
+    {
+      "path": "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/PlanningStartupRecoveryTest.java",
+      "sha256": "283c0bf334caf4a0c437c4f38ec0562558501ffb6c4742af68cc869211fbc3a5",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "noTrailingWhitespace": true,
+      "finalNewline": true
+    },
+    {
+      "path": "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/PlanningSubmissionReliabilityTest.java",
+      "sha256": "f68d056d25defed029a0a1d44f9412bab96a74c2b24f9205e46646305e52303c",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "noTrailingWhitespace": true,
+      "finalNewline": true
+    },
+    {
+      "path": "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/catalog/CatalogPayloadWriteTest.java",
+      "sha256": "eaeafa225b186a1464d69f29b2ee6871e53251a662d506ad25c2e43e7cf79820",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "noTrailingWhitespace": true,
+      "finalNewline": true
+    },
+    {
+      "path": "backend/src/test/java/com/runisys/orbit/spacevisibility/testsupport/ExpectedServiceLogs.java",
+      "sha256": "b9b6f3d82cae29b621fc960dad898170be6c878d8b3820aaafa2dd4890c338d5",
+      "matchesFreeze": true,
+      "utf8NoBom": true,
+      "lfOnly": true,
+      "noTrailingWhitespace": true,
+      "finalNewline": true
+    }
+  ]
+}

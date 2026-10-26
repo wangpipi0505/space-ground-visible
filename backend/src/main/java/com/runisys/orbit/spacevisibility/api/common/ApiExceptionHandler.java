@@ -19,6 +19,20 @@ public class ApiExceptionHandler {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(ApiExceptionHandler.class);
 
+    /** 受控目录/任务异常已由应用层脱敏，保留其500/503/409等事实状态和稳定错误码。 */
+    @ExceptionHandler(
+            com.runisys.orbit.spacevisibility.application.space.catalog.CatalogModels
+                    .CatalogException.class)
+    public ResponseEntity<Map<String, String>> handleCatalog(
+            com.runisys.orbit.spacevisibility.application.space.catalog.CatalogModels
+                            .CatalogException
+                    e) {
+        Map<String, String> body = new LinkedHashMap<>();
+        body.put("code", e.getCode());
+        body.put("error", e.getMessage());
+        return ResponseEntity.status(e.getHttpStatus()).body(body);
+    }
+
     /**
      * 将参数校验和业务输入错误转换为 400 响应，错误文本可直接展示给集成界面。
      *

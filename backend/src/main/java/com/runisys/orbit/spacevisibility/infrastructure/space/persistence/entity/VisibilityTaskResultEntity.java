@@ -21,6 +21,40 @@ public class VisibilityTaskResultEntity {
     @TableField("TOTAL_PAIRS_") private Long totalPairs;
     @TableField("COMPLETED_PAIRS_") private Long completedPairs;
     @TableField("ERROR_MESSAGE_") private String errorMessage;
+    /** 原请求/结果/选择各守原列；完整目录输入单独保存，历史列允许NULL。 */
+    @TableField("CATALOG_SNAPSHOT_JSON_")
+    private String catalogSnapshotJson;
+
+    @TableField("CATALOG_VERSIONS_JSON_")
+    private String catalogVersionsJson;
+
+    @TableField("SNAPSHOT_SCHEMA_VERSION_")
+    private String snapshotSchemaVersion;
+
+    public String getCatalogSnapshotJson() {
+        return catalogSnapshotJson;
+    }
+
+    public void setCatalogSnapshotJson(String v) {
+        catalogSnapshotJson = v;
+    }
+
+    public String getCatalogVersionsJson() {
+        return catalogVersionsJson;
+    }
+
+    public void setCatalogVersionsJson(String v) {
+        catalogVersionsJson = v;
+    }
+
+    public String getSnapshotSchemaVersion() {
+        return snapshotSchemaVersion;
+    }
+
+    public void setSnapshotSchemaVersion(String v) {
+        snapshotSchemaVersion = v;
+    }
+
     @TableField("REQUEST_JSON_") private String requestJson;
     @TableField("RESULT_JSON_") private String resultJson;
     @TableField("SKIPPED_PAIRS_") private String skippedPairsJson;

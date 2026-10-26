@@ -17,15 +17,13 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 /**
- * 持久化异步可见性规划任务的提交记录与终态结果，并提供任务结果记录的查询维护能力。
- * 任务提交时写入请求原文与待处理状态，任务进入终态时回填状态、进度、错误信息、
- * 规划结果（仅成功）与完成时刻；运行中的进度仍以内存任务表为准，不落库。
- * 持久化失败只记录日志，不影响任务本身的执行与状态查询。
- * 终态回填分两步：先更新状态等小字段（保证任务状态绝不滞留），成功任务再单独写入结果 JSON；
- * 结果 JSON 过大超出数据库写入限制（如 MySQL max_allowed_packet）或序列化失败时，
- * 降级为在 ERROR_MESSAGE_ 中记录说明文字，任务状态保持 SUCCEEDED。
+ * 持久化异步可见性规划任务的提交记录与终态结果，并提供任务结果记录的查询维护能力。 任务提交时写入请求原文与待处理状态，任务进入终态时回填状态、进度、错误信息、
+ * 规划结果（仅成功）与完成时刻；运行中的进度仍以内存任务表为准，不落库。 初始提交必须与完整快照同事务可靠保存；失败即拒绝调度。终态保存失败保留日志与既有降级。
+ * 终态回填分两步：先独立更新状态等小字段（数据库可用时及时收敛），成功任务再单独写入结果 JSON； 结果 JSON 过大超出数据库写入限制（如 MySQL
+ * max_allowed_packet）或序列化失败时， 降级为在 ERROR_MESSAGE_ 中记录说明文字，任务状态保持 SUCCEEDED。
  */
 @Service
+@org.springframework.boot.sql.init.dependency.DependsOnDatabaseInitialization
 public class VisibilityTaskResultService implements PlanningTaskService.PlanningTaskListener {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(VisibilityTaskResultService.class);
@@ -44,32 +42,48 @@ public class VisibilityTaskResultService implements PlanningTaskService.Planning
     }
 
     /**
-     * 任务提交时写入待处理记录，包含任务标识与请求原文。
+     * 保留旧内部记录方法签名，仅记录不投递。生产异步门面始终使用三参数重载， 在目录捕获事务内同时保存完整快照；本重载也不再吞掉序列化或插入失败。
      *
      * @param taskId 异步任务标识
      * @param request 提交时的可见性规划请求
      */
     public void recordSubmitted(String taskId, SpacePlanningModels.VisibilityPlanRequest request) {
+        recordSubmitted(taskId, request, null);
+    }
+
+    /** 与捕获目录的事务共用连接，序列化/插入失败整体回滚，严禁提交后伪造PENDING。 */
+    public void recordSubmitted(
+            String taskId,
+            SpacePlanningModels.VisibilityPlanRequest request,
+            PlanningInputSnapshot snapshot) {
         try {
             VisibilityTaskResultEntity entity = new VisibilityTaskResultEntity();
             entity.setTaskId(taskId);
             entity.setTaskType(TASK_TYPE_VISIBILITY);
             entity.setStatus(PlanningTask.Status.PENDING.name());
             entity.setRequestJson(objectMapper.writeValueAsString(request));
+            if (snapshot != null) {
+                entity.setSnapshotSchemaVersion(PlanningInputSnapshot.SCHEMA_VERSION);
+                entity.setCatalogSnapshotJson(snapshot.json());
+                entity.setCatalogVersionsJson(snapshot.versionsJson());
+            }
             entity.setCreateTime(LocalDateTime.ofInstant(Instant.now(), ZoneOffset.UTC));
-            taskResultMapper.insert(entity);
+            if (taskResultMapper.insert(entity) != 1) throw new IllegalStateException("任务插入未成功");
         } catch (Exception exception) {
-            LOGGER.warn("持久化可见性规划任务提交记录失败：taskId={}，原因={}", taskId, exception.getMessage());
+            throw new com.runisys.orbit.spacevisibility.application.space.catalog.CatalogModels
+                    .CatalogException("TASK_SNAPSHOT_FAILED", "任务输入快照保存失败", 500);
         }
     }
 
     /**
-     * 任务进入终态时分两步回填：先更新状态、进度、错误信息与完成时刻等小字段，
-     * 成功任务再单独写入规划结果 JSON，避免大结果写入失败时状态信息一并丢失。
+     * 任务进入终态时分两步回填：先更新状态、进度、错误信息与完成时刻等小字段， 成功任务再单独写入规划结果 JSON，避免大结果写入失败时状态信息一并丢失。
      *
      * @param task 已进入终态的任务对象
      */
     @Override
+    // afterCommit回调仍绑定原连接；挂起该连接，维持原先小状态先自动提交、大结果独立降级的边界。
+    @org.springframework.transaction.annotation.Transactional(
+            propagation = org.springframework.transaction.annotation.Propagation.NOT_SUPPORTED)
     public void onTerminal(PlanningTask task) {
         updateTerminalState(task);
         if (task.getStatus() == PlanningTask.Status.SUCCEEDED) {
@@ -78,7 +92,7 @@ public class VisibilityTaskResultService implements PlanningTaskService.Planning
         }
     }
 
-    /** 第一步：只更新状态、进度、错误与完成时刻等小字段，保证任务状态绝不滞留在 PENDING。 */
+    /** 第一步：只更新状态、进度、错误与完成时刻等小字段，数据库可用时及时收敛 PENDING。 */
     private void updateTerminalState(PlanningTask task) {
         try {
             VisibilityTaskResultEntity entity = new VisibilityTaskResultEntity();
@@ -292,7 +306,74 @@ public class VisibilityTaskResultService implements PlanningTaskService.Planning
      * @return 是否删除了记录；记录不存在时返回 false
      */
     public boolean delete(Long id) {
-        return taskResultMapper.deleteById(id) > 0;
+        VisibilityTaskResultEntity current = taskResultMapper.selectById(id);
+        if (current == null) return false;
+        if ("PENDING".equals(current.getStatus()) || "RUNNING".equals(current.getStatus()))
+            throw new com.runisys.orbit.spacevisibility.application.space.catalog.CatalogModels
+                    .CatalogException("TASK_ACTIVE", "运行中的任务记录不能删除", 409);
+        return taskResultMapper.delete(
+                        new LambdaQueryWrapper<VisibilityTaskResultEntity>()
+                                .eq(VisibilityTaskResultEntity::getId, id)
+                                .notIn(VisibilityTaskResultEntity::getStatus, "PENDING", "RUNNING"))
+                > 0;
+    }
+
+    /** 单实例启动后只收敛未保存终态的旧记录；保留请求/快照/结果/选择，不领取、不续算。 */
+    @javax.annotation.PostConstruct
+    public void recoverInterruptedTasks() {
+        taskResultMapper.update(
+                null,
+                new LambdaUpdateWrapper<VisibilityTaskResultEntity>()
+                        .in(VisibilityTaskResultEntity::getStatus, "PENDING", "RUNNING")
+                        .set(VisibilityTaskResultEntity::getStatus, "FAILED")
+                        .set(VisibilityTaskResultEntity::getErrorMessage, "上次进程未保存终态，未自动续算")
+                        .set(
+                                VisibilityTaskResultEntity::getCompleteTime,
+                                LocalDateTime.ofInstant(Instant.now(), ZoneOffset.UTC)));
+    }
+
+    /** 内存丢失或TTL到期仅从持久化记录只读回显，不访问当前目录。 */
+    public VisibilityTaskResultEntity findByTaskId(String id) {
+        return taskResultMapper.selectOne(
+                new LambdaQueryWrapper<VisibilityTaskResultEntity>()
+                        .eq(VisibilityTaskResultEntity::getTaskId, id));
+    }
+    /** 只读已保存的成功结果；缺失/损坏JSON明确不可回显，不重新计算。 */
+    public com.fasterxml.jackson.databind.JsonNode persistedResult(
+            VisibilityTaskResultEntity entity) {
+        if (!"SUCCEEDED".equals(entity.getStatus()) || entity.getResultJson() == null) return null;
+        try {
+            return objectMapper.readTree(entity.getResultJson());
+        } catch (Exception e) {
+            return null;
+        }
+    }
+    /** 历史进度仅使用已保存计数及快照已知目标数，缺信息时采用原DTO允许的0。 */
+    public SpacePlanningModels.PlanningTaskStatusResponse persistedStatus(
+            VisibilityTaskResultEntity e) {
+        long totalTargets = 0, completedTargets = 0;
+        try {
+            if (e.getCatalogSnapshotJson() != null) {
+                com.fasterxml.jackson.databind.JsonNode n =
+                        objectMapper.readTree(e.getCatalogSnapshotJson());
+                totalTargets = n.path("targets").size();
+                int observers = n.path("satellites").size();
+                if (observers > 0 && e.getCompletedPairs() != null)
+                    completedTargets = e.getCompletedPairs() / observers;
+            }
+        } catch (Exception ignored) {
+            /* 历史损坏快照不补当前目录，不伪造进度。 */
+        }
+        return new SpacePlanningModels.PlanningTaskStatusResponse(
+                e.getTaskId(),
+                e.getStatus(),
+                e.getTotalPairs() == null ? 0 : e.getTotalPairs(),
+                e.getCompletedPairs() == null ? 0 : e.getCompletedPairs(),
+                totalTargets,
+                completedTargets,
+                e.getErrorMessage(),
+                e.getCreateTime() == null ? null : e.getCreateTime().toInstant(ZoneOffset.UTC),
+                e.getCompleteTime() == null ? null : e.getCompleteTime().toInstant(ZoneOffset.UTC));
     }
 
     /** 校验状态筛选值，非法状态直接提示调用方。 */

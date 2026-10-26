@@ -1,0 +1,1442 @@
+{
+  "authority": "fix-full-command.json",
+  "command": [
+    "C:/ProgramData/chocolatey/lib/maven/apache-maven-3.9.16/bin/mvn.cmd",
+    "test"
+  ],
+  "startedAt": "2026-10-26T21:28:54.190267+00:00",
+  "finishedAt": "2026-10-26T21:29:52.316141+00:00",
+  "exitCode": 0,
+  "sourceHashCount": 265,
+  "sourceHashMismatches": [],
+  "sourceWhitelist": [
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/api/common/ApiExceptionHandler.java",
+      "sha256": "1e90e5a860b8a926ff10a7b4cc89990c680a9df4c054e5ef19d65b1695cc34f4",
+      "gitBlob": "4b3670cb839fb2a4b6348540472c7d8136f900d0",
+      "rawGitBlob": "4b3670cb839fb2a4b6348540472c7d8136f900d0"
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/api/space/PlanningTaskController.java",
+      "sha256": "237ec9a5ae067d3258a0274ee8bc19d117871f31aa3afe9ae2191ade94ba5c98",
+      "gitBlob": "b4c382e0f3bf15f639617531b8882222a9e79e67",
+      "rawGitBlob": "b4c382e0f3bf15f639617531b8882222a9e79e67"
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/api/space/SpaceVisibilityController.java",
+      "sha256": "db3f356a78eb94392e5cf20e4d41275c2e0d48ede4798d410bb5f6e144812ac5",
+      "gitBlob": "e4d842caf3bd12d09ddf2bee4c61e3961c5a1aa6",
+      "rawGitBlob": "e4d842caf3bd12d09ddf2bee4c61e3961c5a1aa6"
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/PlanningCatalogSnapshotService.java",
+      "sha256": "de7a08524a9231c56473cdc614c5841b74a077b81fcb6845d0f2985b06f860db",
+      "gitBlob": "008ad37730ba77bccf62810e5c32e377607822d7",
+      "rawGitBlob": "008ad37730ba77bccf62810e5c32e377607822d7"
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/PlanningFacadeService.java",
+      "sha256": "964c7cb9cc9398229d2e02e5207775e7016cd997a70fadec7ced4070de00538e",
+      "gitBlob": "0ad2576ef93eae1721f4243cda0cc5415b214c72",
+      "rawGitBlob": "0ad2576ef93eae1721f4243cda0cc5415b214c72"
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/PlanningInputSnapshot.java",
+      "sha256": "eceb4a6613a5102f79d2c6c2a273d644b38dd148420e4a2b0644858d65f57178",
+      "gitBlob": "6248d54c1d58e8b34d2438b837e062993ad05247",
+      "rawGitBlob": "6248d54c1d58e8b34d2438b837e062993ad05247"
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/PlanningTask.java",
+      "sha256": "250d801cf78bfb56f97677d63250b655b4f524d7026f227e732d5928ba83db17",
+      "gitBlob": "77e3946a2af1b23026136ee5ba9e39adc8ea6f5e",
+      "rawGitBlob": "77e3946a2af1b23026136ee5ba9e39adc8ea6f5e"
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/PlanningTaskService.java",
+      "sha256": "01f9f5a7249295abc642603803163f14df1a1ce29bad8b04c4c993a93c7afb35",
+      "gitBlob": "48e21907adef296ae584e127d30b57eeb7754faf",
+      "rawGitBlob": "48e21907adef296ae584e127d30b57eeb7754faf"
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/ReferenceDataService.java",
+      "sha256": "ed673fa8d801ff66e9a3074ad21d3193221a63718973242a4725412093f785a0",
+      "gitBlob": "98bd3128c1b717539dbf4f5f0512d6e18384593b",
+      "rawGitBlob": "98bd3128c1b717539dbf4f5f0512d6e18384593b"
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/VisibilityExecutorConfiguration.java",
+      "sha256": "d54f9a39b3a41a1fe2d1206004a09cdeea0791e2a887fbac3708bc7051a3a8df",
+      "gitBlob": "dc546a326a717c451202070571be03eae246e6b1",
+      "rawGitBlob": "dc546a326a717c451202070571be03eae246e6b1"
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/VisibilityTaskResultService.java",
+      "sha256": "caabccc7c2b81bab9e5f083e91153e04a9f4cf27aa7bfd91fdd93469781bf0f7",
+      "gitBlob": "472f3407673e5f624205512a0fba8624c881739f",
+      "rawGitBlob": "472f3407673e5f624205512a0fba8624c881739f"
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/catalog/CatalogWriteService.java",
+      "sha256": "2f0ab1621589ae37201263b989c060c887aa8b201ff8c5cf9bb0b1bb74c320c4",
+      "gitBlob": "f3b7171507366010290de6a7712008bdb6d39f2c",
+      "rawGitBlob": "f3b7171507366010290de6a7712008bdb6d39f2c"
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/contract/SpacePlanningModels.java",
+      "sha256": "a074e424d4e233102a27b1658cc7f1da3f578dc4ff999d339b7dd6e4beddf6ee",
+      "gitBlob": "1f7e2702db15dbc0816e5be438b757b7dede746b",
+      "rawGitBlob": "1f7e2702db15dbc0816e5be438b757b7dede746b"
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/infrastructure/space/catalog/CatalogWriteRepository.java",
+      "sha256": "2711ba8056fbd3f50f96fdbcb72a79030c734db1fefb8fc711e6e5737b0611e4",
+      "gitBlob": "e00a603e1a29d43995f47c34f9d60670e902fd68",
+      "rawGitBlob": "e00a603e1a29d43995f47c34f9d60670e902fd68"
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/infrastructure/space/persistence/entity/SatelliteEntity.java",
+      "sha256": "5f2d585ebd9373da881538ed8d24f2df5a87a2849e02922cbbc24c191ff5ccb4",
+      "gitBlob": "afcece686dd084d66314cb5ab7180c995fa439ef",
+      "rawGitBlob": "afcece686dd084d66314cb5ab7180c995fa439ef"
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/infrastructure/space/persistence/entity/StationEntity.java",
+      "sha256": "6819aed630de546b8ff01f795f9d1feac4b6a2556be44f12ced65971471aac36",
+      "gitBlob": "f12f513e1538a2c7649588ade23dfff63d91b9ba",
+      "rawGitBlob": "f12f513e1538a2c7649588ade23dfff63d91b9ba"
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/infrastructure/space/persistence/entity/TargetEntity.java",
+      "sha256": "eab0109a57c3591b58b12f75fd44b52dce3ea8e6a415c0c241bd0e295781ce33",
+      "gitBlob": "0f951e1655c0504ad0b6e3d0fbe74509f7c661d0",
+      "rawGitBlob": "0f951e1655c0504ad0b6e3d0fbe74509f7c661d0"
+    },
+    {
+      "path": "backend/src/main/java/com/runisys/orbit/spacevisibility/infrastructure/space/persistence/entity/VisibilityTaskResultEntity.java",
+      "sha256": "1d129c0f70bde69f66b14811badd2cd809ba128100b9ceb38b3b5c1da59ce308",
+      "gitBlob": "17870a41301b015b596674fd3fc095b918c44ab8",
+      "rawGitBlob": "17870a41301b015b596674fd3fc095b918c44ab8"
+    },
+    {
+      "path": "backend/src/main/java/db/migration/V14__task_catalog_snapshot.java",
+      "sha256": "bf320441a49a6e006b1e632ebe842c50edd642cea240df4f96f476c514a9d438",
+      "gitBlob": "a9971167209fe1fe089f6ad400507b52f48a1ecf",
+      "rawGitBlob": "a9971167209fe1fe089f6ad400507b52f48a1ecf"
+    },
+    {
+      "path": "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/ActiveReferenceQueriesTest.java",
+      "sha256": "d2b624065a6748ed42bcd38cd9f93592e1659832fc7a00475cce715e560c89d3",
+      "gitBlob": "883f0b7c050b8822e62cc3d78f4f023934b68e5b",
+      "rawGitBlob": "883f0b7c050b8822e62cc3d78f4f023934b68e5b"
+    },
+    {
+      "path": "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/PlanningCatalogSnapshotTest.java",
+      "sha256": "2ba9dff01e0fb6c0d10615452f48083755a40feba608286516e65da4d2757aa4",
+      "gitBlob": "5eaf84be9e641902d8ba8ff6dad7206136479f96",
+      "rawGitBlob": "5eaf84be9e641902d8ba8ff6dad7206136479f96"
+    },
+    {
+      "path": "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/PlanningFacadeServiceLoggingTest.java",
+      "sha256": "33588d9a890f12242033652d8e6586a4867d8b92c45047c4df7d18f128904416",
+      "gitBlob": "cb2c1f97153de1648ef73ef3b977340c9cc0b881",
+      "rawGitBlob": "cb2c1f97153de1648ef73ef3b977340c9cc0b881"
+    },
+    {
+      "path": "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/PlanningFacadeServicePayloadTest.java",
+      "sha256": "4f069f79e08ab14dca8be77359bba796c488aefabd277acdf797a2dbacb9b6b2",
+      "gitBlob": "c908e67c477a46159e1269f9fc875f56f7dcaa07",
+      "rawGitBlob": "c908e67c477a46159e1269f9fc875f56f7dcaa07"
+    },
+    {
+      "path": "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/PlanningFrozenSubmissionTest.java",
+      "sha256": "9dfdd830f8d0b169e9b956fe3d602a9d81c02edcc3717d78296e40a16bf0939e",
+      "gitBlob": "81871494434ca83c751ace03a0224b38dad3d1a1",
+      "rawGitBlob": "81871494434ca83c751ace03a0224b38dad3d1a1"
+    },
+    {
+      "path": "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/PlanningRecoveryTest.java",
+      "sha256": "3db256d698404d9e93dcd035cd796682e9926c076ec01b08378f2014e130590a",
+      "gitBlob": "c251392e54b72b2235a02fd75c5b5378dd20fe6a",
+      "rawGitBlob": "c251392e54b72b2235a02fd75c5b5378dd20fe6a"
+    },
+    {
+      "path": "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/PlanningStartupRecoveryTest.java",
+      "sha256": "283c0bf334caf4a0c437c4f38ec0562558501ffb6c4742af68cc869211fbc3a5",
+      "gitBlob": "f5f9a86b4f17cf91dac8184c1f0317e1b7e1b2bb",
+      "rawGitBlob": "f5f9a86b4f17cf91dac8184c1f0317e1b7e1b2bb"
+    },
+    {
+      "path": "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/PlanningSubmissionReliabilityTest.java",
+      "sha256": "9fdefabed7d7fce1c22360ced271f8547de07a1d4e073f6fe775cd85e57c2763",
+      "gitBlob": "91f91e61caeae89758c4a5c24674d86e945c8615",
+      "rawGitBlob": "91f91e61caeae89758c4a5c24674d86e945c8615"
+    },
+    {
+      "path": "backend/src/test/java/com/runisys/orbit/spacevisibility/application/space/catalog/CatalogPayloadWriteTest.java",
+      "sha256": "eaeafa225b186a1464d69f29b2ee6871e53251a662d506ad25c2e43e7cf79820",
+      "gitBlob": "85e0dbca5e74b93ab67bdbfe80a0fcd5b86b500c",
+      "rawGitBlob": "85e0dbca5e74b93ab67bdbfe80a0fcd5b86b500c"
+    },
+    {
+      "path": "backend/src/test/java/com/runisys/orbit/spacevisibility/testsupport/ExpectedServiceLogs.java",
+      "sha256": "b9b6f3d82cae29b621fc960dad898170be6c878d8b3820aaafa2dd4890c338d5",
+      "gitBlob": "6c2d5e582947e9f828ed18f4c92820c5c7c3cced",
+      "rawGitBlob": "6c2d5e582947e9f828ed18f4c92820c5c7c3cced"
+    }
+  ],
+  "xmlSelection": {
+    "rule": "LastWriteTimeUtc within command utcStart..utcEnd+2s; exclude stale reports",
+    "selectedCount": 97,
+    "excludedCount": 0,
+    "totals": {
+      "tests": 504,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2
+    },
+    "actualPassed": 502,
+    "skipped": [
+      {
+        "className": "com.runisys.orbit.spacevisibility.application.space.catalog.CatalogImportServiceTest",
+        "name": "rejectsPreexistingSymbolicStorageRoot",
+        "message": "Assumption failed: 当前系统无创建符号链接权限：FileSystemException"
+      },
+      {
+        "className": "com.runisys.orbit.spacevisibility.infrastructure.ballistic.files.BallisticFileStorageTest",
+        "name": "结果边界拒绝外部文件及登记后替换的符号链接",
+        "message": "Assumption failed: 符号链接未执行：C:\\Users\\Administrator\\AppData\\Local\\Temp\\junit4573032937755371863\\results\\result.csv: 客户端没有所需的特权。\n"
+      }
+    ],
+    "suites": [
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.api.ballistic.BallisticFileControllerIntegrationTest.xml",
+        "sha256": "7ed45cf405951743157442b45e002d6ea72a1a4a717960903e6f3ee410d862f9",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.api.ballistic.BallisticFileInputCompatibilityTest.xml",
+        "sha256": "7d231ef398c2d268c2d11c069aff16831b5c14ba11cb6583bd5c392e7123c88a",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.api.ballistic.BallisticFitHttpTest.xml",
+        "sha256": "375e771f759f102498bdbee742d783592d040f17185e515b16650a182352cb55",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.api.ballistic.BallisticFitWorkingDirectoryTest.xml",
+        "sha256": "0a257b2c5f23d57ba97760e15f44cd4440b3eae54dd00fc60a850ee28076dfa1",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.api.ballistic.BallisticMultipartHttpTest.xml",
+        "sha256": "2873e9e46af28da1d366534c39595384a1f69f289d90260b92f43e6414b3dff4",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.api.ballistic.BallisticRetimeHttpTest.xml",
+        "sha256": "47be8c6c711b874cdec0ba8e3a37bbe11cb84e8b2ac138855aae8099c78e303b",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.api.ballistic.BallisticSimulationHttpTest.xml",
+        "sha256": "7e6b88f330674dbfc3b0dfaca16bc72ea8ff29e5a071aa7e4b6a3f4b305a4351",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.api.ballistic.BallisticVisibilityHttpTest.xml",
+        "sha256": "508c562dc58ce4010415270745f5ad95d642673ff4af252a0627ae59f9e4cc51",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.api.ballistic.BallisticVisibilityWebTest.xml",
+        "sha256": "030c519240617a222a46c83f7f4320caa3d39875d23046ed32bb29d91836fd48",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.api.ballistic.StandardPayloadRequestTest.xml",
+        "sha256": "b9d6579b4401e5598f172b5a48325848626aed5b3539ec3269d51e329a17b7fa",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.api.ballistic.StandardPayloadValidationTest.xml",
+        "sha256": "a84c0d3426bbde4f8d515e6eefda1a0b73a4f5c99b94a3b17ffa01054486744a",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.api.ballistic.VisibilityRequestMultiPayloadTest.xml",
+        "sha256": "8514830aaedc57a2d9bc0053a2def543e34b5835105f5579ae46a067b0940e44",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.api.common.ApiCorsConfigurationTest.xml",
+        "sha256": "5e283651c10f0a6da6cf938f381c1273a734f606ce762f314151dfcbd47ae87c",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.api.common.ApiExceptionHandlerTest.xml",
+        "sha256": "018ed4c915546a5ade4d79b874b5dc01aba9965bf9fb5719e80144362c47638d",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.api.space.PlanningTaskControllerIntegrationTest.xml",
+        "sha256": "e001be21996260ad7d949d137ca63225061383ad4e928d4b595bca1fa117affe",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.api.space.SpaceVisibilityControllerIntegrationTest.xml",
+        "sha256": "583826d1f8496c946650cf944d40619b543a1eefdb85c4047549e7576beccc85",
+        "tests": 32,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.api.space.StandardPayloadHttpTest.xml",
+        "sha256": "5ffac06750353bbf741b4902a41d24d5e004f4c404b114fea0be5de1a3bfa97f",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.api.space.VisibilityTaskResultControllerIntegrationTest.xml",
+        "sha256": "4331d4b8fbb9b33f2e91b5f27eb4d852953a811ec84ceba522e020b1aa3eeb8a",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.application.ballistic.BallisticRetimeServiceTest.xml",
+        "sha256": "00302f9c18970a7da4d89dd22c087ed3948e91c1d2378c157077763944fd988b",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.application.ballistic.BallisticSimulationServiceTest.xml",
+        "sha256": "87287c78d192f70a269d1ecd7edcb7a052f575a52e5519a22635c81f09e0764b",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.application.ballistic.BallisticTrajectoryServiceTest.xml",
+        "sha256": "8732cb0b187c17bd9c807a2bbd5e4ab0f8a7b58e6e4e14f19c9cd51cf46e1848",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.application.space.ActiveReferenceQueriesTest.xml",
+        "sha256": "9b59aa5a579a7aa3936c7b012e0907e1de55716a3cc858224a15d9d05a75e43d",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.application.space.catalog.CatalogFileParserTest.xml",
+        "sha256": "5a2a6c08e529bdc56e4a381a9378af6af5663ce5a76e30b16f299758ff35beb3",
+        "tests": 38,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.application.space.catalog.CatalogImportServiceTest.xml",
+        "sha256": "487b584ca0ff80c8b3967b4976b0af4ba28b3d292941a73868ec6e968cc9573d",
+        "tests": 29,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.application.space.catalog.CatalogPayloadWriteTest.xml",
+        "sha256": "d076712e35cf6650806dc342a0a8f9c71bc93efc3e529519f6b93f5d98f1ccac",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.application.space.catalog.CatalogReadServiceTest.xml",
+        "sha256": "ead0df159691a0baf857b6a330e47dbeb5c3f89b96cfbc19d2aeb6efb4e55353",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.application.space.catalog.CatalogRollbackServiceTest.xml",
+        "sha256": "9f48bd7f8136e51c020c04aeb2cde49dd93c978565d8694859817cc1de47b419",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.application.space.catalog.CatalogWriteConcurrencyTest.xml",
+        "sha256": "ca2473958dc4c5b43efba2a86125a612cca627a59d48a08b58332ee47455264b",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.application.space.catalog.CatalogWriteFailureTest.xml",
+        "sha256": "98b2bb7c022dcdb1531bdc97a2c529f9750191e5c94db3a16bc50b26f0083686",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.application.space.catalog.CatalogWriteServiceTest.xml",
+        "sha256": "e29f0b9e3fb45cd02ff8794b69bd7f8da8b1c7cb744bb63c8b4fef4001f6bc88",
+        "tests": 20,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.application.space.DownlinkPlanningServiceTest.xml",
+        "sha256": "fa77b8313a4faf7df31dc74d5803d3fff7ff97889076502c693b3072c4c936cc",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.application.space.DownlinkWindowValidatorTest.xml",
+        "sha256": "5b2dcc86ddfe2b3dd56e2ee6db1e1a535aaece8b919630f150744df8cdce3bfb",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.application.space.OrbitStateProviderFactoryTest.xml",
+        "sha256": "9fa1c6cd8551e9c39ec43cc545965ed8b8d6665b6aae06137b3885e9826b3c60",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.application.space.PayloadConstraintFactoryTest.xml",
+        "sha256": "c352915efe0446238e24c589f5be0ea3750d3d847a122ad520dc44dc5b55c240",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.application.space.PlanningCatalogSnapshotTest.xml",
+        "sha256": "1e4f675591e9b089342b1a458c77d7b19e7f373dba9d59ff2696acf0b1390b03",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.application.space.PlanningFacadeServiceLoggingTest.xml",
+        "sha256": "8ff5580cbce70ccfc10372e311c90b5a74074b8591d220fb3ed577d75100a0a8",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.application.space.PlanningFacadeServicePayloadTest.xml",
+        "sha256": "9bd009f02e8261bc3869b6b0ead01ae29e38d908b71514cabac3a4f4ec95730f",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.application.space.PlanningFailureReasonFormatterTest.xml",
+        "sha256": "692094dd9cdcea269c43cc741bb35a28513a0b055eeaf1d1c0b9ba175251ecb4",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.application.space.PlanningFrozenSubmissionTest.xml",
+        "sha256": "7017a52b25bfee8ada27e2703cb5c2a762bf5a7598817a7823a4102e162a2800",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.application.space.PlanningRecoveryTest.xml",
+        "sha256": "9db65cd1784b4bd7fa0e0fd9991f90c9d2ac6642f437c8b112be113412f00b14",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.application.space.PlanningStartupRecoveryTest.xml",
+        "sha256": "ddd7543fb97294087eca90a5f36985c1bccf463c8683e0c217e718c81b1c12d2",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.application.space.PlanningSubmissionReliabilityTest.xml",
+        "sha256": "0d1b4bd220b5d2735ab7797bdf905207ddd9f40dfc4c07521b4d4e1aa0e02669",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.application.space.PlanningTaskServiceTest.xml",
+        "sha256": "d6f9443da4b84dec8d33ed9856e82e152a7224c58f9d7bc11021f7160ea268cb",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.application.space.VisibilityExecutorConfigurationTest.xml",
+        "sha256": "2beb37fb9211f7424b656139a7ab9b7c81eb4da0af57c172f2226ed9afc3d216",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.application.space.VisibilityPlanningServiceTest.xml",
+        "sha256": "f19a045eabd257396fd284ad5ce9c5b00900f7915f74fb4a7d2930825f11cd66",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.application.space.VisibilityTaskResultServiceTest.xml",
+        "sha256": "d63dee0cef5a303e44451f9f53d9214ffca9d72a8981f1169503f05461049116",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.application.space.VisibilityTaskResultServiceUnitTest.xml",
+        "sha256": "d8cfc10ce16ad4dc78c686fc2fe995e512924983415d0366a5b4ae31ae22cfe3",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.application.space.WinToolAzimuthConventionAnalysisTest.xml",
+        "sha256": "71049c749250918f5c9912a185e70f70f97e0af22e9c5f88992357ee2b22a08f",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.application.space.WinToolReportFormatterTest.xml",
+        "sha256": "d542c1fc46fcd8a8c5c2d3719190cb5a35bde023029aa431e33f7d71f9de170c",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.application.space.WinToolTargetWindowFourTargetCountReferenceTest.xml",
+        "sha256": "feb0d3cc259ae5134b156224083784b2eb0ae91cbedffdb381e9945886b4ee37",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.application.space.WinToolTargetWindowSixReferenceTest.xml",
+        "sha256": "c3cdf5241697084466669ba3efef456a8d6306dc1bc926388a5a776495bf83ce",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.application.space.WinToolTargetWindowSixTargetCountReferenceTest.xml",
+        "sha256": "d93f7e4dffe1ec55313d2efd9c77e8b1eeae9da8db2d97b923b4f7584782d61c",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.domain.ballistic.trajectory.TargetTrajectoryFitterInterpolationTest.xml",
+        "sha256": "697cc20a42ebdf303b6e1b3956d0f00c3043ddf613b95c05f62a2c34707163fb",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.domain.ballistic.visibility.OrbitCalculatorMultiPayloadTest.xml",
+        "sha256": "2e827899d2a54e4643976e5f9c58b82fa601ad973f96fd022ac7b312c0f5c9bb",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.domain.ballistic.visibility.OrbitCalculatorRealTrajectoryMultiPayloadRegressionTest.xml",
+        "sha256": "278d30a13c7ba65953a4242ef2ecf518b322a1597d603c656fb9f696f8269114",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.domain.ballistic.visibility.OrbitCalculatorResultTimeTest.xml",
+        "sha256": "ae4e3d731d8478f10ed82af732d22dc02793cbca589e1a0c39fbc12fc4b5eb01",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.domain.ballistic.visibility.OrbitCalculatorVisibilityStabilityTest.xml",
+        "sha256": "856699eb613ee9d8b89fea7886c7a7941f117ecd4500b7aedf1946f4cad0cbf2",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.domain.ballistic.visibility.StandardPayloadScanTest.xml",
+        "sha256": "c8af7d7ac41f5356139d64e3f3db481fa7b52d43d2ea3a69b5a31310025dd7de",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.domain.downlink.WinToolDownlinkReferenceTest.xml",
+        "sha256": "1854a463af5d80959459c9004030a0a0cec2981556bcdbc3f3b1ba39812798a9",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.domain.geometry.SharedGeometryTest.xml",
+        "sha256": "54ad843355c2c1276fc9cae951462a211bc3a82eb0b5afb08bef04fa1f69a355",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.domain.orbit.BallisticOrbitBindingTest.xml",
+        "sha256": "d55717ff1ce09536841c2c07bc20454d66d5f74d0dd14bf77f2124e029fcd4c8",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.domain.orbit.BallisticPropagationIsolationTest.xml",
+        "sha256": "0ebd73ab36a0887aa42caba8f2869561a63e918f44d6c85df7a0a3330c605901",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.domain.orbit.OrbitPropagationToolTest.xml",
+        "sha256": "95d6d8fafd6eef10bc05830193a9526550ebe8c932b1ad94d2993d4af7479027",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.domain.orbit.TimeFrameAdaptersTest.xml",
+        "sha256": "5c71feca9ab20c296839ac000bf27868ae70da271f7e3acdb6be915317633762",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.domain.payload.StandardPayloadMathTest.xml",
+        "sha256": "a4f6fbbc8106b0b9410a1abedc5309f822d928fbf116a60c30c10ea92f272b44",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.domain.payload.StandardPayloadSolarContextTest.xml",
+        "sha256": "910389a7e0177672173601231a7cb55343708993c4cbd6f370877306b20de460",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.domain.payload.WinToolAttitudeConventionDiagnosticTest.xml",
+        "sha256": "94b47067665e327489f163f74414eeb45f330015bf7c19aba04f18e22c09376e",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.domain.space.downlink.DownlinkPlannerTest.xml",
+        "sha256": "5bb7edbeb2a21f9131de87e3a3de7c0bfd154467a4e2bbb9f8f87e75a6baee1a",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.domain.space.downlink.IlluminationRequirementTest.xml",
+        "sha256": "3da26820db472f44dca787465873ccdbce439a228ec41dd73bf57005bb091868",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.domain.space.geometry.GroundStationGeometryTest.xml",
+        "sha256": "20a097de010cd9fb88e9e4f3fb7b12e67ba3e8248349169be5ca8247d14296cc",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.domain.space.illumination.IlluminationConstraintTest.xml",
+        "sha256": "ab1ba29d3b02ee92052cbc545635af591380ddee4ef57102c047c0c1e50ea597",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.domain.space.illumination.SolarGeometrySunSourceTest.xml",
+        "sha256": "5d327cd690656cdd479c1d1ac71b0e2e4402e26b61f3f31eb84846cfb753f3cf",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.domain.space.illumination.SolarGeometryTest.xml",
+        "sha256": "8bc7de4a02be456d3e842242a238a9947aa45277374034063d5a7689503fb437",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.domain.space.orbit.KeplerOrbitStateProviderTest.xml",
+        "sha256": "d21664a0193b55da9d6cc6a4c56b62059ee4c748ae4427dd5d5ed2ee2519c981",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.domain.space.orbit.SpaceOrbitStateProviderTest.xml",
+        "sha256": "c3bb5b7ec931bb0feb4f8231eadf4c962d8c1c8a90503d01198d0ec0cd02eb6b",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.domain.space.orbit.SpacePropagationIsolationTest.xml",
+        "sha256": "1a664cc4f51caad5ac6f88f80831317fdd044c35b193b712c5ba8a3f645ff361",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.domain.space.orbit.TleOrbitStateProviderAlpha5Test.xml",
+        "sha256": "628717f4b5180b4576fe365052fb056975969b578984e086040ee3e1bb314bf9",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.domain.space.orbit.TleOrbitStateProviderTest.xml",
+        "sha256": "9557f118a9448cd76aa5961c80ee5afed6f4fee4c7a272c2189e23deaac2cf3c",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.domain.space.visibility.CombinationWindowCalculatorTest.xml",
+        "sha256": "24e1cb8afc78a8ac854fc7ce475b90ffd60a7a90b3d4b7ae8f2cbf83bb3e7728",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.domain.space.visibility.ObservationSampleEvaluatorTest.xml",
+        "sha256": "3b5fed4b5b587bb43baca1c88ba8d1b8aa54f62ad01be70f0f32db60264ce556",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.domain.space.visibility.PayloadVisibilityEvaluatorTest.xml",
+        "sha256": "3ed4a83f1769a9b943b363a0c4faf54291c209faeef794c10ee6ca1927b191a3",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.domain.space.visibility.VisibilityArcTest.xml",
+        "sha256": "b97cc79c11335087cc85b5e59b3c4249328b349a97264a32c81274bcba3796c6",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.domain.space.visibility.VisibilityConstraintPlannerTest.xml",
+        "sha256": "20fa66abbcebf8dd209efc590c5035eb2632b896aba2ffdee3dd0a7b0536f1f5",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.domain.window.ScanStatisticsAccumulatorTest.xml",
+        "sha256": "df30b2ff9018a9245502764cf85ef2d31fd226c9c946dbfaf38b4eb194bda27e",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.domain.window.SharedWindowTest.xml",
+        "sha256": "b4287f20716e8d07cc80d5459f5f0d3173cfc2e962ef247385b8312104c82f20",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.domain.window.TimeWindowScannerTest.xml",
+        "sha256": "381a850091dae7cc6499b7948e6319525903dc9b53d9277b7d1ebb8ee5cc6559",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.domain.window.WindowNormalizerTest.xml",
+        "sha256": "f27b63f813dfb22f6ffb536dc742e15d721f158ef3aa7949064d0de8924e633a",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.infrastructure.ballistic.files.BallisticFileStorageTest.xml",
+        "sha256": "240e59fd9c8e84a52350279b30e41c9df1fb380480d3268f320bfc4b05900fb2",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.infrastructure.ballistic.files.BallisticResultWorkspaceTest.xml",
+        "sha256": "448472061adcce6aa4efc70441c0e84ab7352d1fea38c664674b17cf86e9e4cd",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.infrastructure.ballistic.files.TrajectoryFileResolverTest.xml",
+        "sha256": "7ab1f3805ef5910cb2050b72e344532484ea56b333a93a142ec67888fe871949",
+        "tests": 13,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.infrastructure.ballistic.files.TrajectoryFileScopeTest.xml",
+        "sha256": "23f15cf4ae0f51315c362895d0b8f8f19130bd98a0b56bdaf428f4e904a4bdd5",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.infrastructure.common.web.Nio2ShutdownRaceTest.xml",
+        "sha256": "fb86048c24265e4f9a119805e33cf04f768f4c0c69ebae4b307bed1dea4cab61",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.infrastructure.common.web.TomcatProtocolCustomizerTest.xml",
+        "sha256": "537dec8fc8ad73900c37eb321476d49bf542169056fe1b88349d1fa5dff9c6d4",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.infrastructure.space.persistence.DemoDataInitializerTest.xml",
+        "sha256": "0661acb2c890e1edb8b127d27ebf15368caa3f6be4a76346410ba573765d1d71",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.infrastructure.space.persistence.SatelliteMapperIntegrationTest.xml",
+        "sha256": "345fd7fbc0e0d5f471c5b4ad6628ed2963043d3757131762aa4f9ccb8758429a",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-com.runisys.orbit.spacevisibility.infrastructure.space.persistence.StationMapperIntegrationTest.xml",
+        "sha256": "9237d646b18307cf7f4867540a3e83cb9635ebef4d1352cce9c134fcca508b61",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "TEST-db.migration.CatalogMigrationTest.xml",
+        "sha256": "f8b5f10003905ba3df82a988a59b575ffbd2693529b9a432553c61865765892d",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ]
+  },
+  "rawStreams": [
+    {
+      "path": "verification/C05/fix-format-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/fix-format-stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/fix-full-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/fix-full-stdout.bin",
+      "size": 702694,
+      "sha256": "9a5a0803948568ca104226047a23c7d0a789f1390e0bfac5753a934f7aa0a580"
+    },
+    {
+      "path": "verification/C05/fix-green-i1-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/fix-green-i1-stdout.bin",
+      "size": 39333,
+      "sha256": "cf055184462799da61730a98dcc85ce19785b13606386354ce13465ecce28fb0"
+    },
+    {
+      "path": "verification/C05/fix-green-i2-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/fix-green-i2-stdout.bin",
+      "size": 23785,
+      "sha256": "ff88505dc421a860efb5bbdfa03b9f68b82a3be7762a0371fcdd10465757795e"
+    },
+    {
+      "path": "verification/C05/fix-quality-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/fix-quality-stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/fix-red-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/fix-red-stdout.bin",
+      "size": 54704,
+      "sha256": "0ccabee11180a6483c1025b4dd19e6ff701e6668e7c1c62b5c22ffb1af3af7e1"
+    },
+    {
+      "path": "verification/C05/format-final-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/format-final-stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/format-repair-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/format-repair-stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/full-fixed-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/full-fixed-stdout.bin",
+      "size": 702125,
+      "sha256": "11a3e4abc702e2262dcb690bd533a6bdea04ffcdb3e1e39a366a0ad25b0ac40d"
+    },
+    {
+      "path": "verification/C05/full-freeze-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/full-freeze-stdout.bin",
+      "size": 781978,
+      "sha256": "01a9913611315cacc873fb927cdc4fde93f2518022a0b0263488316866db8684"
+    },
+    {
+      "path": "verification/C05/green-basic-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/green-basic-stdout.bin",
+      "size": 76813,
+      "sha256": "4d6f45eb7053b10c358963d4e2bb107e9da58e37f10b16acaba7e90abdfdf5f9"
+    },
+    {
+      "path": "verification/C05/green-boundary-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/green-boundary-stdout.bin",
+      "size": 31912,
+      "sha256": "5810278f4c3e551d029f83d5c2e369f664d59f91867a3637a6357bd82dab6c5d"
+    },
+    {
+      "path": "verification/C05/green-child-process-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/green-child-process-stdout.bin",
+      "size": 16285,
+      "sha256": "9cbd7fa0753c3ea8dffa530cde2a1b62296d0fb02fcc7e8fce1b42668e7e12bc"
+    },
+    {
+      "path": "verification/C05/green-compat-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/green-compat-stdout.bin",
+      "size": 65131,
+      "sha256": "f9ff22d3a23988f9da2c863bb5f8d2400654c470f56b87c422b2a061ebb6be67"
+    },
+    {
+      "path": "verification/C05/green-contract-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/green-contract-stdout.bin",
+      "size": 499550,
+      "sha256": "068c24e898b9734ec25094d34f850e11ac146d5a0d1a911e20544e1dabafca07"
+    },
+    {
+      "path": "verification/C05/green-current-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/green-current-stdout.bin",
+      "size": 132080,
+      "sha256": "a03653c2b6a943315d1c0950888a0f427229a97dafb86b156a247ffe6925d805"
+    },
+    {
+      "path": "verification/C05/green-facade-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/green-facade-stdout.bin",
+      "size": 23710,
+      "sha256": "1415b0aedbc5302852031f2de7bdec08913a9c7a9f9554538837b75d9ea4a444"
+    },
+    {
+      "path": "verification/C05/green-facade2-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/green-facade2-stdout.bin",
+      "size": 50977,
+      "sha256": "a57bd13bf302a8f9c38c4f2476b05761ebc953f88385ed3729b57c2a954e82fe"
+    },
+    {
+      "path": "verification/C05/green-final-contract-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/green-final-contract-stdout.bin",
+      "size": 133401,
+      "sha256": "05880f0e6fcbea8e7daaf2a5b2a77677588bf9e4bca733f38b3099cbdfe7a691"
+    },
+    {
+      "path": "verification/C05/green-history-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/green-history-stdout.bin",
+      "size": 26437,
+      "sha256": "2ac679f57d5ed29a3e683735e4f884b18bbb16884adbfd0b55237903b851ea37"
+    },
+    {
+      "path": "verification/C05/green-http-code-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/green-http-code-stdout.bin",
+      "size": 18236,
+      "sha256": "bfcbdf53d5d145441ae58e51a4fd15bc337a40cf874dbd7753614d2e1cfbe07a"
+    },
+    {
+      "path": "verification/C05/green-locks-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/green-locks-stdout.bin",
+      "size": 603747,
+      "sha256": "b0a2e12f4d40f1a1e4738829b86aa50959fa4362b0d693097eb315b71f96f50d"
+    },
+    {
+      "path": "verification/C05/green-payload-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/green-payload-stdout.bin",
+      "size": 58028,
+      "sha256": "344426e604a9ed30e3ff15f70e3af1dacf4675a3888b679a61dd6e25338c6b9c"
+    },
+    {
+      "path": "verification/C05/green-persist-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/green-persist-stdout.bin",
+      "size": 40371,
+      "sha256": "82030ae695ab0f0a3050e3cf00fd54599ea3958feb7650b8a8df03d7389b2905"
+    },
+    {
+      "path": "verification/C05/green-rehydrate-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/green-rehydrate-stdout.bin",
+      "size": 30137,
+      "sha256": "e5a4e6e8d64b945ae033848a99164a84eb45b3d71d6fc1487fc190c22477aa00"
+    },
+    {
+      "path": "verification/C05/green-snapshot-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/green-snapshot-stdout.bin",
+      "size": 31972,
+      "sha256": "fd777f982496ce9dee541c78d65ec94b0a79849b54ba2d62514ed3083be48501"
+    },
+    {
+      "path": "verification/C05/green-startup-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/green-startup-stdout.bin",
+      "size": 39957,
+      "sha256": "1c50497ed2b67a237d783ecd576bbea411ea276e2a0e1264c4df78d9974cb939"
+    },
+    {
+      "path": "verification/C05/quality-fixed-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/quality-fixed-stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/quality-freeze-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/quality-freeze-stdout.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/red-01-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/red-01-stdout.bin",
+      "size": 3754,
+      "sha256": "ad6dded1f25386a5359c34100ba76e15587a7382e0efb40b2fb2892a0ed86cf7"
+    },
+    {
+      "path": "verification/C05/red-02-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/red-02-stdout.bin",
+      "size": 79424,
+      "sha256": "11eb07ec4396e697add310ad593c74205d12ac32a8196a6d70ed6f1f576dc925"
+    },
+    {
+      "path": "verification/C05/red-active-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/red-active-stdout.bin",
+      "size": 18012,
+      "sha256": "16630bf91fe6c0415d5ad5b4ade3d7c1317fdde36811d9e90e073d6f0fe3e582"
+    },
+    {
+      "path": "verification/C05/red-boundary-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/red-boundary-stdout.bin",
+      "size": 19971,
+      "sha256": "1c23f6b9cd282b55f3961b5d2a3b35f0e47cd72474858afe35d26c7d365bade2"
+    },
+    {
+      "path": "verification/C05/red-entity-json-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/red-entity-json-stdout.bin",
+      "size": 35106,
+      "sha256": "4ea423a228eda6131929695b815f825ff8008f4e97573055c489e480fabd7e0c"
+    },
+    {
+      "path": "verification/C05/red-facade-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/red-facade-stdout.bin",
+      "size": 19367,
+      "sha256": "67c7dacaaa4f1ddb5d70c43eadc2abc0804f2f25476c5a158fb50e1dac7f79a4"
+    },
+    {
+      "path": "verification/C05/red-http-code-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/red-http-code-stdout.bin",
+      "size": 20622,
+      "sha256": "c834f85614fcb4d16624c4ae6987653018945b8bc71c1779a26658a183ffddd7"
+    },
+    {
+      "path": "verification/C05/red-payload-api-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/red-payload-api-stdout.bin",
+      "size": 57736,
+      "sha256": "56750cdcbdc108c265c1cf310e0c849177f08e49b0d246ecad7c50876568f0ce"
+    },
+    {
+      "path": "verification/C05/red-payload-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/red-payload-stdout.bin",
+      "size": 61622,
+      "sha256": "df9a9aa07abcd9d19185681dfcd7bc0e47659cc31bbf0c8fd456fd48d45fd41b"
+    },
+    {
+      "path": "verification/C05/red-raw-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/red-raw-stdout.bin",
+      "size": 400453,
+      "sha256": "5a90e411337044cded8daa5c23bdda3537a437d8858631a3c9accfca030edff1"
+    },
+    {
+      "path": "verification/C05/red-recovery-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/red-recovery-stdout.bin",
+      "size": 5320,
+      "sha256": "c0acaeb25b1d7698d969baeee15355ed263520411700538f7dc1f7bec0dd3d2c"
+    },
+    {
+      "path": "verification/C05/red-rehydrate-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/red-rehydrate-stdout.bin",
+      "size": 17694,
+      "sha256": "f19821026fd5d9370672228e690ae0e958ca56cf81592fdd2a4b04ce88b86f4e"
+    },
+    {
+      "path": "verification/C05/red-snapshot-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/red-snapshot-stdout.bin",
+      "size": 4111,
+      "sha256": "b0e98e363c7bb66c7cf0af83f5bffae55458e33db67710230777972b5e8da171"
+    },
+    {
+      "path": "verification/C05/red-startup-stderr.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/C05/red-startup-stdout.bin",
+      "size": 50956,
+      "sha256": "46a989785d7c228b3913b3b83309bd37c36dd44540964cf0d2f2b8adcc22bf99"
+    }
+  ],
+  "rawStreamSensitivePatternScan": {
+    "matches": [
+      {
+        "file": "red-02-stdout.bin",
+        "syntheticExceptionLabels": [
+          "secret sql"
+        ]
+      },
+      {
+        "file": "red-entity-json-stdout.bin",
+        "syntheticExceptionLabels": [
+          "secret codec",
+          "secret codec",
+          "secret codec",
+          "secret codec"
+        ]
+      }
+    ],
+    "classification": "Only fixed synthetic exception labels from PlanningSubmissionReliabilityTest and PlanningCatalogSnapshotTest; no credentials or production data."
+  }
+}

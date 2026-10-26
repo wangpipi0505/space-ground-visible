@@ -20,6 +20,42 @@ public class StationEntity {
             updateStrategy = com.baomidou.mybatisplus.annotation.FieldStrategy.NEVER)
     private String catalogKey;
 
+    /** 运行查询显式过滤软删除；禁止@TableLogic改写管理回收与回滚SQL。 */
+    @com.fasterxml.jackson.annotation.JsonIgnore
+    @TableField("DELETED_")
+    private Integer deleted;
+
+    @com.fasterxml.jackson.annotation.JsonIgnore
+    @TableField("ROW_VERSION_")
+    private Long rowVersion;
+
+    @com.fasterxml.jackson.annotation.JsonIgnore
+    public Integer getDeleted() {
+        return deleted;
+    }
+
+    public void setDeleted(Integer value) {
+        deleted = value;
+    }
+
+    @com.fasterxml.jackson.annotation.JsonIgnore
+    public Long getRowVersion() {
+        return rowVersion;
+    }
+
+    public void setRowVersion(Long value) {
+        rowVersion = value;
+    }
+
+    @com.fasterxml.jackson.annotation.JsonIgnore
+    public String getCatalogKey() {
+        return catalogKey;
+    }
+
+    public void setCatalogKey(String value) {
+        catalogKey = value;
+    }
+
     @TableId(value = "ID_", type = IdType.INPUT)
     private String id;
     @TableField("NAME_")

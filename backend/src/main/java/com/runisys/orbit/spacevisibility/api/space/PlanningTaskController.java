@@ -27,11 +27,17 @@ public class PlanningTaskController {
 
     private final PlanningFacadeService planningFacadeService;
     private final PlanningTaskService planningTaskService;
+    private final com.runisys.orbit.spacevisibility.application.space.VisibilityTaskResultService
+            records;
 
-    public PlanningTaskController(PlanningFacadeService planningFacadeService,
-                                  PlanningTaskService planningTaskService) {
+    public PlanningTaskController(
+            PlanningFacadeService planningFacadeService,
+            PlanningTaskService planningTaskService,
+            com.runisys.orbit.spacevisibility.application.space.VisibilityTaskResultService
+                    records) {
         this.planningFacadeService = planningFacadeService;
         this.planningTaskService = planningTaskService;
+        this.records = records;
     }
 
     /**
@@ -56,7 +62,12 @@ public class PlanningTaskController {
     public ResponseEntity<SpacePlanningModels.PlanningTaskStatusResponse> taskStatus(@PathVariable String taskId) {
         PlanningTask task = planningTaskService.find(taskId);
         if (task == null) {
-            return ResponseEntity.notFound().build();
+            com.runisys.orbit.spacevisibility.infrastructure.space.persistence.entity
+                            .VisibilityTaskResultEntity
+                    e = records.findByTaskId(taskId);
+            return e == null
+                    ? ResponseEntity.notFound().build()
+                    : ResponseEntity.ok(records.persistedStatus(e));
         }
         return ResponseEntity.ok(toStatusResponse(task));
     }
@@ -71,7 +82,17 @@ public class PlanningTaskController {
     public ResponseEntity<?> taskResult(@PathVariable String taskId) {
         PlanningTask task = planningTaskService.find(taskId);
         if (task == null) {
-            return ResponseEntity.notFound().build();
+            com.runisys.orbit.spacevisibility.infrastructure.space.persistence.entity
+                            .VisibilityTaskResultEntity
+                    e = records.findByTaskId(taskId);
+            if (e == null) return ResponseEntity.notFound().build();
+            com.fasterxml.jackson.databind.JsonNode saved = records.persistedResult(e);
+            return saved == null
+                    ? ResponseEntity.status(HttpStatus.CONFLICT)
+                            .body(
+                                    Collections.singletonMap(
+                                            "error", "任务结果尚未成功保存，当前状态: " + e.getStatus()))
+                    : ResponseEntity.ok(saved);
         }
         if (task.getStatus() != PlanningTask.Status.SUCCEEDED) {
             Map<String, String> body = new LinkedHashMap<String, String>();
@@ -91,7 +112,12 @@ public class PlanningTaskController {
     public ResponseEntity<SpacePlanningModels.PlanningTaskStatusResponse> cancelTask(@PathVariable String taskId) {
         PlanningTask task = planningTaskService.cancel(taskId);
         if (task == null) {
-            return ResponseEntity.notFound().build();
+            com.runisys.orbit.spacevisibility.infrastructure.space.persistence.entity
+                            .VisibilityTaskResultEntity
+                    e = records.findByTaskId(taskId);
+            return e == null
+                    ? ResponseEntity.notFound().build()
+                    : ResponseEntity.ok(records.persistedStatus(e));
         }
         return ResponseEntity.ok(toStatusResponse(task));
     }

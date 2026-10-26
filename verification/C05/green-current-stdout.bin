@@ -1,0 +1,667 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------< com.runisys.orbit:space-target-visible >---------------
+[INFO] Building space-target-visible 1.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.2.0:resources (default-resources) @ space-target-visible ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] Copying 2 resources
+[INFO] Copying 9 resources
+[INFO] 
+[INFO] --- compiler:3.10.1:compile (default-compile) @ space-target-visible ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.2.0:testResources (default-testResources) @ space-target-visible ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] Copying 3 resources
+[INFO] 
+[INFO] --- compiler:3.10.1:testCompile (default-testCompile) @ space-target-visible ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 102 source files to G:\5-YG\space-ground-visible\backend\target\test-classes
+[INFO] /G:/5-YG/space-ground-visible/backend/src/test/java/com/runisys/orbit/spacevisibility/infrastructure/common/web/Nio2ShutdownRaceTest.java: G:\5-YG\space-ground-visible\backend\src\test\java\com\runisys\orbit\spacevisibility\infrastructure\common\web\Nio2ShutdownRaceTest.java使用或覆盖了已过时的 API。
+[INFO] /G:/5-YG/space-ground-visible/backend/src/test/java/com/runisys/orbit/spacevisibility/infrastructure/common/web/Nio2ShutdownRaceTest.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] 
+[INFO] --- surefire:2.22.2:test (default-test) @ space-target-visible ---
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.runisys.orbit.spacevisibility.api.space.PlanningTaskControllerIntegrationTest
+05:13:47.990 [main] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating CacheAwareContextLoaderDelegate from class [org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate]
+05:13:47.994 [main] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating BootstrapContext using constructor [public org.springframework.test.context.support.DefaultBootstrapContext(java.lang.Class,org.springframework.test.context.CacheAwareContextLoaderDelegate)]
+05:13:48.015 [main] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating TestContextBootstrapper for test class [com.runisys.orbit.spacevisibility.api.space.PlanningTaskControllerIntegrationTest] from class [org.springframework.boot.test.context.SpringBootTestContextBootstrapper]
+05:13:48.019 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Neither @ContextConfiguration nor @ContextHierarchy found for test class [com.runisys.orbit.spacevisibility.api.space.PlanningTaskControllerIntegrationTest], using SpringBootContextLoader
+05:13:48.021 [main] DEBUG org.springframework.test.context.support.AbstractContextLoader - Did not detect default resource location for test class [com.runisys.orbit.spacevisibility.api.space.PlanningTaskControllerIntegrationTest]: class path resource [com/runisys/orbit/spacevisibility/api/space/PlanningTaskControllerIntegrationTest-context.xml] does not exist
+05:13:48.021 [main] DEBUG org.springframework.test.context.support.AbstractContextLoader - Did not detect default resource location for test class [com.runisys.orbit.spacevisibility.api.space.PlanningTaskControllerIntegrationTest]: class path resource [com/runisys/orbit/spacevisibility/api/space/PlanningTaskControllerIntegrationTestContext.groovy] does not exist
+05:13:48.021 [main] INFO org.springframework.test.context.support.AbstractContextLoader - Could not detect default resource locations for test class [com.runisys.orbit.spacevisibility.api.space.PlanningTaskControllerIntegrationTest]: no resource found for suffixes {-context.xml, Context.groovy}.
+05:13:48.021 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.runisys.orbit.spacevisibility.api.space.PlanningTaskControllerIntegrationTest]: PlanningTaskControllerIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+05:13:48.049 [main] DEBUG org.springframework.test.context.support.ActiveProfilesUtils - Could not find an 'annotation declaring class' for annotation type [org.springframework.test.context.ActiveProfiles] and class [com.runisys.orbit.spacevisibility.api.space.PlanningTaskControllerIntegrationTest]
+05:13:48.091 [main] DEBUG org.springframework.context.annotation.ClassPathScanningCandidateComponentProvider - Identified candidate component class: file [G:\5-YG\space-ground-visible\backend\target\classes\com\runisys\orbit\spacevisibility\SpaceTargetVisibleApplication.class]
+05:13:48.092 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.runisys.orbit.spacevisibility.SpaceTargetVisibleApplication for test class com.runisys.orbit.spacevisibility.api.space.PlanningTaskControllerIntegrationTest
+05:13:48.137 [main] DEBUG org.springframework.boot.test.context.SpringBootTestContextBootstrapper - @TestExecutionListeners is not present for class [com.runisys.orbit.spacevisibility.api.space.PlanningTaskControllerIntegrationTest]: using defaults.
+05:13:48.137 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener, org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+05:13:48.145 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@2e32ccc5, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@748741cb, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@3e44f2a5, org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener@295cf707, org.springframework.boot.test.autoconfigure.SpringBootDependencyInjectionTestExecutionListener@1130520d, org.springframework.test.context.support.DirtiesContextTestExecutionListener@5f77d0f9, org.springframework.test.context.transaction.TransactionalTestExecutionListener@463fd068, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@895e367, org.springframework.test.context.event.EventPublishingTestExecutionListener@1b266842, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener@7a3793c7, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener@42b3b079, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener@651aed93, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener@4dd6fd0a, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener@bb9e6dc, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener@5456afaa]
+05:13:48.147 [main] DEBUG org.springframework.test.context.support.AbstractDirtiesContextTestExecutionListener - Before test class: context [DefaultTestContext@11d8ae8b testClass = PlanningTaskControllerIntegrationTest, testInstance = [null], testMethod = [null], testException = [null], mergedContextConfiguration = [WebMergedContextConfiguration@479cbee5 testClass = PlanningTaskControllerIntegrationTest, locations = '{}', classes = '{class com.runisys.orbit.spacevisibility.SpaceTargetVisibleApplication}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true}', contextCustomizers = set[[ImportsContextCustomizer@59e2d8e3 key = [org.springframework.boot.test.autoconfigure.web.servlet.MockMvcWebDriverAutoConfiguration, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcAutoConfiguration, org.springframework.boot.autoconfigure.security.oauth2.client.servlet.OAuth2ClientAutoConfiguration, org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration, org.springframework.boot.autoconfigure.security.servlet.SecurityFilterAutoConfiguration, org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration, org.springframework.boot.autoconfigure.security.oauth2.resource.servlet.OAuth2ResourceServerAutoConfiguration, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcSecurityConfiguration, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcWebClientAutoConfiguration, org.springframework.boot.test.autoconfigure.web.reactive.WebTestClientAutoConfiguration]], org.springframework.boot.test.context.filter.ExcludeFilterContextCustomizer@28975c28, org.springframework.boot.test.json.DuplicateJsonObjectContextCustomizerFactory$DuplicateJsonObjectContextCustomizer@236e3f4e, org.springframework.boot.test.mock.mockito.MockitoContextCustomizer@0, org.springframework.boot.test.web.client.TestRestTemplateContextCustomizer@7e9131d5, org.springframework.boot.test.autoconfigure.actuate.metrics.MetricsExportContextCustomizerFactory$DisableMetricExportContextCustomizer@4ef37659, org.springframework.boot.test.autoconfigure.properties.PropertyMappingContextCustomizer@4b3fa0b3, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverContextCustomizerFactory$Customizer@1649b0e6, org.springframework.boot.test.context.SpringBootTestArgs@1, org.springframework.boot.test.context.SpringBootTestWebEnvironment@4cf777e8], resourceBasePath = 'src/main/webapp', contextLoader = 'org.springframework.boot.test.context.SpringBootContextLoader', parent = [null]], attributes = map['org.springframework.test.context.web.ServletTestExecutionListener.activateListener' -> true]], class annotated with @DirtiesContext [false] with mode [null].
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::               (v2.7.18)
+
+2026-10-27 05:13:48.354  INFO 60452 --- [           main] .s.PlanningTaskControllerIntegrationTest : Starting PlanningTaskControllerIntegrationTest using Java 1.8.0_472 on WIN-REJ8TF34DM4 with PID 60452 (started by Administrator in G:\5-YG\space-ground-visible\backend)
+2026-10-27 05:13:48.355  INFO 60452 --- [           main] .s.PlanningTaskControllerIntegrationTest : No active profile set, falling back to 1 default profile: "default"
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.5.5 
+2026-10-27 05:13:49.582  INFO 60452 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-10-27 05:13:49.684  INFO 60452 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-10-27 05:13:49.702  INFO 60452 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 05:13:49.703  INFO 60452 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:space_target_visible (H2 1.4)
+2026-10-27 05:13:49.747  INFO 60452 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 14 migrations (execution time 00:00.015s)
+2026-10-27 05:13:49.755  INFO 60452 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-10-27 05:13:49.780  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-10-27 05:13:49.782  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create space visibility tables"
+2026-10-27 05:13:49.782  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - ReplaceNameUniqueKeys"
+2026-10-27 05:13:49.814  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - AddSpaceTrackCatalogFields"
+2026-10-27 05:13:49.864  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - AddSatelliteWeight"
+2026-10-27 05:13:49.870  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - create visibility task result"
+2026-10-27 05:13:49.874  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "6 - normalize space payload distance unit"
+2026-10-27 05:13:49.880  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "7 - add skipped pairs to visibility task result"
+2026-10-27 05:13:49.886  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "8 - align wintool space payload rate markers"
+2026-10-27 05:13:49.886  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "9 - add selection json to visibility task result"
+2026-10-27 05:13:49.902  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "10 - align station max elevation with wintool"
+2026-10-27 05:13:49.909  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "11 - catalog import and audit"
+2026-10-27 05:13:49.946  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "12 - catalog upload metadata"
+2026-10-27 05:13:49.949  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "13 - catalog commit idempotency"
+2026-10-27 05:13:49.959  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "14 - task catalog snapshot"
+2026-10-27 05:13:49.967  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 14 migrations to schema "public", now at version v14 (execution time 00:00.191s)
+2026-10-27 05:13:50.523  INFO 60452 --- [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-10-27 05:13:50.760  INFO 60452 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-10-27 05:13:50.760  INFO 60452 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-10-27 05:13:50.762  INFO 60452 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-10-27 05:13:50.775  INFO 60452 --- [           main] .s.PlanningTaskControllerIntegrationTest : Started PlanningTaskControllerIntegrationTest in 2.608 seconds (JVM running for 3.17)
+2026-10-27 05:13:51.153  INFO 60452 --- [planning-task-1] c.r.o.s.d.s.orbit.OrekitDataInitializer  : 已挂载 Orekit 数据目录：G:\5-YG\space-ground-visible\backend\orekit-data
+2026-10-27 05:13:51.265  INFO 60452 --- [planning-task-1] c.r.o.s.a.space.PlanningFacadeService    : 目标观测规划开始：目标来源=前端筛选结果，观测星数=1，筛选后目标数=1，星历时效风险数=0，建议近似时长=14天，组合约束数=1，时段=2000-01-01T12:00:00Z~2000-01-01T12:00:05Z，粗选步长=1.0s，精选步长=1.0s，光照模式=ANY
+2026-10-27 05:13:51.317  INFO 60452 --- [ce-visibility-1] c.r.o.s.d.s.orbit.OrekitDataInitializer  : 已确认 WinTool 太阳星历：JPL DE405，文件=G:\5-YG\space-ground-visible\backend\orekit-data\DE-405-ephemerides\unxp2000.405，大小=4666512字节，SHA-256前缀=83EB7159D065
+2026-10-27 05:13:51.347  INFO 60452 --- [planning-task-1] c.r.o.s.a.s.VisibilityPlanningService    : 同步目标观测规划完成：组合数=1，批次数=1，有效组合数=1，跳过组合数=0，跳过分类={}，扫描次数=1，采样次数=6，递归探针=0，精选区间=0，耗时=69ms
+2026-10-27 05:13:51.353  INFO 60452 --- [planning-task-1] c.r.o.s.a.space.PlanningFacadeService    : 目标观测规划完成：观测星数=1，筛选目标数=1，有效单星组合数=1，输出观测结果数=1，跳过组合数=0，耗时=281ms
+2026-10-27 05:13:51.353  INFO 60452 --- [planning-task-1] c.r.o.s.a.space.PlanningTaskService      : 异步可见性规划任务完成：taskId=6e573523-0700-49b2-89ba-cf23828f4fb4
+2026-10-27 05:13:51.418  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningTaskService      : 异步可见性规划任务已提交：taskId=4f3859b5-b64b-4a18-8861-476109b7500e
+2026-10-27 05:13:51.418  INFO 60452 --- [planning-task-1] c.r.o.s.a.space.PlanningTaskService      : 异步可见性规划任务已取消：taskId=4f3859b5-b64b-4a18-8861-476109b7500e
+2026-10-27 05:13:51.432  WARN 60452 --- [planning-task-1] c.r.o.s.a.space.PlanningTaskService      : 异步可见性规划任务失败：taskId=bb0814e3-b4ff-45bf-8bb7-c4cff6b4311a，异常类型=IllegalArgumentException，根因=存在未找到的观测卫星
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.463 s - in com.runisys.orbit.spacevisibility.api.space.PlanningTaskControllerIntegrationTest
+[INFO] Running com.runisys.orbit.spacevisibility.api.space.SpaceVisibilityControllerIntegrationTest
+2026-10-27 05:13:51.432  INFO 60452 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Neither @ContextConfiguration nor @ContextHierarchy found for test class [com.runisys.orbit.spacevisibility.api.space.SpaceVisibilityControllerIntegrationTest], using SpringBootContextLoader
+2026-10-27 05:13:51.439  INFO 60452 --- [           main] o.s.t.c.support.AbstractContextLoader    : Could not detect default resource locations for test class [com.runisys.orbit.spacevisibility.api.space.SpaceVisibilityControllerIntegrationTest]: no resource found for suffixes {-context.xml, Context.groovy}.
+2026-10-27 05:13:51.439  INFO 60452 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.runisys.orbit.spacevisibility.api.space.SpaceVisibilityControllerIntegrationTest]: SpaceVisibilityControllerIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-10-27 05:13:51.441  INFO 60452 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.runisys.orbit.spacevisibility.SpaceTargetVisibleApplication for test class com.runisys.orbit.spacevisibility.api.space.SpaceVisibilityControllerIntegrationTest
+2026-10-27 05:13:51.443  INFO 60452 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener, org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+2026-10-27 05:13:51.443  INFO 60452 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@b5c902, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@7e747037, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@4d0e1a9a, org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener@25218a4d, org.springframework.boot.test.autoconfigure.SpringBootDependencyInjectionTestExecutionListener@bf2aa32, org.springframework.test.context.support.DirtiesContextTestExecutionListener@56da96b3, org.springframework.test.context.transaction.TransactionalTestExecutionListener@6b3d9c38, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@426710f0, org.springframework.test.context.event.EventPublishingTestExecutionListener@5c5a91b4, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener@5e37fb82, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener@59ec7020, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener@23f60b7d, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener@2ba9f986, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener@4aa3fc9a, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener@70f4f89e]
+2026-10-27 05:13:51.463  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标筛选完成：显式目标数=0，国籍条件数=1，最小质量=50，最大质量=null，历元约束=null，兼容历元上限=2001-12-31T23:59:59Z，已设置名称排除规则=true，页码=1，每页记录数=50，命中目标数=0
+2026-10-27 05:13:51.486  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 下传规划开始：卫星数=1，地面站数=1，站星关系数=1，时段=2000-01-01T12:00:00Z~2000-01-01T12:01:00Z，粗选步长=1.0s，精选步长=1.0s，卫星光照约束=ANY
+2026-10-27 05:13:51.518  INFO 60452 --- [           main] c.r.o.s.a.space.DownlinkPlanningService  : 同步下传规划完成：组合数=1，批次数=1，正常链路数=1，跳过链路数=0，跳过分类={}，扫描次数=1，采样次数=61，递归探针=0，精选区间=0，耗时=26ms
+2026-10-27 05:13:51.519  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 下传规划完成：站星关系数=1，原始窗口数=1，连续覆盖窗口数=1，跳过链路数=0，耗时=30ms
+2026-10-27 05:13:51.598  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标筛选完成：显式目标数=0，国籍条件数=0，最小质量=250，最大质量=null，历元约束=23340，兼容历元上限=null，已设置名称排除规则=false，页码=1，每页记录数=50，命中目标数=1
+2026-10-27 05:13:51.610  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标观测规划开始：目标来源=前端筛选结果，观测星数=1，筛选后目标数=1，星历时效风险数=0，建议近似时长=14天，组合约束数=1，时段=2000-01-01T12:00:00Z~2000-01-01T12:00:05Z，粗选步长=1.0s，精选步长=1.0s，光照模式=ANY
+2026-10-27 05:13:51.611  INFO 60452 --- [           main] c.r.o.s.a.s.VisibilityPlanningService    : 同步目标观测规划完成：组合数=1，批次数=1，有效组合数=0，跳过组合数=0，跳过分类={}，扫描次数=1，采样次数=6，递归探针=0，精选区间=0，耗时=1ms
+2026-10-27 05:13:51.611  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标观测规划完成：观测星数=1，筛选目标数=1，有效单星组合数=0，输出观测结果数=0，跳过组合数=0，耗时=1ms
+2026-10-27 05:13:51.636  WARN 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 预检跳过空间目标：目标=4，名称=测试目标二号，观测星数=1，原因=TLE 两行根数格式无效
+2026-10-27 05:13:51.636  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标观测规划开始：目标来源=前端筛选结果，观测星数=1，筛选后目标数=0，星历时效风险数=1，建议近似时长=14天，组合约束数=1，时段=2000-01-01T12:00:00Z~2000-01-01T12:00:05Z，粗选步长=1.0s，精选步长=1.0s，光照模式=ANY
+2026-10-27 05:13:51.636  INFO 60452 --- [           main] c.r.o.s.a.s.VisibilityPlanningService    : 同步目标观测规划完成：组合数=0，批次数=0，有效组合数=0，跳过组合数=0，跳过分类={}，扫描次数=0，采样次数=0，递归探针=0，精选区间=0，耗时=0ms
+2026-10-27 05:13:51.636  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标观测规划完成：观测星数=1，筛选目标数=0，有效单星组合数=0，输出观测结果数=0，跳过组合数=1，耗时=3ms
+2026-10-27 05:13:51.649  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 下传规划开始：卫星数=2，地面站数=2，站星关系数=2，时段=2000-01-01T12:00:00Z~2000-01-01T12:00:05Z，粗选步长=1.0s，精选步长=1.0s，卫星光照约束=ANY
+2026-10-27 05:13:51.651  INFO 60452 --- [           main] c.r.o.s.a.space.DownlinkPlanningService  : 同步下传规划完成：组合数=2，批次数=1，正常链路数=2，跳过链路数=0，跳过分类={}，扫描次数=2，采样次数=12，递归探针=0，精选区间=0，耗时=1ms
+2026-10-27 05:13:51.651  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 下传规划完成：站星关系数=2，原始窗口数=0，连续覆盖窗口数=0，跳过链路数=0，耗时=2ms
+2026-10-27 05:13:51.740  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标筛选完成：显式目标数=0，国籍条件数=0，最小质量=120，最大质量=null，历元约束=null，兼容历元上限=null，已设置名称排除规则=false，页码=1，每页记录数=50，命中目标数=0
+2026-10-27 05:13:51.756  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 下传规划开始：卫星数=1，地面站数=1，站星关系数=1，时段=2000-01-01T12:00:00Z~2000-01-01T12:00:05Z，粗选步长=1.0s，精选步长=1.0s，卫星光照约束=ANY
+2026-10-27 05:13:51.757  INFO 60452 --- [           main] c.r.o.s.a.space.DownlinkPlanningService  : 同步下传规划完成：组合数=1，批次数=1，正常链路数=1，跳过链路数=0，跳过分类={}，扫描次数=1，采样次数=6，递归探针=0，精选区间=0，耗时=1ms
+2026-10-27 05:13:51.757  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 下传规划完成：站星关系数=1，原始窗口数=0，连续覆盖窗口数=0，跳过链路数=0，耗时=2ms
+2026-10-27 05:13:51.769  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标筛选完成：显式目标数=0，国籍条件数=0，最小质量=null，最大质量=null，历元约束=null，兼容历元上限=null，已设置名称排除规则=false，页码=1，每页记录数=50，命中目标数=2
+2026-10-27 05:13:51.774  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标筛选完成：显式目标数=0，国籍条件数=0，最小质量=null，最大质量=null，历元约束=null，兼容历元上限=null，已设置名称排除规则=false，页码=1，每页记录数=50，命中目标数=2
+2026-10-27 05:13:51.833  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标观测规划开始：目标来源=前端筛选结果，观测星数=1，筛选后目标数=1，星历时效风险数=0，建议近似时长=14天，组合约束数=1，时段=2000-01-01T12:00:00Z~2000-01-01T12:00:05Z，粗选步长=1.0s，精选步长=1.0s，光照模式=ANY
+2026-10-27 05:13:51.835  INFO 60452 --- [           main] c.r.o.s.a.s.VisibilityPlanningService    : 同步目标观测规划完成：组合数=1，批次数=1，有效组合数=1，跳过组合数=0，跳过分类={}，扫描次数=1，采样次数=6，递归探针=0，精选区间=0，耗时=1ms
+2026-10-27 05:13:51.835  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标观测规划完成：观测星数=1，筛选目标数=1，有效单星组合数=1，输出观测结果数=1，跳过组合数=0，耗时=2ms
+2026-10-27 05:13:51.880  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标观测规划开始：目标来源=服务端兼容筛选，观测星数=1，筛选后目标数=1，星历时效风险数=0，建议近似时长=14天，组合约束数=1，时段=2000-01-01T12:00:00Z~2000-01-01T12:00:05Z，粗选步长=1.0s，精选步长=1.0s，光照模式=ANY
+2026-10-27 05:13:51.882  INFO 60452 --- [           main] c.r.o.s.a.s.VisibilityPlanningService    : 同步目标观测规划完成：组合数=1，批次数=1，有效组合数=0，跳过组合数=0，跳过分类={}，扫描次数=1，采样次数=6，递归探针=0，精选区间=0，耗时=1ms
+2026-10-27 05:13:51.882  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标观测规划完成：观测星数=1，筛选目标数=1，有效单星组合数=0，输出观测结果数=0，跳过组合数=0，耗时=2ms
+2026-10-27 05:13:51.903  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标筛选完成：显式目标数=0，国籍条件数=0，最小质量=null，最大质量=null，历元约束=null，兼容历元上限=null，已设置名称排除规则=false，页码=1，每页记录数=1，命中目标数=2
+2026-10-27 05:13:51.915  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标观测规划开始：目标来源=前端筛选结果，观测星数=1，筛选后目标数=1，星历时效风险数=1，建议近似时长=0天，组合约束数=1，时段=2000-01-01T12:00:00Z~2000-01-01T12:00:05Z，粗选步长=1.0s，精选步长=1.0s，光照模式=ANY
+2026-10-27 05:13:51.915  INFO 60452 --- [           main] c.r.o.s.a.s.VisibilityPlanningService    : 同步目标观测规划完成：组合数=1，批次数=1，有效组合数=1，跳过组合数=0，跳过分类={}，扫描次数=1，采样次数=6，递归探针=0，精选区间=0，耗时=0ms
+2026-10-27 05:13:51.915  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标观测规划完成：观测星数=1，筛选目标数=1，有效单星组合数=1，输出观测结果数=1，跳过组合数=0，耗时=2ms
+2026-10-27 05:13:51.915  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标筛选完成：显式目标数=0，国籍条件数=0，最小质量=null，最大质量=null，历元约束=null，兼容历元上限=2000-12-31T23:59:59Z，已设置名称排除规则=false，页码=1，每页记录数=50，命中目标数=1
+2026-10-27 05:13:51.965  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 下传规划开始：卫星数=1，地面站数=1，站星关系数=1，时段=2000-01-01T12:00:00Z~2000-01-01T12:00:05Z，粗选步长=1.0s，精选步长=1.0s，卫星光照约束=ANY
+2026-10-27 05:13:51.966  INFO 60452 --- [           main] c.r.o.s.a.space.DownlinkPlanningService  : 同步下传规划完成：组合数=1，批次数=1，正常链路数=1，跳过链路数=0，跳过分类={}，扫描次数=1，采样次数=6，递归探针=0，精选区间=0，耗时=0ms
+2026-10-27 05:13:51.966  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 下传规划完成：站星关系数=1，原始窗口数=1，连续覆盖窗口数=1，跳过链路数=0，耗时=1ms
+2026-10-27 05:13:51.966  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 下传时段校验完成：时段=2000-01-01T12:00:00Z~2000-01-01T12:00:05Z，覆盖满足=false
+2026-10-27 05:13:51.976  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 下传规划开始：卫星数=1，地面站数=1，站星关系数=1，时段=2000-01-01T12:00:00Z~2000-01-01T12:00:05Z，粗选步长=1.0s，精选步长=1.0s，卫星光照约束=ANY
+2026-10-27 05:13:51.977  INFO 60452 --- [           main] c.r.o.s.a.space.DownlinkPlanningService  : 同步下传规划完成：组合数=1，批次数=1，正常链路数=1，跳过链路数=0，跳过分类={}，扫描次数=1，采样次数=6，递归探针=0，精选区间=0，耗时=0ms
+2026-10-27 05:13:51.977  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 下传规划完成：站星关系数=1，原始窗口数=0，连续覆盖窗口数=0，跳过链路数=0，耗时=1ms
+2026-10-27 05:13:51.986  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标观测规划开始：目标来源=前端筛选结果，观测星数=1，筛选后目标数=1，星历时效风险数=0，建议近似时长=14天，组合约束数=1，时段=2000-01-01T12:00:00Z~2000-01-01T12:00:05Z，粗选步长=1.0s，精选步长=0.001s，光照模式=ANY
+2026-10-27 05:13:51.986  INFO 60452 --- [           main] c.r.o.s.a.s.VisibilityPlanningService    : 同步目标观测规划完成：组合数=1，批次数=1，有效组合数=1，跳过组合数=0，跳过分类={}，扫描次数=1，采样次数=6，递归探针=0，精选区间=0，耗时=2ms
+2026-10-27 05:13:51.986  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标观测规划完成：观测星数=1，筛选目标数=1，有效单星组合数=1，输出观测结果数=1，跳过组合数=0，耗时=3ms
+2026-10-27 05:13:52.003  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标筛选完成：显式目标数=0，国籍条件数=0，最小质量=null，最大质量=null，历元约束=null，兼容历元上限=null，已设置名称排除规则=false，页码=1，每页记录数=50，命中目标数=2
+[INFO] Tests run: 32, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.556 s - in com.runisys.orbit.spacevisibility.api.space.SpaceVisibilityControllerIntegrationTest
+[INFO] Running com.runisys.orbit.spacevisibility.api.space.VisibilityTaskResultControllerIntegrationTest
+2026-10-27 05:13:52.006  INFO 60452 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Neither @ContextConfiguration nor @ContextHierarchy found for test class [com.runisys.orbit.spacevisibility.api.space.VisibilityTaskResultControllerIntegrationTest], using SpringBootContextLoader
+2026-10-27 05:13:52.007  INFO 60452 --- [           main] o.s.t.c.support.AbstractContextLoader    : Could not detect default resource locations for test class [com.runisys.orbit.spacevisibility.api.space.VisibilityTaskResultControllerIntegrationTest]: no resource found for suffixes {-context.xml, Context.groovy}.
+2026-10-27 05:13:52.007  INFO 60452 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.runisys.orbit.spacevisibility.api.space.VisibilityTaskResultControllerIntegrationTest]: VisibilityTaskResultControllerIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-10-27 05:13:52.010  INFO 60452 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.runisys.orbit.spacevisibility.SpaceTargetVisibleApplication for test class com.runisys.orbit.spacevisibility.api.space.VisibilityTaskResultControllerIntegrationTest
+2026-10-27 05:13:52.011  INFO 60452 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener, org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+2026-10-27 05:13:52.011  INFO 60452 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@2d2fc130, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@7bbdb220, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@6d001fbe, org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener@d120d7c, org.springframework.boot.test.autoconfigure.SpringBootDependencyInjectionTestExecutionListener@5ee77baf, org.springframework.test.context.support.DirtiesContextTestExecutionListener@485deee1, org.springframework.test.context.transaction.TransactionalTestExecutionListener@25cde5bb, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@38a96593, org.springframework.test.context.event.EventPublishingTestExecutionListener@5df64b2a, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener@7afb9c93, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener@30d15e4a, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener@43a7203e, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener@2c678c7b, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener@a5e8260, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener@30c7be6f]
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.044 s - in com.runisys.orbit.spacevisibility.api.space.VisibilityTaskResultControllerIntegrationTest
+[INFO] Running com.runisys.orbit.spacevisibility.application.space.ActiveReferenceQueriesTest
+2026-10-27 05:13:52.054  INFO 60452 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Neither @ContextConfiguration nor @ContextHierarchy found for test class [com.runisys.orbit.spacevisibility.application.space.ActiveReferenceQueriesTest], using SpringBootContextLoader
+2026-10-27 05:13:52.054  INFO 60452 --- [           main] o.s.t.c.support.AbstractContextLoader    : Could not detect default resource locations for test class [com.runisys.orbit.spacevisibility.application.space.ActiveReferenceQueriesTest]: no resource found for suffixes {-context.xml, Context.groovy}.
+2026-10-27 05:13:52.054  INFO 60452 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.runisys.orbit.spacevisibility.application.space.ActiveReferenceQueriesTest]: ActiveReferenceQueriesTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-10-27 05:13:52.068  INFO 60452 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.runisys.orbit.spacevisibility.SpaceTargetVisibleApplication for test class com.runisys.orbit.spacevisibility.application.space.ActiveReferenceQueriesTest
+2026-10-27 05:13:52.068  INFO 60452 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener, org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+2026-10-27 05:13:52.069  INFO 60452 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@59fea5f5, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@78eafad, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@70f4abc1, org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener@26d028f7, org.springframework.boot.test.autoconfigure.SpringBootDependencyInjectionTestExecutionListener@a2df0d5, org.springframework.test.context.support.DirtiesContextTestExecutionListener@782cc5fa, org.springframework.test.context.transaction.TransactionalTestExecutionListener@2dd3d39d, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@ae3c140, org.springframework.test.context.event.EventPublishingTestExecutionListener@6f2d3391, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener@71b0289b, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener@42cc420b, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener@563172d3, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener@5086623f, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener@20027c44, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener@7eae55]
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::               (v2.7.18)
+
+2026-10-27 05:13:52.082  INFO 60452 --- [           main] c.r.o.s.a.s.ActiveReferenceQueriesTest   : Starting ActiveReferenceQueriesTest using Java 1.8.0_472 on WIN-REJ8TF34DM4 with PID 60452 (started by Administrator in G:\5-YG\space-ground-visible\backend)
+2026-10-27 05:13:52.082  INFO 60452 --- [           main] c.r.o.s.a.s.ActiveReferenceQueriesTest   : No active profile set, falling back to 1 default profile: "default"
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.5.5 
+2026-10-27 05:13:52.352  INFO 60452 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-10-27 05:13:52.354  INFO 60452 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-10-27 05:13:52.354  INFO 60452 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 05:13:52.354  INFO 60452 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c05_active (H2 1.4)
+2026-10-27 05:13:52.361  INFO 60452 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 14 migrations (execution time 00:00.004s)
+2026-10-27 05:13:52.365  INFO 60452 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-10-27 05:13:52.371  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-10-27 05:13:52.373  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - create space visibility tables"
+2026-10-27 05:13:52.382  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys"
+2026-10-27 05:13:52.391  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields"
+2026-10-27 05:13:52.428  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - AddSatelliteWeight"
+2026-10-27 05:13:52.434  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - create visibility task result"
+2026-10-27 05:13:52.437  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - normalize space payload distance unit"
+2026-10-27 05:13:52.440  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - add skipped pairs to visibility task result"
+2026-10-27 05:13:52.444  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - align wintool space payload rate markers"
+2026-10-27 05:13:52.448  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - add selection json to visibility task result"
+2026-10-27 05:13:52.449  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - align station max elevation with wintool"
+2026-10-27 05:13:52.452  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - catalog import and audit"
+2026-10-27 05:13:52.475  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - catalog upload metadata"
+2026-10-27 05:13:52.480  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - catalog commit idempotency"
+2026-10-27 05:13:52.487  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - task catalog snapshot"
+2026-10-27 05:13:52.492  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 14 migrations to schema "PUBLIC", now at version v14 (execution time 00:00.123s)
+2026-10-27 05:13:52.671  INFO 60452 --- [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-10-27 05:13:52.783  INFO 60452 --- [           main] c.r.o.s.a.s.ActiveReferenceQueriesTest   : Started ActiveReferenceQueriesTest in 0.712 seconds (JVM running for 5.176)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.772 s - in com.runisys.orbit.spacevisibility.application.space.ActiveReferenceQueriesTest
+[INFO] Running com.runisys.orbit.spacevisibility.application.space.catalog.CatalogPayloadWriteTest
+2026-10-27 05:13:52.845  INFO 60452 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 05:13:52.846  INFO 60452 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c04_31b35cb2-2107-47f1-b748-b3fc6ee6f416 (H2 1.4)
+2026-10-27 05:13:52.849  INFO 60452 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 14 migrations (execution time 00:00.004s)
+2026-10-27 05:13:52.849  INFO 60452 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-10-27 05:13:52.849  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-10-27 05:13:52.856  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - create space visibility tables"
+2026-10-27 05:13:52.858  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys"
+2026-10-27 05:13:52.865  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields"
+2026-10-27 05:13:52.882  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - AddSatelliteWeight"
+2026-10-27 05:13:52.886  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - create visibility task result"
+2026-10-27 05:13:52.890  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - normalize space payload distance unit"
+2026-10-27 05:13:52.892  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - add skipped pairs to visibility task result"
+2026-10-27 05:13:52.894  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - align wintool space payload rate markers"
+2026-10-27 05:13:52.900  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - add selection json to visibility task result"
+2026-10-27 05:13:52.903  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - align station max elevation with wintool"
+2026-10-27 05:13:52.905  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - catalog import and audit"
+2026-10-27 05:13:52.928  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - catalog upload metadata"
+2026-10-27 05:13:52.935  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - catalog commit idempotency"
+2026-10-27 05:13:52.940  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - task catalog snapshot"
+2026-10-27 05:13:52.945  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 14 migrations to schema "PUBLIC", now at version v14 (execution time 00:00.090s)
+2026-10-27 05:13:53.004  INFO 60452 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 05:13:53.004  INFO 60452 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c04_78d23e3e-183d-4e3f-b748-9c2be524758d (H2 1.4)
+2026-10-27 05:13:53.008  INFO 60452 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 14 migrations (execution time 00:00.002s)
+2026-10-27 05:13:53.009  INFO 60452 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-10-27 05:13:53.012  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-10-27 05:13:53.013  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - create space visibility tables"
+2026-10-27 05:13:53.017  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys"
+2026-10-27 05:13:53.022  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields"
+2026-10-27 05:13:53.037  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - AddSatelliteWeight"
+2026-10-27 05:13:53.040  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - create visibility task result"
+2026-10-27 05:13:53.043  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - normalize space payload distance unit"
+2026-10-27 05:13:53.045  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - add skipped pairs to visibility task result"
+2026-10-27 05:13:53.049  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - align wintool space payload rate markers"
+2026-10-27 05:13:53.051  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - add selection json to visibility task result"
+2026-10-27 05:13:53.051  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - align station max elevation with wintool"
+2026-10-27 05:13:53.051  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - catalog import and audit"
+2026-10-27 05:13:53.082  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - catalog upload metadata"
+2026-10-27 05:13:53.089  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - catalog commit idempotency"
+2026-10-27 05:13:53.102  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - task catalog snapshot"
+2026-10-27 05:13:53.107  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 14 migrations to schema "PUBLIC", now at version v14 (execution time 00:00.095s)
+2026-10-27 05:13:53.129  INFO 60452 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 05:13:53.129  INFO 60452 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c04_147f35d5-13fc-4935-b5c4-0051bcb05ebe (H2 1.4)
+2026-10-27 05:13:53.134  INFO 60452 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 14 migrations (execution time 00:00.002s)
+2026-10-27 05:13:53.135  INFO 60452 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-10-27 05:13:53.138  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-10-27 05:13:53.140  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - create space visibility tables"
+2026-10-27 05:13:53.144  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys"
+2026-10-27 05:13:53.149  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields"
+2026-10-27 05:13:53.166  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - AddSatelliteWeight"
+2026-10-27 05:13:53.169  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - create visibility task result"
+2026-10-27 05:13:53.172  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - normalize space payload distance unit"
+2026-10-27 05:13:53.174  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - add skipped pairs to visibility task result"
+2026-10-27 05:13:53.177  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - align wintool space payload rate markers"
+2026-10-27 05:13:53.180  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - add selection json to visibility task result"
+2026-10-27 05:13:53.182  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - align station max elevation with wintool"
+2026-10-27 05:13:53.182  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - catalog import and audit"
+2026-10-27 05:13:53.207  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - catalog upload metadata"
+2026-10-27 05:13:53.212  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - catalog commit idempotency"
+2026-10-27 05:13:53.216  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - task catalog snapshot"
+2026-10-27 05:13:53.221  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 14 migrations to schema "PUBLIC", now at version v14 (execution time 00:00.084s)
+2026-10-27 05:13:53.245  INFO 60452 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 05:13:53.246  INFO 60452 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c04_3653dd4e-30ec-4f24-8da5-ef900f61b9b8 (H2 1.4)
+2026-10-27 05:13:53.249  INFO 60452 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 14 migrations (execution time 00:00.002s)
+2026-10-27 05:13:53.249  INFO 60452 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-10-27 05:13:53.252  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-10-27 05:13:53.254  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - create space visibility tables"
+2026-10-27 05:13:53.256  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys"
+2026-10-27 05:13:53.258  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields"
+2026-10-27 05:13:53.271  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - AddSatelliteWeight"
+2026-10-27 05:13:53.274  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - create visibility task result"
+2026-10-27 05:13:53.275  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - normalize space payload distance unit"
+2026-10-27 05:13:53.278  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - add skipped pairs to visibility task result"
+2026-10-27 05:13:53.282  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - align wintool space payload rate markers"
+2026-10-27 05:13:53.282  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - add selection json to visibility task result"
+2026-10-27 05:13:53.288  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - align station max elevation with wintool"
+2026-10-27 05:13:53.290  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - catalog import and audit"
+2026-10-27 05:13:53.310  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - catalog upload metadata"
+2026-10-27 05:13:53.320  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - catalog commit idempotency"
+2026-10-27 05:13:53.322  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - task catalog snapshot"
+2026-10-27 05:13:53.327  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 14 migrations to schema "PUBLIC", now at version v14 (execution time 00:00.074s)
+2026-10-27 05:13:53.338  INFO 60452 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 05:13:53.338  INFO 60452 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c04_f0034707-713a-4f4b-8c09-957aed5a598d (H2 1.4)
+2026-10-27 05:13:53.340  INFO 60452 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 14 migrations (execution time 00:00.001s)
+2026-10-27 05:13:53.341  INFO 60452 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-10-27 05:13:53.342  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-10-27 05:13:53.343  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - create space visibility tables"
+2026-10-27 05:13:53.345  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys"
+2026-10-27 05:13:53.348  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields"
+2026-10-27 05:13:53.359  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - AddSatelliteWeight"
+2026-10-27 05:13:53.361  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - create visibility task result"
+2026-10-27 05:13:53.363  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - normalize space payload distance unit"
+2026-10-27 05:13:53.365  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - add skipped pairs to visibility task result"
+2026-10-27 05:13:53.368  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - align wintool space payload rate markers"
+2026-10-27 05:13:53.371  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - add selection json to visibility task result"
+2026-10-27 05:13:53.375  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - align station max elevation with wintool"
+2026-10-27 05:13:53.377  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - catalog import and audit"
+2026-10-27 05:13:53.398  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - catalog upload metadata"
+2026-10-27 05:13:53.404  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - catalog commit idempotency"
+2026-10-27 05:13:53.407  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - task catalog snapshot"
+2026-10-27 05:13:53.409  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 14 migrations to schema "PUBLIC", now at version v14 (execution time 00:00.067s)
+2026-10-27 05:13:53.415  INFO 60452 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 05:13:53.415  INFO 60452 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c04_064d4b16-10d8-41aa-83bc-ff621ed6eedb (H2 1.4)
+2026-10-27 05:13:53.415  INFO 60452 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 14 migrations (execution time 00:00.003s)
+2026-10-27 05:13:53.415  INFO 60452 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-10-27 05:13:53.421  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-10-27 05:13:53.421  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - create space visibility tables"
+2026-10-27 05:13:53.423  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys"
+2026-10-27 05:13:53.425  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields"
+2026-10-27 05:13:53.439  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - AddSatelliteWeight"
+2026-10-27 05:13:53.441  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - create visibility task result"
+2026-10-27 05:13:53.442  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - normalize space payload distance unit"
+2026-10-27 05:13:53.444  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - add skipped pairs to visibility task result"
+2026-10-27 05:13:53.445  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - align wintool space payload rate markers"
+2026-10-27 05:13:53.447  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - add selection json to visibility task result"
+2026-10-27 05:13:53.449  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - align station max elevation with wintool"
+2026-10-27 05:13:53.450  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - catalog import and audit"
+2026-10-27 05:13:53.460  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - catalog upload metadata"
+2026-10-27 05:13:53.465  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - catalog commit idempotency"
+2026-10-27 05:13:53.470  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - task catalog snapshot"
+2026-10-27 05:13:53.475  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 14 migrations to schema "PUBLIC", now at version v14 (execution time 00:00.053s)
+2026-10-27 05:13:53.482  INFO 60452 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 05:13:53.482  INFO 60452 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c04_ba70c52e-7126-4be9-b044-122f86525acf (H2 1.4)
+2026-10-27 05:13:53.498  INFO 60452 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 14 migrations (execution time 00:00.002s)
+2026-10-27 05:13:53.500  INFO 60452 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-10-27 05:13:53.501  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-10-27 05:13:53.502  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - create space visibility tables"
+2026-10-27 05:13:53.508  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys"
+2026-10-27 05:13:53.510  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields"
+2026-10-27 05:13:53.516  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - AddSatelliteWeight"
+2026-10-27 05:13:53.516  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - create visibility task result"
+2026-10-27 05:13:53.516  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - normalize space payload distance unit"
+2026-10-27 05:13:53.530  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - add skipped pairs to visibility task result"
+2026-10-27 05:13:53.533  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - align wintool space payload rate markers"
+2026-10-27 05:13:53.535  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - add selection json to visibility task result"
+2026-10-27 05:13:53.536  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - align station max elevation with wintool"
+2026-10-27 05:13:53.538  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - catalog import and audit"
+2026-10-27 05:13:53.548  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - catalog upload metadata"
+2026-10-27 05:13:53.549  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - catalog commit idempotency"
+2026-10-27 05:13:53.555  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - task catalog snapshot"
+2026-10-27 05:13:53.555  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 14 migrations to schema "PUBLIC", now at version v14 (execution time 00:00.060s)
+2026-10-27 05:13:53.582  INFO 60452 --- [           main] c.r.o.s.a.s.c.CatalogImportService       : 目录校验 batchId=4725cbbe-13c9-48b1-9e54-e6f3daeb0cfd type=SATELLITE phase=PARSING version=1
+2026-10-27 05:13:53.605  INFO 60452 --- [           main] c.r.o.s.a.s.c.CatalogImportService       : 目录校验 batchId=4725cbbe-13c9-48b1-9e54-e6f3daeb0cfd type=SATELLITE phase=VALIDATING version=3
+2026-10-27 05:13:53.614  INFO 60452 --- [           main] c.r.o.s.a.s.c.CatalogImportService       : 目录校验 batchId=4725cbbe-13c9-48b1-9e54-e6f3daeb0cfd type=SATELLITE phase=COMPLETE version=4
+2026-10-27 05:13:53.628  INFO 60452 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 05:13:53.628  INFO 60452 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c04_ec74ac06-ac9e-404d-b33c-fb89c1348337 (H2 1.4)
+2026-10-27 05:13:53.631  INFO 60452 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 14 migrations (execution time 00:00.001s)
+2026-10-27 05:13:53.631  INFO 60452 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-10-27 05:13:53.633  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-10-27 05:13:53.634  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - create space visibility tables"
+2026-10-27 05:13:53.637  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys"
+2026-10-27 05:13:53.640  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields"
+2026-10-27 05:13:53.650  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - AddSatelliteWeight"
+2026-10-27 05:13:53.652  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - create visibility task result"
+2026-10-27 05:13:53.653  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - normalize space payload distance unit"
+2026-10-27 05:13:53.655  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - add skipped pairs to visibility task result"
+2026-10-27 05:13:53.658  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - align wintool space payload rate markers"
+2026-10-27 05:13:53.659  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - add selection json to visibility task result"
+2026-10-27 05:13:53.662  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - align station max elevation with wintool"
+2026-10-27 05:13:53.663  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - catalog import and audit"
+2026-10-27 05:13:53.673  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - catalog upload metadata"
+2026-10-27 05:13:53.676  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - catalog commit idempotency"
+2026-10-27 05:13:53.679  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - task catalog snapshot"
+2026-10-27 05:13:53.682  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 14 migrations to schema "PUBLIC", now at version v14 (execution time 00:00.049s)
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.862 s - in com.runisys.orbit.spacevisibility.application.space.catalog.CatalogPayloadWriteTest
+[INFO] Running com.runisys.orbit.spacevisibility.application.space.PlanningCatalogSnapshotTest
+2026-10-27 05:13:53.692  INFO 60452 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Neither @ContextConfiguration nor @ContextHierarchy found for test class [com.runisys.orbit.spacevisibility.application.space.PlanningCatalogSnapshotTest], using SpringBootContextLoader
+2026-10-27 05:13:53.692  INFO 60452 --- [           main] o.s.t.c.support.AbstractContextLoader    : Could not detect default resource locations for test class [com.runisys.orbit.spacevisibility.application.space.PlanningCatalogSnapshotTest]: no resource found for suffixes {-context.xml, Context.groovy}.
+2026-10-27 05:13:53.692  INFO 60452 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.runisys.orbit.spacevisibility.application.space.PlanningCatalogSnapshotTest]: PlanningCatalogSnapshotTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-10-27 05:13:53.692  INFO 60452 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.runisys.orbit.spacevisibility.SpaceTargetVisibleApplication for test class com.runisys.orbit.spacevisibility.application.space.PlanningCatalogSnapshotTest
+2026-10-27 05:13:53.695  INFO 60452 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener, org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+2026-10-27 05:13:53.695  INFO 60452 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@34f48d1, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@36a1fd20, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@45f8415b, org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener@10dbf660, org.springframework.boot.test.autoconfigure.SpringBootDependencyInjectionTestExecutionListener@69ab2d6a, org.springframework.test.context.support.DirtiesContextTestExecutionListener@505a8582, org.springframework.test.context.transaction.TransactionalTestExecutionListener@57afe44b, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@18887028, org.springframework.test.context.event.EventPublishingTestExecutionListener@28f8ce2e, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener@2c0a3826, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener@4af0c50, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener@5ffd35dd, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener@311a09b2, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener@4cacccbf, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener@301d84f6]
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::               (v2.7.18)
+
+2026-10-27 05:13:53.705  INFO 60452 --- [           main] c.r.o.s.a.s.PlanningCatalogSnapshotTest  : Starting PlanningCatalogSnapshotTest using Java 1.8.0_472 on WIN-REJ8TF34DM4 with PID 60452 (started by Administrator in G:\5-YG\space-ground-visible\backend)
+2026-10-27 05:13:53.706  INFO 60452 --- [           main] c.r.o.s.a.s.PlanningCatalogSnapshotTest  : No active profile set, falling back to 1 default profile: "default"
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.5.5 
+2026-10-27 05:13:53.936  INFO 60452 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-10-27 05:13:53.937  INFO 60452 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-10-27 05:13:53.937  INFO 60452 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 05:13:53.937  INFO 60452 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c05_snapshot (H2 1.4)
+2026-10-27 05:13:53.940  INFO 60452 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 14 migrations (execution time 00:00.002s)
+2026-10-27 05:13:53.941  INFO 60452 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-10-27 05:13:53.947  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-10-27 05:13:53.948  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - create space visibility tables"
+2026-10-27 05:13:53.949  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys"
+2026-10-27 05:13:53.949  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields"
+2026-10-27 05:13:53.970  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - AddSatelliteWeight"
+2026-10-27 05:13:53.973  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - create visibility task result"
+2026-10-27 05:13:53.975  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - normalize space payload distance unit"
+2026-10-27 05:13:53.978  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - add skipped pairs to visibility task result"
+2026-10-27 05:13:53.983  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - align wintool space payload rate markers"
+2026-10-27 05:13:53.986  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - add selection json to visibility task result"
+2026-10-27 05:13:53.989  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - align station max elevation with wintool"
+2026-10-27 05:13:53.991  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - catalog import and audit"
+2026-10-27 05:13:54.005  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - catalog upload metadata"
+2026-10-27 05:13:54.009  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - catalog commit idempotency"
+2026-10-27 05:13:54.011  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - task catalog snapshot"
+2026-10-27 05:13:54.013  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 14 migrations to schema "PUBLIC", now at version v14 (execution time 00:00.067s)
+2026-10-27 05:13:54.135  INFO 60452 --- [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-10-27 05:13:54.198  INFO 60452 --- [           main] c.r.o.s.a.s.PlanningCatalogSnapshotTest  : Started PlanningCatalogSnapshotTest in 0.502 seconds (JVM running for 6.592)
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.543 s - in com.runisys.orbit.spacevisibility.application.space.PlanningCatalogSnapshotTest
+[INFO] Running com.runisys.orbit.spacevisibility.application.space.PlanningFacadeServiceLoggingTest
+2026-10-27 05:13:54.475  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标筛选完成：显式目标数=0，国籍条件数=1，最小质量=250，最大质量=null，历元约束=null，兼容历元上限=null，已设置名称排除规则=false，页码=1，每页记录数=50，命中目标数=2
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.241 s - in com.runisys.orbit.spacevisibility.application.space.PlanningFacadeServiceLoggingTest
+[INFO] Running com.runisys.orbit.spacevisibility.application.space.PlanningFacadeServicePayloadTest
+2026-10-27 05:13:54.482  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标观测规划开始：目标来源=前端筛选结果，观测星数=1，筛选后目标数=1，星历时效风险数=0，建议近似时长=14天，组合约束数=1，时段=2026-01-01T00:00:00Z~2026-01-01T00:00:01Z，粗选步长=1.0s，精选步长=1.0s，光照模式=ANY
+2026-10-27 05:13:54.498  INFO 60452 --- [           main] c.r.o.s.a.s.VisibilityPlanningService    : 同步目标观测规划完成：组合数=1，批次数=1，有效组合数=1，跳过组合数=0，跳过分类={}，扫描次数=1，采样次数=2，递归探针=0，精选区间=0，耗时=11ms
+2026-10-27 05:13:54.498  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标观测规划完成：观测星数=1，筛选目标数=1，有效单星组合数=1，输出观测结果数=1，跳过组合数=0，耗时=13ms
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s - in com.runisys.orbit.spacevisibility.application.space.PlanningFacadeServicePayloadTest
+[INFO] Running com.runisys.orbit.spacevisibility.application.space.PlanningFailureReasonFormatterTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s - in com.runisys.orbit.spacevisibility.application.space.PlanningFailureReasonFormatterTest
+[INFO] Running com.runisys.orbit.spacevisibility.application.space.PlanningFrozenSubmissionTest
+2026-10-27 05:13:54.504  INFO 60452 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Neither @ContextConfiguration nor @ContextHierarchy found for test class [com.runisys.orbit.spacevisibility.application.space.PlanningFrozenSubmissionTest], using SpringBootContextLoader
+2026-10-27 05:13:54.504  INFO 60452 --- [           main] o.s.t.c.support.AbstractContextLoader    : Could not detect default resource locations for test class [com.runisys.orbit.spacevisibility.application.space.PlanningFrozenSubmissionTest]: no resource found for suffixes {-context.xml, Context.groovy}.
+2026-10-27 05:13:54.504  INFO 60452 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.runisys.orbit.spacevisibility.application.space.PlanningFrozenSubmissionTest]: PlanningFrozenSubmissionTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-10-27 05:13:54.507  INFO 60452 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.runisys.orbit.spacevisibility.SpaceTargetVisibleApplication for test class com.runisys.orbit.spacevisibility.application.space.PlanningFrozenSubmissionTest
+2026-10-27 05:13:54.507  INFO 60452 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener, org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+2026-10-27 05:13:54.507  INFO 60452 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@73ff7a54, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@375ff309, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@337c0ee4, org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener@67b09e34, org.springframework.boot.test.autoconfigure.SpringBootDependencyInjectionTestExecutionListener@6f95654c, org.springframework.test.context.support.DirtiesContextTestExecutionListener@271a140c, org.springframework.test.context.transaction.TransactionalTestExecutionListener@74c23525, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@176054b7, org.springframework.test.context.event.EventPublishingTestExecutionListener@531bec12, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener@24563809, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener@41d84abb, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener@54087bdb, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener@587f6634, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener@4d7c9b42, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener@4ef28dc4]
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::               (v2.7.18)
+
+2026-10-27 05:13:54.516  INFO 60452 --- [           main] c.r.o.s.a.s.PlanningFrozenSubmissionTest : Starting PlanningFrozenSubmissionTest using Java 1.8.0_472 on WIN-REJ8TF34DM4 with PID 60452 (started by Administrator in G:\5-YG\space-ground-visible\backend)
+2026-10-27 05:13:54.516  INFO 60452 --- [           main] c.r.o.s.a.s.PlanningFrozenSubmissionTest : No active profile set, falling back to 1 default profile: "default"
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.5.5 
+2026-10-27 05:13:54.699  INFO 60452 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Starting...
+2026-10-27 05:13:54.699  INFO 60452 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Start completed.
+2026-10-27 05:13:54.699  INFO 60452 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 05:13:54.699  INFO 60452 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c05_async (H2 1.4)
+2026-10-27 05:13:54.699  INFO 60452 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 14 migrations (execution time 00:00.001s)
+2026-10-27 05:13:54.699  INFO 60452 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-10-27 05:13:54.699  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-10-27 05:13:54.699  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - create space visibility tables"
+2026-10-27 05:13:54.699  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys"
+2026-10-27 05:13:54.708  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields"
+2026-10-27 05:13:54.717  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - AddSatelliteWeight"
+2026-10-27 05:13:54.718  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - create visibility task result"
+2026-10-27 05:13:54.720  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - normalize space payload distance unit"
+2026-10-27 05:13:54.721  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - add skipped pairs to visibility task result"
+2026-10-27 05:13:54.723  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - align wintool space payload rate markers"
+2026-10-27 05:13:54.724  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - add selection json to visibility task result"
+2026-10-27 05:13:54.726  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - align station max elevation with wintool"
+2026-10-27 05:13:54.727  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - catalog import and audit"
+2026-10-27 05:13:54.738  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - catalog upload metadata"
+2026-10-27 05:13:54.740  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - catalog commit idempotency"
+2026-10-27 05:13:54.742  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - task catalog snapshot"
+2026-10-27 05:13:54.743  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 14 migrations to schema "PUBLIC", now at version v14 (execution time 00:00.039s)
+2026-10-27 05:13:54.831  INFO 60452 --- [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-10-27 05:13:54.892  INFO 60452 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-10-27 05:13:54.892  INFO 60452 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-10-27 05:13:54.892  INFO 60452 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-10-27 05:13:54.899  INFO 60452 --- [           main] c.r.o.s.a.s.PlanningFrozenSubmissionTest : Started PlanningFrozenSubmissionTest in 0.392 seconds (JVM running for 7.294)
+2026-10-27 05:13:54.918  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标观测规划开始：目标来源=前端筛选结果，观测星数=1，筛选后目标数=1，星历时效风险数=1，建议近似时长=14天，组合约束数=1，时段=2026-01-01T00:00:00Z~2026-01-01T00:00:01Z，粗选步长=1.0s，精选步长=1.0s，光照模式=ANY
+2026-10-27 05:13:54.918  INFO 60452 --- [           main] c.r.o.s.a.s.VisibilityPlanningService    : 同步目标观测规划完成：组合数=1，批次数=1，有效组合数=1，跳过组合数=0，跳过分类={}，扫描次数=1，采样次数=2，递归探针=0，精选区间=0，耗时=0ms
+2026-10-27 05:13:54.918  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningFacadeService    : 目标观测规划完成：观测星数=1，筛选目标数=1，有效单星组合数=1，输出观测结果数=1，跳过组合数=0，耗时=1ms
+2026-10-27 05:13:54.918  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningTaskService      : 异步可见性规划任务完成：taskId=08a5a55b-2e9c-4607-8701-1ebb47140e8a
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.447 s - in com.runisys.orbit.spacevisibility.application.space.PlanningFrozenSubmissionTest
+[INFO] Running com.runisys.orbit.spacevisibility.application.space.PlanningRecoveryTest
+2026-10-27 05:13:54.952  INFO 60452 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Neither @ContextConfiguration nor @ContextHierarchy found for test class [com.runisys.orbit.spacevisibility.application.space.PlanningRecoveryTest], using SpringBootContextLoader
+2026-10-27 05:13:54.953  INFO 60452 --- [           main] o.s.t.c.support.AbstractContextLoader    : Could not detect default resource locations for test class [com.runisys.orbit.spacevisibility.application.space.PlanningRecoveryTest]: no resource found for suffixes {-context.xml, Context.groovy}.
+2026-10-27 05:13:54.953  INFO 60452 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.runisys.orbit.spacevisibility.application.space.PlanningRecoveryTest]: PlanningRecoveryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-10-27 05:13:54.955  INFO 60452 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.runisys.orbit.spacevisibility.SpaceTargetVisibleApplication for test class com.runisys.orbit.spacevisibility.application.space.PlanningRecoveryTest
+2026-10-27 05:13:54.957  INFO 60452 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener, org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+2026-10-27 05:13:54.957  INFO 60452 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@2a666c8e, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@18adc20a, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@7e7987b8, org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener@6bcfb561, org.springframework.boot.test.autoconfigure.SpringBootDependencyInjectionTestExecutionListener@7254a68a, org.springframework.test.context.support.DirtiesContextTestExecutionListener@49f9758, org.springframework.test.context.transaction.TransactionalTestExecutionListener@36e98434, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@209b4b35, org.springframework.test.context.event.EventPublishingTestExecutionListener@77acc95a, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener@ff1a5a0, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener@75c3584e, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener@f7b7720, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener@1e0c898c, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener@1cd2e348, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener@73bcd9b4]
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::               (v2.7.18)
+
+2026-10-27 05:13:54.968  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningRecoveryTest     : Starting PlanningRecoveryTest using Java 1.8.0_472 on WIN-REJ8TF34DM4 with PID 60452 (started by Administrator in G:\5-YG\space-ground-visible\backend)
+2026-10-27 05:13:54.968  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningRecoveryTest     : No active profile set, falling back to 1 default profile: "default"
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.5.5 
+2026-10-27 05:13:55.138  INFO 60452 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Starting...
+2026-10-27 05:13:55.138  INFO 60452 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Start completed.
+2026-10-27 05:13:55.138  INFO 60452 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 05:13:55.139  INFO 60452 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c05_recovery (H2 1.4)
+2026-10-27 05:13:55.140  INFO 60452 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 14 migrations (execution time 00:00.001s)
+2026-10-27 05:13:55.140  INFO 60452 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-10-27 05:13:55.142  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-10-27 05:13:55.143  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - create space visibility tables"
+2026-10-27 05:13:55.144  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys"
+2026-10-27 05:13:55.146  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields"
+2026-10-27 05:13:55.149  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - AddSatelliteWeight"
+2026-10-27 05:13:55.149  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - create visibility task result"
+2026-10-27 05:13:55.149  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - normalize space payload distance unit"
+2026-10-27 05:13:55.162  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - add skipped pairs to visibility task result"
+2026-10-27 05:13:55.165  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - align wintool space payload rate markers"
+2026-10-27 05:13:55.167  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - add selection json to visibility task result"
+2026-10-27 05:13:55.168  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - align station max elevation with wintool"
+2026-10-27 05:13:55.169  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - catalog import and audit"
+2026-10-27 05:13:55.178  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - catalog upload metadata"
+2026-10-27 05:13:55.180  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - catalog commit idempotency"
+2026-10-27 05:13:55.182  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - task catalog snapshot"
+2026-10-27 05:13:55.182  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 14 migrations to schema "PUBLIC", now at version v14 (execution time 00:00.042s)
+2026-10-27 05:13:55.277  INFO 60452 --- [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-10-27 05:13:55.333  INFO 60452 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-10-27 05:13:55.333  INFO 60452 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-10-27 05:13:55.333  INFO 60452 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-10-27 05:13:55.336  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningRecoveryTest     : Started PlanningRecoveryTest in 0.378 seconds (JVM running for 7.73)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.396 s - in com.runisys.orbit.spacevisibility.application.space.PlanningRecoveryTest
+[INFO] Running com.runisys.orbit.spacevisibility.application.space.PlanningStartupRecoveryTest
+2026-10-27 05:13:55.350  INFO 60452 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Neither @ContextConfiguration nor @ContextHierarchy found for test class [com.runisys.orbit.spacevisibility.application.space.PlanningStartupRecoveryTest], using SpringBootContextLoader
+2026-10-27 05:13:55.350  INFO 60452 --- [           main] o.s.t.c.support.AbstractContextLoader    : Could not detect default resource locations for test class [com.runisys.orbit.spacevisibility.application.space.PlanningStartupRecoveryTest]: no resource found for suffixes {-context.xml, Context.groovy}.
+2026-10-27 05:13:55.358  INFO 60452 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener, org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+2026-10-27 05:13:55.358  INFO 60452 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@702432cc, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@5039c2cf, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@355b4c34, org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener@5ca006ac, org.springframework.boot.test.autoconfigure.SpringBootDependencyInjectionTestExecutionListener@dc3eda6, org.springframework.test.context.support.DirtiesContextTestExecutionListener@1372696b, org.springframework.test.context.transaction.TransactionalTestExecutionListener@7ca7bddd, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@206e5183, org.springframework.test.context.event.EventPublishingTestExecutionListener@325236f5, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener@32eb38e5, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener@73633230, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener@21539796, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener@215f8d7, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener@69d2c460, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener@34a99d8]
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::               (v2.7.18)
+
+2026-10-27 05:13:55.365  INFO 60452 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 05:13:55.365  INFO 60452 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c05_startup (H2 1.4)
+2026-10-27 05:13:55.365  INFO 60452 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 14 migrations (execution time 00:00.001s)
+2026-10-27 05:13:55.365  INFO 60452 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-10-27 05:13:55.373  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-10-27 05:13:55.373  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - create space visibility tables"
+2026-10-27 05:13:55.375  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys"
+2026-10-27 05:13:55.377  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields"
+2026-10-27 05:13:55.387  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - AddSatelliteWeight"
+2026-10-27 05:13:55.389  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - create visibility task result"
+2026-10-27 05:13:55.399  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - normalize space payload distance unit"
+2026-10-27 05:13:55.403  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - add skipped pairs to visibility task result"
+2026-10-27 05:13:55.405  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - align wintool space payload rate markers"
+2026-10-27 05:13:55.405  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - add selection json to visibility task result"
+2026-10-27 05:13:55.407  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - align station max elevation with wintool"
+2026-10-27 05:13:55.407  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - catalog import and audit"
+2026-10-27 05:13:55.416  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "12 - catalog upload metadata"
+2026-10-27 05:13:55.416  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "13 - catalog commit idempotency"
+2026-10-27 05:13:55.416  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "14 - task catalog snapshot"
+2026-10-27 05:13:55.416  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 14 migrations to schema "PUBLIC", now at version v14 (execution time 00:00.051s)
+2026-10-27 05:13:55.416  INFO 60452 --- [           main] c.r.o.s.a.s.PlanningStartupRecoveryTest  : Starting PlanningStartupRecoveryTest using Java 1.8.0_472 on WIN-REJ8TF34DM4 with PID 60452 (started by Administrator in G:\5-YG\space-ground-visible\backend)
+2026-10-27 05:13:55.416  INFO 60452 --- [           main] c.r.o.s.a.s.PlanningStartupRecoveryTest  : No active profile set, falling back to 1 default profile: "default"
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.5.5 
+2026-10-27 05:13:55.583  INFO 60452 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Starting...
+2026-10-27 05:13:55.583  INFO 60452 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Start completed.
+2026-10-27 05:13:55.583  INFO 60452 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 05:13:55.583  INFO 60452 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c05_startup (H2 1.4)
+2026-10-27 05:13:55.584  INFO 60452 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 14 migrations (execution time 00:00.001s)
+2026-10-27 05:13:55.584  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": 14
+2026-10-27 05:13:55.584  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Schema "PUBLIC" is up to date. No migration necessary.
+2026-10-27 05:13:55.690  INFO 60452 --- [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-10-27 05:13:55.750  INFO 60452 --- [           main] c.r.o.s.a.s.PlanningStartupRecoveryTest  : Started PlanningStartupRecoveryTest in 0.39 seconds (JVM running for 8.144)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.404 s - in com.runisys.orbit.spacevisibility.application.space.PlanningStartupRecoveryTest
+[INFO] Running com.runisys.orbit.spacevisibility.application.space.PlanningSubmissionReliabilityTest
+2026-10-27 05:13:55.755  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningTaskService      : 异步可见性规划任务已提交：taskId=running
+2026-10-27 05:13:55.755  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningTaskService      : 异步可见性规划任务已提交：taskId=queued
+2026-10-27 05:13:55.755  INFO 60452 --- [planning-task-1] c.r.o.s.a.space.PlanningTaskService      : 异步可见性规划任务完成：taskId=running
+2026-10-27 05:13:55.777  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningTaskService      : 异步可见性规划任务已提交：taskId=cancel
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.024 s - in com.runisys.orbit.spacevisibility.application.space.PlanningSubmissionReliabilityTest
+[INFO] Running com.runisys.orbit.spacevisibility.application.space.PlanningTaskServiceTest
+2026-10-27 05:13:55.779  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningTaskService      : 异步可见性规划任务完成：taskId=c36dfe33-e19f-43eb-86b7-12f0fce6439a
+2026-10-27 05:13:55.779  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningTaskService      : 异步可见性规划任务已提交：taskId=c36dfe33-e19f-43eb-86b7-12f0fce6439a
+2026-10-27 05:13:55.780  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningTaskService      : 异步可见性规划任务已提交：taskId=a718a36c-e297-44d0-8758-faa629ca13eb
+2026-10-27 05:13:55.780  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningTaskService      : 异步可见性规划任务已提交：taskId=dc2098ce-dfa8-4b44-81f1-460352e8bd23
+2026-10-27 05:13:55.780  INFO 60452 --- [ool-20-thread-1] c.r.o.s.a.space.PlanningTaskService      : 异步可见性规划任务完成：taskId=a718a36c-e297-44d0-8758-faa629ca13eb
+2026-10-27 05:13:55.780  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningTaskService      : 异步可见性规划任务已提交：taskId=T27-final-batch
+2026-10-27 05:13:55.781  INFO 60452 --- [ool-21-thread-1] c.r.o.s.a.space.PlanningTaskService      : 异步可见性规划任务已取消：taskId=T27-final-batch
+2026-10-27 05:13:55.781  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningTaskService      : 异步可见性规划任务已提交：taskId=e9112314-94a8-4284-b82a-bf7ba25057d9
+2026-10-27 05:13:55.781  WARN 60452 --- [ool-22-thread-1] c.r.o.s.a.space.PlanningTaskService      : 异步可见性规划任务失败：taskId=e9112314-94a8-4284-b82a-bf7ba25057d9，异常类型=RuntimeException，根因=任务包装异常；根因：IllegalArgumentException: 目标 TLE 已超出有效期
+2026-10-27 05:13:55.797  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningTaskService      : 异步可见性规划任务已提交：taskId=6ecc2d88-25b9-4954-b562-ae49baffe291
+2026-10-27 05:13:55.798  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningTaskService      : 异步可见性规划任务已提交：taskId=26730d4a-f9f6-4b6c-8492-ae394c4240cc
+2026-10-27 05:13:55.798  INFO 60452 --- [ool-25-thread-1] c.r.o.s.a.space.PlanningTaskService      : 异步可见性规划任务完成：taskId=26730d4a-f9f6-4b6c-8492-ae394c4240cc
+2026-10-27 05:13:55.815  WARN 60452 --- [           main] c.r.o.s.a.space.PlanningTaskService      : 异步可见性规划任务失败：taskId=65e8c11d-d46f-4759-94c6-ec1ff2a6b50d，异常类型=IllegalArgumentException，根因=取消期间真实轨道数据错误
+2026-10-27 05:13:55.815  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningTaskService      : 异步可见性规划任务已提交：taskId=65e8c11d-d46f-4759-94c6-ec1ff2a6b50d
+2026-10-27 05:13:55.816  INFO 60452 --- [           main] c.r.o.s.a.space.PlanningTaskService      : 异步可见性规划任务已提交：taskId=b084b16a-8c7b-4f10-a047-64f82bffc8ca
+2026-10-27 05:13:55.816  WARN 60452 --- [ool-26-thread-1] c.r.o.s.a.space.PlanningTaskService      : 异步可见性规划任务失败：taskId=b084b16a-8c7b-4f10-a047-64f82bffc8ca，异常类型=IllegalArgumentException，根因=请至少选择一颗观测卫星
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.05 s - in com.runisys.orbit.spacevisibility.application.space.PlanningTaskServiceTest
+[INFO] Running com.runisys.orbit.spacevisibility.application.space.VisibilityTaskResultServiceTest
+2026-10-27 05:13:55.831  INFO 60452 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Neither @ContextConfiguration nor @ContextHierarchy found for test class [com.runisys.orbit.spacevisibility.application.space.VisibilityTaskResultServiceTest], using SpringBootContextLoader
+2026-10-27 05:13:55.831  INFO 60452 --- [           main] o.s.t.c.support.AbstractContextLoader    : Could not detect default resource locations for test class [com.runisys.orbit.spacevisibility.application.space.VisibilityTaskResultServiceTest]: no resource found for suffixes {-context.xml, Context.groovy}.
+2026-10-27 05:13:55.831  INFO 60452 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.runisys.orbit.spacevisibility.application.space.VisibilityTaskResultServiceTest]: VisibilityTaskResultServiceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-10-27 05:13:55.832  INFO 60452 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.runisys.orbit.spacevisibility.SpaceTargetVisibleApplication for test class com.runisys.orbit.spacevisibility.application.space.VisibilityTaskResultServiceTest
+2026-10-27 05:13:55.832  INFO 60452 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener, org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+2026-10-27 05:13:55.832  INFO 60452 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@40e7aea9, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@63ff861e, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@46e38c28, org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener@3c7f8c25, org.springframework.boot.test.autoconfigure.SpringBootDependencyInjectionTestExecutionListener@4110ffe5, org.springframework.test.context.support.DirtiesContextTestExecutionListener@5e405eaf, org.springframework.test.context.transaction.TransactionalTestExecutionListener@4981b83, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@4446a191, org.springframework.test.context.event.EventPublishingTestExecutionListener@2ef812b, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener@5e0602ff, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener@1a865ebf, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener@6b3d3e57, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener@15251cc2, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener@7bdaf563, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener@53813f01]
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::               (v2.7.18)
+
+2026-10-27 05:13:55.844  INFO 60452 --- [           main] .o.s.a.s.VisibilityTaskResultServiceTest : Starting VisibilityTaskResultServiceTest using Java 1.8.0_472 on WIN-REJ8TF34DM4 with PID 60452 (started by Administrator in G:\5-YG\space-ground-visible\backend)
+2026-10-27 05:13:55.844  INFO 60452 --- [           main] .o.s.a.s.VisibilityTaskResultServiceTest : No active profile set, falling back to 1 default profile: "default"
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.5.5 
+2026-10-27 05:13:56.012  INFO 60452 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Starting...
+2026-10-27 05:13:56.013  INFO 60452 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Start completed.
+2026-10-27 05:13:56.013  INFO 60452 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 05:13:56.013  INFO 60452 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:space_target_visible (H2 1.4)
+2026-10-27 05:13:56.015  INFO 60452 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 14 migrations (execution time 00:00.001s)
+2026-10-27 05:13:56.016  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 14
+2026-10-27 05:13:56.016  INFO 60452 --- [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-10-27 05:13:56.128  INFO 60452 --- [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-10-27 05:13:56.182  INFO 60452 --- [           main] .o.s.a.s.VisibilityTaskResultServiceTest : Started VisibilityTaskResultServiceTest in 0.351 seconds (JVM running for 8.578)
+2026-10-27 05:13:56.208  WARN 60452 --- [           main] c.r.o.s.a.s.VisibilityTaskResultService  : 持久化可见性规划任务终态时未找到提交记录：taskId=task-missing
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.382 s - in com.runisys.orbit.spacevisibility.application.space.VisibilityTaskResultServiceTest
+[INFO] Running com.runisys.orbit.spacevisibility.application.space.VisibilityTaskResultServiceUnitTest
+2026-10-27 05:13:56.216  WARN 60452 --- [           main] c.r.o.s.a.s.VisibilityTaskResultService  : 持久化可见性规划任务结果 JSON 失败：taskId=task-oversized，结果字符数=106，原因=PacketTooBigException: Packet for query is too large
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s - in com.runisys.orbit.spacevisibility.application.space.VisibilityTaskResultServiceUnitTest
+2026-10-27 05:13:56.219  INFO 60452 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-10-27 05:13:56.219  INFO 60452 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-10-27 05:13:56.219  INFO 60452 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown initiated...
+2026-10-27 05:13:56.219  INFO 60452 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown completed.
+2026-10-27 05:13:56.219  INFO 60452 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Shutdown initiated...
+2026-10-27 05:13:56.219  INFO 60452 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Shutdown completed.
+2026-10-27 05:13:56.219  INFO 60452 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Shutdown initiated...
+2026-10-27 05:13:56.219  INFO 60452 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Shutdown completed.
+2026-10-27 05:13:56.219  INFO 60452 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Shutdown initiated...
+2026-10-27 05:13:56.219  INFO 60452 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Shutdown completed.
+2026-10-27 05:13:56.219  INFO 60452 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Shutdown initiated...
+2026-10-27 05:13:56.219  INFO 60452 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Shutdown completed.
+2026-10-27 05:13:56.232  INFO 60452 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Shutdown initiated...
+2026-10-27 05:13:56.232  INFO 60452 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Shutdown completed.
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 100, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  13.391 s
+[INFO] Finished at: 2026-10-27T05:13:57+08:00
+[INFO] ------------------------------------------------------------------------

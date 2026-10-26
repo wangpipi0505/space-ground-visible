@@ -389,6 +389,28 @@ public final class SpacePlanningModels {
 
     /** 异步可见性规划任务持久化记录的全字段明细，包含请求与结果 JSON 原文。 */
     public static class VisibilityTaskResultDetailResponse extends VisibilityTaskResultSummaryResponse {
+        private final String snapshotSchemaVersion;
+        private final String catalogSnapshotJson;
+        private final com.fasterxml.jackson.databind.JsonNode catalogVersions;
+
+        public String getSnapshotSchemaVersion() {
+            return snapshotSchemaVersion;
+        }
+
+        public String getCatalogSnapshotJson() {
+            return catalogSnapshotJson;
+        }
+
+        public com.fasterxml.jackson.databind.JsonNode getCatalogVersions() {
+            return catalogVersions;
+        }
+
+        public boolean isCatalogSnapshotAvailable() {
+            return "1.0".equals(snapshotSchemaVersion)
+                    && catalogSnapshotJson != null
+                    && catalogVersions != null;
+        }
+
         private final String requestJson;
         private final String resultJson;
         private final String skippedPairsJson;
@@ -397,6 +419,18 @@ public final class SpacePlanningModels {
 
         public VisibilityTaskResultDetailResponse(VisibilityTaskResultEntity entity) {
             super(entity);
+            this.snapshotSchemaVersion = entity.getSnapshotSchemaVersion();
+            this.catalogSnapshotJson = entity.getCatalogSnapshotJson();
+            com.fasterxml.jackson.databind.JsonNode versions = null;
+            try {
+                if (entity.getCatalogVersionsJson() != null)
+                    versions =
+                            new com.fasterxml.jackson.databind.ObjectMapper()
+                                    .readTree(entity.getCatalogVersionsJson());
+            } catch (java.io.IOException ignored) {
+                /* 不用当前目录伪造缺失历史。 */
+            }
+            this.catalogVersions = versions;
             this.requestJson = entity.getRequestJson();
             this.resultJson = entity.getResultJson();
             this.skippedPairsJson = entity.getSkippedPairsJson();

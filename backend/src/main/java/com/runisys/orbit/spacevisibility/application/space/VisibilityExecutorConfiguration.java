@@ -2,7 +2,6 @@ package com.runisys.orbit.spacevisibility.application.space;
 
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
@@ -68,14 +67,22 @@ public class VisibilityExecutorConfiguration {
     }
 
     /**
-     * 创建异步可见性规划任务的独立单线程调度器。规划任务串行提交执行，
-     * 避免多个全目标遍历规划同时挤占共享计算线程池，实现提交侧自然背压。
+     * 创建异步可见性规划任务的独立单线程调度器。规划任务串行提交执行， 避免多个全目标遍历规划同时挤占共享计算线程池；默认4个排队槽，满时拒绝，禁止HTTP线程代跑。
      *
      * @return 规划任务调度线程池
      */
     @Bean(destroyMethod = "shutdown")
-    public ExecutorService planningTaskExecutor() {
-        return Executors.newSingleThreadExecutor(new VisibilityThreadFactory("space-planning-task-"));
+    public ExecutorService planningTaskExecutor(
+            @Value("${space.visibility.planning-task.queue-capacity:4}") int queueCapacity) {
+        if (queueCapacity < 1) throw new IllegalArgumentException("规划任务队列容量必须大于0");
+        return new ThreadPoolExecutor(
+                1,
+                1,
+                0L,
+                TimeUnit.MILLISECONDS,
+                new ArrayBlockingQueue<Runnable>(queueCapacity),
+                new VisibilityThreadFactory("space-planning-task-"),
+                new ThreadPoolExecutor.AbortPolicy());
     }
 
     private static final class VisibilityThreadFactory implements ThreadFactory {

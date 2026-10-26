@@ -11,7 +11,6 @@ import com.runisys.orbit.spacevisibility.infrastructure.space.persistence.mapper
 import com.runisys.orbit.spacevisibility.infrastructure.space.persistence.mapper.TargetMapper;
 import java.math.BigDecimal;
 import java.time.Instant;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.Collections;
@@ -35,11 +34,24 @@ public class ReferenceDataService {
     private final SatelliteMapper satelliteMapper;
     private final StationMapper stationMapper;
     private final TargetMapper targetMapper;
+    private final com.runisys.orbit.spacevisibility.application.space.catalog.CatalogWriteService
+            catalogWrites;
+    private static final com.runisys.orbit.spacevisibility.application.space.catalog
+                    .CatalogImportModels.Actor
+            LEGACY_ACTOR =
+                    new com.runisys.orbit.spacevisibility.application.space.catalog
+                            .CatalogImportModels.Actor("LEGACY_API", "旧载荷兼容接口");
 
-    public ReferenceDataService(SatelliteMapper satelliteMapper, StationMapper stationMapper, TargetMapper targetMapper) {
+    public ReferenceDataService(
+            SatelliteMapper satelliteMapper,
+            StationMapper stationMapper,
+            TargetMapper targetMapper,
+            com.runisys.orbit.spacevisibility.application.space.catalog.CatalogWriteService
+                    catalogWrites) {
         this.satelliteMapper = satelliteMapper;
         this.stationMapper = stationMapper;
         this.targetMapper = targetMapper;
+        this.catalogWrites = catalogWrites;
     }
 
     /**
@@ -49,8 +61,10 @@ public class ReferenceDataService {
      * @return 按主键升序排列的卫星实体
      */
     public List<SatelliteEntity> findSatellites(List<Long> ids) {
-        LambdaQueryWrapper<SatelliteEntity> query = new LambdaQueryWrapper<SatelliteEntity>()
-                .orderByAsc(SatelliteEntity::getId);
+        LambdaQueryWrapper<SatelliteEntity> query =
+                new LambdaQueryWrapper<SatelliteEntity>()
+                        .eq(SatelliteEntity::getDeleted, 0)
+                        .orderByAsc(SatelliteEntity::getId);
         if (ids != null && !ids.isEmpty()) {
             query.in(SatelliteEntity::getId, ids);
         }
@@ -64,7 +78,11 @@ public class ReferenceDataService {
      * @return 已存在的我方卫星实体
      */
     public SatelliteEntity requireSatellite(Long satelliteId) {
-        SatelliteEntity satellite = satelliteMapper.selectById(satelliteId);
+        SatelliteEntity satellite =
+                satelliteMapper.selectOne(
+                        new LambdaQueryWrapper<SatelliteEntity>()
+                                .eq(SatelliteEntity::getId, satelliteId)
+                                .eq(SatelliteEntity::getDeleted, 0));
         if (satellite == null) {
             throw new IllegalArgumentException("我方卫星不存在");
         }
@@ -78,12 +96,34 @@ public class ReferenceDataService {
      * @param payloadJson 已完成参数校验的载荷 JSON
      */
     public void updateSatellitePayloadJson(Long satelliteId, String payloadJson) {
-        SatelliteEntity satellite = new SatelliteEntity();
-        satellite.setId(satelliteId);
-        satellite.setPayloadJson(payloadJson);
-        if (satelliteMapper.updateById(satellite) == 0) {
-            throw new IllegalArgumentException("我方卫星不存在");
-        }
+        updateSatellitePayloadJson(satelliteId, payloadJson, LEGACY_ACTOR);
+    }
+
+    /** 可信身份由后续认证边界传入；旧方法保留固定服务端身份，普通请求体不能自报。 */
+    public void updateSatellitePayloadJson(
+            Long id,
+            String json,
+            com.runisys.orbit.spacevisibility.application.space.catalog.CatalogImportModels.Actor
+                    actor) {
+        catalogWrites.updateSatellitePayload(id, old -> json, actor);
+    }
+
+    /** profile读取、保留另一类型和替换均在目录/行锁内完成。 */
+    public void updateSatellitePayloadProfile(
+            Long id,
+            PayloadConstraintFactory.PayloadDefinition definition,
+            PayloadConstraintFactory factory) {
+        updateSatellitePayloadProfile(id, definition, factory, LEGACY_ACTOR);
+    }
+    /** 认证边界专用Actor感知重载；不会接受请求体自报身份或在控制器预合并旧JSON。 */
+    public void updateSatellitePayloadProfile(
+            Long id,
+            PayloadConstraintFactory.PayloadDefinition definition,
+            PayloadConstraintFactory factory,
+            com.runisys.orbit.spacevisibility.application.space.catalog.CatalogImportModels.Actor
+                    actor) {
+        catalogWrites.updateSatellitePayload(
+                id, old -> factory.replaceActiveProfile(old, definition), actor);
     }
 
     /**
@@ -93,8 +133,10 @@ public class ReferenceDataService {
      * @return 按站点标识升序排列的地面站实体
      */
     public List<StationEntity> findStations(List<String> ids) {
-        LambdaQueryWrapper<StationEntity> query = new LambdaQueryWrapper<StationEntity>()
-                .orderByAsc(StationEntity::getId);
+        LambdaQueryWrapper<StationEntity> query =
+                new LambdaQueryWrapper<StationEntity>()
+                        .eq(StationEntity::getDeleted, 0)
+                        .orderByAsc(StationEntity::getId);
         if (ids != null && !ids.isEmpty()) {
             query.in(StationEntity::getId, ids);
         }
@@ -199,14 +241,29 @@ public class ReferenceDataService {
                                                                                                  long pageSize,
                                                                                                  String keyword) {
         Page<SatelliteEntity> page = new Page<SatelliteEntity>(validatePageNumber(pageNumber), validatePageSize(pageSize));
-        LambdaQueryWrapper<SatelliteEntity> query = new LambdaQueryWrapper<SatelliteEntity>()
-                .select(SatelliteEntity::getId, SatelliteEntity::getName, SatelliteEntity::getModelType,
-                        SatelliteEntity::getType, SatelliteEntity::getScid, SatelliteEntity::getObjectId,
-                        SatelliteEntity::getObjectName, SatelliteEntity::getNoradCatId, SatelliteEntity::getCountry,
-                        SatelliteEntity::getPeriod, SatelliteEntity::getCatalogInclination, SatelliteEntity::getApogee,
-                        SatelliteEntity::getPerigee, SatelliteEntity::getRcsSize, SatelliteEntity::getRcsValue,
-                        SatelliteEntity::getLaunchDate, SatelliteEntity::getCatalogComment, SatelliteEntity::getWeight)
-                .orderByAsc(SatelliteEntity::getId);
+        LambdaQueryWrapper<SatelliteEntity> query =
+                new LambdaQueryWrapper<SatelliteEntity>()
+                        .eq(SatelliteEntity::getDeleted, 0)
+                        .select(
+                                SatelliteEntity::getId,
+                                SatelliteEntity::getName,
+                                SatelliteEntity::getModelType,
+                                SatelliteEntity::getType,
+                                SatelliteEntity::getScid,
+                                SatelliteEntity::getObjectId,
+                                SatelliteEntity::getObjectName,
+                                SatelliteEntity::getNoradCatId,
+                                SatelliteEntity::getCountry,
+                                SatelliteEntity::getPeriod,
+                                SatelliteEntity::getCatalogInclination,
+                                SatelliteEntity::getApogee,
+                                SatelliteEntity::getPerigee,
+                                SatelliteEntity::getRcsSize,
+                                SatelliteEntity::getRcsValue,
+                                SatelliteEntity::getLaunchDate,
+                                SatelliteEntity::getCatalogComment,
+                                SatelliteEntity::getWeight)
+                        .orderByAsc(SatelliteEntity::getId);
         applySatelliteKeyword(query, keyword);
         satelliteMapper.selectPage(page, query);
         List<SpacePlanningModels.SatelliteSummaryResponse> records = page.getRecords().stream()
@@ -222,10 +279,17 @@ public class ReferenceDataService {
      * @return 全部我方卫星的轻量选择项
      */
     public List<SpacePlanningModels.SatelliteOptionResponse> allSatelliteOptions() {
-        LambdaQueryWrapper<SatelliteEntity> query = new LambdaQueryWrapper<SatelliteEntity>()
-                .select(SatelliteEntity::getId, SatelliteEntity::getName, SatelliteEntity::getModelType,
-                        SatelliteEntity::getType, SatelliteEntity::getScid, SatelliteEntity::getNoradCatId)
-                .orderByAsc(SatelliteEntity::getId);
+        LambdaQueryWrapper<SatelliteEntity> query =
+                new LambdaQueryWrapper<SatelliteEntity>()
+                        .eq(SatelliteEntity::getDeleted, 0)
+                        .select(
+                                SatelliteEntity::getId,
+                                SatelliteEntity::getName,
+                                SatelliteEntity::getModelType,
+                                SatelliteEntity::getType,
+                                SatelliteEntity::getScid,
+                                SatelliteEntity::getNoradCatId)
+                        .orderByAsc(SatelliteEntity::getId);
         return satelliteMapper.selectList(query).stream()
                 .map(SpacePlanningModels.SatelliteOptionResponse::new)
                 .collect(Collectors.toList());
@@ -236,8 +300,10 @@ public class ReferenceDataService {
      * 空值和纯空白值不是可选筛选项，其他值逐字保留并按编码升序稳定输出。
      */
     public List<SpacePlanningModels.BelongOptionResponse> belongOptions() {
-        LambdaQueryWrapper<TargetEntity> query = new LambdaQueryWrapper<TargetEntity>()
-                .select(TargetEntity::getBelong);
+        LambdaQueryWrapper<TargetEntity> query =
+                new LambdaQueryWrapper<TargetEntity>()
+                        .eq(TargetEntity::getDeleted, 0)
+                        .select(TargetEntity::getBelong);
         Map<String, Long> counts = new TreeMap<String, Long>();
         for (TargetEntity target : targetMapper.selectList(query)) {
             String belong = target.getBelong();
@@ -390,8 +456,10 @@ public class ReferenceDataService {
                                                                  BigDecimal maxWeight,
                                                                  Instant epochStartTime,
                                                                  Instant epochEndTime) {
-        LambdaQueryWrapper<TargetEntity> query = new LambdaQueryWrapper<TargetEntity>()
-                .orderByAsc(TargetEntity::getId);
+        LambdaQueryWrapper<TargetEntity> query =
+                new LambdaQueryWrapper<TargetEntity>()
+                        .eq(TargetEntity::getDeleted, 0)
+                        .orderByAsc(TargetEntity::getId);
         applyTargetFilters(query, ids, belongs, minWeight, maxWeight, epochStartTime, epochEndTime);
         return query;
     }
@@ -403,7 +471,8 @@ public class ReferenceDataService {
                                                                       BigDecimal maxWeight,
                                                                       Instant epochStartTime,
                                                                       Instant epochEndTime) {
-        LambdaQueryWrapper<TargetEntity> query = new LambdaQueryWrapper<TargetEntity>();
+        LambdaQueryWrapper<TargetEntity> query =
+                new LambdaQueryWrapper<TargetEntity>().eq(TargetEntity::getDeleted, 0);
         applyTargetFilters(query, ids, belongs, minWeight, maxWeight, epochStartTime, epochEndTime);
         return query;
     }

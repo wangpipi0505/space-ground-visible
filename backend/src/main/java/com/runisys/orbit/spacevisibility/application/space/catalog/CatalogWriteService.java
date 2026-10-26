@@ -311,6 +311,93 @@ public class CatalogWriteService {
         publish(type, result);
         return result;
     }
+    /**
+     * 旧载荷专用内部入口。类型锁→ID行锁→读取/转换→专用DML→权威快照/审计/版本，
+     * 均在同一短事务内；transform只转换载荷，不执行外推或文件IO。调用者可信actor独立于HTTP体。
+     * payload不加入普通导入/edit白名单，内部SYSTEM行标记仅供反向链恢复原文本。
+     */
+    public ObjectNode updateSatellitePayload(
+            Long satelliteId, java.util.function.UnaryOperator<String> transform, Actor actor) {
+        validate(actor, null, null, "通过旧兼容接口更新卫星载荷配置");
+        if (satelliteId == null || transform == null) throw invalid();
+        ObjectNode result =
+                guarded(
+                        "CATALOG_WRITE_FAILED",
+                        "载荷修改保存失败",
+                        () -> {
+                            long v = repository.lockState(CatalogType.SATELLITE);
+                            ObjectNode before = repository.satelliteById(satelliteId);
+                            if (before.path("deleted").asInt() != 0)
+                                throw new CatalogException("CATALOG_NOT_FOUND", "我方卫星不存在", 404);
+                            String old =
+                                    before.path("payloadJson").isNull()
+                                            ? null
+                                            : before.path("payloadJson").asText();
+                            String value = transform.apply(old);
+                            if (Objects.equals(old, value)) {
+                                ObjectNode out = management(before, v);
+                                out.put("unchanged", true);
+                                return out;
+                            }
+                            String id = UUID.randomUUID().toString(),
+                                    key = before.path("catalogKey").asText();
+                            ObjectNode patch = mapper.createObjectNode();
+                            patch.put("payload", value);
+                            repository.createSystemBatch(
+                                    id,
+                                    CatalogType.SATELLITE,
+                                    v,
+                                    actor,
+                                    null,
+                                    "通过旧兼容接口更新卫星载荷配置",
+                                    null);
+                            repository.mutate(
+                                    CatalogType.SATELLITE,
+                                    key,
+                                    before,
+                                    patch,
+                                    id,
+                                    "MANUAL",
+                                    actor,
+                                    "通过旧兼容接口更新卫星载荷配置",
+                                    "UPDATE");
+                            ObjectNode after = required(CatalogType.SATELLITE, key, false);
+                            ObjectNode internal = mapper.createObjectNode();
+                            internal.put("internalPayloadChange", true);
+                            repository.saveChange(
+                                    id,
+                                    1,
+                                    key,
+                                    "UPDATE",
+                                    before,
+                                    after,
+                                    mapper.createObjectNode(),
+                                    internal,
+                                    false,
+                                    CatalogType.SATELLITE,
+                                    actor,
+                                    "通过旧兼容接口更新卫星载荷配置",
+                                    Collections.singletonList("payload"));
+                            repository.finish(
+                                    id,
+                                    CatalogType.SATELLITE,
+                                    v + 1,
+                                    actor,
+                                    null,
+                                    "通过旧兼容接口更新卫星载荷配置",
+                                    0,
+                                    1,
+                                    0,
+                                    0);
+                            finalizeManifest(id);
+                            ObjectNode out = management(after, v + 1);
+                            out.put("batchId", id);
+                            return out;
+                        });
+        publish(CatalogType.SATELLITE, result);
+        return result;
+    }
+
     /** 软删除保留ID/稳定键/业务字段，重复删除返回409。 */
     public ObjectNode delete(CatalogType type, String key, SingleChangeRequest r, Actor a) {
         return visibility(type, key, r, a, true);
@@ -453,11 +540,19 @@ public class CatalogWriteService {
                                     action = "UPDATE";
                                     updates++;
                                     for (String f : CatalogRepository.fields(type).keySet())
-                                        if (writable(type, f)
+                                        if ((writable(type, f)
+                                                        || "payload".equals(f)
+                                                                && internalPayload(original, row))
                                                 && !CatalogRepository.same(
                                                         row.path("before").get(f),
                                                         row.path("after").get(f)))
-                                            patch.set(f, row.path("before").path(f));
+                                            patch.set(
+                                                    f,
+                                                    row.path("before")
+                                                            .path(
+                                                                    "payload".equals(f)
+                                                                            ? "payloadJson"
+                                                                            : f));
                                 } else throw validation();
                                 actions.put(k, action);
                                 repository.mutate(
@@ -485,7 +580,9 @@ public class CatalogWriteService {
                                         before,
                                         now,
                                         mapper.createObjectNode(),
-                                        mapper.createObjectNode(),
+                                        internalPayload(original, row)
+                                                ? (ObjectNode) row.path("normalized").deepCopy()
+                                                : mapper.createObjectNode(),
                                         false,
                                         type,
                                         actor,
@@ -664,6 +761,12 @@ public class CatalogWriteService {
                 throw validation();
     }
 
+    /** 标记只能由本服务专用SYSTEM写入产生；外部导入不接受SYSTEM格式。反向链继续携带此可信标记。 */
+    private boolean internalPayload(ObjectNode batch, ObjectNode row) {
+        return "SYSTEM".equals(batch.path("format").asText())
+                && row.path("normalized").path("internalPayloadChange").asBoolean();
+    }
+
     private boolean writable(CatalogType type, String field) {
         return CatalogRepository.fields(type).containsKey(field)
                 && ("semiMajorAxisM".equals(field) || CatalogRowNormalizer.isOfficial(field))
@@ -734,7 +837,7 @@ public class CatalogWriteService {
     private List<String> changedFields(CatalogType type, ObjectNode before, ObjectNode after) {
         List<String> fields = new ArrayList<>();
         for (String f : CatalogRepository.fields(type).keySet())
-            if ((writable(type, f) || "deleted".equals(f))
+            if ((writable(type, f) || "deleted".equals(f) || "payload".equals(f))
                     && !CatalogRepository.same(before == null ? null : before.get(f), after.get(f)))
                 fields.add(f);
         return fields;

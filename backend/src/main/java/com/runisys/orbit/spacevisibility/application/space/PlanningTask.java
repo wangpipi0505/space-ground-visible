@@ -15,6 +15,15 @@ public final class PlanningTask {
         PENDING, RUNNING, SUCCEEDED, FAILED, CANCELLED
     }
 
+    /** 每个任务终态只回调一次；排队取消与worker退出共享同一标记。 */
+    private final AtomicBoolean terminalNotified = new AtomicBoolean();
+
+    PlanningTaskService.PlanningTaskListener terminalListener;
+
+    boolean claimTerminalNotification() {
+        return isTerminal() && terminalNotified.compareAndSet(false, true);
+    }
+
     private final String taskId;
     private final Instant createdAt;
     private final AtomicBoolean cancellationRequested = new AtomicBoolean();
