@@ -1,0 +1,61 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------< com.runisys.orbit:space-target-visible >---------------
+[INFO] Building space-target-visible 1.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.2.0:resources (default-resources) @ space-target-visible ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] Copying 2 resources
+[INFO] Copying 9 resources
+[INFO] 
+[INFO] --- compiler:3.10.1:compile (default-compile) @ space-target-visible ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 130 source files to G:\5-YG\space-ground-visible\backend\target\classes
+[INFO] /G:/5-YG/space-ground-visible/backend/src/main/java/com/runisys/orbit/spacevisibility/api/ballistic/BallisticFitController.java: 某些输入文件使用或覆盖了已过时的 API。
+[INFO] /G:/5-YG/space-ground-visible/backend/src/main/java/com/runisys/orbit/spacevisibility/api/ballistic/BallisticFitController.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /G:/5-YG/space-ground-visible/backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/catalog/parser/XlsxCatalogReader.java:[120,68] 无法将类 org.xml.sax.helpers.DefaultHandler中的方法 error应用到给定类型;
+  需要: org.xml.sax.SAXParseException
+  找到: <nulltype>,java.lang.String,java.lang.String
+  原因: 实际参数列表和形式参数列表长度不同
+[ERROR] /G:/5-YG/space-ground-visible/backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/catalog/parser/XlsxCatalogReader.java:[121,52] 无法将类 org.xml.sax.helpers.DefaultHandler中的方法 error应用到给定类型;
+  需要: org.xml.sax.SAXParseException
+  找到: c < header[...] null,java.lang.String,java.lang.String
+  原因: 实际参数列表和形式参数列表长度不同
+[ERROR] /G:/5-YG/space-ground-visible/backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/catalog/parser/XlsxCatalogReader.java:[122,50] 无法将类 org.xml.sax.helpers.DefaultHandler中的方法 error应用到给定类型;
+  需要: org.xml.sax.SAXParseException
+  找到: c < header[...] null,java.lang.String,java.lang.String
+  原因: 实际参数列表和形式参数列表长度不同
+[INFO] 3 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.607 s
+[INFO] Finished at: 2026-10-27T02:27:54+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.10.1:compile (default-compile) on project space-target-visible: Compilation failure: Compilation failure: 
+[ERROR] /G:/5-YG/space-ground-visible/backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/catalog/parser/XlsxCatalogReader.java:[120,68] 无法将类 org.xml.sax.helpers.DefaultHandler中的方法 error应用到给定类型;
+[ERROR]   需要: org.xml.sax.SAXParseException
+[ERROR]   找到: <nulltype>,java.lang.String,java.lang.String
+[ERROR]   原因: 实际参数列表和形式参数列表长度不同
+[ERROR] /G:/5-YG/space-ground-visible/backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/catalog/parser/XlsxCatalogReader.java:[121,52] 无法将类 org.xml.sax.helpers.DefaultHandler中的方法 error应用到给定类型;
+[ERROR]   需要: org.xml.sax.SAXParseException
+[ERROR]   找到: c < header[...] null,java.lang.String,java.lang.String
+[ERROR]   原因: 实际参数列表和形式参数列表长度不同
+[ERROR] /G:/5-YG/space-ground-visible/backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/catalog/parser/XlsxCatalogReader.java:[122,50] 无法将类 org.xml.sax.helpers.DefaultHandler中的方法 error应用到给定类型;
+[ERROR]   需要: org.xml.sax.SAXParseException
+[ERROR]   找到: c < header[...] null,java.lang.String,java.lang.String
+[ERROR]   原因: 实际参数列表和形式参数列表长度不同
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

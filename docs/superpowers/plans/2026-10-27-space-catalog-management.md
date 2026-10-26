@@ -81,3 +81,15 @@ assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM ZG_CATALOG_STATE", Integer.
 ### C01 兼容性决策
 
 设计要求历史回填后 catalogKey 非空，但旧内部插入路径（演示初始化器、测试、现有 Mapper）未传新字段。C01 必须以最小方式给这些受控路径提供稳定键并测试，不把数据库约束改成长期可空；可在既有 DemoDataInitializer 和测试工厂上补键，或在三实体插入填充处理器中生成 LEGACY/SCID 外部键。选择不得新增对外 HTTP 字段或导致同一对象键随后补 NORAD 自动变化。最终取舍及触及文件写入 C01 证据与台账。
+
+实际收口：C01选择三实体隐藏插入字段 + CatalogKeyInsertFill，以及demo固定ID直接SQL补键；SCID不等同NORAD，键仅NORAD/OBJECT_ID/既有ID/旧内部无ID的UUID回退。H2/MySQL新键列均显式字符精确比较。代码df6a60c，原始证据规则收口7e97e59，原标签保留；独立规格/质量通过。下一项只执行C02。
+
+## Task C02：四格式纯解析与三态规范化
+
+**Files / Interfaces / exact acceptance:** `verification/C02/执行说明.md`，该文件已给出精确目录、CatalogModels嵌套类型、CatalogFileParser.parse签名和可运行断言。
+
+- [x] 编写四格式和三态/单位边界测试，运行RED并保存实际失败原因。
+- [x] 实现有界输入、四格式读取和规范化，文件级错误与行级问题分开；不接数据库/HTTP。
+- [x] 定向迭代至通过；最终完整Java8后端回归，保存命令双流、退出码、统计、源码SHA和环境限制。
+- [x] 对最终候选字节进行独立规格/质量审查，修复后复测复审。
+- [x] 更新台账与当前清单，按白名单提交并创建catalog/2026-10-27/C02，不移动已有标签。
