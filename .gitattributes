@@ -104,3 +104,6 @@ verification/A17/**/*.log -text -whitespace
 # A18 构建、契约、数值和交付验证日志保留实际字节。
 verification/A18/**/*.txt -text -whitespace
 verification/A18/**/*.log -text -whitespace
+# C01—C99 目录实施的真实命令双流及命令元数据保留原始字节；不改写工具自带空格。
+verification/C[0-9][0-9]/**/*.txt -text -whitespace
+verification/C[0-9][0-9]/**/*.json -text whitespace=cr-at-eol
