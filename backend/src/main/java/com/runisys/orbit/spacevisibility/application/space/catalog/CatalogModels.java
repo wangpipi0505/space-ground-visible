@@ -126,19 +126,32 @@ public final class CatalogModels {
     public static final class CatalogException extends IllegalArgumentException {
         private final String code;
         private final int httpStatus;
+        private final java.util.List<String> conflictKeys;
 
         public CatalogException(String code, String message) {
             this(code, message, 400);
         }
 
         public CatalogException(String code, String message, int httpStatus) {
+            this(code, message, httpStatus, java.util.Collections.emptyList());
+        }
+
+        public CatalogException(
+                String code, String message, int httpStatus, java.util.List<String> keys) {
             super(message);
             this.code = code;
             this.httpStatus = httpStatus;
+            this.conflictKeys =
+                    java.util.Collections.unmodifiableList(
+                            new java.util.ArrayList<>(keys.subList(0, Math.min(20, keys.size()))));
         }
 
         public String getCode() {
             return code;
+        }
+
+        public java.util.List<String> getConflictKeys() {
+            return conflictKeys;
         }
 
         public int getHttpStatus() {

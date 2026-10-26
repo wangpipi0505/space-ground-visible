@@ -105,7 +105,7 @@ public class CatalogImportService {
         for (JsonNode issue : batch.path("issues"))
             busy |= "IMPORT_BUSY".equals(issue.path("code").asText());
         if (busy && "VALIDATION_FAILED".equals(batch.path("status").asText())) {
-            repository.phase(id, "UPLOADED");
+            repository.beginRevalidation(id);
             schedule(id);
             return repository.batch(id);
         }
@@ -128,7 +128,7 @@ public class CatalogImportService {
         if (Arrays.asList("COMMITTING", "COMMITTED", "ROLLED_BACK", "SYSTEM").contains(status))
             throw new CatalogException("IMPORT_CONFLICT", "此批次不能重新校验", 409);
         if (scheduled.contains(batchId)) return batch;
-        repository.phase(batchId, "UPLOADED");
+        repository.beginRevalidation(batchId);
         schedule(batchId);
         return repository.batch(batchId);
     }

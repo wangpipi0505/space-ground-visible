@@ -32,6 +32,7 @@ public class CatalogRepository {
                                     "VALIDATED",
                                     "VALIDATION_FAILED",
                                     "COMMITTING",
+                                    "COMMIT_FAILED",
                                     "COMMITTED",
                                     "ROLLED_BACK",
                                     "SYSTEM")));
@@ -128,7 +129,13 @@ public class CatalogRepository {
             {"operatorName", "OPERATOR_NAME_"},
             {"sourceNote", "SOURCE_NOTE_"},
             {"createdAt", "CREATED_AT_"},
-            {"validatedAt", "VALIDATED_AT_"}
+            {"validatedAt", "VALIDATED_AT_"},
+            {"committedCatalogVersion", "COMMITTED_CATALOG_VERSION_"},
+            {"committedAt", "COMMITTED_AT_"},
+            {"rolledBackAt", "ROLLED_BACK_AT_"},
+            {"rollbackOf", "ROLLBACK_OF_"},
+            {"deleteRows", "DELETE_ROWS_"},
+            {"snapshotSha256", "SNAPSHOT_SHA256_"}
         };
         for (String[] pair : fields) putSql(n, pair[0], rs.getObject(pair[1]));
         if (detail) n.set("issues", json(rs.getString("ISSUES_JSON_"), true));
@@ -137,16 +144,23 @@ public class CatalogRepository {
     /** 状态和版本同一SQL改变。worker持有本机批次排他运行权，C04须使用同一批次锁协议。 */
     public void phase(String id, String status) {
         if (!BATCH_STATUSES.contains(status)) throw new CatalogException("INVALID_STATUS", "状态无效");
-        jdbc.update(
-                "UPDATE ZG_CATALOG_IMPORT_BATCH SET STATUS_=?,VERSION_=VERSION_+1 WHERE ID_=?",
-                status,
-                id);
+        tx.execute(
+                s -> {
+                    lockBatch(id);
+                    if (!terminal(id))
+                        jdbc.update(
+                                "UPDATE ZG_CATALOG_IMPORT_BATCH SET STATUS_=?,VERSION_=VERSION_+1 WHERE ID_=?",
+                                status,
+                                id);
+                    return null;
+                });
     }
     /** 文件级失败保留原文件和已完整保存的旧预览；状态/文件问题原子发布，不泄露异常栈。 */
     public void fail(String id, Issue issue) {
         tx.execute(
                 s -> {
                     lockBatch(id);
+                    if (terminal(id)) return null;
                     ArrayNode issues = mapper.createArrayNode();
                     String old =
                             jdbc.queryForObject(
@@ -179,35 +193,41 @@ public class CatalogRepository {
         tx.execute(
                 s -> {
                     lockBatch(id);
+                    if (terminal(id)) return null;
                     jdbc.update("DELETE FROM ZG_CATALOG_IMPORT_ROW WHERE BATCH_ID_=?", id);
-                    jdbc.batchUpdate(
-                            "INSERT INTO ZG_CATALOG_IMPORT_ROW(BATCH_ID_,ROW_NO_,CATALOG_KEY_,ACTION_,STATUS_,BASE_ROW_VERSION_,RAW_JSON_,NORMALIZED_JSON_,BEFORE_JSON_,ERRORS_JSON_) VALUES(?,?,?,?,?,?,?,?,?,?)",
-                            new BatchPreparedStatementSetter() {
-                                public int getBatchSize() {
-                                    return rows.size();
-                                }
+                    // 与提交锁读一致，JDBC批量写每组至多400行，避免驱动参数/批次上限。
+                    for (int start = 0; start < rows.size(); start += 400) {
+                        List<ValidatedRow> segment =
+                                rows.subList(start, Math.min(start + 400, rows.size()));
+                        jdbc.batchUpdate(
+                                "INSERT INTO ZG_CATALOG_IMPORT_ROW(BATCH_ID_,ROW_NO_,CATALOG_KEY_,ACTION_,STATUS_,BASE_ROW_VERSION_,RAW_JSON_,NORMALIZED_JSON_,BEFORE_JSON_,ERRORS_JSON_) VALUES(?,?,?,?,?,?,?,?,?,?)",
+                                new BatchPreparedStatementSetter() {
+                                    public int getBatchSize() {
+                                        return segment.size();
+                                    }
 
-                                public void setValues(PreparedStatement ps, int i)
-                                        throws SQLException {
-                                    ValidatedRow r = rows.get(i);
-                                    Object[] args = {
-                                        id,
-                                        r.row.getRowNo(),
-                                        r.key,
-                                        r.action,
-                                        r.status,
-                                        r.before == null
-                                                ? null
-                                                : r.before.path("rowVersion").asLong(),
-                                        encode(r.row.getRaw()),
-                                        encode(r.row.getNormalized()),
-                                        r.before == null ? null : encode(r.before),
-                                        encode(r.issues)
-                                    };
-                                    for (int j = 0; j < args.length; j++)
-                                        ps.setObject(j + 1, args[j]);
-                                }
-                            });
+                                    public void setValues(PreparedStatement ps, int i)
+                                            throws SQLException {
+                                        ValidatedRow r = segment.get(i);
+                                        Object[] args = {
+                                            id,
+                                            r.row.getRowNo(),
+                                            r.key,
+                                            r.action,
+                                            r.status,
+                                            r.before == null
+                                                    ? null
+                                                    : r.before.path("rowVersion").asLong(),
+                                            encode(r.row.getRaw()),
+                                            encode(r.row.getNormalized()),
+                                            r.before == null ? null : encode(r.before),
+                                            encode(r.issues)
+                                        };
+                                        for (int j = 0; j < args.length; j++)
+                                            ps.setObject(j + 1, args[j]);
+                                    }
+                                });
+                    }
                     int error = 0, warn = 0, insert = 0, update = 0, unchanged = 0;
                     for (ValidatedRow r : rows) {
                         if (r.has(Level.ERROR)) error++;
@@ -232,6 +252,27 @@ public class CatalogRepository {
                             id);
                     return null;
                 });
+    }
+
+    /** 重校验仅持批次锁，终态检查和UPLOADED更新原子，不在锁内获取目录锁或解析文件。 */
+    public ObjectNode beginRevalidation(String id) {
+        return tx.execute(
+                s -> {
+                    lockBatch(id);
+                    if (terminal(id))
+                        throw new CatalogException("IMPORT_CONFLICT", "此批次不能重新校验", 409);
+                    jdbc.update(
+                            "UPDATE ZG_CATALOG_IMPORT_BATCH SET STATUS_='UPLOADED',VERSION_=VERSION_+1 WHERE ID_=?",
+                            id);
+                    return batch(id);
+                });
+    }
+
+    private boolean terminal(String id) {
+        ObjectNode b = batch(id);
+        return "SYSTEM".equals(b.path("format").asText())
+                || Arrays.asList("COMMITTING", "COMMITTED", "ROLLED_BACK")
+                        .contains(b.path("status").asText());
     }
 
     private void lockBatch(String id) {
@@ -282,6 +323,9 @@ public class CatalogRepository {
         n.put("action", rs.getString("ACTION_"));
         n.put("status", rs.getString("STATUS_"));
         putSql(n, "baseRowVersion", rs.getObject("BASE_ROW_VERSION_"));
+        putSql(n, "rowVersionBefore", rs.getObject("ROW_VERSION_BEFORE_"));
+        putSql(n, "rowVersionAfter", rs.getObject("ROW_VERSION_AFTER_"));
+        n.set("after", json(rs.getString("AFTER_JSON_"), false));
         n.set("raw", json(rs.getString("RAW_JSON_"), false));
         n.set("normalized", json(rs.getString("NORMALIZED_JSON_"), false));
         n.set("before", json(rs.getString("BEFORE_JSON_"), false));
@@ -353,7 +397,7 @@ public class CatalogRepository {
         args.add(((long) p - 1) * z);
         // history使用显式投影，不从数据库读取大文件问题或逐行JSON。
         String columns =
-                "ID_,CATALOG_TYPE_,FILE_FORMAT_,MODE_,FILE_NAME_,FILE_SHA256_,FILE_SIZE_,DEFAULT_BELONG_,STATUS_,VERSION_,BASE_CATALOG_VERSION_,TOTAL_ROWS_,VALID_ROWS_,ERROR_ROWS_,WARN_ROWS_,INSERT_ROWS_,UPDATE_ROWS_,UNCHANGED_ROWS_,OPERATOR_ID_,OPERATOR_NAME_,SOURCE_NOTE_,CREATED_AT_,VALIDATED_AT_";
+                "ID_,CATALOG_TYPE_,FILE_FORMAT_,MODE_,FILE_NAME_,FILE_SHA256_,FILE_SIZE_,DEFAULT_BELONG_,STATUS_,VERSION_,BASE_CATALOG_VERSION_,TOTAL_ROWS_,VALID_ROWS_,ERROR_ROWS_,WARN_ROWS_,INSERT_ROWS_,UPDATE_ROWS_,UNCHANGED_ROWS_,OPERATOR_ID_,OPERATOR_NAME_,SOURCE_NOTE_,CREATED_AT_,VALIDATED_AT_,COMMITTED_CATALOG_VERSION_,COMMITTED_AT_,ROLLED_BACK_AT_,ROLLBACK_OF_,DELETE_ROWS_,SNAPSHOT_SHA256_";
         return pageView(
                 total,
                 p,
@@ -444,7 +488,7 @@ public class CatalogRepository {
                                             jdbc.queryForList(
                                                     "SELECT DISTINCT BELONG_ FROM "
                                                             + table
-                                                            + " WHERE BELONG_ IS NOT NULL",
+                                                            + " WHERE DELETED_=0 AND BELONG_ IS NOT NULL",
                                                     String.class))
                                     : Collections.emptySet();
                     return new Snapshot(
@@ -497,30 +541,35 @@ public class CatalogRepository {
                             + ")",
                     (RowCallbackHandler)
                             rs -> {
-                                ObjectNode n = mapper.createObjectNode();
-                                for (Map.Entry<String, String> e : fields.entrySet()) {
-                                    Object value = rs.getObject(e.getValue());
-                                    if ("payload".equals(e.getKey()) && value != null) {
-                                        String text =
-                                                value instanceof byte[]
-                                                        ? new String(
-                                                                (byte[]) value,
-                                                                StandardCharsets.UTF_8)
-                                                        : value.toString();
-                                        n.put("payloadJson", text);
-                                        JsonNode payload = json(text, false);
-                                        if (payload.isTextual())
-                                            payload = json(payload.textValue(), false);
-                                        n.set(e.getKey(), payload);
-                                    } else putSql(n, e.getKey(), value);
-                                }
+                                ObjectNode n = record(rs, fields);
                                 out.put(n.path("id").asText(), n);
                             },
                     part.toArray());
         }
     }
 
+    /** 预览和权威快照共用固定完整列映射，保留载荷原文本。 */
+    public ObjectNode record(ResultSet rs, Map<String, String> fields) throws SQLException {
+        ObjectNode n = mapper.createObjectNode();
+        for (Map.Entry<String, String> e : fields.entrySet()) {
+            Object value = rs.getObject(e.getValue());
+            if ("payload".equals(e.getKey()) && value != null) {
+                String text =
+                        value instanceof byte[]
+                                ? new String((byte[]) value, StandardCharsets.UTF_8)
+                                : value.toString();
+                n.put("payloadJson", text);
+                JsonNode payload = json(text, false);
+                if (payload.isTextual()) payload = json(payload.textValue(), false);
+                n.set(e.getKey(), payload);
+            } else putSql(n, e.getKey(), value);
+        }
+        if (fields.containsKey("payload") && !n.has("payloadJson")) n.putNull("payloadJson");
+        return n;
+    }
+
     public static String table(CatalogType type) {
+        if (type == null) throw new CatalogException("INVALID_PARAMETER", "目录类型不能为空");
         return type == CatalogType.STATION
                 ? "ZG_STATION"
                 : type == CatalogType.SATELLITE ? "ZG_XZ_MANAGE" : "ZG_XZ_MANAGE_TARGET";
@@ -568,6 +617,32 @@ public class CatalogRepository {
         for (String[] p : extra) f.put(p[0], p[1]);
         if (type == CatalogType.TARGET) f.put("belong", "BELONG_");
         if (type == CatalogType.SATELLITE) f.put("payload", "PAYLOAD_JSON_");
+        if (type != CatalogType.STATION) {
+            String[][] historical = {
+                {"type", "TYPE_"},
+                {"libraryModelId", "LIBRARY_MODEL_ID_"},
+                {"objectName", "OBJECT_NAME_"},
+                {"period", "PERIOD_"},
+                {"inclination", "INCLINATION_"},
+                {"apogee", "APOGEE_"},
+                {"perigee", "PERIGEE_"},
+                {"rcsValue", "RCSVALUE_"}
+            };
+            for (String[] pair : historical) f.put(pair[0], pair[1]);
+        }
+        String[][] metadata = {
+            {"source", "SOURCE_"},
+            {"sourceBatchId", "SOURCE_BATCH_ID_"},
+            {"deletedAt", "DELETED_AT_"},
+            {"deletedBy", "DELETED_BY_"},
+            {"deleteReason", "DELETE_REASON_"},
+            {"createTime", "CREATE_TIME_"},
+            {"updateBy", "UPDATE_BY_"},
+            {"updateTime", "UPDATE_TIME_"}
+        };
+        for (String[] pair : metadata) f.put(pair[0], pair[1]);
+        f.put("createBy", type == CatalogType.SATELLITE ? "CREATED_BY_" : "CREATE_BY_");
+        if (type != CatalogType.SATELLITE) f.put("createOrgId", "CREATE_ORG_ID_");
         return Collections.unmodifiableMap(f);
     }
 
