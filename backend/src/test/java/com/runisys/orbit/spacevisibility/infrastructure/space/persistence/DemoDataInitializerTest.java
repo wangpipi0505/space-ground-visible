@@ -13,11 +13,11 @@ import static org.assertj.core.api.Assertions.assertThat;
 class DemoDataInitializerTest {
     @Test
     void jsonObjectRemainsReadableAndExistingRecordsAreNotOverwritten() {
-        JdbcTemplate jdbc = new JdbcTemplate(new DriverManagerDataSource(
-                "jdbc:h2:mem:demo_initializer;MODE=MySQL;DB_CLOSE_DELAY=-1", "sa", ""));
-        jdbc.execute("CREATE TABLE ZG_STATION (ID_ VARCHAR PRIMARY KEY, NAME_ VARCHAR, LONGITUDE_ DOUBLE, LATITUDE_ DOUBLE, HEIGHT_ DOUBLE, MIN_ELEVATION_ DOUBLE, MAX_ELEVATION_ DOUBLE)");
-        jdbc.execute("CREATE TABLE ZG_XZ_MANAGE (ID_ BIGINT PRIMARY KEY,NAME_ VARCHAR,MODEL_TYPE_ VARCHAR,EPOCH_TIME_ TIMESTAMP,A_ DOUBLE,E_ DOUBLE,I_ DOUBLE,M_ DOUBLE,RAAN_ DOUBLE,ARG_PER_ DOUBLE,PAYLOAD_JSON_ JSON)");
-        jdbc.execute("CREATE TABLE ZG_XZ_MANAGE_TARGET (ID_ BIGINT PRIMARY KEY,NAME_ VARCHAR,MODEL_TYPE_ VARCHAR,EPOCH_TIME_ TIMESTAMP,A_ DOUBLE,E_ DOUBLE,I_ DOUBLE,M_ DOUBLE,RAAN_ DOUBLE,ARG_PER_ DOUBLE,BELONG_ VARCHAR,WEIGHT_ DOUBLE,LAUNCH_ DATE)");
+        // 采用真实迁移链验证 demo 与当前 NOT NULL 约束，避免旧简表掩盖初始化失败。
+        String url = "jdbc:h2:mem:demo_initializer_" + java.util.UUID.randomUUID().toString().replace("-", "")
+                + ";MODE=MySQL;DB_CLOSE_DELAY=-1";
+        org.flywaydb.core.Flyway.configure().dataSource(url, "sa", "").load().migrate();
+        JdbcTemplate jdbc = new JdbcTemplate(new DriverManagerDataSource(url, "sa", ""));
         DemoDataInitializer initializer = new DemoDataInitializer(jdbc);
         initializer.run(null);
         String json = jdbc.queryForObject("SELECT PAYLOAD_JSON_ FROM ZG_XZ_MANAGE", String.class);

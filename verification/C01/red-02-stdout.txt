@@ -1,0 +1,290 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------< com.runisys.orbit:space-target-visible >---------------
+[INFO] Building space-target-visible 1.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.2.0:resources (default-resources) @ space-target-visible ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] Copying 2 resources
+[INFO] Copying 9 resources
+[INFO] 
+[INFO] --- compiler:3.10.1:compile (default-compile) @ space-target-visible ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.2.0:testResources (default-testResources) @ space-target-visible ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] Copying 3 resources
+[INFO] 
+[INFO] --- compiler:3.10.1:testCompile (default-testCompile) @ space-target-visible ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 86 source files to G:\5-YG\space-ground-visible\backend\target\test-classes
+[INFO] /G:/5-YG/space-ground-visible/backend/src/test/java/com/runisys/orbit/spacevisibility/infrastructure/common/web/Nio2ShutdownRaceTest.java: G:\5-YG\space-ground-visible\backend\src\test\java\com\runisys\orbit\spacevisibility\infrastructure\common\web\Nio2ShutdownRaceTest.java使用或覆盖了已过时的 API。
+[INFO] /G:/5-YG/space-ground-visible/backend/src/test/java/com/runisys/orbit/spacevisibility/infrastructure/common/web/Nio2ShutdownRaceTest.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] 
+[INFO] --- surefire:2.22.2:test (default-test) @ space-target-visible ---
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running db.migration.CatalogMigrationTest
+02:00:15.905 [main] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating CacheAwareContextLoaderDelegate from class [org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate]
+02:00:15.910 [main] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating BootstrapContext using constructor [public org.springframework.test.context.support.DefaultBootstrapContext(java.lang.Class,org.springframework.test.context.CacheAwareContextLoaderDelegate)]
+02:00:15.928 [main] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating TestContextBootstrapper for test class [db.migration.CatalogMigrationTest] from class [org.springframework.boot.test.context.SpringBootTestContextBootstrapper]
+02:00:15.934 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Neither @ContextConfiguration nor @ContextHierarchy found for test class [db.migration.CatalogMigrationTest], using SpringBootContextLoader
+02:00:15.936 [main] DEBUG org.springframework.test.context.support.AbstractContextLoader - Did not detect default resource location for test class [db.migration.CatalogMigrationTest]: class path resource [db/migration/CatalogMigrationTest-context.xml] does not exist
+02:00:15.936 [main] DEBUG org.springframework.test.context.support.AbstractContextLoader - Did not detect default resource location for test class [db.migration.CatalogMigrationTest]: class path resource [db/migration/CatalogMigrationTestContext.groovy] does not exist
+02:00:15.936 [main] INFO org.springframework.test.context.support.AbstractContextLoader - Could not detect default resource locations for test class [db.migration.CatalogMigrationTest]: no resource found for suffixes {-context.xml, Context.groovy}.
+02:00:15.957 [main] DEBUG org.springframework.test.context.support.ActiveProfilesUtils - Could not find an 'annotation declaring class' for annotation type [org.springframework.test.context.ActiveProfiles] and class [db.migration.CatalogMigrationTest]
+02:00:16.022 [main] DEBUG org.springframework.boot.test.context.SpringBootTestContextBootstrapper - @TestExecutionListeners is not present for class [db.migration.CatalogMigrationTest]: using defaults.
+02:00:16.022 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener, org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+02:00:16.031 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@413d1baf, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@16eb3ea3, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@273444fe, org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener@33bc72d1, org.springframework.boot.test.autoconfigure.SpringBootDependencyInjectionTestExecutionListener@1a75e76a, org.springframework.test.context.support.DirtiesContextTestExecutionListener@5524cca1, org.springframework.test.context.transaction.TransactionalTestExecutionListener@5032714f, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@48bb62, org.springframework.test.context.event.EventPublishingTestExecutionListener@353352b6, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener@4681c175, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener@57a78e3, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener@402c4085, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener@6fa51cd4, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener@2767e23c, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener@710c2b53]
+02:00:16.033 [main] DEBUG org.springframework.test.context.support.AbstractDirtiesContextTestExecutionListener - Before test class: context [DefaultTestContext@7d9d0818 testClass = CatalogMigrationTest, testInstance = [null], testMethod = [null], testException = [null], mergedContextConfiguration = [WebMergedContextConfiguration@221a3fa4 testClass = CatalogMigrationTest, locations = '{}', classes = '{class com.runisys.orbit.spacevisibility.SpaceTargetVisibleApplication}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true}', contextCustomizers = set[org.springframework.boot.test.context.filter.ExcludeFilterContextCustomizer@18078bef, org.springframework.boot.test.json.DuplicateJsonObjectContextCustomizerFactory$DuplicateJsonObjectContextCustomizer@313ac989, org.springframework.boot.test.mock.mockito.MockitoContextCustomizer@0, org.springframework.boot.test.web.client.TestRestTemplateContextCustomizer@73a1e9a9, org.springframework.boot.test.autoconfigure.actuate.metrics.MetricsExportContextCustomizerFactory$DisableMetricExportContextCustomizer@3e694b3f, org.springframework.boot.test.autoconfigure.properties.PropertyMappingContextCustomizer@0, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverContextCustomizerFactory$Customizer@776aec5c, org.springframework.boot.test.context.SpringBootTestArgs@1, org.springframework.boot.test.context.SpringBootTestWebEnvironment@57baeedf], resourceBasePath = 'src/main/webapp', contextLoader = 'org.springframework.boot.test.context.SpringBootContextLoader', parent = [null]], attributes = map['org.springframework.test.context.web.ServletTestExecutionListener.activateListener' -> true]], class annotated with @DirtiesContext [false] with mode [null].
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::               (v2.7.18)
+
+2026-10-27 02:00:16.218  INFO 39564 --- [           main] db.migration.CatalogMigrationTest        : Starting CatalogMigrationTest using Java 1.8.0_472 on WIN-REJ8TF34DM4 with PID 39564 (started by Administrator in G:\5-YG\space-ground-visible\backend)
+2026-10-27 02:00:16.219  INFO 39564 --- [           main] db.migration.CatalogMigrationTest        : No active profile set, falling back to 1 default profile: "default"
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.5.5 
+2026-10-27 02:00:17.458  INFO 39564 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-10-27 02:00:17.583  INFO 39564 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-10-27 02:00:17.600  INFO 39564 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 02:00:17.600  INFO 39564 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:space_target_visible (H2 1.4)
+2026-10-27 02:00:17.640  INFO 39564 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 10 migrations (execution time 00:00.013s)
+2026-10-27 02:00:17.646  INFO 39564 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-10-27 02:00:17.670  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-10-27 02:00:17.674  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create space visibility tables"
+2026-10-27 02:00:17.690  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - ReplaceNameUniqueKeys"
+2026-10-27 02:00:17.712  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - AddSpaceTrackCatalogFields"
+2026-10-27 02:00:17.759  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - AddSatelliteWeight"
+2026-10-27 02:00:17.764  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - create visibility task result"
+2026-10-27 02:00:17.768  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "6 - normalize space payload distance unit"
+2026-10-27 02:00:17.774  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "7 - add skipped pairs to visibility task result"
+2026-10-27 02:00:17.784  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "8 - align wintool space payload rate markers"
+2026-10-27 02:00:17.790  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "9 - add selection json to visibility task result"
+2026-10-27 02:00:17.796  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "10 - align station max elevation with wintool"
+2026-10-27 02:00:17.801  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 10 migrations to schema "public", now at version v10 (execution time 00:00.135s)
+2026-10-27 02:00:18.265  INFO 39564 --- [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-10-27 02:00:18.502  INFO 39564 --- [           main] db.migration.CatalogMigrationTest        : Started CatalogMigrationTest in 2.45 seconds (JVM running for 2.926)
+2026-10-27 02:00:18.640  INFO 39564 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 02:00:18.640  INFO 39564 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c01_58a4bfbde8f9469b80c24538483af89c (H2 1.4)
+2026-10-27 02:00:18.648  INFO 39564 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 10 migrations (execution time 00:00.005s)
+2026-10-27 02:00:18.651  INFO 39564 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-10-27 02:00:18.654  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-10-27 02:00:18.656  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - create space visibility tables"
+2026-10-27 02:00:18.664  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys"
+2026-10-27 02:00:18.672  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields"
+2026-10-27 02:00:18.696  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - AddSatelliteWeight"
+2026-10-27 02:00:18.702  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - create visibility task result"
+2026-10-27 02:00:18.705  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - normalize space payload distance unit"
+2026-10-27 02:00:18.708  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - add skipped pairs to visibility task result"
+2026-10-27 02:00:18.714  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - align wintool space payload rate markers"
+2026-10-27 02:00:18.719  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - add selection json to visibility task result"
+2026-10-27 02:00:18.722  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - align station max elevation with wintool"
+2026-10-27 02:00:18.726  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 10 migrations to schema "PUBLIC", now at version v10 (execution time 00:00.073s)
+2026-10-27 02:00:18.765  INFO 39564 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 02:00:18.765  INFO 39564 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c01_58a4bfbde8f9469b80c24538483af89c (H2 1.4)
+2026-10-27 02:00:18.770  INFO 39564 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 10 migrations (execution time 00:00.003s)
+2026-10-27 02:00:18.771  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": 10
+2026-10-27 02:00:18.772  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Schema "PUBLIC" is up to date. No migration necessary.
+2026-10-27 02:00:18.875  INFO 39564 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 02:00:18.876  INFO 39564 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c01_0e39b7c024ff489eb910852c69a0902f (H2 1.4)
+2026-10-27 02:00:18.881  INFO 39564 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 10 migrations (execution time 00:00.003s)
+2026-10-27 02:00:18.882  INFO 39564 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-10-27 02:00:18.885  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-10-27 02:00:18.886  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - create space visibility tables"
+2026-10-27 02:00:18.889  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys"
+2026-10-27 02:00:18.895  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields"
+2026-10-27 02:00:18.925  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - AddSatelliteWeight"
+2026-10-27 02:00:18.928  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - create visibility task result"
+2026-10-27 02:00:18.929  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - normalize space payload distance unit"
+2026-10-27 02:00:18.931  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - add skipped pairs to visibility task result"
+2026-10-27 02:00:18.934  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - align wintool space payload rate markers"
+2026-10-27 02:00:18.936  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - add selection json to visibility task result"
+2026-10-27 02:00:18.939  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - align station max elevation with wintool"
+2026-10-27 02:00:18.942  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 10 migrations to schema "PUBLIC", now at version v10 (execution time 00:00.058s)
+2026-10-27 02:00:18.946  INFO 39564 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 02:00:18.946  INFO 39564 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c01_c39a9b6acdc34689b64c1cf3d296220e (H2 1.4)
+2026-10-27 02:00:18.950  INFO 39564 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 10 migrations (execution time 00:00.002s)
+2026-10-27 02:00:18.951  INFO 39564 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-10-27 02:00:18.952  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-10-27 02:00:18.954  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - create space visibility tables"
+2026-10-27 02:00:18.956  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys"
+2026-10-27 02:00:18.964  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields"
+2026-10-27 02:00:18.982  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - AddSatelliteWeight"
+2026-10-27 02:00:18.986  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - create visibility task result"
+2026-10-27 02:00:18.989  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - normalize space payload distance unit"
+2026-10-27 02:00:18.994  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - add skipped pairs to visibility task result"
+2026-10-27 02:00:18.999  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - align wintool space payload rate markers"
+2026-10-27 02:00:19.002  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - add selection json to visibility task result"
+2026-10-27 02:00:19.005  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - align station max elevation with wintool"
+2026-10-27 02:00:19.007  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 10 migrations to schema "PUBLIC", now at version v10 (execution time 00:00.054s)
+2026-10-27 02:00:19.009  INFO 39564 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 02:00:19.011  INFO 39564 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c01_c39a9b6acdc34689b64c1cf3d296220e (H2 1.4)
+2026-10-27 02:00:19.013  INFO 39564 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 10 migrations (execution time 00:00.001s)
+2026-10-27 02:00:19.014  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": 10
+2026-10-27 02:00:19.015  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Schema "PUBLIC" is up to date. No migration necessary.
+2026-10-27 02:00:19.020  INFO 39564 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 02:00:19.021  INFO 39564 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c01_1cc217d34e164967ac862425c9cf02b7 (H2 1.4)
+2026-10-27 02:00:19.023  INFO 39564 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 10 migrations (execution time 00:00.001s)
+2026-10-27 02:00:19.023  INFO 39564 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-10-27 02:00:19.024  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-10-27 02:00:19.025  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - create space visibility tables"
+2026-10-27 02:00:19.027  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys"
+2026-10-27 02:00:19.032  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields"
+2026-10-27 02:00:19.046  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - AddSatelliteWeight"
+2026-10-27 02:00:19.049  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - create visibility task result"
+2026-10-27 02:00:19.051  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - normalize space payload distance unit"
+2026-10-27 02:00:19.053  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - add skipped pairs to visibility task result"
+2026-10-27 02:00:19.056  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - align wintool space payload rate markers"
+2026-10-27 02:00:19.058  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - add selection json to visibility task result"
+2026-10-27 02:00:19.060  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - align station max elevation with wintool"
+2026-10-27 02:00:19.062  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 10 migrations to schema "PUBLIC", now at version v10 (execution time 00:00.037s)
+2026-10-27 02:00:19.071  INFO 39564 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 02:00:19.071  INFO 39564 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c01_acfc70b9831e43bba00e536edb1ee7f1 (H2 1.4)
+2026-10-27 02:00:19.073  INFO 39564 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 10 migrations (execution time 00:00.001s)
+2026-10-27 02:00:19.074  INFO 39564 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-10-27 02:00:19.075  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-10-27 02:00:19.076  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - create space visibility tables"
+2026-10-27 02:00:19.079  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys"
+2026-10-27 02:00:19.084  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields"
+2026-10-27 02:00:19.096  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - AddSatelliteWeight"
+2026-10-27 02:00:19.098  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - create visibility task result"
+2026-10-27 02:00:19.100  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - normalize space payload distance unit"
+2026-10-27 02:00:19.102  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - add skipped pairs to visibility task result"
+2026-10-27 02:00:19.105  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - align wintool space payload rate markers"
+2026-10-27 02:00:19.108  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - add selection json to visibility task result"
+2026-10-27 02:00:19.111  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - align station max elevation with wintool"
+2026-10-27 02:00:19.114  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 10 migrations to schema "PUBLIC", now at version v10 (execution time 00:00.039s)
+2026-10-27 02:00:19.123  INFO 39564 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 02:00:19.124  INFO 39564 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c01_94c793b201744d3d9c28cdf7e47a6240 (H2 1.4)
+2026-10-27 02:00:19.126  INFO 39564 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 10 migrations (execution time 00:00.001s)
+2026-10-27 02:00:19.127  INFO 39564 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-10-27 02:00:19.130  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-10-27 02:00:19.131  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - create space visibility tables"
+2026-10-27 02:00:19.134  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys"
+2026-10-27 02:00:19.138  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields"
+2026-10-27 02:00:19.155  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - AddSatelliteWeight"
+2026-10-27 02:00:19.159  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - create visibility task result"
+2026-10-27 02:00:19.161  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - normalize space payload distance unit"
+2026-10-27 02:00:19.163  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - add skipped pairs to visibility task result"
+2026-10-27 02:00:19.174  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - align wintool space payload rate markers"
+2026-10-27 02:00:19.177  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - add selection json to visibility task result"
+2026-10-27 02:00:19.180  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - align station max elevation with wintool"
+2026-10-27 02:00:19.182  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 10 migrations to schema "PUBLIC", now at version v10 (execution time 00:00.052s)
+2026-10-27 02:00:19.188  INFO 39564 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 02:00:19.188  INFO 39564 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c01_94c793b201744d3d9c28cdf7e47a6240 (H2 1.4)
+2026-10-27 02:00:19.193  INFO 39564 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 10 migrations (execution time 00:00.003s)
+2026-10-27 02:00:19.195  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": 10
+2026-10-27 02:00:19.195  INFO 39564 --- [           main] o.f.core.internal.command.DbMigrate      : Schema "PUBLIC" is up to date. No migration necessary.
+[ERROR] Tests run: 7, Failures: 4, Errors: 3, Skipped: 0, Time elapsed: 3.317 s <<< FAILURE! - in db.migration.CatalogMigrationTest
+[ERROR] rejectsInvalidAndOversizeHistoricalKeysWithLocation  Time elapsed: 0.272 s  <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting code to raise a throwable.
+	at db.migration.CatalogMigrationTest.rejectsInvalidAndOversizeHistoricalKeysWithLocation(CatalogMigrationTest.java:108)
+
+[ERROR] fillsOnlyInternalMapperInsertKeysAndKeepsOldJsonContract  Time elapsed: 0.076 s  <<< ERROR!
+org.springframework.jdbc.BadSqlGrammarException: 
+PreparedStatementCallback; bad SQL grammar [SELECT CATALOG_KEY_ FROM ZG_XZ_MANAGE WHERE ID_=?]; nested exception is org.h2.jdbc.JdbcSQLSyntaxErrorException: Column "catalog_key_" not found; SQL statement:
+SELECT CATALOG_KEY_ FROM ZG_XZ_MANAGE WHERE ID_=? [42122-200]
+	at db.migration.CatalogMigrationTest.key(CatalogMigrationTest.java:166)
+	at db.migration.CatalogMigrationTest.fillsOnlyInternalMapperInsertKeysAndKeepsOldJsonContract(CatalogMigrationTest.java:136)
+Caused by: org.h2.jdbc.JdbcSQLSyntaxErrorException: 
+Column "catalog_key_" not found; SQL statement:
+SELECT CATALOG_KEY_ FROM ZG_XZ_MANAGE WHERE ID_=? [42122-200]
+	at db.migration.CatalogMigrationTest.key(CatalogMigrationTest.java:166)
+	at db.migration.CatalogMigrationTest.fillsOnlyInternalMapperInsertKeysAndKeepsOldJsonContract(CatalogMigrationTest.java:136)
+
+[ERROR] storesUploadRowsAuditAndSystemRollbackWithoutFabricatedFile  Time elapsed: 0.071 s  <<< ERROR!
+org.springframework.jdbc.BadSqlGrammarException: 
+PreparedStatementCallback; bad SQL grammar [INSERT INTO ZG_CATALOG_IMPORT_BATCH (ID_,CATALOG_TYPE_,FILE_FORMAT_,FILE_NAME_,FILE_SHA256_,FILE_SIZE_,STATUS_,OPERATOR_ID_,CREATED_AT_) VALUES ('upload','SATELLITE','CSV','source.csv',?,123,'UPLOADED','tester',CURRENT_TIMESTAMP)]; nested exception is org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "ZG_CATALOG_IMPORT_BATCH" not found; SQL statement:
+INSERT INTO ZG_CATALOG_IMPORT_BATCH (ID_,CATALOG_TYPE_,FILE_FORMAT_,FILE_NAME_,FILE_SHA256_,FILE_SIZE_,STATUS_,OPERATOR_ID_,CREATED_AT_) VALUES ('upload','SATELLITE','CSV','source.csv',?,123,'UPLOADED','tester',CURRENT_TIMESTAMP) [42102-200]
+	at db.migration.CatalogMigrationTest.storesUploadRowsAuditAndSystemRollbackWithoutFabricatedFile(CatalogMigrationTest.java:120)
+Caused by: org.h2.jdbc.JdbcSQLSyntaxErrorException: 
+Table "ZG_CATALOG_IMPORT_BATCH" not found; SQL statement:
+INSERT INTO ZG_CATALOG_IMPORT_BATCH (ID_,CATALOG_TYPE_,FILE_FORMAT_,FILE_NAME_,FILE_SHA256_,FILE_SIZE_,STATUS_,OPERATOR_ID_,CREATED_AT_) VALUES ('upload','SATELLITE','CSV','source.csv',?,123,'UPLOADED','tester',CURRENT_TIMESTAMP) [42102-200]
+	at db.migration.CatalogMigrationTest.storesUploadRowsAuditAndSystemRollbackWithoutFabricatedFile(CatalogMigrationTest.java:120)
+
+[ERROR] rejectsDuplicateHistoricalKeysBeforeDdlAndPreservesRows  Time elapsed: 0.072 s  <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting code to raise a throwable.
+	at db.migration.CatalogMigrationTest.rejectsDuplicateHistoricalKeysBeforeDdlAndPreservesRows(CatalogMigrationTest.java:94)
+
+[ERROR] migratesEmptyDatabaseThroughElevenVersionsAndInitializesState  Time elapsed: 0.051 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: 11
+ but was: 10
+	at db.migration.CatalogMigrationTest.migratesEmptyDatabaseThroughElevenVersionsAndInitializesState(CatalogMigrationTest.java:38)
+
+[ERROR] initializesDemoAgainstFullyMigratedDatabaseAndPreservesEdits  Time elapsed: 0.053 s  <<< ERROR!
+org.springframework.jdbc.BadSqlGrammarException: 
+StatementCallback; bad SQL grammar [SELECT CATALOG_KEY_ FROM ZG_XZ_MANAGE]; nested exception is org.h2.jdbc.JdbcSQLSyntaxErrorException: Column "CATALOG_KEY_" not found; SQL statement:
+SELECT CATALOG_KEY_ FROM ZG_XZ_MANAGE [42122-200]
+	at db.migration.CatalogMigrationTest.initializesDemoAgainstFullyMigratedDatabaseAndPreservesEdits(CatalogMigrationTest.java:158)
+Caused by: org.h2.jdbc.JdbcSQLSyntaxErrorException: 
+Column "CATALOG_KEY_" not found; SQL statement:
+SELECT CATALOG_KEY_ FROM ZG_XZ_MANAGE [42122-200]
+	at db.migration.CatalogMigrationTest.initializesDemoAgainstFullyMigratedDatabaseAndPreservesEdits(CatalogMigrationTest.java:158)
+
+[ERROR] backfillsStableKeysWithoutChangingHistoricalBusinessValues  Time elapsed: 0.076 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: 1
+ but was: 0
+	at db.migration.CatalogMigrationTest.backfillsStableKeysWithoutChangingHistoricalBusinessValues(CatalogMigrationTest.java:70)
+
+2026-10-27 02:00:19.225  INFO 39564 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-10-27 02:00:19.226  INFO 39564 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   CatalogMigrationTest.backfillsStableKeysWithoutChangingHistoricalBusinessValues:70 
+expected: 1
+ but was: 0
+[ERROR]   CatalogMigrationTest.migratesEmptyDatabaseThroughElevenVersionsAndInitializesState:38 
+expected: 11
+ but was: 10
+[ERROR]   CatalogMigrationTest.rejectsDuplicateHistoricalKeysBeforeDdlAndPreservesRows:94 
+Expecting code to raise a throwable.
+[ERROR]   CatalogMigrationTest.rejectsInvalidAndOversizeHistoricalKeysWithLocation:108 
+Expecting code to raise a throwable.
+[ERROR] Errors: 
+[ERROR]   CatalogMigrationTest.fillsOnlyInternalMapperInsertKeysAndKeepsOldJsonContract:136->key:166 ? BadSqlGrammar
+[ERROR]   CatalogMigrationTest.initializesDemoAgainstFullyMigratedDatabaseAndPreservesEdits:158 ? BadSqlGrammar
+[ERROR]   CatalogMigrationTest.storesUploadRowsAuditAndSystemRollbackWithoutFabricatedFile:120 ? BadSqlGrammar
+[INFO] 
+[ERROR] Tests run: 7, Failures: 4, Errors: 3, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  7.849 s
+[INFO] Finished at: 2026-10-27T02:00:19+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.2:test (default-test) on project space-target-visible: There are test failures.
+[ERROR] 
+[ERROR] Please refer to G:\5-YG\space-ground-visible\backend\target\surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

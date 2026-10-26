@@ -1,0 +1,83 @@
+# 空间目录导入与管理 Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: 使用 subagent-driven-development 串行实施，每次只分派当前 C 项；执行者和审查者使用独立上下文。用户追加要求新开分支，已从 Vue 3 基线 bb2238a 新建 codex/space-catalog-management；使用本目录，不再切换分支。
+
+**Goal:** 将空间三类目录从只读数据库数据升级为支持四格式校验导入、单人确认、增删改恢复、版本保护和审计的浏览器管理能力。
+
+**Architecture:** 保留现有四层分包与所有数值计算接口。用增量迁移和已有 Spring JDBC/MyBatis、Jackson、POI、Orekit 依赖建设目录子域；文件只在导入期使用，运行任务冻结数据库对象。目录类型状态行串行保护所有写入口，任务和导入执行均使用有界队列。
+
+**Tech Stack:** Java 8、Spring Boot 2.7.18、Orekit 12.0、Flyway 7.15.0、MyBatis Plus 3.5.5、H2 1.4.200；当前分支 Vue 3/TypeScript/Element Plus/Vite 与 pnpm 锁文件。
+
+## Global Constraints
+
+- 保持 Java 8、Spring Boot 2.7.18、Orekit 12.0；实施分支为 codex/space-catalog-management，源分支 codex/ballistic-workbench-ui，保留 Vue 3 和本分支锁文件。
+- 本阶段不替换数值模型。保留既有计算接口及文件格式；旧空间目录半长轴字段是 semiMajorAxis，单位为米。
+- 所有产品代码在本目录；两个原版目录只读。运行数据与源码分离。
+- 业务注释详细且使用中文；Git 格式为 类型(前端/后端/前后端): 中文说明 [T30]，正文注明当前 C 编号。
+- 每项保存实际验证证据，更新台账后提交；只推进当前事项，测试失败先修复。D01—D06 继续暂缓。
+- 不提交密码、本地配置、生产运行结果或冻结副本。不覆盖已有未跟踪文件，不移动历史标签，不自行推送。
+
+设计全文见 `docs/空间目录导入与管理方案.md`，其元数据记录审核源分支；实际实施分支与执行状态以 `docs/空间目录实施台账.md` 为准。该方案已在本会话修订、独立复核并获用户实施授权，无需重新请求常规设计/实现/测试/提交许可。
+
+## 顺序和文件职责
+
+1. C01：`backend/src/main/java/db/migration/V11__catalog_import_and_audit.java` 建表、回填并建立约束；`backend/src/test/java/db/migration/CatalogMigrationTest.java` 从 V10 模拟升级及迁移失败边界。
+2. C02：`domain/space/catalog` 定义目录类型、字段映射和规范化行；`application/space/catalog/CatalogFileParser.java` 解析四格式；相同子包单测三态、单位、TLE 和限额。使用已有依赖，CSV 需支持引号、跨行与 BOM，不能用简单 split。
+3. C03：`infrastructure/space/catalog/CatalogRepository.java` 受控 SQL 和分页，`application/space/catalog/CatalogImportService.java` 管理持久化上传、解析校验与有界执行，`CatalogValidator.java` 对合并后的记录校验；上传和错误/模板文件放配置运行根。
+4. C04：`application/space/catalog/CatalogWriteService.java` 在同一事务中加目录/行锁，提交、编辑、删除、恢复、回滚并审计；只允许白名单表列；系统反向批次包含 DELETE/RESTORE，版本持续递增。
+5. C05：改 `ReferenceDataService`、载荷控制器事务入口、`PlanningFacadeService` 和任务存储模型，所有查询过滤 DELETED_；任务提交事务读取对象与各目录版本并可靠持久化后才排队，执行只使用冻结对象。
+6. C06：`api/space/catalog` 控制器/异常处理/身份边界和 `docs/openapi/openapi.json`。功能开关默认 false；没有可信身份配置的生产请求失败关闭，demo 匿名仅由显式 demo 配置启用，不信任请求体 operatorId。
+7. C07：`frontend/src/api/catalog.ts`、`components/catalog` 管理页面、向导、历史/审计，接入 App 保留挂载的 Tab；沿用 Element Plus、项目 token，覆盖窄屏操作，组件测试先行。
+8. C08：补真实 HTTP/浏览器/容量/恢复与安全驱动、部署使用说明及全回归结果，独立全分支审查后收口。
+
+后续事项启动时在 `verification/Cxx/执行说明.md` 写明该项的精确文件、接口和覆盖用例；不能在前项未提交前同时开发后项。
+
+身份边界确认：用户已选择先完成 demo 验证、生产写入保持关闭。C06 本期实现 demo profile + 显式开关的可审计演示身份，生产目录管理写请求失败关闭；不新增猜测的网关签名协议或服务登录系统。
+
+## Task C01：增量表、历史键和目录版本状态
+
+**Files:**
+- Create: `backend/src/main/java/db/migration/V11__catalog_import_and_audit.java`
+- Test: `backend/src/test/java/db/migration/CatalogMigrationTest.java`
+- Compatibility: 三目录实体的插入填充字段及统一 MetaObjectHandler；`DemoDataInitializer.java` 的直接 JDBC 插入和 `DemoDataInitializerTest.java` 的简表测试需补新键，原轨道/载荷数值保持。
+- Evidence: `verification/C01/`
+- Update: `docs/空间目录实施台账.md`、本计划 C01 清单、`docs/待办事项台账.md` 本轮关联入口。
+
+**Consumes:** Flyway V1—V10 的三张目录表；Satellite/Target 使用 Long ID，Station 使用 VARCHAR ID。
+
+**Produces:** 三表新增 CATALOG_KEY_/SOURCE_/SOURCE_BATCH_ID_/ROW_VERSION_/DELETED_/DELETED_AT_/DELETED_BY_/DELETE_REASON_；沿用 UPDATE_BY_。建立四张方案辅助表及三行初始目录版本，旧 Mapper 对尚未赋 catalogKey 的内部写入仍能工作，后续生产目录写入口必须写键。新增键索引唯一，存量回填后非空；需评估并在 C01 说明旧 demo 初始化/测试插入兼容做法，不能直接让其违反新 NOT NULL。
+
+### 可运行验收用例
+
+用 JUnit 5、Spring JDBC 与 Flyway 创建独立命名的 H2 内存库，先 target=10：
+
+```java
+Flyway.configure().dataSource(url, "sa", "").target("10").load().migrate();
+JdbcTemplate jdbc = new JdbcTemplate(new DriverManagerDataSource(url, "sa", ""));
+jdbc.update("INSERT INTO ZG_XZ_MANAGE (NAME_,MODEL_TYPE_,NORAD_CAT_ID_,SCID_) VALUES ('同名','KEPLER_6',25544,101)");
+jdbc.update("INSERT INTO ZG_XZ_MANAGE (NAME_,MODEL_TYPE_,OBJECT_ID_,SCID_) VALUES ('同名','KEPLER_6','1998-067A',102)");
+Flyway.configure().dataSource(url, "sa", "").load().migrate();
+assertThat(jdbc.queryForList("SELECT CATALOG_KEY_ FROM ZG_XZ_MANAGE ORDER BY ID_", String.class))
+    .containsExactly("SAT-25544", "SAT-OBJ-1998-067A");
+assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM ZG_CATALOG_STATE", Integer.class)).isEqualTo(3);
+```
+
+其余必要用例：
+
+- 空库全迁移得到 11 个版本（8 SQL + V2/V6/V11 Java）；三表默认 ROW_VERSION_=0、DELETED_=0，来源 LEGACY。
+- 目标 NORAD/OBJECT_ID/LEGACY 和站点 STA-ID 正确；OBJECT_ID 空白按缺失处理；原 ID/轨道/载荷/归属字节值保持。
+- 同名不同 SCID 允许；重复 SCID 仍拒绝；重复 catalogKey 预检失败，包含表/键/ID 定位，不自动合并或删记录；无效字符/超长键明确拒绝。
+- 第二次 Flyway migrate 无额外迁移且数据不变；四辅助表能保存上传行及无上传文件的 SYSTEM 反向批次。
+- 按现有 DemoDataInitializer 和 MapperIntegrationTest 插入路径验证兼容，不能用放宽已有 SCID 约束或改旧迁移来通过。
+
+### TDD 和提交步骤
+
+- [x] 编写 CatalogMigrationTest；Java 8 运行定向测试，确认失败原因是 V11 能力缺失，原始双流存 verification/C01/red-*.txt。
+- [x] 实现最小 V11：预检历史键冲突与合法性→增列/回填→唯一/非空约束与必要普通索引→四表/三状态行。只使用固定表列，H2/MySQL 方言从连接元数据决定。
+- [x] 定向测试通过，检查 H2 自建库隔离；补跑旧 Mapper 和 demo 初始化定向回归，完整适用后端测试评估迁移影响。
+- [x] 保存命令、实际退出码/测试统计和源文件哈希，说明 MySQL/达梦本轮未运行；独立任务审查规格与质量，修复后复审。
+- [x] 更新台账与本清单，检查中文注释、git diff --check 与暂存白名单；按规范提交并新建 catalog/2026-10-27/C01 标签，不改历史标签。
+
+### C01 兼容性决策
+
+设计要求历史回填后 catalogKey 非空，但旧内部插入路径（演示初始化器、测试、现有 Mapper）未传新字段。C01 必须以最小方式给这些受控路径提供稳定键并测试，不把数据库约束改成长期可空；可在既有 DemoDataInitializer 和测试工厂上补键，或在三实体插入填充处理器中生成 LEGACY/SCID 外部键。选择不得新增对外 HTTP 字段或导致同一对象键随后补 NORAD 自动变化。最终取舍及触及文件写入 C01 证据与台账。

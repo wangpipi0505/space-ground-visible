@@ -25,19 +25,20 @@ public class DemoDataInitializer implements ApplicationRunner {
     @Override
     public void run(ApplicationArguments args) {
         if (missing("ZG_STATION", "DEMO-STATION")) {
-            jdbc.update("INSERT INTO ZG_STATION (ID_,NAME_,LONGITUDE_,LATITUDE_,HEIGHT_,MIN_ELEVATION_,MAX_ELEVATION_) VALUES (?,?,?,?,?,?,?)",
-                    "DEMO-STATION", "演示站（非生产资料）", 100, 30, 0, 0, 90);
+            // 固定 DEMO ID 是该受控样例的稳定身份；直接 JDBC 不经过 Mapper 的插入填充器。
+            jdbc.update("INSERT INTO ZG_STATION (ID_,CATALOG_KEY_,NAME_,LONGITUDE_,LATITUDE_,HEIGHT_,MIN_ELEVATION_,MAX_ELEVATION_) VALUES (?,?,?,?,?,?,?,?)",
+                    "DEMO-STATION", "STA-DEMO-STATION", "演示站（非生产资料）", 100, 30, 0, 0, 90);
         }
         // H2 1.4.200 的 JSON 列会把 JDBC 字符串当作 JSON 字符串值；FORMAT JSON 明确按对象解析，
         // 避免目录返回双重转义而触发原解析器的历史兼容回退。此语法只在 demo 初始化器使用。
         if (missing("ZG_XZ_MANAGE", 1L)) {
-            jdbc.update("INSERT INTO ZG_XZ_MANAGE (ID_,NAME_,MODEL_TYPE_,EPOCH_TIME_,A_,E_,I_,M_,RAAN_,ARG_PER_,PAYLOAD_JSON_) VALUES (?,?,?,?,?,?,?,?,?,?,? FORMAT JSON)",
-                    1L, "演示观测星（非生产资料）", "KEPLER_6", "2026-07-01 10:00:00", 7078137, 0, 50, 0, 30, 0,
+            jdbc.update("INSERT INTO ZG_XZ_MANAGE (ID_,CATALOG_KEY_,NAME_,MODEL_TYPE_,EPOCH_TIME_,A_,E_,I_,M_,RAAN_,ARG_PER_,PAYLOAD_JSON_) VALUES (?,?,?,?,?,?,?,?,?,?,?,? FORMAT JSON)",
+                    1L, "SAT-LEGACY-1", "演示观测星（非生产资料）", "KEPLER_6", "2026-07-01 10:00:00", 7078137, 0, 50, 0, 30, 0,
                     "{\"payloadType\":\"SPACE\",\"distance\":[100000,8000000],\"distanceUnit\":\"M\",\"azimuth\":[10,350],\"elevation\":[-80,80],\"angleRate\":0.5,\"sunAvoidHalfAngle\":15}");
         }
         if (missing("ZG_XZ_MANAGE_TARGET", 2L)) {
-            jdbc.update("INSERT INTO ZG_XZ_MANAGE_TARGET (ID_,NAME_,MODEL_TYPE_,EPOCH_TIME_,A_,E_,I_,M_,RAAN_,ARG_PER_,BELONG_,WEIGHT_,LAUNCH_) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                    2L, "演示目标星（非生产资料）", "KEPLER_6", "2026-07-01 10:00:00", 7278137, 0, 50, 30, 30, 0, "US", 120, "2020-01-01");
+            jdbc.update("INSERT INTO ZG_XZ_MANAGE_TARGET (ID_,CATALOG_KEY_,NAME_,MODEL_TYPE_,EPOCH_TIME_,A_,E_,I_,M_,RAAN_,ARG_PER_,BELONG_,WEIGHT_,LAUNCH_) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    2L, "TGT-LEGACY-2", "演示目标星（非生产资料）", "KEPLER_6", "2026-07-01 10:00:00", 7278137, 0, 50, 30, 30, 0, "US", 120, "2020-01-01");
         }
     }
 

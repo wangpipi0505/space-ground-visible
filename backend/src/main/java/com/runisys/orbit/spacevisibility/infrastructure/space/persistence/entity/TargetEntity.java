@@ -15,6 +15,12 @@ import java.time.LocalDateTime;
 @TableName("ZG_XZ_MANAGE_TARGET")
 public class TargetEntity {
 
+    /** 仅供受控旧 Mapper 插入填充；没有公开访问器且不参与旧 HTTP JSON 合同。生成后不随外部标识补录改变。 */
+    @com.fasterxml.jackson.annotation.JsonIgnore
+    @TableField(value = "CATALOG_KEY_", fill = com.baomidou.mybatisplus.annotation.FieldFill.INSERT,
+            updateStrategy = com.baomidou.mybatisplus.annotation.FieldStrategy.NEVER)
+    private String catalogKey;
+
     @TableId(value = "ID_", type = IdType.AUTO)
     private Long id;
     @TableField("TYPE_") private String type;

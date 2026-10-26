@@ -1,0 +1,888 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------< com.runisys.orbit:space-target-visible >---------------
+[INFO] Building space-target-visible 1.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.2.0:resources (default-resources) @ space-target-visible ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] Copying 2 resources
+[INFO] Copying 9 resources
+[INFO] 
+[INFO] --- compiler:3.10.1:compile (default-compile) @ space-target-visible ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 123 source files to G:\5-YG\space-ground-visible\backend\target\classes
+[INFO] /G:/5-YG/space-ground-visible/backend/src/main/java/com/runisys/orbit/spacevisibility/api/ballistic/BallisticFitController.java: 某些输入文件使用或覆盖了已过时的 API。
+[INFO] /G:/5-YG/space-ground-visible/backend/src/main/java/com/runisys/orbit/spacevisibility/api/ballistic/BallisticFitController.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] 
+[INFO] --- resources:3.2.0:testResources (default-testResources) @ space-target-visible ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] Copying 3 resources
+[INFO] 
+[INFO] --- compiler:3.10.1:testCompile (default-testCompile) @ space-target-visible ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 86 source files to G:\5-YG\space-ground-visible\backend\target\test-classes
+[INFO] /G:/5-YG/space-ground-visible/backend/src/test/java/com/runisys/orbit/spacevisibility/infrastructure/common/web/Nio2ShutdownRaceTest.java: G:\5-YG\space-ground-visible\backend\src\test\java\com\runisys\orbit\spacevisibility\infrastructure\common\web\Nio2ShutdownRaceTest.java使用或覆盖了已过时的 API。
+[INFO] /G:/5-YG/space-ground-visible/backend/src/test/java/com/runisys/orbit/spacevisibility/infrastructure/common/web/Nio2ShutdownRaceTest.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] 
+[INFO] --- surefire:2.22.2:test (default-test) @ space-target-visible ---
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.runisys.orbit.spacevisibility.infrastructure.space.persistence.DemoDataInitializerTest
+02:05:07.769 [main] DEBUG org.flywaydb.core.internal.util.FeatureDetector - Scanning for classpath resources at 'classpath:db/callback' ...
+02:05:07.771 [main] DEBUG org.flywaydb.core.internal.util.FeatureDetector - Determining location urls for classpath:db/callback using ClassLoader sun.misc.Launcher$AppClassLoader@3d4eac69 ...
+02:05:07.771 [main] DEBUG org.flywaydb.core.internal.util.FeatureDetector - Unable to resolve location classpath:db/callback.
+02:05:07.771 [main] DEBUG org.flywaydb.core.internal.util.FeatureDetector - AWS SDK available: false
+02:05:07.771 [main] DEBUG org.flywaydb.core.internal.util.FeatureDetector - Google Cloud Storage available: false
+02:05:07.771 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Scanning for classpath resources at 'classpath:db/migration' ...
+02:05:07.771 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Determining location urls for classpath:db/migration using ClassLoader sun.misc.Launcher$AppClassLoader@3d4eac69 ...
+02:05:07.772 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Scanning URL: file:/G:/5-YG/space-ground-visible/backend/target/test-classes/db/migration
+02:05:07.772 [main] DEBUG org.flywaydb.core.internal.util.FeatureDetector - JBoss VFS v2 available: false
+02:05:07.772 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.FileSystemClassPathLocationScanner - Scanning starting at classpath root in filesystem: G:\5-YG\space-ground-visible\backend\target\test-classes\
+02:05:07.772 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.FileSystemClassPathLocationScanner - Scanning for resources in path: G:\5-YG\space-ground-visible\backend\target\test-classes\db\migration (db/migration)
+02:05:07.773 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Scanning URL: file:/G:/5-YG/space-ground-visible/backend/target/classes/db/migration
+02:05:07.773 [main] DEBUG org.flywaydb.core.internal.util.FeatureDetector - JBoss VFS v2 available: false
+02:05:07.773 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.FileSystemClassPathLocationScanner - Scanning starting at classpath root in filesystem: G:\5-YG\space-ground-visible\backend\target\classes\
+02:05:07.773 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.FileSystemClassPathLocationScanner - Scanning for resources in path: G:\5-YG\space-ground-visible\backend\target\classes\db\migration (db/migration)
+02:05:07.774 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Found resource: db/migration/CatalogMigrationTest$1.class
+02:05:07.774 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Found resource: db/migration/CatalogMigrationTest$Database.class
+02:05:07.774 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Found resource: db/migration/CatalogMigrationTest.class
+02:05:07.774 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Found resource: db/migration/V10__align_station_max_elevation_with_wintool.sql
+02:05:07.774 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Found resource: db/migration/V11__catalog_import_and_audit.class
+02:05:07.774 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Found resource: db/migration/V1__create_space_visibility_tables.sql
+02:05:07.774 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Found resource: db/migration/V2__ReplaceNameUniqueKeys$1.class
+02:05:07.774 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Found resource: db/migration/V2__ReplaceNameUniqueKeys$TableReference.class
+02:05:07.774 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Found resource: db/migration/V2__ReplaceNameUniqueKeys.class
+02:05:07.774 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Found resource: db/migration/V3__AddSpaceTrackCatalogFields.sql
+02:05:07.774 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Found resource: db/migration/V4__AddSatelliteWeight.sql
+02:05:07.774 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Found resource: db/migration/V5__create_visibility_task_result.sql
+02:05:07.774 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Found resource: db/migration/V6__normalize_space_payload_distance_unit.class
+02:05:07.774 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Found resource: db/migration/V7__add_skipped_pairs_to_visibility_task_result.sql
+02:05:07.774 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Found resource: db/migration/V8__align_wintool_space_payload_rate_markers.sql
+02:05:07.774 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Found resource: db/migration/V9__add_selection_json_to_visibility_task_result.sql
+02:05:07.774 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Scanning for classes at classpath:db/migration
+02:05:07.842 [main] DEBUG org.flywaydb.core.internal.util.ClassUtils - Found class: db.migration.V6__normalize_space_payload_distance_unit
+02:05:07.843 [main] DEBUG org.flywaydb.core.internal.util.ClassUtils - Found class: db.migration.V11__catalog_import_and_audit
+02:05:07.844 [main] DEBUG org.flywaydb.core.internal.util.ClassUtils - Found class: db.migration.V2__ReplaceNameUniqueKeys
+02:05:07.933 [main] INFO org.flywaydb.core.internal.license.VersionPrinter - Flyway Community Edition 7.15.0 by Redgate
+02:05:07.933 [main] INFO org.flywaydb.core.internal.database.base.BaseDatabaseType - Database: jdbc:h2:mem:demo_initializer_f287a925b4b34d078d672ab7fdf4e502 (H2 1.4)
+02:05:07.933 [main] DEBUG org.flywaydb.core.internal.database.base.BaseDatabaseType - Driver  : H2 JDBC Driver 1.4.200 (2019-10-14)
+02:05:07.952 [main] DEBUG org.flywaydb.core.Flyway - DDL Transactions Supported: false
+02:05:07.953 [main] DEBUG org.flywaydb.core.internal.schemahistory.SchemaHistoryFactory - Schemas: 
+02:05:07.953 [main] DEBUG org.flywaydb.core.internal.schemahistory.SchemaHistoryFactory - Default schema: null
+02:05:07.956 [main] DEBUG org.flywaydb.core.internal.callback.SqlScriptCallbackFactory - Scanning for SQL callbacks ...
+02:05:07.956 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/CatalogMigrationTest$1.class (filename: CatalogMigrationTest$1.class)
+02:05:07.956 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V2__ReplaceNameUniqueKeys$TableReference.class (filename: V2__ReplaceNameUniqueKeys$TableReference.class)
+02:05:07.956 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V6__normalize_space_payload_distance_unit.class (filename: V6__normalize_space_payload_distance_unit.class)
+02:05:07.956 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/CatalogMigrationTest.class (filename: CatalogMigrationTest.class)
+02:05:07.956 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V2__ReplaceNameUniqueKeys$1.class (filename: V2__ReplaceNameUniqueKeys$1.class)
+02:05:07.956 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V11__catalog_import_and_audit.class (filename: V11__catalog_import_and_audit.class)
+02:05:07.956 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/CatalogMigrationTest$Database.class (filename: CatalogMigrationTest$Database.class)
+02:05:07.956 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V2__ReplaceNameUniqueKeys.class (filename: V2__ReplaceNameUniqueKeys.class)
+02:05:07.963 [main] DEBUG org.flywaydb.core.internal.command.DbValidate - Validating migrations ...
+02:05:07.964 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/CatalogMigrationTest$1.class (filename: CatalogMigrationTest$1.class)
+02:05:07.964 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V2__ReplaceNameUniqueKeys$TableReference.class (filename: V2__ReplaceNameUniqueKeys$TableReference.class)
+02:05:07.964 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V6__normalize_space_payload_distance_unit.class (filename: V6__normalize_space_payload_distance_unit.class)
+02:05:07.964 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/CatalogMigrationTest.class (filename: CatalogMigrationTest.class)
+02:05:07.964 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V2__ReplaceNameUniqueKeys$1.class (filename: V2__ReplaceNameUniqueKeys$1.class)
+02:05:07.964 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V11__catalog_import_and_audit.class (filename: V11__catalog_import_and_audit.class)
+02:05:07.964 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/CatalogMigrationTest$Database.class (filename: CatalogMigrationTest$Database.class)
+02:05:07.964 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V2__ReplaceNameUniqueKeys.class (filename: V2__ReplaceNameUniqueKeys.class)
+02:05:07.970 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V4__AddSatelliteWeight.sql (filename: V4__AddSatelliteWeight.sql)
+02:05:07.970 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V9__add_selection_json_to_visibility_task_result.sql (filename: V9__add_selection_json_to_visibility_task_result.sql)
+02:05:07.970 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V10__align_station_max_elevation_with_wintool.sql (filename: V10__align_station_max_elevation_with_wintool.sql)
+02:05:07.970 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/CatalogMigrationTest$1.class (filename: CatalogMigrationTest$1.class)
+02:05:07.970 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V2__ReplaceNameUniqueKeys$TableReference.class (filename: V2__ReplaceNameUniqueKeys$TableReference.class)
+02:05:07.970 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V6__normalize_space_payload_distance_unit.class (filename: V6__normalize_space_payload_distance_unit.class)
+02:05:07.970 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/CatalogMigrationTest.class (filename: CatalogMigrationTest.class)
+02:05:07.970 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V7__add_skipped_pairs_to_visibility_task_result.sql (filename: V7__add_skipped_pairs_to_visibility_task_result.sql)
+02:05:07.970 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V1__create_space_visibility_tables.sql (filename: V1__create_space_visibility_tables.sql)
+02:05:07.970 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V8__align_wintool_space_payload_rate_markers.sql (filename: V8__align_wintool_space_payload_rate_markers.sql)
+02:05:07.970 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V2__ReplaceNameUniqueKeys$1.class (filename: V2__ReplaceNameUniqueKeys$1.class)
+02:05:07.970 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V11__catalog_import_and_audit.class (filename: V11__catalog_import_and_audit.class)
+02:05:07.970 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V5__create_visibility_task_result.sql (filename: V5__create_visibility_task_result.sql)
+02:05:07.970 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/CatalogMigrationTest$Database.class (filename: CatalogMigrationTest$Database.class)
+02:05:07.970 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V2__ReplaceNameUniqueKeys.class (filename: V2__ReplaceNameUniqueKeys.class)
+02:05:07.970 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V3__AddSpaceTrackCatalogFields.sql (filename: V3__AddSpaceTrackCatalogFields.sql)
+02:05:07.980 [main] INFO org.flywaydb.core.internal.command.DbValidate - Successfully validated 11 migrations (execution time 00:00.017s)
+02:05:07.984 [main] DEBUG org.flywaydb.core.internal.command.DbSchemas - Skipping creation of existing schema: "PUBLIC"
+02:05:07.987 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory - Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+02:05:07.989 [main] DEBUG org.flywaydb.core.internal.parser.Parser - Parsing  ...
+02:05:07.993 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 1: CREATE TABLE IF NOT EXISTS "PUBLIC"."flyway_schema_history" (
+    "installed_rank" INT NOT NULL,
+    "version" VARCHAR(50),
+    "description" VARCHAR(200) NOT NULL,
+    "type" VARCHAR(20) NOT NULL,
+    "script" VARCHAR(1000) NOT NULL,
+    "checksum" INT,
+    "installed_by" VARCHAR(100) NOT NULL,
+    "installed_on" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "execution_time" INT NOT NULL,
+    "success" BOOLEAN NOT NULL,
+    CONSTRAINT "flyway_schema_history_pk" PRIMARY KEY ("installed_rank")
+) AS SELECT -1, NULL, '<< Flyway Schema History table created >>', 'TABLE', '', NULL, 'SA', CURRENT_TIMESTAMP, 0, TRUE
+02:05:07.993 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 14: CREATE INDEX "PUBLIC"."flyway_schema_history_s_idx" ON "PUBLIC"."flyway_schema_history" ("success")
+02:05:07.993 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: CREATE TABLE IF NOT EXISTS "PUBLIC"."flyway_schema_history" (
+    "installed_rank" INT NOT NULL,
+    "version" VARCHAR(50),
+    "description" VARCHAR(200) NOT NULL,
+    "type" VARCHAR(20) NOT NULL,
+    "script" VARCHAR(1000) NOT NULL,
+    "checksum" INT,
+    "installed_by" VARCHAR(100) NOT NULL,
+    "installed_on" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "execution_time" INT NOT NULL,
+    "success" BOOLEAN NOT NULL,
+    CONSTRAINT "flyway_schema_history_pk" PRIMARY KEY ("installed_rank")
+) AS SELECT -1, NULL, '<< Flyway Schema History table created >>', 'TABLE', '', NULL, 'SA', CURRENT_TIMESTAMP, 0, TRUE
+02:05:08.020 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.020 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: CREATE INDEX "PUBLIC"."flyway_schema_history_s_idx" ON "PUBLIC"."flyway_schema_history" ("success")
+02:05:08.022 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.022 [main] DEBUG org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory - Created Schema History table "PUBLIC"."flyway_schema_history"
+02:05:08.031 [main] INFO org.flywaydb.core.internal.command.DbMigrate - Current version of schema "PUBLIC": << Empty Schema >>
+02:05:08.032 [main] DEBUG org.flywaydb.core.internal.parser.Parser - Parsing V1__create_space_visibility_tables.sql ...
+02:05:08.033 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 1: CREATE TABLE ZG_STATION (
+    ID_ VARCHAR(64) NOT NULL,
+    NAME_ VARCHAR(255) NOT NULL,
+    LONGITUDE_ DECIMAL(10, 6),
+    LATITUDE_ DECIMAL(10, 6),
+    HEIGHT_ DECIMAL(10, 2),
+    MIN_ELEVATION_ DECIMAL(10, 2),
+    MAX_ELEVATION_ DECIMAL(10, 2),
+    CREATE_BY_ VARCHAR(64),
+    CREATE_ORG_ID_ VARCHAR(64),
+    CREATE_TIME_ DATETIME(3),
+    UPDATE_BY_ VARCHAR(64),
+    UPDATE_TIME_ DATETIME(3),
+    PRIMARY KEY (ID_)
+)
+02:05:08.034 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 17: CREATE TABLE ZG_XZ_MANAGE (
+    ID_ BIGINT NOT NULL AUTO_INCREMENT,
+    TYPE_ VARCHAR(255),
+    LIBRARY_MODEL_ID_ BIGINT,
+    NAME_ VARCHAR(255) NOT NULL,
+    SCID_ BIGINT,
+    MODEL_TYPE_ VARCHAR(32) NOT NULL,
+    EPOCH_TIME_ DATETIME(3),
+    A_ DECIMAL(22, 6),
+    E_ DECIMAL(22, 12),
+    I_ DECIMAL(22, 6),
+    M_ DECIMAL(22, 6),
+    RAAN_ DECIMAL(22, 6),
+    ARG_PER_ DECIMAL(22, 6),
+    PAYLOAD_JSON_ JSON,
+    FIRST_ORBIT_ VARCHAR(255),
+    SECOND_ORBIT_ VARCHAR(255),
+    CREATED_BY_ VARCHAR(64),
+    UPDATE_BY_ VARCHAR(64),
+    CREATE_TIME_ DATETIME(3),
+    UPDATE_TIME_ DATETIME(3),
+    PRIMARY KEY (ID_),
+    UNIQUE (NAME_)
+)
+02:05:08.034 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 42: CREATE TABLE ZG_XZ_MANAGE_TARGET (
+    ID_ BIGINT NOT NULL AUTO_INCREMENT,
+    TYPE_ VARCHAR(255),
+    LIBRARY_MODEL_ID_ BIGINT,
+    NAME_ VARCHAR(255) NOT NULL,
+    SCID_ BIGINT,
+    MODEL_TYPE_ VARCHAR(32) NOT NULL,
+    EPOCH_TIME_ DATETIME(3),
+    A_ DECIMAL(22, 6),
+    E_ DECIMAL(22, 12),
+    I_ DECIMAL(22, 6),
+    M_ DECIMAL(22, 6),
+    RAAN_ DECIMAL(22, 6),
+    ARG_PER_ DECIMAL(22, 6),
+    FIRST_ORBIT_ VARCHAR(255),
+    SECOND_ORBIT_ VARCHAR(255),
+    BELONG_ VARCHAR(50),
+    WEIGHT_ DECIMAL(22, 6),
+    CREATE_BY_ VARCHAR(64),
+    UPDATE_BY_ VARCHAR(64),
+    CREATE_ORG_ID_ VARCHAR(64),
+    CREATE_TIME_ DATETIME(3),
+    UPDATE_TIME_ DATETIME(3),
+    PRIMARY KEY (ID_),
+    UNIQUE (NAME_)
+)
+02:05:08.035 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 69: CREATE INDEX IDX_ZG_XZ_TARGET_BELONG ON ZG_XZ_MANAGE_TARGET (BELONG_)
+02:05:08.035 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 70: CREATE INDEX IDX_ZG_XZ_TARGET_WEIGHT ON ZG_XZ_MANAGE_TARGET (WEIGHT_)
+02:05:08.035 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 71: CREATE INDEX IDX_ZG_XZ_TARGET_EPOCH ON ZG_XZ_MANAGE_TARGET (EPOCH_TIME_)
+02:05:08.036 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Starting migration of schema "PUBLIC" to version "1 - create space visibility tables" ...
+02:05:08.036 [main] INFO org.flywaydb.core.internal.command.DbMigrate - Migrating schema "PUBLIC" to version "1 - create space visibility tables"
+02:05:08.037 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: CREATE TABLE ZG_STATION (
+    ID_ VARCHAR(64) NOT NULL,
+    NAME_ VARCHAR(255) NOT NULL,
+    LONGITUDE_ DECIMAL(10, 6),
+    LATITUDE_ DECIMAL(10, 6),
+    HEIGHT_ DECIMAL(10, 2),
+    MIN_ELEVATION_ DECIMAL(10, 2),
+    MAX_ELEVATION_ DECIMAL(10, 2),
+    CREATE_BY_ VARCHAR(64),
+    CREATE_ORG_ID_ VARCHAR(64),
+    CREATE_TIME_ DATETIME(3),
+    UPDATE_BY_ VARCHAR(64),
+    UPDATE_TIME_ DATETIME(3),
+    PRIMARY KEY (ID_)
+)
+02:05:08.037 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.037 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: CREATE TABLE ZG_XZ_MANAGE (
+    ID_ BIGINT NOT NULL AUTO_INCREMENT,
+    TYPE_ VARCHAR(255),
+    LIBRARY_MODEL_ID_ BIGINT,
+    NAME_ VARCHAR(255) NOT NULL,
+    SCID_ BIGINT,
+    MODEL_TYPE_ VARCHAR(32) NOT NULL,
+    EPOCH_TIME_ DATETIME(3),
+    A_ DECIMAL(22, 6),
+    E_ DECIMAL(22, 12),
+    I_ DECIMAL(22, 6),
+    M_ DECIMAL(22, 6),
+    RAAN_ DECIMAL(22, 6),
+    ARG_PER_ DECIMAL(22, 6),
+    PAYLOAD_JSON_ JSON,
+    FIRST_ORBIT_ VARCHAR(255),
+    SECOND_ORBIT_ VARCHAR(255),
+    CREATED_BY_ VARCHAR(64),
+    UPDATE_BY_ VARCHAR(64),
+    CREATE_TIME_ DATETIME(3),
+    UPDATE_TIME_ DATETIME(3),
+    PRIMARY KEY (ID_),
+    UNIQUE (NAME_)
+)
+02:05:08.040 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.040 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: CREATE TABLE ZG_XZ_MANAGE_TARGET (
+    ID_ BIGINT NOT NULL AUTO_INCREMENT,
+    TYPE_ VARCHAR(255),
+    LIBRARY_MODEL_ID_ BIGINT,
+    NAME_ VARCHAR(255) NOT NULL,
+    SCID_ BIGINT,
+    MODEL_TYPE_ VARCHAR(32) NOT NULL,
+    EPOCH_TIME_ DATETIME(3),
+    A_ DECIMAL(22, 6),
+    E_ DECIMAL(22, 12),
+    I_ DECIMAL(22, 6),
+    M_ DECIMAL(22, 6),
+    RAAN_ DECIMAL(22, 6),
+    ARG_PER_ DECIMAL(22, 6),
+    FIRST_ORBIT_ VARCHAR(255),
+    SECOND_ORBIT_ VARCHAR(255),
+    BELONG_ VARCHAR(50),
+    WEIGHT_ DECIMAL(22, 6),
+    CREATE_BY_ VARCHAR(64),
+    UPDATE_BY_ VARCHAR(64),
+    CREATE_ORG_ID_ VARCHAR(64),
+    CREATE_TIME_ DATETIME(3),
+    UPDATE_TIME_ DATETIME(3),
+    PRIMARY KEY (ID_),
+    UNIQUE (NAME_)
+)
+02:05:08.041 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.041 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: CREATE INDEX IDX_ZG_XZ_TARGET_BELONG ON ZG_XZ_MANAGE_TARGET (BELONG_)
+02:05:08.041 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.041 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: CREATE INDEX IDX_ZG_XZ_TARGET_WEIGHT ON ZG_XZ_MANAGE_TARGET (WEIGHT_)
+02:05:08.042 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.043 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: CREATE INDEX IDX_ZG_XZ_TARGET_EPOCH ON ZG_XZ_MANAGE_TARGET (EPOCH_TIME_)
+02:05:08.043 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.043 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Successfully completed migration of schema "PUBLIC" to version "1 - create space visibility tables"
+02:05:08.047 [main] DEBUG org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory - Schema History table "PUBLIC"."flyway_schema_history" successfully updated to reflect changes
+02:05:08.052 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Starting migration of schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys" ...
+02:05:08.053 [main] INFO org.flywaydb.core.internal.command.DbMigrate - Migrating schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys"
+02:05:08.062 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Successfully completed migration of schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys"
+02:05:08.065 [main] DEBUG org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory - Schema History table "PUBLIC"."flyway_schema_history" successfully updated to reflect changes
+02:05:08.068 [main] DEBUG org.flywaydb.core.internal.parser.Parser - Parsing V3__AddSpaceTrackCatalogFields.sql ...
+02:05:08.070 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 1: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN OBJECT_ID_ VARCHAR(64)
+02:05:08.070 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 2: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN OBJECT_NAME_ VARCHAR(255)
+02:05:08.070 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 3: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN NORAD_CAT_ID_ BIGINT
+02:05:08.070 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 4: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN COUNTRY_ VARCHAR(50)
+02:05:08.070 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 5: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN PERIOD_ DECIMAL(12, 6)
+02:05:08.070 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 6: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN INCLINATION_ DECIMAL(12, 6)
+02:05:08.070 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 7: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN APOGEE_ DECIMAL(12, 3)
+02:05:08.070 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 8: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN PERIGEE_ DECIMAL(12, 3)
+02:05:08.070 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 9: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN RCS_SIZE_ VARCHAR(50)
+02:05:08.071 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 10: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN RCSVALUE_ DECIMAL(22, 6)
+02:05:08.071 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 11: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN LAUNCH_ DATE
+02:05:08.071 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 12: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN COMMENT_ VARCHAR(255)
+02:05:08.071 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 14: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN OBJECT_ID_ VARCHAR(64)
+02:05:08.071 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 15: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN OBJECT_NAME_ VARCHAR(255)
+02:05:08.071 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 16: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN NORAD_CAT_ID_ BIGINT
+02:05:08.071 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 17: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN COUNTRY_ VARCHAR(50)
+02:05:08.072 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 18: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN PERIOD_ DECIMAL(12, 6)
+02:05:08.072 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 19: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN INCLINATION_ DECIMAL(12, 6)
+02:05:08.072 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 20: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN APOGEE_ DECIMAL(12, 3)
+02:05:08.072 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 21: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN PERIGEE_ DECIMAL(12, 3)
+02:05:08.072 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 22: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN RCS_SIZE_ VARCHAR(50)
+02:05:08.072 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 23: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN RCSVALUE_ DECIMAL(22, 6)
+02:05:08.072 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 24: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN LAUNCH_ DATE
+02:05:08.072 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 25: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN COMMENT_ VARCHAR(255)
+02:05:08.072 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Starting migration of schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields" ...
+02:05:08.072 [main] INFO org.flywaydb.core.internal.command.DbMigrate - Migrating schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields"
+02:05:08.072 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN OBJECT_ID_ VARCHAR(64)
+02:05:08.076 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.076 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN OBJECT_NAME_ VARCHAR(255)
+02:05:08.079 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.080 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN NORAD_CAT_ID_ BIGINT
+02:05:08.082 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.082 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN COUNTRY_ VARCHAR(50)
+02:05:08.084 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.084 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN PERIOD_ DECIMAL(12, 6)
+02:05:08.085 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.085 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN INCLINATION_ DECIMAL(12, 6)
+02:05:08.086 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.086 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN APOGEE_ DECIMAL(12, 3)
+02:05:08.088 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.088 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN PERIGEE_ DECIMAL(12, 3)
+02:05:08.089 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.089 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN RCS_SIZE_ VARCHAR(50)
+02:05:08.090 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.090 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN RCSVALUE_ DECIMAL(22, 6)
+02:05:08.091 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.091 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN LAUNCH_ DATE
+02:05:08.093 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.093 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN COMMENT_ VARCHAR(255)
+02:05:08.094 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.094 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN OBJECT_ID_ VARCHAR(64)
+02:05:08.096 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.096 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN OBJECT_NAME_ VARCHAR(255)
+02:05:08.098 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.098 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN NORAD_CAT_ID_ BIGINT
+02:05:08.100 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.100 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN COUNTRY_ VARCHAR(50)
+02:05:08.101 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.101 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN PERIOD_ DECIMAL(12, 6)
+02:05:08.103 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.103 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN INCLINATION_ DECIMAL(12, 6)
+02:05:08.104 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.104 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN APOGEE_ DECIMAL(12, 3)
+02:05:08.106 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.106 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN PERIGEE_ DECIMAL(12, 3)
+02:05:08.108 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.108 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN RCS_SIZE_ VARCHAR(50)
+02:05:08.109 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.109 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN RCSVALUE_ DECIMAL(22, 6)
+02:05:08.110 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.110 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN LAUNCH_ DATE
+02:05:08.111 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.112 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN COMMENT_ VARCHAR(255)
+02:05:08.113 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.113 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Successfully completed migration of schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields"
+02:05:08.115 [main] DEBUG org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory - Schema History table "PUBLIC"."flyway_schema_history" successfully updated to reflect changes
+02:05:08.116 [main] DEBUG org.flywaydb.core.internal.parser.Parser - Parsing V4__AddSatelliteWeight.sql ...
+02:05:08.117 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 1: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN WEIGHT_ DECIMAL(22, 6)
+02:05:08.117 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Starting migration of schema "PUBLIC" to version "4 - AddSatelliteWeight" ...
+02:05:08.118 [main] INFO org.flywaydb.core.internal.command.DbMigrate - Migrating schema "PUBLIC" to version "4 - AddSatelliteWeight"
+02:05:08.118 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN WEIGHT_ DECIMAL(22, 6)
+02:05:08.118 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.119 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Successfully completed migration of schema "PUBLIC" to version "4 - AddSatelliteWeight"
+02:05:08.119 [main] DEBUG org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory - Schema History table "PUBLIC"."flyway_schema_history" successfully updated to reflect changes
+02:05:08.122 [main] DEBUG org.flywaydb.core.internal.parser.Parser - Parsing V5__create_visibility_task_result.sql ...
+02:05:08.123 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 1: CREATE TABLE ZG_VISIBILITY_TASK_RESULT (
+    ID_ BIGINT NOT NULL AUTO_INCREMENT,
+    TASK_ID_ VARCHAR(64) NOT NULL,
+    TASK_TYPE_ VARCHAR(32) NOT NULL,
+    STATUS_ VARCHAR(16) NOT NULL,
+    TOTAL_PAIRS_ BIGINT,
+    COMPLETED_PAIRS_ BIGINT,
+    ERROR_MESSAGE_ VARCHAR(1024),
+    REQUEST_JSON_ LONGTEXT,
+    RESULT_JSON_ LONGTEXT,
+    REMARK_ VARCHAR(512),
+    CREATE_TIME_ DATETIME(3),
+    COMPLETE_TIME_ DATETIME(3),
+    PRIMARY KEY (ID_)
+)
+02:05:08.123 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 17: CREATE UNIQUE INDEX UK_ZG_VIS_TASK_RESULT_TASK ON ZG_VISIBILITY_TASK_RESULT (TASK_ID_)
+02:05:08.123 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 18: CREATE INDEX IDX_ZG_VIS_TASK_RESULT_STATUS ON ZG_VISIBILITY_TASK_RESULT (STATUS_)
+02:05:08.123 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 19: CREATE INDEX IDX_ZG_VIS_TASK_RESULT_CREATE_TIME ON ZG_VISIBILITY_TASK_RESULT (CREATE_TIME_)
+02:05:08.123 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Starting migration of schema "PUBLIC" to version "5 - create visibility task result" ...
+02:05:08.123 [main] INFO org.flywaydb.core.internal.command.DbMigrate - Migrating schema "PUBLIC" to version "5 - create visibility task result"
+02:05:08.123 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: CREATE TABLE ZG_VISIBILITY_TASK_RESULT (
+    ID_ BIGINT NOT NULL AUTO_INCREMENT,
+    TASK_ID_ VARCHAR(64) NOT NULL,
+    TASK_TYPE_ VARCHAR(32) NOT NULL,
+    STATUS_ VARCHAR(16) NOT NULL,
+    TOTAL_PAIRS_ BIGINT,
+    COMPLETED_PAIRS_ BIGINT,
+    ERROR_MESSAGE_ VARCHAR(1024),
+    REQUEST_JSON_ LONGTEXT,
+    RESULT_JSON_ LONGTEXT,
+    REMARK_ VARCHAR(512),
+    CREATE_TIME_ DATETIME(3),
+    COMPLETE_TIME_ DATETIME(3),
+    PRIMARY KEY (ID_)
+)
+02:05:08.123 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.123 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: CREATE UNIQUE INDEX UK_ZG_VIS_TASK_RESULT_TASK ON ZG_VISIBILITY_TASK_RESULT (TASK_ID_)
+02:05:08.123 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.123 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: CREATE INDEX IDX_ZG_VIS_TASK_RESULT_STATUS ON ZG_VISIBILITY_TASK_RESULT (STATUS_)
+02:05:08.123 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.123 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: CREATE INDEX IDX_ZG_VIS_TASK_RESULT_CREATE_TIME ON ZG_VISIBILITY_TASK_RESULT (CREATE_TIME_)
+02:05:08.123 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.123 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Successfully completed migration of schema "PUBLIC" to version "5 - create visibility task result"
+02:05:08.125 [main] DEBUG org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory - Schema History table "PUBLIC"."flyway_schema_history" successfully updated to reflect changes
+02:05:08.127 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Starting migration of schema "PUBLIC" to version "6 - normalize space payload distance unit" ...
+02:05:08.127 [main] INFO org.flywaydb.core.internal.command.DbMigrate - Migrating schema "PUBLIC" to version "6 - normalize space payload distance unit"
+02:05:08.127 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Successfully completed migration of schema "PUBLIC" to version "6 - normalize space payload distance unit"
+02:05:08.128 [main] DEBUG org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory - Schema History table "PUBLIC"."flyway_schema_history" successfully updated to reflect changes
+02:05:08.130 [main] DEBUG org.flywaydb.core.internal.parser.Parser - Parsing V7__add_skipped_pairs_to_visibility_task_result.sql ...
+02:05:08.131 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 3: -- 保存异步目标观测任务的完整跳过组合清单。RESULT_JSON_ 仅保留接口响应中最多 500 条的展示明细；
+-- 此列不截断，供任务明细和故障定位使用。
+ALTER TABLE ZG_VISIBILITY_TASK_RESULT ADD COLUMN SKIPPED_PAIRS_ LONGTEXT
+02:05:08.131 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Starting migration of schema "PUBLIC" to version "7 - add skipped pairs to visibility task result" ...
+02:05:08.131 [main] INFO org.flywaydb.core.internal.command.DbMigrate - Migrating schema "PUBLIC" to version "7 - add skipped pairs to visibility task result"
+02:05:08.131 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: -- 保存异步目标观测任务的完整跳过组合清单。RESULT_JSON_ 仅保留接口响应中最多 500 条的展示明细；
+-- 此列不截断，供任务明细和故障定位使用。
+ALTER TABLE ZG_VISIBILITY_TASK_RESULT ADD COLUMN SKIPPED_PAIRS_ LONGTEXT
+02:05:08.133 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.133 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Successfully completed migration of schema "PUBLIC" to version "7 - add skipped pairs to visibility task result"
+02:05:08.134 [main] DEBUG org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory - Schema History table "PUBLIC"."flyway_schema_history" successfully updated to reflect changes
+02:05:08.136 [main] DEBUG org.flywaydb.core.internal.parser.Parser - Parsing V8__align_wintool_space_payload_rate_markers.sql ...
+02:05:08.136 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 4: -- WinTool 的 SPACE 载荷中，angleRate=0 或 -1 表示“不限制跟踪角速度”，不是零角速度。
+-- 同时保留 startupAngleRate=-1 这一“禁用”标记，供前端按原始文档参数回显。
+-- 仅更新三颗交付基线观测星的 SPACE profile；GROUND profile 保持原有下传参数不变。
+UPDATE ZG_XZ_MANAGE
+SET PAYLOAD_JSON_ = REPLACE(CAST(PAYLOAD_JSON_ AS CHAR), '"angleRate": 0.3', '"angleRate": 0')
+WHERE ID_ = 2068
+  AND PAYLOAD_JSON_ IS NOT NULL
+02:05:08.136 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 9: UPDATE ZG_XZ_MANAGE
+SET PAYLOAD_JSON_ = REPLACE(
+        REPLACE(CAST(PAYLOAD_JSON_ AS CHAR), '"angleRate": 0.3', '"angleRate": 0'),
+        '"startupAngleRate": 0.16', '"startupAngleRate": -1')
+WHERE ID_ = 2067
+  AND PAYLOAD_JSON_ IS NOT NULL
+02:05:08.137 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 16: UPDATE ZG_XZ_MANAGE
+SET PAYLOAD_JSON_ = REPLACE(
+        REPLACE(CAST(PAYLOAD_JSON_ AS CHAR), '"angleRate": 0.3', '"angleRate": -1'),
+        '"startupAngleRate": 0.1', '"startupAngleRate": -1')
+WHERE ID_ = 2374
+  AND PAYLOAD_JSON_ IS NOT NULL
+02:05:08.137 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Starting migration of schema "PUBLIC" to version "8 - align wintool space payload rate markers" ...
+02:05:08.137 [main] INFO org.flywaydb.core.internal.command.DbMigrate - Migrating schema "PUBLIC" to version "8 - align wintool space payload rate markers"
+02:05:08.137 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: -- WinTool 的 SPACE 载荷中，angleRate=0 或 -1 表示“不限制跟踪角速度”，不是零角速度。
+-- 同时保留 startupAngleRate=-1 这一“禁用”标记，供前端按原始文档参数回显。
+-- 仅更新三颗交付基线观测星的 SPACE profile；GROUND profile 保持原有下传参数不变。
+UPDATE ZG_XZ_MANAGE
+SET PAYLOAD_JSON_ = REPLACE(CAST(PAYLOAD_JSON_ AS CHAR), '"angleRate": 0.3', '"angleRate": 0')
+WHERE ID_ = 2068
+  AND PAYLOAD_JSON_ IS NOT NULL
+02:05:08.138 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.138 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: UPDATE ZG_XZ_MANAGE
+SET PAYLOAD_JSON_ = REPLACE(
+        REPLACE(CAST(PAYLOAD_JSON_ AS CHAR), '"angleRate": 0.3', '"angleRate": 0'),
+        '"startupAngleRate": 0.16', '"startupAngleRate": -1')
+WHERE ID_ = 2067
+  AND PAYLOAD_JSON_ IS NOT NULL
+02:05:08.138 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.138 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: UPDATE ZG_XZ_MANAGE
+SET PAYLOAD_JSON_ = REPLACE(
+        REPLACE(CAST(PAYLOAD_JSON_ AS CHAR), '"angleRate": 0.3', '"angleRate": -1'),
+        '"startupAngleRate": 0.1', '"startupAngleRate": -1')
+WHERE ID_ = 2374
+  AND PAYLOAD_JSON_ IS NOT NULL
+02:05:08.138 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.138 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Successfully completed migration of schema "PUBLIC" to version "8 - align wintool space payload rate markers"
+02:05:08.139 [main] DEBUG org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory - Schema History table "PUBLIC"."flyway_schema_history" successfully updated to reflect changes
+02:05:08.141 [main] DEBUG org.flywaydb.core.internal.parser.Parser - Parsing V9__add_selection_json_to_visibility_task_result.sql ...
+02:05:08.141 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 3: -- 目标观测“确认选择”:用户在结果列表勾选目标后提交的确认明细原文。
+-- 以最后一次提交为准;历史记录该列为 NULL,表示未做过确认选择。
+ALTER TABLE ZG_VISIBILITY_TASK_RESULT
+    ADD COLUMN SELECTION_JSON_ LONGTEXT NULL
+02:05:08.142 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Starting migration of schema "PUBLIC" to version "9 - add selection json to visibility task result" ...
+02:05:08.142 [main] INFO org.flywaydb.core.internal.command.DbMigrate - Migrating schema "PUBLIC" to version "9 - add selection json to visibility task result"
+02:05:08.142 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: -- 目标观测“确认选择”:用户在结果列表勾选目标后提交的确认明细原文。
+-- 以最后一次提交为准;历史记录该列为 NULL,表示未做过确认选择。
+ALTER TABLE ZG_VISIBILITY_TASK_RESULT
+    ADD COLUMN SELECTION_JSON_ LONGTEXT NULL
+02:05:08.143 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.143 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Successfully completed migration of schema "PUBLIC" to version "9 - add selection json to visibility task result"
+02:05:08.144 [main] DEBUG org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory - Schema History table "PUBLIC"."flyway_schema_history" successfully updated to reflect changes
+02:05:08.145 [main] DEBUG org.flywaydb.core.internal.parser.Parser - Parsing V10__align_station_max_elevation_with_wintool.sql ...
+02:05:08.146 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 3: -- V10: 喀什/牡丹江站点最大仰角 87° -> 90°,与 WinTool 对齐口径一致(2026-09 全量比对 V8 结论)。
+-- 近顶过境时 87° 会截断过顶段(如 2026-09-02 B-->牡丹江弧段止端差 19.8s),90° 下双方逐秒吻合。
+UPDATE ZG_STATION
+SET MAX_ELEVATION_ = 90.0
+WHERE ID_ IN ('ST-CN-001', 'ST-CN-010')
+  AND MAX_ELEVATION_ = 87.0
+02:05:08.146 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Starting migration of schema "PUBLIC" to version "10 - align station max elevation with wintool" ...
+02:05:08.146 [main] INFO org.flywaydb.core.internal.command.DbMigrate - Migrating schema "PUBLIC" to version "10 - align station max elevation with wintool"
+02:05:08.146 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: -- V10: 喀什/牡丹江站点最大仰角 87° -> 90°,与 WinTool 对齐口径一致(2026-09 全量比对 V8 结论)。
+-- 近顶过境时 87° 会截断过顶段(如 2026-09-02 B-->牡丹江弧段止端差 19.8s),90° 下双方逐秒吻合。
+UPDATE ZG_STATION
+SET MAX_ELEVATION_ = 90.0
+WHERE ID_ IN ('ST-CN-001', 'ST-CN-010')
+  AND MAX_ELEVATION_ = 87.0
+02:05:08.147 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+02:05:08.147 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Successfully completed migration of schema "PUBLIC" to version "10 - align station max elevation with wintool"
+02:05:08.148 [main] DEBUG org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory - Schema History table "PUBLIC"."flyway_schema_history" successfully updated to reflect changes
+02:05:08.150 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Starting migration of schema "PUBLIC" to version "11 - catalog import and audit" ...
+02:05:08.150 [main] INFO org.flywaydb.core.internal.command.DbMigrate - Migrating schema "PUBLIC" to version "11 - catalog import and audit"
+02:05:08.178 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Successfully completed migration of schema "PUBLIC" to version "11 - catalog import and audit"
+02:05:08.179 [main] DEBUG org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory - Schema History table "PUBLIC"."flyway_schema_history" successfully updated to reflect changes
+02:05:08.181 [main] INFO org.flywaydb.core.internal.command.DbMigrate - Successfully applied 11 migrations to schema "PUBLIC", now at version v11 (execution time 00:00.154s)
+02:05:08.181 [main] DEBUG org.flywaydb.core.Flyway - Memory usage: 32 of 378M
+02:05:08.210 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+02:05:08.210 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM ZG_STATION WHERE ID_ = ?]
+02:05:08.212 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+02:05:08.212 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:demo_initializer_f287a925b4b34d078d672ab7fdf4e502;MODE=MySQL;DB_CLOSE_DELAY=-1]
+02:05:08.222 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+02:05:08.222 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [INSERT INTO ZG_STATION (ID_,CATALOG_KEY_,NAME_,LONGITUDE_,LATITUDE_,HEIGHT_,MIN_ELEVATION_,MAX_ELEVATION_) VALUES (?,?,?,?,?,?,?,?)]
+02:05:08.222 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+02:05:08.222 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:demo_initializer_f287a925b4b34d078d672ab7fdf4e502;MODE=MySQL;DB_CLOSE_DELAY=-1]
+02:05:08.222 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+02:05:08.222 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM ZG_XZ_MANAGE WHERE ID_ = ?]
+02:05:08.222 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+02:05:08.222 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:demo_initializer_f287a925b4b34d078d672ab7fdf4e502;MODE=MySQL;DB_CLOSE_DELAY=-1]
+02:05:08.223 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+02:05:08.223 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [INSERT INTO ZG_XZ_MANAGE (ID_,CATALOG_KEY_,NAME_,MODEL_TYPE_,EPOCH_TIME_,A_,E_,I_,M_,RAAN_,ARG_PER_,PAYLOAD_JSON_) VALUES (?,?,?,?,?,?,?,?,?,?,?,? FORMAT JSON)]
+02:05:08.223 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+02:05:08.223 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:demo_initializer_f287a925b4b34d078d672ab7fdf4e502;MODE=MySQL;DB_CLOSE_DELAY=-1]
+02:05:08.224 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+02:05:08.224 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM ZG_XZ_MANAGE_TARGET WHERE ID_ = ?]
+02:05:08.224 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+02:05:08.224 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:demo_initializer_f287a925b4b34d078d672ab7fdf4e502;MODE=MySQL;DB_CLOSE_DELAY=-1]
+02:05:08.225 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+02:05:08.225 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [INSERT INTO ZG_XZ_MANAGE_TARGET (ID_,CATALOG_KEY_,NAME_,MODEL_TYPE_,EPOCH_TIME_,A_,E_,I_,M_,RAAN_,ARG_PER_,BELONG_,WEIGHT_,LAUNCH_) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)]
+02:05:08.225 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+02:05:08.225 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:demo_initializer_f287a925b4b34d078d672ab7fdf4e502;MODE=MySQL;DB_CLOSE_DELAY=-1]
+02:05:08.225 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT PAYLOAD_JSON_ FROM ZG_XZ_MANAGE]
+02:05:08.226 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+02:05:08.226 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:demo_initializer_f287a925b4b34d078d672ab7fdf4e502;MODE=MySQL;DB_CLOSE_DELAY=-1]
+02:05:08.288 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing SQL update [UPDATE ZG_XZ_MANAGE SET NAME_ = '用户修改']
+02:05:08.289 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+02:05:08.289 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:demo_initializer_f287a925b4b34d078d672ab7fdf4e502;MODE=MySQL;DB_CLOSE_DELAY=-1]
+02:05:08.289 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing SQL update [UPDATE ZG_STATION SET NAME_ = '用户站点']
+02:05:08.289 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+02:05:08.289 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:demo_initializer_f287a925b4b34d078d672ab7fdf4e502;MODE=MySQL;DB_CLOSE_DELAY=-1]
+02:05:08.290 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing SQL update [UPDATE ZG_XZ_MANAGE_TARGET SET NAME_ = '用户目标']
+02:05:08.290 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+02:05:08.290 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:demo_initializer_f287a925b4b34d078d672ab7fdf4e502;MODE=MySQL;DB_CLOSE_DELAY=-1]
+02:05:08.290 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+02:05:08.290 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM ZG_STATION WHERE ID_ = ?]
+02:05:08.290 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+02:05:08.290 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:demo_initializer_f287a925b4b34d078d672ab7fdf4e502;MODE=MySQL;DB_CLOSE_DELAY=-1]
+02:05:08.290 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+02:05:08.290 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM ZG_XZ_MANAGE WHERE ID_ = ?]
+02:05:08.290 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+02:05:08.290 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:demo_initializer_f287a925b4b34d078d672ab7fdf4e502;MODE=MySQL;DB_CLOSE_DELAY=-1]
+02:05:08.290 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+02:05:08.290 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM ZG_XZ_MANAGE_TARGET WHERE ID_ = ?]
+02:05:08.290 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+02:05:08.290 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:demo_initializer_f287a925b4b34d078d672ab7fdf4e502;MODE=MySQL;DB_CLOSE_DELAY=-1]
+02:05:08.290 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT NAME_ FROM ZG_XZ_MANAGE]
+02:05:08.290 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+02:05:08.290 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:demo_initializer_f287a925b4b34d078d672ab7fdf4e502;MODE=MySQL;DB_CLOSE_DELAY=-1]
+02:05:08.292 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT NAME_ FROM ZG_STATION]
+02:05:08.292 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+02:05:08.292 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:demo_initializer_f287a925b4b34d078d672ab7fdf4e502;MODE=MySQL;DB_CLOSE_DELAY=-1]
+02:05:08.292 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT NAME_ FROM ZG_XZ_MANAGE_TARGET]
+02:05:08.292 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+02:05:08.292 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:demo_initializer_f287a925b4b34d078d672ab7fdf4e502;MODE=MySQL;DB_CLOSE_DELAY=-1]
+02:05:08.349 [main] DEBUG org.springframework.context.annotation.AnnotationConfigApplicationContext - Refreshing org.springframework.context.annotation.AnnotationConfigApplicationContext@65a4798f
+02:05:08.355 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'org.springframework.context.annotation.internalConfigurationAnnotationProcessor'
+02:05:08.363 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'org.springframework.context.event.internalEventListenerProcessor'
+02:05:08.365 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'org.springframework.context.event.internalEventListenerFactory'
+02:05:08.365 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'org.springframework.context.annotation.internalAutowiredAnnotationProcessor'
+02:05:08.366 [main] DEBUG org.springframework.beans.factory.support.DefaultListableBeanFactory - Creating shared instance of singleton bean 'org.springframework.context.annotation.internalCommonAnnotationProcessor'
+02:05:08.385 [main] DEBUG org.springframework.context.annotation.AnnotationConfigApplicationContext - Closing org.springframework.context.annotation.AnnotationConfigApplicationContext@65a4798f, started on Tue Oct 27 02:05:08 CST 2026
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.858 s - in com.runisys.orbit.spacevisibility.infrastructure.space.persistence.DemoDataInitializerTest
+[INFO] Running com.runisys.orbit.spacevisibility.infrastructure.space.persistence.SatelliteMapperIntegrationTest
+02:05:08.391 [main] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating CacheAwareContextLoaderDelegate from class [org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate]
+02:05:08.392 [main] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating BootstrapContext using constructor [public org.springframework.test.context.support.DefaultBootstrapContext(java.lang.Class,org.springframework.test.context.CacheAwareContextLoaderDelegate)]
+02:05:08.401 [main] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating TestContextBootstrapper for test class [com.runisys.orbit.spacevisibility.infrastructure.space.persistence.SatelliteMapperIntegrationTest] from class [org.springframework.boot.test.context.SpringBootTestContextBootstrapper]
+02:05:08.405 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Neither @ContextConfiguration nor @ContextHierarchy found for test class [com.runisys.orbit.spacevisibility.infrastructure.space.persistence.SatelliteMapperIntegrationTest], using SpringBootContextLoader
+02:05:08.406 [main] DEBUG org.springframework.test.context.support.AbstractContextLoader - Did not detect default resource location for test class [com.runisys.orbit.spacevisibility.infrastructure.space.persistence.SatelliteMapperIntegrationTest]: class path resource [com/runisys/orbit/spacevisibility/infrastructure/space/persistence/SatelliteMapperIntegrationTest-context.xml] does not exist
+02:05:08.407 [main] DEBUG org.springframework.test.context.support.AbstractContextLoader - Did not detect default resource location for test class [com.runisys.orbit.spacevisibility.infrastructure.space.persistence.SatelliteMapperIntegrationTest]: class path resource [com/runisys/orbit/spacevisibility/infrastructure/space/persistence/SatelliteMapperIntegrationTestContext.groovy] does not exist
+02:05:08.407 [main] INFO org.springframework.test.context.support.AbstractContextLoader - Could not detect default resource locations for test class [com.runisys.orbit.spacevisibility.infrastructure.space.persistence.SatelliteMapperIntegrationTest]: no resource found for suffixes {-context.xml, Context.groovy}.
+02:05:08.407 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.runisys.orbit.spacevisibility.infrastructure.space.persistence.SatelliteMapperIntegrationTest]: SatelliteMapperIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+02:05:08.424 [main] DEBUG org.springframework.test.context.support.ActiveProfilesUtils - Could not find an 'annotation declaring class' for annotation type [org.springframework.test.context.ActiveProfiles] and class [com.runisys.orbit.spacevisibility.infrastructure.space.persistence.SatelliteMapperIntegrationTest]
+02:05:08.452 [main] DEBUG org.springframework.context.annotation.ClassPathScanningCandidateComponentProvider - Identified candidate component class: file [G:\5-YG\space-ground-visible\backend\target\classes\com\runisys\orbit\spacevisibility\SpaceTargetVisibleApplication.class]
+02:05:08.452 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.runisys.orbit.spacevisibility.SpaceTargetVisibleApplication for test class com.runisys.orbit.spacevisibility.infrastructure.space.persistence.SatelliteMapperIntegrationTest
+02:05:08.481 [main] DEBUG org.springframework.boot.test.context.SpringBootTestContextBootstrapper - @TestExecutionListeners is not present for class [com.runisys.orbit.spacevisibility.infrastructure.space.persistence.SatelliteMapperIntegrationTest]: using defaults.
+02:05:08.481 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener, org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+02:05:08.489 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@4bd2f0dc, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@2e647e59, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@2c42b421, org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener@51e37590, org.springframework.boot.test.autoconfigure.SpringBootDependencyInjectionTestExecutionListener@deb3b60, org.springframework.test.context.support.DirtiesContextTestExecutionListener@701a32, org.springframework.test.context.transaction.TransactionalTestExecutionListener@39aa45a1, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@73aff8f1, org.springframework.test.context.event.EventPublishingTestExecutionListener@27cbfddf, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener@27ead29e, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener@4c060c8f, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener@40620d8e, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener@383f3558, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener@49b07ee3, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener@352e612e]
+02:05:08.491 [main] DEBUG org.springframework.test.context.support.AbstractDirtiesContextTestExecutionListener - Before test class: context [DefaultTestContext@7bc9e6ab testClass = SatelliteMapperIntegrationTest, testInstance = [null], testMethod = [null], testException = [null], mergedContextConfiguration = [WebMergedContextConfiguration@5488b5c5 testClass = SatelliteMapperIntegrationTest, locations = '{}', classes = '{class com.runisys.orbit.spacevisibility.SpaceTargetVisibleApplication}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true}', contextCustomizers = set[org.springframework.boot.test.context.filter.ExcludeFilterContextCustomizer@4d0402b, org.springframework.boot.test.json.DuplicateJsonObjectContextCustomizerFactory$DuplicateJsonObjectContextCustomizer@60afd40d, org.springframework.boot.test.mock.mockito.MockitoContextCustomizer@0, org.springframework.boot.test.web.client.TestRestTemplateContextCustomizer@18e8473e, org.springframework.boot.test.autoconfigure.actuate.metrics.MetricsExportContextCustomizerFactory$DisableMetricExportContextCustomizer@3bb9efbc, org.springframework.boot.test.autoconfigure.properties.PropertyMappingContextCustomizer@0, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverContextCustomizerFactory$Customizer@57a4d5ee, org.springframework.boot.test.context.SpringBootTestArgs@1, org.springframework.boot.test.context.SpringBootTestWebEnvironment@2781e022], resourceBasePath = 'src/main/webapp', contextLoader = 'org.springframework.boot.test.context.SpringBootContextLoader', parent = [null]], attributes = map['org.springframework.test.context.web.ServletTestExecutionListener.activateListener' -> true]], class annotated with @DirtiesContext [false] with mode [null].
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::               (v2.7.18)
+
+2026-10-27 02:05:08.640  INFO 56768 --- [           main] o.s.i.s.p.SatelliteMapperIntegrationTest : Starting SatelliteMapperIntegrationTest using Java 1.8.0_472 on WIN-REJ8TF34DM4 with PID 56768 (started by Administrator in G:\5-YG\space-ground-visible\backend)
+2026-10-27 02:05:08.640  INFO 56768 --- [           main] o.s.i.s.p.SatelliteMapperIntegrationTest : No active profile set, falling back to 1 default profile: "default"
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.5.5 
+2026-10-27 02:05:09.559  INFO 56768 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-10-27 02:05:09.568  INFO 56768 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-10-27 02:05:09.571  INFO 56768 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 02:05:09.571  INFO 56768 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:space_target_visible (H2 1.4)
+2026-10-27 02:05:09.581  INFO 56768 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.005s)
+2026-10-27 02:05:09.585  INFO 56768 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-10-27 02:05:09.595  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-10-27 02:05:09.598  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create space visibility tables"
+2026-10-27 02:05:09.608  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - ReplaceNameUniqueKeys"
+2026-10-27 02:05:09.620  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - AddSpaceTrackCatalogFields"
+2026-10-27 02:05:09.648  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - AddSatelliteWeight"
+2026-10-27 02:05:09.653  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - create visibility task result"
+2026-10-27 02:05:09.655  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "6 - normalize space payload distance unit"
+2026-10-27 02:05:09.658  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "7 - add skipped pairs to visibility task result"
+2026-10-27 02:05:09.664  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "8 - align wintool space payload rate markers"
+2026-10-27 02:05:09.667  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "9 - add selection json to visibility task result"
+2026-10-27 02:05:09.670  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "10 - align station max elevation with wintool"
+2026-10-27 02:05:09.673  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "11 - catalog import and audit"
+2026-10-27 02:05:09.697  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 11 migrations to schema "public", now at version v11 (execution time 00:00.105s)
+2026-10-27 02:05:10.082  INFO 56768 --- [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-10-27 02:05:10.662  INFO 56768 --- [           main] o.s.i.s.p.SatelliteMapperIntegrationTest : Started SatelliteMapperIntegrationTest in 2.159 seconds (JVM running for 3.439)
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.681 s - in com.runisys.orbit.spacevisibility.infrastructure.space.persistence.SatelliteMapperIntegrationTest
+[INFO] Running com.runisys.orbit.spacevisibility.infrastructure.space.persistence.StationMapperIntegrationTest
+2026-10-27 02:05:11.088  INFO 56768 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Neither @ContextConfiguration nor @ContextHierarchy found for test class [com.runisys.orbit.spacevisibility.infrastructure.space.persistence.StationMapperIntegrationTest], using SpringBootContextLoader
+2026-10-27 02:05:11.089  INFO 56768 --- [           main] o.s.t.c.support.AbstractContextLoader    : Could not detect default resource locations for test class [com.runisys.orbit.spacevisibility.infrastructure.space.persistence.StationMapperIntegrationTest]: no resource found for suffixes {-context.xml, Context.groovy}.
+2026-10-27 02:05:11.089  INFO 56768 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.runisys.orbit.spacevisibility.infrastructure.space.persistence.StationMapperIntegrationTest]: StationMapperIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-10-27 02:05:11.095  INFO 56768 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.runisys.orbit.spacevisibility.SpaceTargetVisibleApplication for test class com.runisys.orbit.spacevisibility.infrastructure.space.persistence.StationMapperIntegrationTest
+2026-10-27 02:05:11.098  INFO 56768 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener, org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+2026-10-27 02:05:11.098  INFO 56768 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@372954e1, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@5fd8dd66, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@173511ff, org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener@6df11e91, org.springframework.boot.test.autoconfigure.SpringBootDependencyInjectionTestExecutionListener@1002d192, org.springframework.test.context.support.DirtiesContextTestExecutionListener@9281d19, org.springframework.test.context.transaction.TransactionalTestExecutionListener@36ad5f2a, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@53cddaf8, org.springframework.test.context.event.EventPublishingTestExecutionListener@55c50f52, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener@1ccc1026, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener@4044589a, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener@7de35070, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener@216f01, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener@7c901203, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener@1e721583]
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s - in com.runisys.orbit.spacevisibility.infrastructure.space.persistence.StationMapperIntegrationTest
+[INFO] Running db.migration.CatalogMigrationTest
+2026-10-27 02:05:11.116  INFO 56768 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Neither @ContextConfiguration nor @ContextHierarchy found for test class [db.migration.CatalogMigrationTest], using SpringBootContextLoader
+2026-10-27 02:05:11.117  INFO 56768 --- [           main] o.s.t.c.support.AbstractContextLoader    : Could not detect default resource locations for test class [db.migration.CatalogMigrationTest]: no resource found for suffixes {-context.xml, Context.groovy}.
+2026-10-27 02:05:11.124  INFO 56768 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener, org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+2026-10-27 02:05:11.124  INFO 56768 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@7d401cdc, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@4a9b3956, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@4217bce6, org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener@aa752bb, org.springframework.boot.test.autoconfigure.SpringBootDependencyInjectionTestExecutionListener@77fc19cf, org.springframework.test.context.support.DirtiesContextTestExecutionListener@643ecfef, org.springframework.test.context.transaction.TransactionalTestExecutionListener@1b31af02, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@2bb31455, org.springframework.test.context.event.EventPublishingTestExecutionListener@3c16528d, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener@2e45a357, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener@389a5022, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener@bb8ead8, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener@5b44318, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener@6e807e2, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener@6c995c5d]
+2026-10-27 02:05:11.132  INFO 56768 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 02:05:11.133  INFO 56768 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c01_97b2662916094227bbd7d2186221e191 (H2 1.4)
+2026-10-27 02:05:11.139  INFO 56768 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.004s)
+2026-10-27 02:05:11.140  INFO 56768 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-10-27 02:05:11.152  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-10-27 02:05:11.156  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - create space visibility tables"
+2026-10-27 02:05:11.167  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys"
+2026-10-27 02:05:11.179  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields"
+2026-10-27 02:05:11.224  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - AddSatelliteWeight"
+2026-10-27 02:05:11.236  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - create visibility task result"
+2026-10-27 02:05:11.241  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - normalize space payload distance unit"
+2026-10-27 02:05:11.245  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - add skipped pairs to visibility task result"
+2026-10-27 02:05:11.254  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - align wintool space payload rate markers"
+2026-10-27 02:05:11.258  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - add selection json to visibility task result"
+2026-10-27 02:05:11.264  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - align station max elevation with wintool"
+2026-10-27 02:05:11.268  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 10 migrations to schema "PUBLIC", now at version v10 (execution time 00:00.123s)
+2026-10-27 02:05:11.274  INFO 56768 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 02:05:11.275  INFO 56768 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c01_97b2662916094227bbd7d2186221e191 (H2 1.4)
+2026-10-27 02:05:11.282  INFO 56768 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.006s)
+2026-10-27 02:05:11.284  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": 10
+2026-10-27 02:05:11.284  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - catalog import and audit"
+2026-10-27 02:05:11.289 ERROR 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migration of schema "PUBLIC" to version "11 - catalog import and audit" failed! Please restore backups and roll back database and code!
+2026-10-27 02:05:11.309  INFO 56768 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 02:05:11.309  INFO 56768 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c01_5ebba6c809544a01a31a3c8a24310aac (H2 1.4)
+2026-10-27 02:05:11.318  INFO 56768 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.006s)
+2026-10-27 02:05:11.338  INFO 56768 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-10-27 02:05:11.343  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-10-27 02:05:11.345  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - create space visibility tables"
+2026-10-27 02:05:11.362  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys"
+2026-10-27 02:05:11.375  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields"
+2026-10-27 02:05:11.420  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - AddSatelliteWeight"
+2026-10-27 02:05:11.427  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - create visibility task result"
+2026-10-27 02:05:11.430  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - normalize space payload distance unit"
+2026-10-27 02:05:11.435  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - add skipped pairs to visibility task result"
+2026-10-27 02:05:11.441  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - align wintool space payload rate markers"
+2026-10-27 02:05:11.445  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - add selection json to visibility task result"
+2026-10-27 02:05:11.449  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - align station max elevation with wintool"
+2026-10-27 02:05:11.453  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 10 migrations to schema "PUBLIC", now at version v10 (execution time 00:00.112s)
+2026-10-27 02:05:11.457  INFO 56768 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 02:05:11.457  INFO 56768 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c01_5ebba6c809544a01a31a3c8a24310aac (H2 1.4)
+2026-10-27 02:05:11.463  INFO 56768 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.003s)
+2026-10-27 02:05:11.465  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": 10
+2026-10-27 02:05:11.466  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - catalog import and audit"
+2026-10-27 02:05:11.469 ERROR 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migration of schema "PUBLIC" to version "11 - catalog import and audit" failed! Please restore backups and roll back database and code!
+2026-10-27 02:05:11.476  INFO 56768 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 02:05:11.476  INFO 56768 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c01_baa5f295f307472590a92a3b0ac3c680 (H2 1.4)
+2026-10-27 02:05:11.481  INFO 56768 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.004s)
+2026-10-27 02:05:11.483  INFO 56768 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-10-27 02:05:11.486  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-10-27 02:05:11.487  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - create space visibility tables"
+2026-10-27 02:05:11.493  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys"
+2026-10-27 02:05:11.506  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields"
+2026-10-27 02:05:11.561  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - AddSatelliteWeight"
+2026-10-27 02:05:11.565  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - create visibility task result"
+2026-10-27 02:05:11.568  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - normalize space payload distance unit"
+2026-10-27 02:05:11.570  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - add skipped pairs to visibility task result"
+2026-10-27 02:05:11.575  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - align wintool space payload rate markers"
+2026-10-27 02:05:11.578  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - add selection json to visibility task result"
+2026-10-27 02:05:11.582  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - align station max elevation with wintool"
+2026-10-27 02:05:11.584  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 10 migrations to schema "PUBLIC", now at version v10 (execution time 00:00.099s)
+2026-10-27 02:05:11.588  INFO 56768 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 02:05:11.588  INFO 56768 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c01_baa5f295f307472590a92a3b0ac3c680 (H2 1.4)
+2026-10-27 02:05:11.593  INFO 56768 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.003s)
+2026-10-27 02:05:11.595  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": 10
+2026-10-27 02:05:11.596  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - catalog import and audit"
+2026-10-27 02:05:11.598 ERROR 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migration of schema "PUBLIC" to version "11 - catalog import and audit" failed! Please restore backups and roll back database and code!
+2026-10-27 02:05:11.606  INFO 56768 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 02:05:11.607  INFO 56768 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c01_74a34fe584084f3e824fd2a3745e5210 (H2 1.4)
+2026-10-27 02:05:11.610  INFO 56768 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.002s)
+2026-10-27 02:05:11.612  INFO 56768 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-10-27 02:05:11.615  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-10-27 02:05:11.616  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - create space visibility tables"
+2026-10-27 02:05:11.623  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys"
+2026-10-27 02:05:11.628  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields"
+2026-10-27 02:05:11.664  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - AddSatelliteWeight"
+2026-10-27 02:05:11.668  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - create visibility task result"
+2026-10-27 02:05:11.671  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - normalize space payload distance unit"
+2026-10-27 02:05:11.675  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - add skipped pairs to visibility task result"
+2026-10-27 02:05:11.683  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - align wintool space payload rate markers"
+2026-10-27 02:05:11.691  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - add selection json to visibility task result"
+2026-10-27 02:05:11.695  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - align station max elevation with wintool"
+2026-10-27 02:05:11.699  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 10 migrations to schema "PUBLIC", now at version v10 (execution time 00:00.084s)
+2026-10-27 02:05:11.702  INFO 56768 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 02:05:11.703  INFO 56768 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c01_74a34fe584084f3e824fd2a3745e5210 (H2 1.4)
+2026-10-27 02:05:11.706  INFO 56768 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.002s)
+2026-10-27 02:05:11.707  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": 10
+2026-10-27 02:05:11.708  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - catalog import and audit"
+2026-10-27 02:05:11.736  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema "PUBLIC", now at version v11 (execution time 00:00.030s)
+2026-10-27 02:05:11.786  INFO 56768 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 02:05:11.786  INFO 56768 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c01_24e5a96ea2034cefb383cfa103421e96 (H2 1.4)
+2026-10-27 02:05:11.790  INFO 56768 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.002s)
+2026-10-27 02:05:11.791  INFO 56768 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-10-27 02:05:11.795  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-10-27 02:05:11.796  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - create space visibility tables"
+2026-10-27 02:05:11.800  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys"
+2026-10-27 02:05:11.808  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields"
+2026-10-27 02:05:11.839  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - AddSatelliteWeight"
+2026-10-27 02:05:11.843  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - create visibility task result"
+2026-10-27 02:05:11.845  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - normalize space payload distance unit"
+2026-10-27 02:05:11.848  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - add skipped pairs to visibility task result"
+2026-10-27 02:05:11.852  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - align wintool space payload rate markers"
+2026-10-27 02:05:11.855  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - add selection json to visibility task result"
+2026-10-27 02:05:11.858  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - align station max elevation with wintool"
+2026-10-27 02:05:11.860  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - catalog import and audit"
+2026-10-27 02:05:11.891  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 11 migrations to schema "PUBLIC", now at version v11 (execution time 00:00.098s)
+2026-10-27 02:05:11.964  INFO 56768 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 02:05:11.965  INFO 56768 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c01_e49aa539ac6d4a7ab3058e09f187e524 (H2 1.4)
+2026-10-27 02:05:11.970  INFO 56768 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.003s)
+2026-10-27 02:05:11.971  INFO 56768 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-10-27 02:05:11.974  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-10-27 02:05:11.975  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - create space visibility tables"
+2026-10-27 02:05:11.983  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys"
+2026-10-27 02:05:11.989  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields"
+2026-10-27 02:05:12.007  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - AddSatelliteWeight"
+2026-10-27 02:05:12.012  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - create visibility task result"
+2026-10-27 02:05:12.015  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - normalize space payload distance unit"
+2026-10-27 02:05:12.018  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - add skipped pairs to visibility task result"
+2026-10-27 02:05:12.021  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - align wintool space payload rate markers"
+2026-10-27 02:05:12.023  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - add selection json to visibility task result"
+2026-10-27 02:05:12.027  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - align station max elevation with wintool"
+2026-10-27 02:05:12.029  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 10 migrations to schema "PUBLIC", now at version v10 (execution time 00:00.056s)
+2026-10-27 02:05:12.033  INFO 56768 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 02:05:12.033  INFO 56768 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c01_e49aa539ac6d4a7ab3058e09f187e524 (H2 1.4)
+2026-10-27 02:05:12.036  INFO 56768 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.002s)
+2026-10-27 02:05:12.038  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": 10
+2026-10-27 02:05:12.038  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - catalog import and audit"
+2026-10-27 02:05:12.040 ERROR 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migration of schema "PUBLIC" to version "11 - catalog import and audit" failed! Please restore backups and roll back database and code!
+2026-10-27 02:05:12.046  INFO 56768 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 02:05:12.047  INFO 56768 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c01_89f08c9a0c994ab8a5f6051b4a2deb4d (H2 1.4)
+2026-10-27 02:05:12.050  INFO 56768 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.002s)
+2026-10-27 02:05:12.052  INFO 56768 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-10-27 02:05:12.055  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-10-27 02:05:12.057  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - create space visibility tables"
+2026-10-27 02:05:12.062  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys"
+2026-10-27 02:05:12.066  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields"
+2026-10-27 02:05:12.082  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - AddSatelliteWeight"
+2026-10-27 02:05:12.085  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - create visibility task result"
+2026-10-27 02:05:12.089  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - normalize space payload distance unit"
+2026-10-27 02:05:12.093  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - add skipped pairs to visibility task result"
+2026-10-27 02:05:12.098  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - align wintool space payload rate markers"
+2026-10-27 02:05:12.104  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - add selection json to visibility task result"
+2026-10-27 02:05:12.108  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - align station max elevation with wintool"
+2026-10-27 02:05:12.111  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 10 migrations to schema "PUBLIC", now at version v10 (execution time 00:00.056s)
+2026-10-27 02:05:12.115  INFO 56768 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 02:05:12.115  INFO 56768 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c01_89f08c9a0c994ab8a5f6051b4a2deb4d (H2 1.4)
+2026-10-27 02:05:12.120  INFO 56768 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.004s)
+2026-10-27 02:05:12.121  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": 10
+2026-10-27 02:05:12.122  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - catalog import and audit"
+2026-10-27 02:05:12.124 ERROR 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migration of schema "PUBLIC" to version "11 - catalog import and audit" failed! Please restore backups and roll back database and code!
+2026-10-27 02:05:12.138  INFO 56768 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 02:05:12.139  INFO 56768 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c01_88f87d22abe5447391af74907969cb33 (H2 1.4)
+2026-10-27 02:05:12.143  INFO 56768 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.003s)
+2026-10-27 02:05:12.145  INFO 56768 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-10-27 02:05:12.148  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-10-27 02:05:12.150  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - create space visibility tables"
+2026-10-27 02:05:12.153  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys"
+2026-10-27 02:05:12.157  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields"
+2026-10-27 02:05:12.185  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - AddSatelliteWeight"
+2026-10-27 02:05:12.188  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - create visibility task result"
+2026-10-27 02:05:12.191  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - normalize space payload distance unit"
+2026-10-27 02:05:12.194  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - add skipped pairs to visibility task result"
+2026-10-27 02:05:12.198  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - align wintool space payload rate markers"
+2026-10-27 02:05:12.202  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - add selection json to visibility task result"
+2026-10-27 02:05:12.205  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - align station max elevation with wintool"
+2026-10-27 02:05:12.207  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - catalog import and audit"
+2026-10-27 02:05:12.231  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 11 migrations to schema "PUBLIC", now at version v11 (execution time 00:00.084s)
+2026-10-27 02:05:12.238  INFO 56768 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 02:05:12.239  INFO 56768 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c01_88f87d22abe5447391af74907969cb33 (H2 1.4)
+2026-10-27 02:05:12.244  INFO 56768 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.003s)
+2026-10-27 02:05:12.245  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": 11
+2026-10-27 02:05:12.246  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Schema "PUBLIC" is up to date. No migration necessary.
+2026-10-27 02:05:12.252  INFO 56768 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 02:05:12.253  INFO 56768 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c01_2928e989579f411b8bfbab6dbab19ac7 (H2 1.4)
+2026-10-27 02:05:12.256  INFO 56768 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.002s)
+2026-10-27 02:05:12.257  INFO 56768 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-10-27 02:05:12.259  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-10-27 02:05:12.260  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - create space visibility tables"
+2026-10-27 02:05:12.264  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys"
+2026-10-27 02:05:12.268  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields"
+2026-10-27 02:05:12.284  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - AddSatelliteWeight"
+2026-10-27 02:05:12.288  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - create visibility task result"
+2026-10-27 02:05:12.292  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - normalize space payload distance unit"
+2026-10-27 02:05:12.295  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - add skipped pairs to visibility task result"
+2026-10-27 02:05:12.299  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - align wintool space payload rate markers"
+2026-10-27 02:05:12.301  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - add selection json to visibility task result"
+2026-10-27 02:05:12.306  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - align station max elevation with wintool"
+2026-10-27 02:05:12.309  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - catalog import and audit"
+2026-10-27 02:05:12.343  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 11 migrations to schema "PUBLIC", now at version v11 (execution time 00:00.084s)
+2026-10-27 02:05:12.359  INFO 56768 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 02:05:12.360  INFO 56768 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c01_49f1de69cdb141b99899df5a6157a591 (H2 1.4)
+2026-10-27 02:05:12.364  INFO 56768 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.002s)
+2026-10-27 02:05:12.368  INFO 56768 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-10-27 02:05:12.370  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-10-27 02:05:12.371  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - create space visibility tables"
+2026-10-27 02:05:12.375  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys"
+2026-10-27 02:05:12.380  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields"
+2026-10-27 02:05:12.397  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - AddSatelliteWeight"
+2026-10-27 02:05:12.402  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - create visibility task result"
+2026-10-27 02:05:12.405  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - normalize space payload distance unit"
+2026-10-27 02:05:12.407  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - add skipped pairs to visibility task result"
+2026-10-27 02:05:12.410  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - align wintool space payload rate markers"
+2026-10-27 02:05:12.415  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - add selection json to visibility task result"
+2026-10-27 02:05:12.419  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - align station max elevation with wintool"
+2026-10-27 02:05:12.421  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 10 migrations to schema "PUBLIC", now at version v10 (execution time 00:00.050s)
+2026-10-27 02:05:12.425  INFO 56768 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 02:05:12.426  INFO 56768 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c01_49f1de69cdb141b99899df5a6157a591 (H2 1.4)
+2026-10-27 02:05:12.431  INFO 56768 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.003s)
+2026-10-27 02:05:12.432  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": 10
+2026-10-27 02:05:12.432  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - catalog import and audit"
+2026-10-27 02:05:12.456  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema "PUBLIC", now at version v11 (execution time 00:00.024s)
+2026-10-27 02:05:12.477  INFO 56768 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 7.15.0 by Redgate
+2026-10-27 02:05:12.478  INFO 56768 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:c01_49f1de69cdb141b99899df5a6157a591 (H2 1.4)
+2026-10-27 02:05:12.481  INFO 56768 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.002s)
+2026-10-27 02:05:12.482  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": 11
+2026-10-27 02:05:12.483  INFO 56768 --- [           main] o.f.core.internal.command.DbMigrate      : Schema "PUBLIC" is up to date. No migration necessary.
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.364 s - in db.migration.CatalogMigrationTest
+2026-10-27 02:05:12.495  INFO 56768 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-10-27 02:05:12.496  INFO 56768 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  12.422 s
+[INFO] Finished at: 2026-10-27T02:05:13+08:00
+[INFO] ------------------------------------------------------------------------
