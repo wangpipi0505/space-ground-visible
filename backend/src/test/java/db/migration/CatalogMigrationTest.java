@@ -197,6 +197,6 @@ class CatalogMigrationTest {
         private final String url;
         private final JdbcTemplate jdbc;
         private Database(String url) { this.url = url; this.jdbc = new JdbcTemplate(new DriverManagerDataSource(url, "sa", "")); }
-        private Flyway flyway() { return Flyway.configure().dataSource(url, "sa", "").load(); }
+        private Flyway flyway() { return Flyway.configure().dataSource(url, "sa", "").target("11").load(); }
     }
 }

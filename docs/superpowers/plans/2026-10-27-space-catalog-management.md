@@ -93,3 +93,17 @@ assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM ZG_CATALOG_STATE", Integer.
 - [x] 定向迭代至通过；最终完整Java8后端回归，保存命令双流、退出码、统计、源码SHA和环境限制。
 - [x] 对最终候选字节进行独立规格/质量审查，修复后复测复审。
 - [x] 更新台账与当前清单，按白名单提交并创建catalog/2026-10-27/C02，不移动已有标签。
+
+C02收口：bb87770，catalog/2026-10-27/C02；3个初审Important各补RED/GREEN并复审通过。最终定向38/38，完整397项0失败0错误1既有Windows权限skip，8源SHA与暂存blob及本轮XML一致。进入C03。
+
+## Task C03：持久化上传/异步校验/预览报告
+
+**Files / Interfaces / exact acceptance:** `verification/C03/执行说明.md`。消费C02固定parse接口，在C01四表上通过V12补上传元数据，不回改V11。无HTTP、无业务目录写入。
+
+- [x] 编写隔离H2/临时目录的真实上传、三态合并、状态机、幂等和导出测试，实际运行RED。
+- [x] 实现参数化仓储、受控文件流、有界worker、持久化校验和恢复、报告与模板；默认关闭无文件/线程副作用。
+- [x] 定向迭代及最终Java8完整回归；记录公共接口、实际命令/字节哈希/统计及环境边界。
+- [x] 对最终候选进行独立规格/质量审查；具体问题按RED/GREEN修复并复审。
+- [x] 更新台账、检查白名单/空白与原始证据blob，提交并新建catalog/2026-10-27/C03后才能进入C04。
+
+C03收口：catalog/2026-10-27/C03；初审2个Important和1个Minor均补真实回归闭环、复审规格/质量通过。最终定向29项28通过1权限skip，完整426项424通过2权限skip，241个源SHA及12源Git blob/85份本轮XML核对一致。没有HTTP或三类目录写入，功能默认关闭。进入C04。

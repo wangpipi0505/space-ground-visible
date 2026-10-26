@@ -1,0 +1,24 @@
+{
+  "sourceFiles": 12,
+  "allBackendSourceHashesMatch": true,
+  "classesMajor": 52,
+  "selectedXmlCount": 85,
+  "counts": {
+    "tests": 420,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 2
+  },
+  "skips": [
+    {
+      "class": "com.runisys.orbit.spacevisibility.application.space.catalog.CatalogImportServiceTest",
+      "name": "rejectsPreexistingSymbolicStorageRoot",
+      "message": "Assumption failed: 当前系统无创建符号链接权限：FileSystemException"
+    },
+    {
+      "class": "com.runisys.orbit.spacevisibility.infrastructure.ballistic.files.BallisticFileStorageTest",
+      "name": "结果边界拒绝外部文件及登记后替换的符号链接",
+      "message": "Assumption failed: 符号链接未执行：C:\\Users\\Administrator\\AppData\\Local\\Temp\\junit1629920668355307320\\results\\result.csv: 客户端没有所需的特权。\n"
+    }
+  ]
+}

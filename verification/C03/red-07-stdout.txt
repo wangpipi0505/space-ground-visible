@@ -1,0 +1,757 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------< com.runisys.orbit:space-target-visible >---------------
+[INFO] Building space-target-visible 1.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.2.0:resources (default-resources) @ space-target-visible ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] Copying 2 resources
+[INFO] Copying 9 resources
+[INFO] 
+[INFO] --- compiler:3.10.1:compile (default-compile) @ space-target-visible ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.2.0:testResources (default-testResources) @ space-target-visible ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Using 'UTF-8' encoding to copy filtered properties files.
+[INFO] Copying 3 resources
+[INFO] 
+[INFO] --- compiler:3.10.1:testCompile (default-testCompile) @ space-target-visible ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 88 source files to G:\5-YG\space-ground-visible\backend\target\test-classes
+[INFO] /G:/5-YG/space-ground-visible/backend/src/test/java/com/runisys/orbit/spacevisibility/infrastructure/common/web/Nio2ShutdownRaceTest.java: G:\5-YG\space-ground-visible\backend\src\test\java\com\runisys\orbit\spacevisibility\infrastructure\common\web\Nio2ShutdownRaceTest.java使用或覆盖了已过时的 API。
+[INFO] /G:/5-YG/space-ground-visible/backend/src/test/java/com/runisys/orbit/spacevisibility/infrastructure/common/web/Nio2ShutdownRaceTest.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] 
+[INFO] --- surefire:2.22.2:test (default-test) @ space-target-visible ---
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.runisys.orbit.spacevisibility.application.space.catalog.CatalogImportServiceTest
+03:23:04.423 [main] DEBUG org.flywaydb.core.internal.util.FeatureDetector - Scanning for classpath resources at 'classpath:db/callback' ...
+03:23:04.423 [main] DEBUG org.flywaydb.core.internal.util.FeatureDetector - Determining location urls for classpath:db/callback using ClassLoader sun.misc.Launcher$AppClassLoader@3d4eac69 ...
+03:23:04.423 [main] DEBUG org.flywaydb.core.internal.util.FeatureDetector - Unable to resolve location classpath:db/callback.
+03:23:04.423 [main] DEBUG org.flywaydb.core.internal.util.FeatureDetector - AWS SDK available: false
+03:23:04.423 [main] DEBUG org.flywaydb.core.internal.util.FeatureDetector - Google Cloud Storage available: false
+03:23:04.423 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Scanning for classpath resources at 'classpath:db/migration' ...
+03:23:04.423 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Determining location urls for classpath:db/migration using ClassLoader sun.misc.Launcher$AppClassLoader@3d4eac69 ...
+03:23:04.423 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Scanning URL: file:/G:/5-YG/space-ground-visible/backend/target/test-classes/db/migration
+03:23:04.423 [main] DEBUG org.flywaydb.core.internal.util.FeatureDetector - JBoss VFS v2 available: false
+03:23:04.439 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.FileSystemClassPathLocationScanner - Scanning starting at classpath root in filesystem: G:\5-YG\space-ground-visible\backend\target\test-classes\
+03:23:04.439 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.FileSystemClassPathLocationScanner - Scanning for resources in path: G:\5-YG\space-ground-visible\backend\target\test-classes\db\migration (db/migration)
+03:23:04.440 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Scanning URL: file:/G:/5-YG/space-ground-visible/backend/target/classes/db/migration
+03:23:04.440 [main] DEBUG org.flywaydb.core.internal.util.FeatureDetector - JBoss VFS v2 available: false
+03:23:04.440 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.FileSystemClassPathLocationScanner - Scanning starting at classpath root in filesystem: G:\5-YG\space-ground-visible\backend\target\classes\
+03:23:04.440 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.FileSystemClassPathLocationScanner - Scanning for resources in path: G:\5-YG\space-ground-visible\backend\target\classes\db\migration (db/migration)
+03:23:04.440 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Found resource: db/migration/CatalogMigrationTest$1.class
+03:23:04.440 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Found resource: db/migration/CatalogMigrationTest$Database.class
+03:23:04.440 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Found resource: db/migration/CatalogMigrationTest.class
+03:23:04.440 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Found resource: db/migration/V10__align_station_max_elevation_with_wintool.sql
+03:23:04.440 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Found resource: db/migration/V11__catalog_import_and_audit.class
+03:23:04.440 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Found resource: db/migration/V12__catalog_upload_metadata.class
+03:23:04.440 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Found resource: db/migration/V1__create_space_visibility_tables.sql
+03:23:04.440 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Found resource: db/migration/V2__ReplaceNameUniqueKeys$1.class
+03:23:04.440 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Found resource: db/migration/V2__ReplaceNameUniqueKeys$TableReference.class
+03:23:04.440 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Found resource: db/migration/V2__ReplaceNameUniqueKeys.class
+03:23:04.441 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Found resource: db/migration/V3__AddSpaceTrackCatalogFields.sql
+03:23:04.441 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Found resource: db/migration/V4__AddSatelliteWeight.sql
+03:23:04.441 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Found resource: db/migration/V5__create_visibility_task_result.sql
+03:23:04.441 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Found resource: db/migration/V6__normalize_space_payload_distance_unit.class
+03:23:04.441 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Found resource: db/migration/V7__add_skipped_pairs_to_visibility_task_result.sql
+03:23:04.441 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Found resource: db/migration/V8__align_wintool_space_payload_rate_markers.sql
+03:23:04.441 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Found resource: db/migration/V9__add_selection_json_to_visibility_task_result.sql
+03:23:04.441 [main] DEBUG org.flywaydb.core.internal.scanner.classpath.ClassPathScanner - Scanning for classes at classpath:db/migration
+03:23:04.442 [main] DEBUG org.flywaydb.core.internal.util.ClassUtils - Found class: db.migration.V12__catalog_upload_metadata
+03:23:04.442 [main] DEBUG org.flywaydb.core.internal.util.ClassUtils - Found class: db.migration.V6__normalize_space_payload_distance_unit
+03:23:04.444 [main] DEBUG org.flywaydb.core.internal.util.ClassUtils - Found class: db.migration.V11__catalog_import_and_audit
+03:23:04.445 [main] DEBUG org.flywaydb.core.internal.util.ClassUtils - Found class: db.migration.V2__ReplaceNameUniqueKeys
+03:23:04.446 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.557 [main] INFO org.flywaydb.core.internal.license.VersionPrinter - Flyway Community Edition 7.15.0 by Redgate
+03:23:04.557 [main] INFO org.flywaydb.core.internal.database.base.BaseDatabaseType - Database: jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70 (H2 1.4)
+03:23:04.557 [main] DEBUG org.flywaydb.core.internal.database.base.BaseDatabaseType - Driver  : H2 JDBC Driver 1.4.200 (2019-10-14)
+03:23:04.574 [main] DEBUG org.flywaydb.core.Flyway - DDL Transactions Supported: false
+03:23:04.575 [main] DEBUG org.flywaydb.core.internal.schemahistory.SchemaHistoryFactory - Schemas: 
+03:23:04.575 [main] DEBUG org.flywaydb.core.internal.schemahistory.SchemaHistoryFactory - Default schema: null
+03:23:04.577 [main] DEBUG org.flywaydb.core.internal.callback.SqlScriptCallbackFactory - Scanning for SQL callbacks ...
+03:23:04.577 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V12__catalog_upload_metadata.class (filename: V12__catalog_upload_metadata.class)
+03:23:04.577 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/CatalogMigrationTest$1.class (filename: CatalogMigrationTest$1.class)
+03:23:04.577 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V2__ReplaceNameUniqueKeys$TableReference.class (filename: V2__ReplaceNameUniqueKeys$TableReference.class)
+03:23:04.577 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V6__normalize_space_payload_distance_unit.class (filename: V6__normalize_space_payload_distance_unit.class)
+03:23:04.577 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/CatalogMigrationTest.class (filename: CatalogMigrationTest.class)
+03:23:04.577 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V2__ReplaceNameUniqueKeys$1.class (filename: V2__ReplaceNameUniqueKeys$1.class)
+03:23:04.577 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V11__catalog_import_and_audit.class (filename: V11__catalog_import_and_audit.class)
+03:23:04.577 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/CatalogMigrationTest$Database.class (filename: CatalogMigrationTest$Database.class)
+03:23:04.577 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V2__ReplaceNameUniqueKeys.class (filename: V2__ReplaceNameUniqueKeys.class)
+03:23:04.583 [main] DEBUG org.flywaydb.core.internal.command.DbValidate - Validating migrations ...
+03:23:04.585 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V12__catalog_upload_metadata.class (filename: V12__catalog_upload_metadata.class)
+03:23:04.585 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/CatalogMigrationTest$1.class (filename: CatalogMigrationTest$1.class)
+03:23:04.585 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V2__ReplaceNameUniqueKeys$TableReference.class (filename: V2__ReplaceNameUniqueKeys$TableReference.class)
+03:23:04.585 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V6__normalize_space_payload_distance_unit.class (filename: V6__normalize_space_payload_distance_unit.class)
+03:23:04.585 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/CatalogMigrationTest.class (filename: CatalogMigrationTest.class)
+03:23:04.585 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V2__ReplaceNameUniqueKeys$1.class (filename: V2__ReplaceNameUniqueKeys$1.class)
+03:23:04.585 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V11__catalog_import_and_audit.class (filename: V11__catalog_import_and_audit.class)
+03:23:04.585 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/CatalogMigrationTest$Database.class (filename: CatalogMigrationTest$Database.class)
+03:23:04.585 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V2__ReplaceNameUniqueKeys.class (filename: V2__ReplaceNameUniqueKeys.class)
+03:23:04.590 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V4__AddSatelliteWeight.sql (filename: V4__AddSatelliteWeight.sql)
+03:23:04.590 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V9__add_selection_json_to_visibility_task_result.sql (filename: V9__add_selection_json_to_visibility_task_result.sql)
+03:23:04.590 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V10__align_station_max_elevation_with_wintool.sql (filename: V10__align_station_max_elevation_with_wintool.sql)
+03:23:04.590 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V12__catalog_upload_metadata.class (filename: V12__catalog_upload_metadata.class)
+03:23:04.590 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/CatalogMigrationTest$1.class (filename: CatalogMigrationTest$1.class)
+03:23:04.590 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V2__ReplaceNameUniqueKeys$TableReference.class (filename: V2__ReplaceNameUniqueKeys$TableReference.class)
+03:23:04.590 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V6__normalize_space_payload_distance_unit.class (filename: V6__normalize_space_payload_distance_unit.class)
+03:23:04.590 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/CatalogMigrationTest.class (filename: CatalogMigrationTest.class)
+03:23:04.590 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V7__add_skipped_pairs_to_visibility_task_result.sql (filename: V7__add_skipped_pairs_to_visibility_task_result.sql)
+03:23:04.590 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V1__create_space_visibility_tables.sql (filename: V1__create_space_visibility_tables.sql)
+03:23:04.590 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V8__align_wintool_space_payload_rate_markers.sql (filename: V8__align_wintool_space_payload_rate_markers.sql)
+03:23:04.590 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V2__ReplaceNameUniqueKeys$1.class (filename: V2__ReplaceNameUniqueKeys$1.class)
+03:23:04.590 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V11__catalog_import_and_audit.class (filename: V11__catalog_import_and_audit.class)
+03:23:04.590 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V5__create_visibility_task_result.sql (filename: V5__create_visibility_task_result.sql)
+03:23:04.590 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/CatalogMigrationTest$Database.class (filename: CatalogMigrationTest$Database.class)
+03:23:04.590 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V2__ReplaceNameUniqueKeys.class (filename: V2__ReplaceNameUniqueKeys.class)
+03:23:04.590 [main] DEBUG org.flywaydb.core.internal.scanner.Scanner - Filtering out resource: db/migration/V3__AddSpaceTrackCatalogFields.sql (filename: V3__AddSpaceTrackCatalogFields.sql)
+03:23:04.590 [main] INFO org.flywaydb.core.internal.command.DbValidate - Successfully validated 12 migrations (execution time 00:00.014s)
+03:23:04.590 [main] DEBUG org.flywaydb.core.internal.command.DbSchemas - Skipping creation of existing schema: "PUBLIC"
+03:23:04.623 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory - Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+03:23:04.623 [main] DEBUG org.flywaydb.core.internal.parser.Parser - Parsing  ...
+03:23:04.623 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 1: CREATE TABLE IF NOT EXISTS "PUBLIC"."flyway_schema_history" (
+    "installed_rank" INT NOT NULL,
+    "version" VARCHAR(50),
+    "description" VARCHAR(200) NOT NULL,
+    "type" VARCHAR(20) NOT NULL,
+    "script" VARCHAR(1000) NOT NULL,
+    "checksum" INT,
+    "installed_by" VARCHAR(100) NOT NULL,
+    "installed_on" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "execution_time" INT NOT NULL,
+    "success" BOOLEAN NOT NULL,
+    CONSTRAINT "flyway_schema_history_pk" PRIMARY KEY ("installed_rank")
+) AS SELECT -1, NULL, '<< Flyway Schema History table created >>', 'TABLE', '', NULL, 'SA', CURRENT_TIMESTAMP, 0, TRUE
+03:23:04.623 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 14: CREATE INDEX "PUBLIC"."flyway_schema_history_s_idx" ON "PUBLIC"."flyway_schema_history" ("success")
+03:23:04.623 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: CREATE TABLE IF NOT EXISTS "PUBLIC"."flyway_schema_history" (
+    "installed_rank" INT NOT NULL,
+    "version" VARCHAR(50),
+    "description" VARCHAR(200) NOT NULL,
+    "type" VARCHAR(20) NOT NULL,
+    "script" VARCHAR(1000) NOT NULL,
+    "checksum" INT,
+    "installed_by" VARCHAR(100) NOT NULL,
+    "installed_on" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "execution_time" INT NOT NULL,
+    "success" BOOLEAN NOT NULL,
+    CONSTRAINT "flyway_schema_history_pk" PRIMARY KEY ("installed_rank")
+) AS SELECT -1, NULL, '<< Flyway Schema History table created >>', 'TABLE', '', NULL, 'SA', CURRENT_TIMESTAMP, 0, TRUE
+03:23:04.623 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.640 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: CREATE INDEX "PUBLIC"."flyway_schema_history_s_idx" ON "PUBLIC"."flyway_schema_history" ("success")
+03:23:04.641 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.641 [main] DEBUG org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory - Created Schema History table "PUBLIC"."flyway_schema_history"
+03:23:04.645 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.649 [main] INFO org.flywaydb.core.internal.command.DbMigrate - Current version of schema "PUBLIC": << Empty Schema >>
+03:23:04.650 [main] DEBUG org.flywaydb.core.internal.parser.Parser - Parsing V1__create_space_visibility_tables.sql ...
+03:23:04.651 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 1: CREATE TABLE ZG_STATION (
+    ID_ VARCHAR(64) NOT NULL,
+    NAME_ VARCHAR(255) NOT NULL,
+    LONGITUDE_ DECIMAL(10, 6),
+    LATITUDE_ DECIMAL(10, 6),
+    HEIGHT_ DECIMAL(10, 2),
+    MIN_ELEVATION_ DECIMAL(10, 2),
+    MAX_ELEVATION_ DECIMAL(10, 2),
+    CREATE_BY_ VARCHAR(64),
+    CREATE_ORG_ID_ VARCHAR(64),
+    CREATE_TIME_ DATETIME(3),
+    UPDATE_BY_ VARCHAR(64),
+    UPDATE_TIME_ DATETIME(3),
+    PRIMARY KEY (ID_)
+)
+03:23:04.652 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 17: CREATE TABLE ZG_XZ_MANAGE (
+    ID_ BIGINT NOT NULL AUTO_INCREMENT,
+    TYPE_ VARCHAR(255),
+    LIBRARY_MODEL_ID_ BIGINT,
+    NAME_ VARCHAR(255) NOT NULL,
+    SCID_ BIGINT,
+    MODEL_TYPE_ VARCHAR(32) NOT NULL,
+    EPOCH_TIME_ DATETIME(3),
+    A_ DECIMAL(22, 6),
+    E_ DECIMAL(22, 12),
+    I_ DECIMAL(22, 6),
+    M_ DECIMAL(22, 6),
+    RAAN_ DECIMAL(22, 6),
+    ARG_PER_ DECIMAL(22, 6),
+    PAYLOAD_JSON_ JSON,
+    FIRST_ORBIT_ VARCHAR(255),
+    SECOND_ORBIT_ VARCHAR(255),
+    CREATED_BY_ VARCHAR(64),
+    UPDATE_BY_ VARCHAR(64),
+    CREATE_TIME_ DATETIME(3),
+    UPDATE_TIME_ DATETIME(3),
+    PRIMARY KEY (ID_),
+    UNIQUE (NAME_)
+)
+03:23:04.652 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 42: CREATE TABLE ZG_XZ_MANAGE_TARGET (
+    ID_ BIGINT NOT NULL AUTO_INCREMENT,
+    TYPE_ VARCHAR(255),
+    LIBRARY_MODEL_ID_ BIGINT,
+    NAME_ VARCHAR(255) NOT NULL,
+    SCID_ BIGINT,
+    MODEL_TYPE_ VARCHAR(32) NOT NULL,
+    EPOCH_TIME_ DATETIME(3),
+    A_ DECIMAL(22, 6),
+    E_ DECIMAL(22, 12),
+    I_ DECIMAL(22, 6),
+    M_ DECIMAL(22, 6),
+    RAAN_ DECIMAL(22, 6),
+    ARG_PER_ DECIMAL(22, 6),
+    FIRST_ORBIT_ VARCHAR(255),
+    SECOND_ORBIT_ VARCHAR(255),
+    BELONG_ VARCHAR(50),
+    WEIGHT_ DECIMAL(22, 6),
+    CREATE_BY_ VARCHAR(64),
+    UPDATE_BY_ VARCHAR(64),
+    CREATE_ORG_ID_ VARCHAR(64),
+    CREATE_TIME_ DATETIME(3),
+    UPDATE_TIME_ DATETIME(3),
+    PRIMARY KEY (ID_),
+    UNIQUE (NAME_)
+)
+03:23:04.652 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 69: CREATE INDEX IDX_ZG_XZ_TARGET_BELONG ON ZG_XZ_MANAGE_TARGET (BELONG_)
+03:23:04.652 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 70: CREATE INDEX IDX_ZG_XZ_TARGET_WEIGHT ON ZG_XZ_MANAGE_TARGET (WEIGHT_)
+03:23:04.652 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 71: CREATE INDEX IDX_ZG_XZ_TARGET_EPOCH ON ZG_XZ_MANAGE_TARGET (EPOCH_TIME_)
+03:23:04.653 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Starting migration of schema "PUBLIC" to version "1 - create space visibility tables" ...
+03:23:04.653 [main] INFO org.flywaydb.core.internal.command.DbMigrate - Migrating schema "PUBLIC" to version "1 - create space visibility tables"
+03:23:04.654 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: CREATE TABLE ZG_STATION (
+    ID_ VARCHAR(64) NOT NULL,
+    NAME_ VARCHAR(255) NOT NULL,
+    LONGITUDE_ DECIMAL(10, 6),
+    LATITUDE_ DECIMAL(10, 6),
+    HEIGHT_ DECIMAL(10, 2),
+    MIN_ELEVATION_ DECIMAL(10, 2),
+    MAX_ELEVATION_ DECIMAL(10, 2),
+    CREATE_BY_ VARCHAR(64),
+    CREATE_ORG_ID_ VARCHAR(64),
+    CREATE_TIME_ DATETIME(3),
+    UPDATE_BY_ VARCHAR(64),
+    UPDATE_TIME_ DATETIME(3),
+    PRIMARY KEY (ID_)
+)
+03:23:04.655 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.655 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: CREATE TABLE ZG_XZ_MANAGE (
+    ID_ BIGINT NOT NULL AUTO_INCREMENT,
+    TYPE_ VARCHAR(255),
+    LIBRARY_MODEL_ID_ BIGINT,
+    NAME_ VARCHAR(255) NOT NULL,
+    SCID_ BIGINT,
+    MODEL_TYPE_ VARCHAR(32) NOT NULL,
+    EPOCH_TIME_ DATETIME(3),
+    A_ DECIMAL(22, 6),
+    E_ DECIMAL(22, 12),
+    I_ DECIMAL(22, 6),
+    M_ DECIMAL(22, 6),
+    RAAN_ DECIMAL(22, 6),
+    ARG_PER_ DECIMAL(22, 6),
+    PAYLOAD_JSON_ JSON,
+    FIRST_ORBIT_ VARCHAR(255),
+    SECOND_ORBIT_ VARCHAR(255),
+    CREATED_BY_ VARCHAR(64),
+    UPDATE_BY_ VARCHAR(64),
+    CREATE_TIME_ DATETIME(3),
+    UPDATE_TIME_ DATETIME(3),
+    PRIMARY KEY (ID_),
+    UNIQUE (NAME_)
+)
+03:23:04.657 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.657 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: CREATE TABLE ZG_XZ_MANAGE_TARGET (
+    ID_ BIGINT NOT NULL AUTO_INCREMENT,
+    TYPE_ VARCHAR(255),
+    LIBRARY_MODEL_ID_ BIGINT,
+    NAME_ VARCHAR(255) NOT NULL,
+    SCID_ BIGINT,
+    MODEL_TYPE_ VARCHAR(32) NOT NULL,
+    EPOCH_TIME_ DATETIME(3),
+    A_ DECIMAL(22, 6),
+    E_ DECIMAL(22, 12),
+    I_ DECIMAL(22, 6),
+    M_ DECIMAL(22, 6),
+    RAAN_ DECIMAL(22, 6),
+    ARG_PER_ DECIMAL(22, 6),
+    FIRST_ORBIT_ VARCHAR(255),
+    SECOND_ORBIT_ VARCHAR(255),
+    BELONG_ VARCHAR(50),
+    WEIGHT_ DECIMAL(22, 6),
+    CREATE_BY_ VARCHAR(64),
+    UPDATE_BY_ VARCHAR(64),
+    CREATE_ORG_ID_ VARCHAR(64),
+    CREATE_TIME_ DATETIME(3),
+    UPDATE_TIME_ DATETIME(3),
+    PRIMARY KEY (ID_),
+    UNIQUE (NAME_)
+)
+03:23:04.658 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.658 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: CREATE INDEX IDX_ZG_XZ_TARGET_BELONG ON ZG_XZ_MANAGE_TARGET (BELONG_)
+03:23:04.658 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.658 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: CREATE INDEX IDX_ZG_XZ_TARGET_WEIGHT ON ZG_XZ_MANAGE_TARGET (WEIGHT_)
+03:23:04.658 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.658 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: CREATE INDEX IDX_ZG_XZ_TARGET_EPOCH ON ZG_XZ_MANAGE_TARGET (EPOCH_TIME_)
+03:23:04.658 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.658 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Successfully completed migration of schema "PUBLIC" to version "1 - create space visibility tables"
+03:23:04.658 [main] DEBUG org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory - Schema History table "PUBLIC"."flyway_schema_history" successfully updated to reflect changes
+03:23:04.658 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Starting migration of schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys" ...
+03:23:04.658 [main] INFO org.flywaydb.core.internal.command.DbMigrate - Migrating schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys"
+03:23:04.677 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Successfully completed migration of schema "PUBLIC" to version "2 - ReplaceNameUniqueKeys"
+03:23:04.679 [main] DEBUG org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory - Schema History table "PUBLIC"."flyway_schema_history" successfully updated to reflect changes
+03:23:04.682 [main] DEBUG org.flywaydb.core.internal.parser.Parser - Parsing V3__AddSpaceTrackCatalogFields.sql ...
+03:23:04.682 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 1: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN OBJECT_ID_ VARCHAR(64)
+03:23:04.682 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 2: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN OBJECT_NAME_ VARCHAR(255)
+03:23:04.683 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 3: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN NORAD_CAT_ID_ BIGINT
+03:23:04.683 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 4: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN COUNTRY_ VARCHAR(50)
+03:23:04.683 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 5: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN PERIOD_ DECIMAL(12, 6)
+03:23:04.683 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 6: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN INCLINATION_ DECIMAL(12, 6)
+03:23:04.683 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 7: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN APOGEE_ DECIMAL(12, 3)
+03:23:04.684 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 8: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN PERIGEE_ DECIMAL(12, 3)
+03:23:04.684 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 9: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN RCS_SIZE_ VARCHAR(50)
+03:23:04.684 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 10: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN RCSVALUE_ DECIMAL(22, 6)
+03:23:04.684 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 11: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN LAUNCH_ DATE
+03:23:04.684 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 12: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN COMMENT_ VARCHAR(255)
+03:23:04.684 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 14: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN OBJECT_ID_ VARCHAR(64)
+03:23:04.684 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 15: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN OBJECT_NAME_ VARCHAR(255)
+03:23:04.684 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 16: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN NORAD_CAT_ID_ BIGINT
+03:23:04.684 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 17: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN COUNTRY_ VARCHAR(50)
+03:23:04.684 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 18: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN PERIOD_ DECIMAL(12, 6)
+03:23:04.684 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 19: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN INCLINATION_ DECIMAL(12, 6)
+03:23:04.685 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 20: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN APOGEE_ DECIMAL(12, 3)
+03:23:04.685 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 21: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN PERIGEE_ DECIMAL(12, 3)
+03:23:04.685 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 22: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN RCS_SIZE_ VARCHAR(50)
+03:23:04.685 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 23: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN RCSVALUE_ DECIMAL(22, 6)
+03:23:04.685 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 24: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN LAUNCH_ DATE
+03:23:04.685 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 25: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN COMMENT_ VARCHAR(255)
+03:23:04.685 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Starting migration of schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields" ...
+03:23:04.685 [main] INFO org.flywaydb.core.internal.command.DbMigrate - Migrating schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields"
+03:23:04.685 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN OBJECT_ID_ VARCHAR(64)
+03:23:04.690 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.690 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN OBJECT_NAME_ VARCHAR(255)
+03:23:04.691 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.691 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN NORAD_CAT_ID_ BIGINT
+03:23:04.693 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.693 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN COUNTRY_ VARCHAR(50)
+03:23:04.695 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.695 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN PERIOD_ DECIMAL(12, 6)
+03:23:04.697 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.697 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN INCLINATION_ DECIMAL(12, 6)
+03:23:04.697 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.697 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN APOGEE_ DECIMAL(12, 3)
+03:23:04.697 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.697 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN PERIGEE_ DECIMAL(12, 3)
+03:23:04.699 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.699 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN RCS_SIZE_ VARCHAR(50)
+03:23:04.699 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.699 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN RCSVALUE_ DECIMAL(22, 6)
+03:23:04.699 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.699 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN LAUNCH_ DATE
+03:23:04.699 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.699 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN COMMENT_ VARCHAR(255)
+03:23:04.699 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.699 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN OBJECT_ID_ VARCHAR(64)
+03:23:04.708 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.708 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN OBJECT_NAME_ VARCHAR(255)
+03:23:04.709 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.709 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN NORAD_CAT_ID_ BIGINT
+03:23:04.711 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.711 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN COUNTRY_ VARCHAR(50)
+03:23:04.712 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.712 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN PERIOD_ DECIMAL(12, 6)
+03:23:04.714 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.714 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN INCLINATION_ DECIMAL(12, 6)
+03:23:04.716 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.716 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN APOGEE_ DECIMAL(12, 3)
+03:23:04.718 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.718 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN PERIGEE_ DECIMAL(12, 3)
+03:23:04.719 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.719 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN RCS_SIZE_ VARCHAR(50)
+03:23:04.720 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.720 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN RCSVALUE_ DECIMAL(22, 6)
+03:23:04.722 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.722 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN LAUNCH_ DATE
+03:23:04.723 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.723 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE_TARGET ADD COLUMN COMMENT_ VARCHAR(255)
+03:23:04.723 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.723 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Successfully completed migration of schema "PUBLIC" to version "3 - AddSpaceTrackCatalogFields"
+03:23:04.723 [main] DEBUG org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory - Schema History table "PUBLIC"."flyway_schema_history" successfully updated to reflect changes
+03:23:04.729 [main] DEBUG org.flywaydb.core.internal.parser.Parser - Parsing V4__AddSatelliteWeight.sql ...
+03:23:04.729 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 1: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN WEIGHT_ DECIMAL(22, 6)
+03:23:04.729 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Starting migration of schema "PUBLIC" to version "4 - AddSatelliteWeight" ...
+03:23:04.729 [main] INFO org.flywaydb.core.internal.command.DbMigrate - Migrating schema "PUBLIC" to version "4 - AddSatelliteWeight"
+03:23:04.729 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: ALTER TABLE ZG_XZ_MANAGE ADD COLUMN WEIGHT_ DECIMAL(22, 6)
+03:23:04.729 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.729 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Successfully completed migration of schema "PUBLIC" to version "4 - AddSatelliteWeight"
+03:23:04.729 [main] DEBUG org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory - Schema History table "PUBLIC"."flyway_schema_history" successfully updated to reflect changes
+03:23:04.729 [main] DEBUG org.flywaydb.core.internal.parser.Parser - Parsing V5__create_visibility_task_result.sql ...
+03:23:04.729 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 1: CREATE TABLE ZG_VISIBILITY_TASK_RESULT (
+    ID_ BIGINT NOT NULL AUTO_INCREMENT,
+    TASK_ID_ VARCHAR(64) NOT NULL,
+    TASK_TYPE_ VARCHAR(32) NOT NULL,
+    STATUS_ VARCHAR(16) NOT NULL,
+    TOTAL_PAIRS_ BIGINT,
+    COMPLETED_PAIRS_ BIGINT,
+    ERROR_MESSAGE_ VARCHAR(1024),
+    REQUEST_JSON_ LONGTEXT,
+    RESULT_JSON_ LONGTEXT,
+    REMARK_ VARCHAR(512),
+    CREATE_TIME_ DATETIME(3),
+    COMPLETE_TIME_ DATETIME(3),
+    PRIMARY KEY (ID_)
+)
+03:23:04.729 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 17: CREATE UNIQUE INDEX UK_ZG_VIS_TASK_RESULT_TASK ON ZG_VISIBILITY_TASK_RESULT (TASK_ID_)
+03:23:04.729 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 18: CREATE INDEX IDX_ZG_VIS_TASK_RESULT_STATUS ON ZG_VISIBILITY_TASK_RESULT (STATUS_)
+03:23:04.729 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 19: CREATE INDEX IDX_ZG_VIS_TASK_RESULT_CREATE_TIME ON ZG_VISIBILITY_TASK_RESULT (CREATE_TIME_)
+03:23:04.729 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Starting migration of schema "PUBLIC" to version "5 - create visibility task result" ...
+03:23:04.729 [main] INFO org.flywaydb.core.internal.command.DbMigrate - Migrating schema "PUBLIC" to version "5 - create visibility task result"
+03:23:04.729 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: CREATE TABLE ZG_VISIBILITY_TASK_RESULT (
+    ID_ BIGINT NOT NULL AUTO_INCREMENT,
+    TASK_ID_ VARCHAR(64) NOT NULL,
+    TASK_TYPE_ VARCHAR(32) NOT NULL,
+    STATUS_ VARCHAR(16) NOT NULL,
+    TOTAL_PAIRS_ BIGINT,
+    COMPLETED_PAIRS_ BIGINT,
+    ERROR_MESSAGE_ VARCHAR(1024),
+    REQUEST_JSON_ LONGTEXT,
+    RESULT_JSON_ LONGTEXT,
+    REMARK_ VARCHAR(512),
+    CREATE_TIME_ DATETIME(3),
+    COMPLETE_TIME_ DATETIME(3),
+    PRIMARY KEY (ID_)
+)
+03:23:04.729 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.729 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: CREATE UNIQUE INDEX UK_ZG_VIS_TASK_RESULT_TASK ON ZG_VISIBILITY_TASK_RESULT (TASK_ID_)
+03:23:04.729 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.729 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: CREATE INDEX IDX_ZG_VIS_TASK_RESULT_STATUS ON ZG_VISIBILITY_TASK_RESULT (STATUS_)
+03:23:04.729 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.729 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: CREATE INDEX IDX_ZG_VIS_TASK_RESULT_CREATE_TIME ON ZG_VISIBILITY_TASK_RESULT (CREATE_TIME_)
+03:23:04.729 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.729 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Successfully completed migration of schema "PUBLIC" to version "5 - create visibility task result"
+03:23:04.729 [main] DEBUG org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory - Schema History table "PUBLIC"."flyway_schema_history" successfully updated to reflect changes
+03:23:04.729 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Starting migration of schema "PUBLIC" to version "6 - normalize space payload distance unit" ...
+03:23:04.729 [main] INFO org.flywaydb.core.internal.command.DbMigrate - Migrating schema "PUBLIC" to version "6 - normalize space payload distance unit"
+03:23:04.729 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Successfully completed migration of schema "PUBLIC" to version "6 - normalize space payload distance unit"
+03:23:04.729 [main] DEBUG org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory - Schema History table "PUBLIC"."flyway_schema_history" successfully updated to reflect changes
+03:23:04.741 [main] DEBUG org.flywaydb.core.internal.parser.Parser - Parsing V7__add_skipped_pairs_to_visibility_task_result.sql ...
+03:23:04.742 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 3: -- 保存异步目标观测任务的完整跳过组合清单。RESULT_JSON_ 仅保留接口响应中最多 500 条的展示明细；
+-- 此列不截断，供任务明细和故障定位使用。
+ALTER TABLE ZG_VISIBILITY_TASK_RESULT ADD COLUMN SKIPPED_PAIRS_ LONGTEXT
+03:23:04.742 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Starting migration of schema "PUBLIC" to version "7 - add skipped pairs to visibility task result" ...
+03:23:04.742 [main] INFO org.flywaydb.core.internal.command.DbMigrate - Migrating schema "PUBLIC" to version "7 - add skipped pairs to visibility task result"
+03:23:04.742 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: -- 保存异步目标观测任务的完整跳过组合清单。RESULT_JSON_ 仅保留接口响应中最多 500 条的展示明细；
+-- 此列不截断，供任务明细和故障定位使用。
+ALTER TABLE ZG_VISIBILITY_TASK_RESULT ADD COLUMN SKIPPED_PAIRS_ LONGTEXT
+03:23:04.744 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.744 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Successfully completed migration of schema "PUBLIC" to version "7 - add skipped pairs to visibility task result"
+03:23:04.745 [main] DEBUG org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory - Schema History table "PUBLIC"."flyway_schema_history" successfully updated to reflect changes
+03:23:04.746 [main] DEBUG org.flywaydb.core.internal.parser.Parser - Parsing V8__align_wintool_space_payload_rate_markers.sql ...
+03:23:04.747 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 4: -- WinTool 的 SPACE 载荷中，angleRate=0 或 -1 表示“不限制跟踪角速度”，不是零角速度。
+-- 同时保留 startupAngleRate=-1 这一“禁用”标记，供前端按原始文档参数回显。
+-- 仅更新三颗交付基线观测星的 SPACE profile；GROUND profile 保持原有下传参数不变。
+UPDATE ZG_XZ_MANAGE
+SET PAYLOAD_JSON_ = REPLACE(CAST(PAYLOAD_JSON_ AS CHAR), '"angleRate": 0.3', '"angleRate": 0')
+WHERE ID_ = 2068
+  AND PAYLOAD_JSON_ IS NOT NULL
+03:23:04.747 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 9: UPDATE ZG_XZ_MANAGE
+SET PAYLOAD_JSON_ = REPLACE(
+        REPLACE(CAST(PAYLOAD_JSON_ AS CHAR), '"angleRate": 0.3', '"angleRate": 0'),
+        '"startupAngleRate": 0.16', '"startupAngleRate": -1')
+WHERE ID_ = 2067
+  AND PAYLOAD_JSON_ IS NOT NULL
+03:23:04.747 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 16: UPDATE ZG_XZ_MANAGE
+SET PAYLOAD_JSON_ = REPLACE(
+        REPLACE(CAST(PAYLOAD_JSON_ AS CHAR), '"angleRate": 0.3', '"angleRate": -1'),
+        '"startupAngleRate": 0.1', '"startupAngleRate": -1')
+WHERE ID_ = 2374
+  AND PAYLOAD_JSON_ IS NOT NULL
+03:23:04.747 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Starting migration of schema "PUBLIC" to version "8 - align wintool space payload rate markers" ...
+03:23:04.748 [main] INFO org.flywaydb.core.internal.command.DbMigrate - Migrating schema "PUBLIC" to version "8 - align wintool space payload rate markers"
+03:23:04.748 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: -- WinTool 的 SPACE 载荷中，angleRate=0 或 -1 表示“不限制跟踪角速度”，不是零角速度。
+-- 同时保留 startupAngleRate=-1 这一“禁用”标记，供前端按原始文档参数回显。
+-- 仅更新三颗交付基线观测星的 SPACE profile；GROUND profile 保持原有下传参数不变。
+UPDATE ZG_XZ_MANAGE
+SET PAYLOAD_JSON_ = REPLACE(CAST(PAYLOAD_JSON_ AS CHAR), '"angleRate": 0.3', '"angleRate": 0')
+WHERE ID_ = 2068
+  AND PAYLOAD_JSON_ IS NOT NULL
+03:23:04.748 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.748 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: UPDATE ZG_XZ_MANAGE
+SET PAYLOAD_JSON_ = REPLACE(
+        REPLACE(CAST(PAYLOAD_JSON_ AS CHAR), '"angleRate": 0.3', '"angleRate": 0'),
+        '"startupAngleRate": 0.16', '"startupAngleRate": -1')
+WHERE ID_ = 2067
+  AND PAYLOAD_JSON_ IS NOT NULL
+03:23:04.748 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.748 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: UPDATE ZG_XZ_MANAGE
+SET PAYLOAD_JSON_ = REPLACE(
+        REPLACE(CAST(PAYLOAD_JSON_ AS CHAR), '"angleRate": 0.3', '"angleRate": -1'),
+        '"startupAngleRate": 0.1', '"startupAngleRate": -1')
+WHERE ID_ = 2374
+  AND PAYLOAD_JSON_ IS NOT NULL
+03:23:04.749 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.749 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Successfully completed migration of schema "PUBLIC" to version "8 - align wintool space payload rate markers"
+03:23:04.750 [main] DEBUG org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory - Schema History table "PUBLIC"."flyway_schema_history" successfully updated to reflect changes
+03:23:04.751 [main] DEBUG org.flywaydb.core.internal.parser.Parser - Parsing V9__add_selection_json_to_visibility_task_result.sql ...
+03:23:04.752 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 3: -- 目标观测“确认选择”:用户在结果列表勾选目标后提交的确认明细原文。
+-- 以最后一次提交为准;历史记录该列为 NULL,表示未做过确认选择。
+ALTER TABLE ZG_VISIBILITY_TASK_RESULT
+    ADD COLUMN SELECTION_JSON_ LONGTEXT NULL
+03:23:04.752 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Starting migration of schema "PUBLIC" to version "9 - add selection json to visibility task result" ...
+03:23:04.752 [main] INFO org.flywaydb.core.internal.command.DbMigrate - Migrating schema "PUBLIC" to version "9 - add selection json to visibility task result"
+03:23:04.752 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: -- 目标观测“确认选择”:用户在结果列表勾选目标后提交的确认明细原文。
+-- 以最后一次提交为准;历史记录该列为 NULL,表示未做过确认选择。
+ALTER TABLE ZG_VISIBILITY_TASK_RESULT
+    ADD COLUMN SELECTION_JSON_ LONGTEXT NULL
+03:23:04.753 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.753 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Successfully completed migration of schema "PUBLIC" to version "9 - add selection json to visibility task result"
+03:23:04.754 [main] DEBUG org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory - Schema History table "PUBLIC"."flyway_schema_history" successfully updated to reflect changes
+03:23:04.756 [main] DEBUG org.flywaydb.core.internal.parser.Parser - Parsing V10__align_station_max_elevation_with_wintool.sql ...
+03:23:04.756 [main] DEBUG org.flywaydb.core.internal.sqlscript.ParserSqlScript - Found statement at line 3: -- V10: 喀什/牡丹江站点最大仰角 87° -> 90°,与 WinTool 对齐口径一致(2026-09 全量比对 V8 结论)。
+-- 近顶过境时 87° 会截断过顶段(如 2026-09-02 B-->牡丹江弧段止端差 19.8s),90° 下双方逐秒吻合。
+UPDATE ZG_STATION
+SET MAX_ELEVATION_ = 90.0
+WHERE ID_ IN ('ST-CN-001', 'ST-CN-010')
+  AND MAX_ELEVATION_ = 87.0
+03:23:04.756 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Starting migration of schema "PUBLIC" to version "10 - align station max elevation with wintool" ...
+03:23:04.757 [main] INFO org.flywaydb.core.internal.command.DbMigrate - Migrating schema "PUBLIC" to version "10 - align station max elevation with wintool"
+03:23:04.757 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - Executing SQL: -- V10: 喀什/牡丹江站点最大仰角 87° -> 90°,与 WinTool 对齐口径一致(2026-09 全量比对 V8 结论)。
+-- 近顶过境时 87° 会截断过顶段(如 2026-09-02 B-->牡丹江弧段止端差 19.8s),90° 下双方逐秒吻合。
+UPDATE ZG_STATION
+SET MAX_ELEVATION_ = 90.0
+WHERE ID_ IN ('ST-CN-001', 'ST-CN-010')
+  AND MAX_ELEVATION_ = 87.0
+03:23:04.757 [main] DEBUG org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor - 0 rows affected
+03:23:04.757 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Successfully completed migration of schema "PUBLIC" to version "10 - align station max elevation with wintool"
+03:23:04.757 [main] DEBUG org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory - Schema History table "PUBLIC"."flyway_schema_history" successfully updated to reflect changes
+03:23:04.761 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Starting migration of schema "PUBLIC" to version "11 - catalog import and audit" ...
+03:23:04.761 [main] INFO org.flywaydb.core.internal.command.DbMigrate - Migrating schema "PUBLIC" to version "11 - catalog import and audit"
+03:23:04.788 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Successfully completed migration of schema "PUBLIC" to version "11 - catalog import and audit"
+03:23:04.789 [main] DEBUG org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory - Schema History table "PUBLIC"."flyway_schema_history" successfully updated to reflect changes
+03:23:04.790 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Starting migration of schema "PUBLIC" to version "12 - catalog upload metadata" ...
+03:23:04.791 [main] INFO org.flywaydb.core.internal.command.DbMigrate - Migrating schema "PUBLIC" to version "12 - catalog upload metadata"
+03:23:04.795 [main] DEBUG org.flywaydb.core.internal.command.DbMigrate - Successfully completed migration of schema "PUBLIC" to version "12 - catalog upload metadata"
+03:23:04.796 [main] DEBUG org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory - Schema History table "PUBLIC"."flyway_schema_history" successfully updated to reflect changes
+03:23:04.798 [main] INFO org.flywaydb.core.internal.command.DbMigrate - Successfully applied 12 migrations to schema "PUBLIC", now at version v12 (execution time 00:00.151s)
+03:23:04.798 [main] DEBUG org.flywaydb.core.Flyway - Memory usage: 51 of 383M
+03:23:04.843 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+03:23:04.843 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [INSERT INTO ZG_CATALOG_IMPORT_BATCH(ID_,CATALOG_TYPE_,FILE_FORMAT_,MODE_,FILE_NAME_,FILE_SHA256_,FILE_SIZE_,DEFAULT_BELONG_,STATUS_,VERSION_,OPERATOR_ID_,OPERATOR_NAME_,CREATED_AT_,IDEMPOTENCY_KEY_,REQUEST_SHA256_,SOURCE_NOTE_,ISSUES_JSON_) VALUES(?,?,?,?,?,?,?,?,?,0,?,?,CURRENT_TIMESTAMP,?,?,?,?)]
+03:23:04.848 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+03:23:04.848 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.851 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+03:23:04.851 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT * FROM ZG_CATALOG_IMPORT_BATCH WHERE ID_=?]
+03:23:04.851 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+03:23:04.851 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.857 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+03:23:04.857 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT * FROM ZG_CATALOG_IMPORT_BATCH WHERE ID_=?]
+03:23:04.857 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+03:23:04.857 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.858 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+03:23:04.858 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [UPDATE ZG_CATALOG_IMPORT_BATCH SET STATUS_=?,VERSION_=VERSION_+1 WHERE ID_=?]
+03:23:04.858 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+03:23:04.858 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.858 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+03:23:04.858 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT * FROM ZG_CATALOG_IMPORT_BATCH WHERE ID_=?]
+03:23:04.858 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+03:23:04.858 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.858 [main] INFO com.runisys.orbit.spacevisibility.application.space.catalog.CatalogImportService - 目录校验 batchId=57ca71ba-f0eb-4d72-8847-e164a1f1ab1b type=SATELLITE phase=PARSING version=1
+03:23:04.875 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+03:23:04.875 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [UPDATE ZG_CATALOG_IMPORT_BATCH SET STATUS_=?,VERSION_=VERSION_+1 WHERE ID_=?]
+03:23:04.875 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+03:23:04.875 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.875 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+03:23:04.875 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [UPDATE ZG_CATALOG_IMPORT_BATCH SET STATUS_=?,VERSION_=VERSION_+1 WHERE ID_=?]
+03:23:04.875 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+03:23:04.875 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.876 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+03:23:04.876 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT * FROM ZG_CATALOG_IMPORT_BATCH WHERE ID_=?]
+03:23:04.876 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+03:23:04.876 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.876 [main] INFO com.runisys.orbit.spacevisibility.application.space.catalog.CatalogImportService - 目录校验 batchId=57ca71ba-f0eb-4d72-8847-e164a1f1ab1b type=SATELLITE phase=VALIDATING version=3
+03:23:04.878 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [null]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+03:23:04.878 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.879 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [conn10: url=jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70 user=SA] for JDBC transaction
+03:23:04.880 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [conn10: url=jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70 user=SA] to manual commit
+03:23:04.894 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+03:23:04.894 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT VERSION_ FROM ZG_CATALOG_STATE WHERE CATALOG_TYPE_=? FOR UPDATE]
+03:23:04.895 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+03:23:04.895 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT ID_,CATALOG_KEY_,ROW_VERSION_,DELETED_,NAME_,SCID_,NORAD_CAT_ID_,OBJECT_ID_,MODEL_TYPE_,EPOCH_TIME_,FIRST_ORBIT_,SECOND_ORBIT_,A_,E_,I_,M_,RAAN_,ARG_PER_,COUNTRY_,WEIGHT_,LAUNCH_,RCS_SIZE_,COMMENT_,PAYLOAD_JSON_ FROM ZG_XZ_MANAGE WHERE CATALOG_KEY_ IN (?)]
+03:23:04.896 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT NAME_ FROM ZG_XZ_MANAGE WHERE DELETED_=0]
+03:23:04.896 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction commit
+03:23:04.896 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Committing JDBC transaction on Connection [conn10: url=jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70 user=SA]
+03:23:04.896 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [conn10: url=jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70 user=SA] after transaction
+03:23:04.896 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+03:23:04.896 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM ZG_CATALOG_IMPORT_BATCH WHERE ID_<>? AND CATALOG_TYPE_=? AND FILE_SHA256_=? AND FILE_SIZE_=? AND CREATED_AT_>=?]
+03:23:04.896 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+03:23:04.896 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.898 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [null]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+03:23:04.898 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.899 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [conn12: url=jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70 user=SA] for JDBC transaction
+03:23:04.899 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [conn12: url=jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70 user=SA] to manual commit
+03:23:04.899 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+03:23:04.899 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT VERSION_ FROM ZG_CATALOG_IMPORT_BATCH WHERE ID_=? FOR UPDATE]
+03:23:04.899 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+03:23:04.899 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [DELETE FROM ZG_CATALOG_IMPORT_ROW WHERE BATCH_ID_=?]
+03:23:04.899 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing SQL batch update [INSERT INTO ZG_CATALOG_IMPORT_ROW(BATCH_ID_,ROW_NO_,CATALOG_KEY_,ACTION_,STATUS_,BASE_ROW_VERSION_,RAW_JSON_,NORMALIZED_JSON_,BEFORE_JSON_,ERRORS_JSON_) VALUES(?,?,?,?,?,?,?,?,?,?)]
+03:23:04.899 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [INSERT INTO ZG_CATALOG_IMPORT_ROW(BATCH_ID_,ROW_NO_,CATALOG_KEY_,ACTION_,STATUS_,BASE_ROW_VERSION_,RAW_JSON_,NORMALIZED_JSON_,BEFORE_JSON_,ERRORS_JSON_) VALUES(?,?,?,?,?,?,?,?,?,?)]
+03:23:04.900 [main] DEBUG org.springframework.jdbc.support.JdbcUtils - JDBC driver supports batch updates
+03:23:04.900 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+03:23:04.901 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [UPDATE ZG_CATALOG_IMPORT_BATCH SET STATUS_=?,VERSION_=VERSION_+1,BASE_CATALOG_VERSION_=?,TOTAL_ROWS_=?,VALID_ROWS_=?,ERROR_ROWS_=?,WARN_ROWS_=?,INSERT_ROWS_=?,UPDATE_ROWS_=?,UNCHANGED_ROWS_=?,ISSUES_JSON_=?,ERROR_MESSAGE_=NULL,VALIDATED_AT_=CURRENT_TIMESTAMP WHERE ID_=?]
+03:23:04.901 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction commit
+03:23:04.901 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Committing JDBC transaction on Connection [conn12: url=jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70 user=SA]
+03:23:04.901 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [conn12: url=jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70 user=SA] after transaction
+03:23:04.901 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+03:23:04.901 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT * FROM ZG_CATALOG_IMPORT_BATCH WHERE ID_=?]
+03:23:04.901 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+03:23:04.901 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.901 [main] INFO com.runisys.orbit.spacevisibility.application.space.catalog.CatalogImportService - 目录校验 batchId=57ca71ba-f0eb-4d72-8847-e164a1f1ab1b type=SATELLITE phase=COMPLETE version=4
+03:23:04.901 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+03:23:04.901 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT * FROM ZG_CATALOG_IMPORT_BATCH WHERE ID_=?]
+03:23:04.901 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+03:23:04.901 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.923 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+03:23:04.923 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT * FROM ZG_CATALOG_IMPORT_BATCH WHERE ID_=?]
+03:23:04.923 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+03:23:04.923 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.923 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+03:23:04.923 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM ZG_CATALOG_IMPORT_ROW WHERE BATCH_ID_=?]
+03:23:04.923 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+03:23:04.923 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.923 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+03:23:04.923 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT * FROM ZG_CATALOG_IMPORT_ROW WHERE BATCH_ID_=? ORDER BY ROW_NO_ LIMIT ? OFFSET ?]
+03:23:04.923 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+03:23:04.923 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.923 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+03:23:04.923 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [INSERT INTO ZG_XZ_MANAGE(ID_,CATALOG_KEY_,NAME_,MODEL_TYPE_,EPOCH_TIME_,A_,E_,I_,M_,RAAN_,ARG_PER_,COMMENT_,PAYLOAD_JSON_) VALUES(1,'SAT-old','原轨道','KEPLER_6','2026-01-01 00:00:00',7000000,0.001,30,60,40,50,'旧备注',? FORMAT JSON)]
+03:23:04.923 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+03:23:04.923 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.945 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+03:23:04.945 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [INSERT INTO ZG_CATALOG_IMPORT_BATCH(ID_,CATALOG_TYPE_,FILE_FORMAT_,MODE_,FILE_NAME_,FILE_SHA256_,FILE_SIZE_,DEFAULT_BELONG_,STATUS_,VERSION_,OPERATOR_ID_,OPERATOR_NAME_,CREATED_AT_,IDEMPOTENCY_KEY_,REQUEST_SHA256_,SOURCE_NOTE_,ISSUES_JSON_) VALUES(?,?,?,?,?,?,?,?,?,0,?,?,CURRENT_TIMESTAMP,?,?,?,?)]
+03:23:04.945 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+03:23:04.945 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.945 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+03:23:04.945 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT * FROM ZG_CATALOG_IMPORT_BATCH WHERE ID_=?]
+03:23:04.945 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+03:23:04.945 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.946 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+03:23:04.946 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT * FROM ZG_CATALOG_IMPORT_BATCH WHERE ID_=?]
+03:23:04.946 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+03:23:04.946 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.946 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+03:23:04.946 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [UPDATE ZG_CATALOG_IMPORT_BATCH SET STATUS_=?,VERSION_=VERSION_+1 WHERE ID_=?]
+03:23:04.946 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+03:23:04.946 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.947 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+03:23:04.947 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT * FROM ZG_CATALOG_IMPORT_BATCH WHERE ID_=?]
+03:23:04.947 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+03:23:04.947 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.948 [main] INFO com.runisys.orbit.spacevisibility.application.space.catalog.CatalogImportService - 目录校验 batchId=3b2bb5a1-a8b3-4cdf-a9e8-f242aa946cad type=SATELLITE phase=PARSING version=1
+03:23:04.954 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+03:23:04.955 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [UPDATE ZG_CATALOG_IMPORT_BATCH SET STATUS_=?,VERSION_=VERSION_+1 WHERE ID_=?]
+03:23:04.955 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+03:23:04.955 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.955 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+03:23:04.955 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [UPDATE ZG_CATALOG_IMPORT_BATCH SET STATUS_=?,VERSION_=VERSION_+1 WHERE ID_=?]
+03:23:04.955 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+03:23:04.955 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.955 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+03:23:04.955 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT * FROM ZG_CATALOG_IMPORT_BATCH WHERE ID_=?]
+03:23:04.955 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+03:23:04.955 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.956 [main] INFO com.runisys.orbit.spacevisibility.application.space.catalog.CatalogImportService - 目录校验 batchId=3b2bb5a1-a8b3-4cdf-a9e8-f242aa946cad type=SATELLITE phase=VALIDATING version=3
+03:23:04.956 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [null]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+03:23:04.956 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.956 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [conn27: url=jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70 user=SA] for JDBC transaction
+03:23:04.956 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [conn27: url=jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70 user=SA] to manual commit
+03:23:04.956 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+03:23:04.956 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT VERSION_ FROM ZG_CATALOG_STATE WHERE CATALOG_TYPE_=? FOR UPDATE]
+03:23:04.956 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+03:23:04.956 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT ID_,CATALOG_KEY_,ROW_VERSION_,DELETED_,NAME_,SCID_,NORAD_CAT_ID_,OBJECT_ID_,MODEL_TYPE_,EPOCH_TIME_,FIRST_ORBIT_,SECOND_ORBIT_,A_,E_,I_,M_,RAAN_,ARG_PER_,COUNTRY_,WEIGHT_,LAUNCH_,RCS_SIZE_,COMMENT_,PAYLOAD_JSON_ FROM ZG_XZ_MANAGE WHERE CATALOG_KEY_ IN (?)]
+03:23:04.957 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT NAME_ FROM ZG_XZ_MANAGE WHERE DELETED_=0]
+03:23:04.957 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction commit
+03:23:04.957 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Committing JDBC transaction on Connection [conn27: url=jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70 user=SA]
+03:23:04.957 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [conn27: url=jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70 user=SA] after transaction
+03:23:04.957 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+03:23:04.957 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM ZG_CATALOG_IMPORT_BATCH WHERE ID_<>? AND CATALOG_TYPE_=? AND FILE_SHA256_=? AND FILE_SIZE_=? AND CREATED_AT_>=?]
+03:23:04.957 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+03:23:04.957 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.957 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [null]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+03:23:04.957 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.957 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [conn29: url=jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70 user=SA] for JDBC transaction
+03:23:04.957 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [conn29: url=jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70 user=SA] to manual commit
+03:23:04.957 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+03:23:04.957 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT VERSION_ FROM ZG_CATALOG_IMPORT_BATCH WHERE ID_=? FOR UPDATE]
+03:23:04.957 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+03:23:04.957 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [DELETE FROM ZG_CATALOG_IMPORT_ROW WHERE BATCH_ID_=?]
+03:23:04.957 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing SQL batch update [INSERT INTO ZG_CATALOG_IMPORT_ROW(BATCH_ID_,ROW_NO_,CATALOG_KEY_,ACTION_,STATUS_,BASE_ROW_VERSION_,RAW_JSON_,NORMALIZED_JSON_,BEFORE_JSON_,ERRORS_JSON_) VALUES(?,?,?,?,?,?,?,?,?,?)]
+03:23:04.957 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [INSERT INTO ZG_CATALOG_IMPORT_ROW(BATCH_ID_,ROW_NO_,CATALOG_KEY_,ACTION_,STATUS_,BASE_ROW_VERSION_,RAW_JSON_,NORMALIZED_JSON_,BEFORE_JSON_,ERRORS_JSON_) VALUES(?,?,?,?,?,?,?,?,?,?)]
+03:23:04.957 [main] DEBUG org.springframework.jdbc.support.JdbcUtils - JDBC driver supports batch updates
+03:23:04.957 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+03:23:04.957 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [UPDATE ZG_CATALOG_IMPORT_BATCH SET STATUS_=?,VERSION_=VERSION_+1,BASE_CATALOG_VERSION_=?,TOTAL_ROWS_=?,VALID_ROWS_=?,ERROR_ROWS_=?,WARN_ROWS_=?,INSERT_ROWS_=?,UPDATE_ROWS_=?,UNCHANGED_ROWS_=?,ISSUES_JSON_=?,ERROR_MESSAGE_=NULL,VALIDATED_AT_=CURRENT_TIMESTAMP WHERE ID_=?]
+03:23:04.957 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction commit
+03:23:04.957 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Committing JDBC transaction on Connection [conn29: url=jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70 user=SA]
+03:23:04.957 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [conn29: url=jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70 user=SA] after transaction
+03:23:04.957 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+03:23:04.957 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT * FROM ZG_CATALOG_IMPORT_BATCH WHERE ID_=?]
+03:23:04.957 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+03:23:04.957 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.957 [main] INFO com.runisys.orbit.spacevisibility.application.space.catalog.CatalogImportService - 目录校验 batchId=3b2bb5a1-a8b3-4cdf-a9e8-f242aa946cad type=SATELLITE phase=COMPLETE version=4
+03:23:04.957 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+03:23:04.957 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT * FROM ZG_CATALOG_IMPORT_BATCH WHERE ID_=?]
+03:23:04.957 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+03:23:04.957 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.957 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+03:23:04.957 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM ZG_CATALOG_IMPORT_ROW WHERE BATCH_ID_=?]
+03:23:04.957 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+03:23:04.957 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.957 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+03:23:04.957 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT * FROM ZG_CATALOG_IMPORT_ROW WHERE BATCH_ID_=? ORDER BY ROW_NO_ LIMIT ? OFFSET ?]
+03:23:04.957 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+03:23:04.957 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.957 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+03:23:04.957 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT * FROM ZG_CATALOG_IMPORT_BATCH WHERE ID_=?]
+03:23:04.957 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+03:23:04.957 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.957 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+03:23:04.957 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT COUNT(*) FROM ZG_CATALOG_IMPORT_ROW WHERE BATCH_ID_=?]
+03:23:04.957 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+03:23:04.957 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+03:23:04.957 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+03:23:04.957 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT * FROM ZG_CATALOG_IMPORT_ROW WHERE BATCH_ID_=? ORDER BY ROW_NO_ LIMIT ? OFFSET ?]
+03:23:04.957 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+03:23:04.957 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:mem:c03_80f18136-03af-4311-bc6d-0980ec1e3a70;MODE=MySQL;DB_CLOSE_DELAY=-1]
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.845 s <<< FAILURE! - in com.runisys.orbit.spacevisibility.application.space.catalog.CatalogImportServiceTest
+[ERROR] jsonAndExcelHaveValidInsertAndExistingUpdatePreviewsAndKmOnlyOnce  Time elapsed: 0.783 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: "{"camera":true}"
+ but was: ""
+	at com.runisys.orbit.spacevisibility.application.space.catalog.CatalogImportServiceTest.jsonAndExcelHaveValidInsertAndExistingUpdatePreviewsAndKmOnlyOnce(CatalogImportServiceTest.java:501)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   CatalogImportServiceTest.jsonAndExcelHaveValidInsertAndExistingUpdatePreviewsAndKmOnlyOnce:501 
+expected: "{"camera":true}"
+ but was: ""
+[INFO] 
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.422 s
+[INFO] Finished at: 2026-10-27T03:23:05+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.2:test (default-test) on project space-target-visible: There are test failures.
+[ERROR] 
+[ERROR] Please refer to G:\5-YG\space-ground-visible\backend\target\surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

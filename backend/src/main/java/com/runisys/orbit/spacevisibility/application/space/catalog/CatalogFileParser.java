@@ -83,7 +83,8 @@ public class CatalogFileParser {
         return new ParsedFile(rows, issues, stream.count);
     }
 
-    private static void validateName(String name, FileFormat format) {
+    /** 供上传入口复用同一文件名策略；名称绝不用于构造服务端路径。 */
+    public static void validateName(String name, FileFormat format) {
         if (name == null
                 || name.trim().isEmpty()
                 || name.length() > 255
