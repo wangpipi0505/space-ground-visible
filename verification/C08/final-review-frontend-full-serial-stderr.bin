@@ -1,0 +1,16 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.spec.ts > App > T25拟合模拟重定时引用隔离并供窗口及再次重定时选择
+Error: Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/App.spec.ts:329:3
+    327|   })
+    328|   /** 三来源各自撤销只改自己的数组；合并按实际fileId去重，tab保留组件和草稿。 */
+    329|   it('T25拟合模拟重定时引用隔离并供窗口及再次重定时选择', async () => {
+       |   ^
+    330|     vi.mocked(getApi).mockImplementation(path => Promise.resolve(path.…
+    331|     const wrapper = mount(App, { global: { plugins: [ElementPlus] } })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

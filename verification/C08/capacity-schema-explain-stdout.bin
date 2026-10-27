@@ -1,0 +1,155 @@
+07:56:18.147 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT VERSION FROM flyway_schema_history ORDER BY INSTALLED_RANK]
+07:56:18.158 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+07:56:18.158 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:file:C:/Users/ADMINI~1/AppData/Local/Temp/space-c08-capacity-p9ozz_l_/db;MODE=MySQL;DATABASE_TO_LOWER=TRUE]
+MIGRATIONS [{"version":null},{"version":"1"},{"version":"2"},{"version":"3"},{"version":"4"},{"version":"5"},{"version":"6"},{"version":"7"},{"version":"8"},{"version":"9"},{"version":"10"},{"version":"11"},{"version":"12"},{"version":"13"},{"version":"14"}]
+07:56:18.404 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT INDEX_NAME,COLUMN_NAME,ORDINAL_POSITION FROM INFORMATION_SCHEMA.INDEXES WHERE TABLE_NAME IN ('zg_xz_manage_target','zg_catalog_change_log') ORDER BY TABLE_NAME,INDEX_NAME,ORDINAL_POSITION]
+07:56:18.404 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+07:56:18.404 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:file:C:/Users/ADMINI~1/AppData/Local/Temp/space-c08-capacity-p9ozz_l_/db;MODE=MySQL;DATABASE_TO_LOWER=TRUE]
+INDEXES [{"index_name":"PRIMARY_KEY_EA","column_name":"id_","ordinal_position":1},{"index_name":"idx_cat_change_batch","column_name":"batch_id_","ordinal_position":1},{"index_name":"idx_cat_change_key","column_name":"catalog_type_","ordinal_position":1},{"index_name":"idx_cat_change_key","column_name":"catalog_key_","ordinal_position":2},{"index_name":"idx_cat_change_key","column_name":"created_at_","ordinal_position":3},{"index_name":"PRIMARY_KEY_2BE","column_name":"id_","ordinal_position":1},{"index_name":"idx_cat_tgt_batch","column_name":"source_batch_id_","ordinal_position":1},{"index_name":"idx_cat_tgt_deleted","column_name":"deleted_","ordinal_position":1},{"index_name":"idx_cat_tgt_name","column_name":"name_","ordinal_position":1},{"index_name":"idx_zg_xz_target_belong","column_name":"belong_","ordinal_position":1},{"index_name":"idx_zg_xz_target_epoch","column_name":"epoch_time_","ordinal_position":1},{"index_name":"idx_zg_xz_target_weight","column_name":"weight_","ordinal_position":1},{"index_name":"uk_cat_tgt_key","column_name":"catalog_key_","ordinal_position":1},{"index_name":"uk_zg_xz_manage_target_scid","column_name":"scid_","ordinal_position":1}]
+07:56:18.416 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+07:56:18.416 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:file:C:/Users/ADMINI~1/AppData/Local/Temp/space-c08-capacity-p9ozz_l_/db;MODE=MySQL;DATABASE_TO_LOWER=TRUE]
+07:56:18.433 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [null]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+07:56:18.434 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:file:C:/Users/ADMINI~1/AppData/Local/Temp/space-c08-capacity-p9ozz_l_/db;MODE=MySQL;DATABASE_TO_LOWER=TRUE]
+07:56:18.434 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [conn3: url=jdbc:h2:file:C:/Users/ADMINI~1/AppData/Local/Temp/space-c08-capacity-p9ozz_l_/db user=SA] for JDBC transaction
+07:56:18.436 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [conn3: url=jdbc:h2:file:C:/Users/ADMINI~1/AppData/Local/Temp/space-c08-capacity-p9ozz_l_/db user=SA] to manual commit
+07:56:18.449 [main] DEBUG InspectCapacity$1 - Executing prepared SQL query
+07:56:18.449 [main] DEBUG InspectCapacity$1 - Executing prepared SQL statement [SELECT VERSION_ FROM ZG_CATALOG_STATE WHERE CATALOG_TYPE_=? FOR UPDATE]
+07:56:18.465 [main] DEBUG InspectCapacity$1 - Executing prepared SQL query
+07:56:18.465 [main] DEBUG InspectCapacity$1 - Executing prepared SQL statement [SELECT COUNT(*) FROM ZG_XZ_MANAGE_TARGET WHERE 1=1 AND DELETED_=?]
+ACTUAL_SQL SELECT c.ID_,c.CATALOG_KEY_,c.ROW_VERSION_,c.DELETED_,c.NAME_,c.SCID_,c.NORAD_CAT_ID_,c.OBJECT_ID_,c.MODEL_TYPE_,c.EPOCH_TIME_,c.FIRST_ORBIT_,c.SECOND_ORBIT_,c.A_,c.E_,c.I_,c.M_,c.RAAN_,c.ARG_PER_,c.COUNTRY_,c.WEIGHT_,c.LAUNCH_,c.RCS_SIZE_,c.COMMENT_,c.BELONG_,c.TYPE_,c.LIBRARY_MODEL_ID_,c.OBJECT_NAME_,c.PERIOD_,c.INCLINATION_,c.APOGEE_,c.PERIGEE_,c.RCSVALUE_,c.SOURCE_,c.SOURCE_BATCH_ID_,c.DELETED_AT_,c.DELETED_BY_,c.DELETE_REASON_,c.CREATE_TIME_,c.UPDATE_BY_,c.UPDATE_TIME_,c.CREATE_BY_,c.CREATE_ORG_ID_ FROM ZG_XZ_MANAGE_TARGET c JOIN (SELECT CATALOG_KEY_ FROM ZG_XZ_MANAGE_TARGET WHERE 1=1 AND DELETED_=? ORDER BY CATALOG_KEY_ LIMIT ? OFFSET ?) p ON c.CATALOG_KEY_=p.CATALOG_KEY_ ORDER BY c.CATALOG_KEY_
+ACTUAL_ARGS [0, 50, 49950]
+07:56:18.683 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+07:56:18.683 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [EXPLAIN SELECT c.ID_,c.CATALOG_KEY_,c.ROW_VERSION_,c.DELETED_,c.NAME_,c.SCID_,c.NORAD_CAT_ID_,c.OBJECT_ID_,c.MODEL_TYPE_,c.EPOCH_TIME_,c.FIRST_ORBIT_,c.SECOND_ORBIT_,c.A_,c.E_,c.I_,c.M_,c.RAAN_,c.ARG_PER_,c.COUNTRY_,c.WEIGHT_,c.LAUNCH_,c.RCS_SIZE_,c.COMMENT_,c.BELONG_,c.TYPE_,c.LIBRARY_MODEL_ID_,c.OBJECT_NAME_,c.PERIOD_,c.INCLINATION_,c.APOGEE_,c.PERIGEE_,c.RCSVALUE_,c.SOURCE_,c.SOURCE_BATCH_ID_,c.DELETED_AT_,c.DELETED_BY_,c.DELETE_REASON_,c.CREATE_TIME_,c.UPDATE_BY_,c.UPDATE_TIME_,c.CREATE_BY_,c.CREATE_ORG_ID_ FROM ZG_XZ_MANAGE_TARGET c JOIN (SELECT CATALOG_KEY_ FROM ZG_XZ_MANAGE_TARGET WHERE 1=1 AND DELETED_=? ORDER BY CATALOG_KEY_ LIMIT ? OFFSET ?) p ON c.CATALOG_KEY_=p.CATALOG_KEY_ ORDER BY c.CATALOG_KEY_]
+ACTUAL_PLAN SELECT
+    "c"."id_",
+    "c"."catalog_key_",
+    "c"."row_version_",
+    "c"."deleted_",
+    "c"."name_",
+    "c"."scid_",
+    "c"."norad_cat_id_",
+    "c"."object_id_",
+    "c"."model_type_",
+    "c"."epoch_time_",
+    "c"."first_orbit_",
+    "c"."second_orbit_",
+    "c"."a_",
+    "c"."e_",
+    "c"."i_",
+    "c"."m_",
+    "c"."raan_",
+    "c"."arg_per_",
+    "c"."country_",
+    "c"."weight_",
+    "c"."launch_",
+    "c"."rcs_size_",
+    "c"."comment_",
+    "c"."belong_",
+    "c"."type_",
+    "c"."library_model_id_",
+    "c"."object_name_",
+    "c"."period_",
+    "c"."inclination_",
+    "c"."apogee_",
+    "c"."perigee_",
+    "c"."rcsvalue_",
+    "c"."source_",
+    "c"."source_batch_id_",
+    "c"."deleted_at_",
+    "c"."deleted_by_",
+    "c"."delete_reason_",
+    "c"."create_time_",
+    "c"."update_by_",
+    "c"."update_time_",
+    "c"."create_by_",
+    "c"."create_org_id_"
+FROM (
+    SELECT
+        "catalog_key_"
+    FROM "public"."zg_xz_manage_target"
+    WHERE "deleted_" = ?1
+    ORDER BY 1
+    OFFSET ?3 ROWS
+    FETCH NEXT ?2 ROWS ONLY
+) "p"
+    /* SELECT
+        catalog_key_
+    FROM public.zg_xz_manage_target
+        /++ public.idx_cat_tgt_deleted: deleted_ = ?1 ++/
+    WHERE deleted_ = ?1
+    ORDER BY 1
+    OFFSET ?3 ROWS
+    FETCH NEXT ?2 ROWS ONLY
+     */
+INNER JOIN "public"."zg_xz_manage_target" "c"
+    /* public.uk_cat_tgt_key: catalog_key_ = p.catalog_key_ */
+    ON 1=1
+WHERE "c"."catalog_key_" = "p"."catalog_key_"
+ORDER BY 2
+07:56:18.689 [main] DEBUG InspectCapacity$1 - Executing prepared SQL query
+07:56:18.689 [main] DEBUG InspectCapacity$1 - Executing prepared SQL statement [SELECT c.ID_,c.CATALOG_KEY_,c.ROW_VERSION_,c.DELETED_,c.NAME_,c.SCID_,c.NORAD_CAT_ID_,c.OBJECT_ID_,c.MODEL_TYPE_,c.EPOCH_TIME_,c.FIRST_ORBIT_,c.SECOND_ORBIT_,c.A_,c.E_,c.I_,c.M_,c.RAAN_,c.ARG_PER_,c.COUNTRY_,c.WEIGHT_,c.LAUNCH_,c.RCS_SIZE_,c.COMMENT_,c.BELONG_,c.TYPE_,c.LIBRARY_MODEL_ID_,c.OBJECT_NAME_,c.PERIOD_,c.INCLINATION_,c.APOGEE_,c.PERIGEE_,c.RCSVALUE_,c.SOURCE_,c.SOURCE_BATCH_ID_,c.DELETED_AT_,c.DELETED_BY_,c.DELETE_REASON_,c.CREATE_TIME_,c.UPDATE_BY_,c.UPDATE_TIME_,c.CREATE_BY_,c.CREATE_ORG_ID_ FROM ZG_XZ_MANAGE_TARGET c JOIN (SELECT CATALOG_KEY_ FROM ZG_XZ_MANAGE_TARGET WHERE 1=1 AND DELETED_=? ORDER BY CATALOG_KEY_ LIMIT ? OFFSET ?) p ON c.CATALOG_KEY_=p.CATALOG_KEY_ ORDER BY c.CATALOG_KEY_]
+07:56:18.916 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction commit
+07:56:18.916 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Committing JDBC transaction on Connection [conn3: url=jdbc:h2:file:C:/Users/ADMINI~1/AppData/Local/Temp/space-c08-capacity-p9ozz_l_/db user=SA]
+07:56:18.916 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [conn3: url=jdbc:h2:file:C:/Users/ADMINI~1/AppData/Local/Temp/space-c08-capacity-p9ozz_l_/db user=SA] after transaction
+TARGET_PAGE 100000
+07:56:18.916 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [null]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+07:56:18.916 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:file:C:/Users/ADMINI~1/AppData/Local/Temp/space-c08-capacity-p9ozz_l_/db;MODE=MySQL;DATABASE_TO_LOWER=TRUE]
+07:56:18.916 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [conn4: url=jdbc:h2:file:C:/Users/ADMINI~1/AppData/Local/Temp/space-c08-capacity-p9ozz_l_/db user=SA] for JDBC transaction
+07:56:18.916 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [conn4: url=jdbc:h2:file:C:/Users/ADMINI~1/AppData/Local/Temp/space-c08-capacity-p9ozz_l_/db user=SA] to manual commit
+07:56:18.916 [main] DEBUG InspectCapacity$1 - Executing prepared SQL query
+07:56:18.916 [main] DEBUG InspectCapacity$1 - Executing prepared SQL statement [SELECT COUNT(*) FROM ZG_CATALOG_CHANGE_LOG WHERE 1=1 AND CATALOG_TYPE_=?]
+ACTUAL_SQL SELECT c.* FROM ZG_CATALOG_CHANGE_LOG c JOIN (SELECT ID_,CREATED_AT_ FROM ZG_CATALOG_CHANGE_LOG WHERE 1=1 AND CATALOG_TYPE_=? ORDER BY CREATED_AT_ DESC,ID_ DESC LIMIT ? OFFSET ?) p ON c.ID_=p.ID_ ORDER BY c.CREATED_AT_ DESC,c.ID_ DESC
+ACTUAL_ARGS [TARGET, 50, 49950]
+07:56:18.958 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+07:56:18.958 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [EXPLAIN SELECT c.* FROM ZG_CATALOG_CHANGE_LOG c JOIN (SELECT ID_,CREATED_AT_ FROM ZG_CATALOG_CHANGE_LOG WHERE 1=1 AND CATALOG_TYPE_=? ORDER BY CREATED_AT_ DESC,ID_ DESC LIMIT ? OFFSET ?) p ON c.ID_=p.ID_ ORDER BY c.CREATED_AT_ DESC,c.ID_ DESC]
+ACTUAL_PLAN SELECT
+    "c"."id_",
+    "c"."catalog_type_",
+    "c"."catalog_key_",
+    "c"."action_",
+    "c"."batch_id_",
+    "c"."before_json_",
+    "c"."after_json_",
+    "c"."changed_fields_",
+    "c"."operator_id_",
+    "c"."operator_name_",
+    "c"."reason_",
+    "c"."created_at_"
+FROM (
+    SELECT
+        "id_",
+        "created_at_"
+    FROM "public"."zg_catalog_change_log"
+    WHERE "catalog_type_" = ?1
+    ORDER BY 2 DESC, 1 DESC
+    OFFSET ?3 ROWS
+    FETCH NEXT ?2 ROWS ONLY
+) "p"
+    /* SELECT
+        id_,
+        created_at_
+    FROM public.zg_catalog_change_log
+        /++ public.idx_cat_change_key: catalog_type_ = ?1 ++/
+    WHERE catalog_type_ = ?1
+    ORDER BY 2 DESC, 1 DESC
+    OFFSET ?3 ROWS
+    FETCH NEXT ?2 ROWS ONLY
+     */
+INNER JOIN "public"."zg_catalog_change_log" "c"
+    /* public.PRIMARY_KEY_EA: id_ = p.id_ */
+    ON 1=1
+WHERE "c"."id_" = "p"."id_"
+ORDER BY 12 DESC, 1 DESC
+07:56:18.959 [main] DEBUG InspectCapacity$1 - Executing prepared SQL query
+07:56:18.959 [main] DEBUG InspectCapacity$1 - Executing prepared SQL statement [SELECT c.* FROM ZG_CATALOG_CHANGE_LOG c JOIN (SELECT ID_,CREATED_AT_ FROM ZG_CATALOG_CHANGE_LOG WHERE 1=1 AND CATALOG_TYPE_=? ORDER BY CREATED_AT_ DESC,ID_ DESC LIMIT ? OFFSET ?) p ON c.ID_=p.ID_ ORDER BY c.CREATED_AT_ DESC,c.ID_ DESC]
+07:56:19.049 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction commit
+07:56:19.049 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Committing JDBC transaction on Connection [conn4: url=jdbc:h2:file:C:/Users/ADMINI~1/AppData/Local/Temp/space-c08-capacity-p9ozz_l_/db user=SA]
+07:56:19.049 [main] DEBUG org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [conn4: url=jdbc:h2:file:C:/Users/ADMINI~1/AppData/Local/Temp/space-c08-capacity-p9ozz_l_/db user=SA] after transaction
+AUDIT_PAGE 100000
+07:56:19.049 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT COUNT(*) FROM ZG_XZ_MANAGE_TARGET]
+07:56:19.049 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+07:56:19.049 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:file:C:/Users/ADMINI~1/AppData/Local/Temp/space-c08-capacity-p9ozz_l_/db;MODE=MySQL;DATABASE_TO_LOWER=TRUE]
+07:56:19.049 [main] DEBUG org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT COUNT(*) FROM ZG_CATALOG_CHANGE_LOG]
+07:56:19.049 [main] DEBUG org.springframework.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+07:56:19.049 [main] DEBUG org.springframework.jdbc.datasource.DriverManagerDataSource - Creating new JDBC DriverManager Connection to [jdbc:h2:file:C:/Users/ADMINI~1/AppData/Local/Temp/space-c08-capacity-p9ozz_l_/db;MODE=MySQL;DATABASE_TO_LOWER=TRUE]
+{"status":"UP"}

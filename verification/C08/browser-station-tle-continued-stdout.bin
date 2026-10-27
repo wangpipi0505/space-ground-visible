@@ -1,0 +1,49 @@
+### Result
+[{"file":"c08-station.xlsx","uploadStatus":202,"batch":{"batchId":"40acab6b-6241-4f11-9039-3372a6c73874","catalogType":"STATION","format":"EXCEL","mode":"UPSERT","fileName":"c08-station.xlsx","fileSha256":"12efe0f029bfa5e68cd2cfcaf958af52368a2a77f16974c18a665b948f98b4d9","fileSize":1519,"defaultBelong":null,"status":"COMMITTED","version":5,"baseCatalogVersion":1,"totalRows":1,"validRows":1,"errorRows":0,"warnRows":0,"insertRows":1,"updateRows":0,"unchangedRows":0,"operatorId":"DEMO_USER","operatorName":"演示操作人","sourceNote":"C08隔离合成夹具真实浏览器四格式验收","createdAt":"2026-10-26T23:35:12.481Z","validatedAt":"2026-10-26T23:35:12.500Z","committedCatalogVersion":2,"committedAt":"2026-10-26T23:35:14.080Z","rolledBackAt":null,"rollbackOf":null,"deleteRows":0,"snapshotSha256":"da7d9c6495f47bb489f1017009e936d65098e57a503ae4c5febb3a71571a3598","issues":[]}},{"file":"c08-satellite-three.tle","uploadStatus":202,"batch":{"batchId":"0cfd571a-413f-4198-94a5-457d2d4a82f7","catalogType":"SATELLITE","format":"TLE","mode":"UPSERT","fileName":"c08-satellite-three.tle","fileSha256":"43ce973ed96524b8a51f19c03a699828e2bc395219093aa767714e45de758ce6","fileSize":165,"defaultBelong":null,"status":"COMMITTED","version":5,"baseCatalogVersion":1,"totalRows":1,"validRows":1,"errorRows":0,"warnRows":1,"insertRows":1,"updateRows":0,"unchangedRows":0,"operatorId":"DEMO_USER","operatorName":"演示操作人","sourceNote":"C08隔离合成夹具真实浏览器四格式验收","createdAt":"2026-10-26T23:35:14.310Z","validatedAt":"2026-10-26T23:35:14.335Z","committedCatalogVersion":2,"committedAt":"2026-10-26T23:35:16.026Z","rolledBackAt":null,"rollbackOf":null,"deleteRows":0,"snapshotSha256":"33e440268e563d34fbd41261d3d6c1860a9f72cf803533a10767cd3560671139","issues":[]}}]
+### Ran Playwright code
+```js
+await (async (page) => {
+  // 真实Vue控件上传四格式；每一步都等待可见状态和实际HTTP确认，不用API代替向导。
+  await page.goto('http://127.0.0.1:5188');
+  await page.getByRole('tab', {name:'目录管理',exact:true}).click();
+  const results=[];
+  // CSV/JSON已在前轮独立成功提交；继续尚未提交的格式，失败历史保留。
+  for (const [kind,format,file] of [['STATION','EXCEL','c08-station.xlsx'],['SATELLITE','TLE','c08-satellite-three.tle']]) {
+    await page.getByRole('button',{name:'新建导入',exact:true}).click();
+    await page.getByRole('combobox',{name:'导入目录类型',exact:true}).selectOption(kind);
+    await page.getByRole('combobox',{name:'文件格式',exact:true}).selectOption(format);
+    await page.getByRole('textbox',{name:'导入来源说明',exact:true}).fill('C08隔离合成夹具真实浏览器四格式验收');
+    await page.getByLabel('选择目录文件',{exact:true}).setInputFiles('test-data/reference/catalog/C08/'+file);
+    const uploaded=page.waitForResponse(r=>r.request().method()==='POST'&&r.url().endsWith('/catalog/imports'));
+    await page.getByRole('button',{name:'上传并解析',exact:true}).click();
+    const response=await uploaded; if(response.status()!==202)throw new Error('upload '+await response.text());
+    const first=await response.json();
+    await page.getByRole('button',{name:'下一步',exact:true}).waitFor();
+    await page.getByRole('button',{name:'下一步',exact:true}).click();
+    const checked=await page.evaluate(async id=>await (await fetch('/api/v1/space/catalog/imports/'+id)).json(),first.batchId);
+    if(checked.status!=='VALIDATED'||checked.errorRows)throw new Error('fixture校验失败:'+JSON.stringify(checked));
+    await page.getByRole('button',{name:'下一步',exact:true}).click();
+    await page.getByRole('textbox',{name:'导入变更原因',exact:true}).fill('C08真实四格式浏览器核对变更后确认目录导入');
+    await page.getByRole('textbox',{name:'导入确认文字',exact:true}).fill('确认导入');
+    await page.getByRole('checkbox',{name:'我已核对新增/更新/删除数量与将清空字段',exact:true}).check();
+    const warn=page.getByRole('checkbox',{name:'我已逐项阅读并明确认可 WARN 警告',exact:true});
+    if(await warn.isVisible()) {
+      const rows=await page.evaluate(async id=>await (await fetch('/api/v1/space/catalog/imports/'+id+'/rows')).json(),first.batchId);
+      const codes=rows.records.flatMap(row=>row.errors.map(error=>error.code));
+      if(format!=='TLE'||codes.some(code=>code!=='TIME_PRECISION_NORMALIZED'))throw new Error('成功fixture出现非预期警告:'+JSON.stringify(codes));
+      if(!await page.getByRole('button',{name:'提交导入',exact:true}).isDisabled())throw new Error('WARN未确认已可提交');
+      await page.screenshot({path:'output/playwright/c08-tle-warn-blocked.png',fullPage:true});
+      await warn.check();
+    }
+    const committed=page.waitForResponse(r=>r.request().method()==='POST'&&r.url().endsWith('/'+first.batchId+'/commit'));
+    await page.getByRole('button',{name:'提交导入',exact:true}).click();
+    const result=await committed; if(result.status()!==200)throw new Error('commit '+await result.text());
+    results.push({file,uploadStatus:response.status(),batch:await result.json()});
+    await page.getByText('导入已提交，目录版本',{exact:false}).waitFor();
+    await page.screenshot({path:'output/playwright/c08-'+format.toLowerCase()+'-committed.png',fullPage:true});
+    await page.getByRole('button',{name:'关闭向导',exact:true}).click();
+  }
+  return results;
+}
+)(page);
+```

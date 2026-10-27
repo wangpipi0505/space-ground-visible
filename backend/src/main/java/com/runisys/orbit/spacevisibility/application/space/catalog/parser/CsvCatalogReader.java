@@ -64,6 +64,7 @@ public final class CsvCatalogReader {
                     continue;
                 }
                 cells.add(value.toString());
+                checkFields(cells.size());
                 value.setLength(0);
                 afterQuote = false;
                 started = true;
@@ -88,6 +89,7 @@ public final class CsvCatalogReader {
         if (quoted) throw new CatalogException("INVALID_CSV", "引号未闭合");
         if (!comment && (started || !cells.isEmpty() || value.length() > 0)) {
             cells.add(value.toString());
+            checkFields(cells.size());
             record(headers, cells, start, mapper, rows);
         }
     }
@@ -99,6 +101,7 @@ public final class CsvCatalogReader {
             return new ArrayList<>(cells);
         }
         ObjectNode raw = mapper.createObjectNode();
+        checkUnknownFields(headers, rows.size() + 1);
         for (int i = 0; i < headers.size(); i++) {
             String v = i < cells.size() ? cells.get(i) : "";
             if (v.trim().isEmpty()) raw.putNull(headers.get(i));

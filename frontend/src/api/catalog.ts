@@ -15,7 +15,7 @@ export interface CatalogBatch {
   committedCatalogVersion?: Exact; rollbackOf?: string; createdAt?: string; operatorName?: string; sourceNote?: string; issues?: Issue[]
 }
 export interface CatalogItem extends Snapshot { catalogKey: string; rowVersion: Exact; catalogVersion?: Exact; id?: Exact; name?: string; deleted?: boolean; modelType?: string }
-export interface ImportRow { rowNo: number; catalogKey?: string; action: string; status: string; raw?: Snapshot; normalized?: Snapshot; before?: Snapshot; after?: Snapshot; errors?: Issue[]; changedFields?: string[]; clearedFields?: string[] }
+export interface ImportRow { rowNo: number; catalogKey?: string; action: string; status: string; raw?: Snapshot; normalized?: Snapshot; before?: Snapshot | null; after?: Snapshot | null; errors?: Issue[]; changedFields?: string[]; clearedFields?: string[] }
 export interface Change { id: Exact; catalogType: CatalogType; catalogKey: string; action: string; batchId: string; operatorName: string; reason: string; createdAt: string; before?: Snapshot; after?: Snapshot; changedFields?: string[] }
 export interface CatalogPage<T> { total: number; pageNumber: number; pageSize: number; records: T[]; catalogVersion?: Exact }
 export interface ImportOptions { catalogType: CatalogType; format: string; mode: string; defaultBelong: string; sourceNote: string }

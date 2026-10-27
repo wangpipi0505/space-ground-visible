@@ -1,0 +1,17 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/catalog/CatalogManagement.spec.ts > 目录页面真实组件 > edit响应丢失后详情重读真实变更只通知一次，同版本删除状态改变也需通知
+ FAIL  src/components/catalog/CatalogManagement.spec.ts > 目录页面真实组件 > delete响应丢失后详情重读真实变更只通知一次，同版本删除状态改变也需通知
+ FAIL  src/components/catalog/CatalogManagement.spec.ts > 目录页面真实组件 > restore响应丢失后详情重读真实变更只通知一次，同版本删除状态改变也需通知
+AssertionError: Target cannot be null or undefined.
+ ❯ src/components/catalog/CatalogManagement.spec.ts:28:40
+     26|     await button('重新读取详情').trigger('click'); await flushPromises()
+     27|     expect(wrapper.text()).toContain('9007199254740994'); expect(wrapp…
+     28|     expect(wrapper.emitted('changed')).toHaveLength(1)
+       |                                        ^
+     29|     await button('重新读取详情').trigger('click'); await flushPromises(); ex…
+     30|     vi.mocked(catalogApi.item).mockResolvedValue({ ...newer, deleted: …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+

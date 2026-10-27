@@ -1,0 +1,893 @@
+{
+  "backendCounts": {
+    "tests": 539,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 2,
+    "passed": 537
+  },
+  "skipped": [
+    {
+      "classname": "com.runisys.orbit.spacevisibility.application.space.catalog.CatalogImportServiceTest",
+      "name": "rejectsPreexistingSymbolicStorageRoot",
+      "reason": "Assumption failed: 当前系统无创建符号链接权限：FileSystemException"
+    },
+    {
+      "classname": "com.runisys.orbit.spacevisibility.infrastructure.ballistic.files.BallisticFileStorageTest",
+      "name": "结果边界拒绝外部文件及登记后替换的符号链接",
+      "reason": "Assumption failed: 符号链接未执行：C:\\Users\\Administrator\\AppData\\Local\\Temp\\junit5636600936042382158\\results\\result.csv: 客户端没有所需的特权。\n"
+    }
+  ],
+  "surefireReportDirectory": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports",
+  "onlyCommandWindowReports": [
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.api.ballistic.BallisticFileControllerIntegrationTest.xml",
+      "sha256": "9b4374d89f99d58a6ea29472894194c85494060548d9b28d0a60d67408d328a0",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.api.ballistic.BallisticFileInputCompatibilityTest.xml",
+      "sha256": "16cf2f5947a2636a2f64dce93b6140c8713ff66007217249431fc283932b9a65",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.api.ballistic.BallisticFitHttpTest.xml",
+      "sha256": "8ab685f091f96f0916db61dea3d08f2d629c71a819bb0830be0fe2c637931357",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.api.ballistic.BallisticFitWorkingDirectoryTest.xml",
+      "sha256": "296aa90876fa2b19eb5e0cabff5fd85c37e846cdd03179ca0a59e367fbe08929",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.api.ballistic.BallisticMultipartHttpTest.xml",
+      "sha256": "8941a85181bb344ddfe082065b7f2de9e3a422be01cd5d5b2343b06a02d64b03",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.api.ballistic.BallisticRetimeHttpTest.xml",
+      "sha256": "a26cddaf3f022d9c9f6a792453691a9530ca4336678d3bca311484ec9022516d",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.api.ballistic.BallisticSimulationHttpTest.xml",
+      "sha256": "4171656bd2d8d6b43290c5f939e748cf905cb06b00f0ced34dc5472af5d0a40a",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.api.ballistic.BallisticVisibilityHttpTest.xml",
+      "sha256": "1326db484e4e57b645879e100acfee35732c4ceab55d291935cc7daa4eb9fc8e",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.api.ballistic.BallisticVisibilityWebTest.xml",
+      "sha256": "ac4b84f7604ef7156a93b56d5c907d03481166b0b20cebb1e753a58f7e22427a",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.api.ballistic.StandardPayloadRequestTest.xml",
+      "sha256": "b489c0d8e6725fe87c9bb1e7e77475c730f658081a65db9d48d47f5532204701",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.api.ballistic.StandardPayloadValidationTest.xml",
+      "sha256": "7567d1ce673cfbc4a871971922d456029e335ac836e4c4e0166a3df3c883d3e2",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.api.ballistic.VisibilityRequestMultiPayloadTest.xml",
+      "sha256": "2fffd09176db85ddd2681f4061e0b3c5be58f14045d4a8a18d96e262a633820b",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.api.common.ApiCorsConfigurationTest.xml",
+      "sha256": "2a4e9cba3a9288c1889a76f1876a77781686b9cabaeaa614a40011ff0c9c8b5b",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.api.common.ApiExceptionHandlerTest.xml",
+      "sha256": "7bb6948a446a5479345bdac8ba365c06f0211bb9719edb3d70e2c1d31a8c3f62",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.api.space.catalog.CatalogDisabledHttpTest.xml",
+      "sha256": "059b846ec143d698c45ec7768e309cb7d3c16fd50a0b5338144be987473cbf02",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.api.space.catalog.CatalogHttpTest.xml",
+      "sha256": "a8abb56e1b92522973f06e8846d463552273336b4fb75ce685c3fdfd403596ee",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.api.space.catalog.CatalogMultipartHttpTest.xml",
+      "sha256": "8b819672f0400f4fc97f2f4d1d9ad7808a7310b5fb8ec3b54d93619f75d97e6f",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.api.space.catalog.CatalogNumericResourceTest.xml",
+      "sha256": "328a2368a52b99f753d4499d9408d9362c173b160872d557b69e605c48610e63",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.api.space.catalog.CatalogOpenApiTest.xml",
+      "sha256": "230e836a910d77b880a2986ec0bddcf000d86482fe997c00b4b4c4cefdebea2c",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.api.space.PlanningTaskControllerIntegrationTest.xml",
+      "sha256": "7a78287dce6e3fc4795e6435ad20a504ac3a74fe35360bb52adea5d1ad34d0ab",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.api.space.SpaceVisibilityControllerIntegrationTest.xml",
+      "sha256": "59b00a1f250b05f17b79e3c8172b52dfe76af67a0e2234ed1b5d199402d7a5fa",
+      "tests": 32,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.api.space.StandardPayloadHttpTest.xml",
+      "sha256": "72e4a9db603b20bc66bf18b522ad75b644d975299337caaa8ee22160e72df079",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.api.space.VisibilityTaskResultControllerIntegrationTest.xml",
+      "sha256": "8923bd5e8b77da62ccd733136a7a519ff6be232691edcc5e658f58007a620845",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.ballistic.BallisticRetimeServiceTest.xml",
+      "sha256": "3a5386b726f7ee39825fb8b004d4d95ad85880c78a6d36a470b9521815d267a0",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.ballistic.BallisticSimulationServiceTest.xml",
+      "sha256": "0aa181e1cceb9871d1357df248c7c6fbaecc2db0628053953386bfe5de59382b",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.ballistic.BallisticTrajectoryServiceTest.xml",
+      "sha256": "a2d0fb39104484bef23e36127a46d0b4c32357a9db155e2f8204468b6cbb1ab3",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.space.ActiveReferenceQueriesTest.xml",
+      "sha256": "544f72cac040a01c21f1a3ed1b2cee1cfe798db28ab730e3f1ffbf22334a99dd",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.space.catalog.CatalogFileParserTest.xml",
+      "sha256": "f0b327b4efbabcc9040eb38a049bab653d2c75d56ede39b58cc7ea36c15846ae",
+      "tests": 38,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.space.catalog.CatalogImportServiceTest.xml",
+      "sha256": "754227451b2b8acf7084a0c604ee6fe00c4a757704e6ac618b5b89224056e395",
+      "tests": 29,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.space.catalog.CatalogPaginationOrderingTest.xml",
+      "sha256": "8d74e749aa0994735a2e7f950c13cb3e16dbc5dbc9ab6bca244d645ccd3df1d5",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.space.catalog.CatalogPayloadWriteTest.xml",
+      "sha256": "9d2ccef272f9762b065f3ef98029895db2a9b4101277e39fba3a051ddc1030f9",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.space.catalog.CatalogReadServiceTest.xml",
+      "sha256": "a2fb3bfed7f98e559e1112aa74cc2645e6d49af045cc8798fa969788e68dec6f",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.space.catalog.CatalogResourceBoundaryTest.xml",
+      "sha256": "e2bf672bada92b146737a9e41fd83b9f4c4c0a4b977ef61e006df77d0db0a95f",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.space.catalog.CatalogRollbackServiceTest.xml",
+      "sha256": "dc16fae46f3ed54a50da138720a2b9ad4eac621f94e9a877ef620412d6b19835",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.space.catalog.CatalogWriteConcurrencyTest.xml",
+      "sha256": "e9b5bef3a95fbbbfb5f75fb163dbeb69397c01da3d7bb8c3dffc3cc9bf223915",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.space.catalog.CatalogWriteFailureTest.xml",
+      "sha256": "8b8606f32d9025bb5d9f2a8a2be346a42a3147a8a9fd01ca07ee4296ad6eddc4",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.space.catalog.CatalogWriteServiceTest.xml",
+      "sha256": "49a1519812afa105d3e4adc488020686ecf154d12b51cb50eb59c7f80255bea5",
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.space.DownlinkPlanningServiceTest.xml",
+      "sha256": "32f8488d4fd5406aea549b8b0396bcd94aaea4c1914f89d55c97197e6376e605",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.space.DownlinkWindowValidatorTest.xml",
+      "sha256": "8820411f4974da960bc353cb7411fb23f901e5b7265e86427315cdb549f0c99e",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.space.OrbitStateProviderFactoryTest.xml",
+      "sha256": "7d3d6ad9852a0ce81359550eb0784f3d7cf66c4087d58c0d0833068225236a0b",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.space.PayloadConstraintFactoryTest.xml",
+      "sha256": "fcd12de4811dadec7e502763a358b197296e86260c6f5bd3da6215653360dbbf",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.space.PlanningCatalogSnapshotTest.xml",
+      "sha256": "ec9b4668c530f439f33384bb1b4c74a7ef8b555b6d9ba0c692192732e6b677cd",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.space.PlanningFacadeServiceLoggingTest.xml",
+      "sha256": "71ffb6dba76f6572e839ec932701e367fa056db6a9a38226d6e260cabad6989a",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.space.PlanningFacadeServicePayloadTest.xml",
+      "sha256": "ba1852b53c5490495db26af6cc26203845ee4b248b5584935e24af1c980c4ed4",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.space.PlanningFailureReasonFormatterTest.xml",
+      "sha256": "c2d7bf08e07bff966ebce38d2c226434ae62a9588b3a9ed7acb1d225eb08b502",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.space.PlanningFrozenSubmissionTest.xml",
+      "sha256": "4c8674b9887240af69c65ffb17aa6905b05f3537a341cda11407d8836d15d3c0",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.space.PlanningRecoveryTest.xml",
+      "sha256": "f8390798b2789cafea79bd21146acd1f48dd3b87f0e3ca9eb3c441ce86e3c57b",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.space.PlanningStartupRecoveryTest.xml",
+      "sha256": "07350df066f47cc61668733c99977cf766a05c7cde6debd9488d1bd8d278b967",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.space.PlanningSubmissionReliabilityTest.xml",
+      "sha256": "a199352fdaa03387c485cf7224a90c5780535729d34a673d6223dd2bc88037e4",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.space.PlanningTaskServiceTest.xml",
+      "sha256": "2545a5646f9c0253c5cda8f134a3b78e1d4260455accc5014e740e84dfa96ef5",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.space.VisibilityExecutorConfigurationTest.xml",
+      "sha256": "ecca02cb5c1879cd562413e16f58af5e417536b6493e0bec63979a01d7752f96",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.space.VisibilityPlanningServiceTest.xml",
+      "sha256": "a820bc4291e365f5c0a30859c29e15d318a5c54e4367b4b637099e881beac3e5",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.space.VisibilityTaskResultServiceTest.xml",
+      "sha256": "5287c74bfba875debbce29334b7892f54dcf30ba3cfaadfc5a93421777008af7",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.space.VisibilityTaskResultServiceUnitTest.xml",
+      "sha256": "3767ecb8ad66373339919c1c7039993e879a069209d6ecd4064bcafb0bcebb38",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.space.WinToolAzimuthConventionAnalysisTest.xml",
+      "sha256": "754bf12e10e18d1880a7a732f1eb4114c3750e9e3b9e4fe2c14414151a865612",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.space.WinToolReportFormatterTest.xml",
+      "sha256": "3e880001e3a28229ecc6b6503b863754a22c885cd41233200c6add298d2b0d80",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.space.WinToolTargetWindowFourTargetCountReferenceTest.xml",
+      "sha256": "8536a38bc801202c4a9e3974ab055f3e31c32b1bc0018e5527ea8fce1c8814df",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.space.WinToolTargetWindowSixReferenceTest.xml",
+      "sha256": "e9a6f0f0a4fa9916e3dbe112349ba3500cf225908d536ef2ac5a90fae57c8585",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.application.space.WinToolTargetWindowSixTargetCountReferenceTest.xml",
+      "sha256": "6751f9aeab99e27997b62c29a2b86adc608ed4396ed424e19b344272f1f264c2",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.domain.ballistic.trajectory.TargetTrajectoryFitterInterpolationTest.xml",
+      "sha256": "2f86cf8ec5edb1cd060fd49d1c6e20d512309bbdceba2a87f91e721a4b0172ff",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.domain.ballistic.visibility.OrbitCalculatorMultiPayloadTest.xml",
+      "sha256": "9c5ef3ec0c5c8248a2630cd3b486b4aa06dca25a39362c9ff6a3a36ffca8ceb9",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.domain.ballistic.visibility.OrbitCalculatorRealTrajectoryMultiPayloadRegressionTest.xml",
+      "sha256": "b1a5fe4f6b1cd37499452a601b77f31f466edf5e78881801669cee1ad6265bf4",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.domain.ballistic.visibility.OrbitCalculatorResultTimeTest.xml",
+      "sha256": "98c0f3dac571db3ac8bfd9e408791d4518cee6a510b19d9d91e9e7fdf8ea2433",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.domain.ballistic.visibility.OrbitCalculatorVisibilityStabilityTest.xml",
+      "sha256": "282d2359f0d5c735fdcc09dd629cd71587061a93d022ec42c79319567f1f1816",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.domain.ballistic.visibility.StandardPayloadScanTest.xml",
+      "sha256": "4f0f8daa2b4f5f9a4f9635c1dfc4dd078b9b8e574c1a20344e5dcbc0f1a7c77c",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.domain.downlink.WinToolDownlinkReferenceTest.xml",
+      "sha256": "24a99dff8bd3e4aad9a6158b6f7cb256aa3439d358cef486b19529a45d240877",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.domain.geometry.SharedGeometryTest.xml",
+      "sha256": "1bbf699aba6d5b55687b5d2490b367fcd6e4ccc3f9e93b11cc35723fd5e19eec",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.domain.orbit.BallisticOrbitBindingTest.xml",
+      "sha256": "ba24a0b24ad9984f3cbbccd4310a0508f4fbf9e43c158c527758a3aaa682c882",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.domain.orbit.BallisticPropagationIsolationTest.xml",
+      "sha256": "b715429a18fdafca39b2f563ee24d0ae6ebf11a3754cca834c7551c1eabb0250",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.domain.orbit.OrbitPropagationToolTest.xml",
+      "sha256": "3ae3cd5d24a6d14ab45bea345a7834f72a32a982c4e66cabbd780cfc0a453421",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.domain.orbit.TimeFrameAdaptersTest.xml",
+      "sha256": "7f15a64c9be2088f3af8d936c4a660d24d471c7edd6b5678ad7ebb638e3a6796",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.domain.payload.StandardPayloadMathTest.xml",
+      "sha256": "9f69dc2748de7f36131bd9dd90928d555441f14184d75b2ac9e0f3dfa2141043",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.domain.payload.StandardPayloadSolarContextTest.xml",
+      "sha256": "979c95d807f03479fdada6739658c6f95dbfab8431dc49274f01f3aff1542e89",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.domain.payload.WinToolAttitudeConventionDiagnosticTest.xml",
+      "sha256": "1e4445d870b5fbe66e9431719468315fc2e107997a3ae6dd4ebcaabfb0ad564d",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.domain.space.downlink.DownlinkPlannerTest.xml",
+      "sha256": "c9c80a949a0b2fed8924e213a13a9a062e43eb08fee7f360753480c8a8a83343",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.domain.space.downlink.IlluminationRequirementTest.xml",
+      "sha256": "3bc141ae58f921dfb70b9ea00a56f2bac074b07bd5962ab0dc68bfe55ec60b80",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.domain.space.geometry.GroundStationGeometryTest.xml",
+      "sha256": "005c6fe45016ed7bb3dc0f5a950b4c51d4f59497e2bd5a06d59788d3b7e01549",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.domain.space.illumination.IlluminationConstraintTest.xml",
+      "sha256": "77b71be5a3ee789f5f3ea5beabe002c2e88937a47472ccb7ee6631cc4170146d",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.domain.space.illumination.SolarGeometrySunSourceTest.xml",
+      "sha256": "13caaf774364699c85e63a68aa6a8fee3764b0594d3f2fa223f5a04a40e320ce",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.domain.space.illumination.SolarGeometryTest.xml",
+      "sha256": "6462970e278ce3e8b99f3f09451c275a68539bd161801b97be0eedc29376373a",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.domain.space.orbit.KeplerOrbitStateProviderTest.xml",
+      "sha256": "5855300ca2e91bfd6c1453e4ad3bc0d6fc1d6829820ebce572a3194148f3c19d",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.domain.space.orbit.SpaceOrbitStateProviderTest.xml",
+      "sha256": "9876f89542924fb303c5643c42294941c97d40e2df4fba235f7a357b24f9251d",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.domain.space.orbit.SpacePropagationIsolationTest.xml",
+      "sha256": "edcc9b0f3753c80f121fae62eb8da736ae3273008f014b6e46acc9f2b0404f06",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.domain.space.orbit.TleOrbitStateProviderAlpha5Test.xml",
+      "sha256": "ad9b07abff97ca99806f318275265265201413c2de17ffdb5267510a4070dfc2",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.domain.space.orbit.TleOrbitStateProviderTest.xml",
+      "sha256": "f27f89b6f04acf7ed0818b7ad8c94bb0d7b56b16ff5748946bd1eff20332a6a9",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.domain.space.visibility.CombinationWindowCalculatorTest.xml",
+      "sha256": "4c5434c16b72fa726fe8e3dfb066d03da4e557d461a723cddb66d3d94b197b47",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.domain.space.visibility.ObservationSampleEvaluatorTest.xml",
+      "sha256": "b65f3bf51662102e6ee51de75e30c6544936b41f5b3d4afd6af261f5b89879be",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.domain.space.visibility.PayloadVisibilityEvaluatorTest.xml",
+      "sha256": "91dbe2dd65e4a5175cb193ed760d1839d77b81c3ea6a8111e9ec2eca860992db",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.domain.space.visibility.VisibilityArcTest.xml",
+      "sha256": "977e7a0341e97f63a65bca123d2718cc8f1f607990fed83059fd72b8e45370ae",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.domain.space.visibility.VisibilityConstraintPlannerTest.xml",
+      "sha256": "7dba2352d080397619793ab4bab124a727bf0f2c74d20db989969aa21a30e536",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.domain.window.ScanStatisticsAccumulatorTest.xml",
+      "sha256": "bc63826f999c978e7c605126767cd81deb73bab160d557b52b2df4a24489597e",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.domain.window.SharedWindowTest.xml",
+      "sha256": "bc6dea36937bf61aea45b9131be09cc19d0d58a44d6f56103120f734779bf5f9",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.domain.window.TimeWindowScannerTest.xml",
+      "sha256": "22f48d120d033a37a4d2e42aa869522801789609fe2b334146ea093017c0f197",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.domain.window.WindowNormalizerTest.xml",
+      "sha256": "ee62bb308a509003812fdd9cb77644ab6a2cda49b9ce90350bff78f1c29ae571",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.infrastructure.ballistic.files.BallisticFileStorageTest.xml",
+      "sha256": "c243872e690cb9003a92ab2baf0e88a9d30eb5c8d3ac0e7f339c87f8dbca1bc4",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.infrastructure.ballistic.files.BallisticResultWorkspaceTest.xml",
+      "sha256": "6e33232834d45b567b227d46ef56fe52c4768af6867a881c7c11238b40db49aa",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.infrastructure.ballistic.files.TrajectoryFileResolverTest.xml",
+      "sha256": "46c4418e87cdf01ade1159fe0b5d2f96947956434f037405a2d86cf0f3c1cc26",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.infrastructure.ballistic.files.TrajectoryFileScopeTest.xml",
+      "sha256": "e591ae7c0cbd3469b92737c585a91fea05744df8dcf138d343bb2e55816fc649",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.infrastructure.common.web.Nio2ShutdownRaceTest.xml",
+      "sha256": "249a511754cb56c8862dea7b78b719baccb3f815462f1aeb21be7e8deead7bc6",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.infrastructure.common.web.TomcatProtocolCustomizerTest.xml",
+      "sha256": "e6911f62e67e85ad699aebee6298161e52573e00c67feda95302ece297d8e084",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.infrastructure.space.persistence.DemoDataInitializerTest.xml",
+      "sha256": "e440af5d0216ec8b917082ace96c68002a99b31b9c7f58d15e3701de97796eb2",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.infrastructure.space.persistence.SatelliteMapperIntegrationTest.xml",
+      "sha256": "90c3758fe43c4fa51d9638c1f6a65d3e75faa2793da83795d6b79fc5db3c978c",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-com.runisys.orbit.spacevisibility.infrastructure.space.persistence.StationMapperIntegrationTest.xml",
+      "sha256": "aa0872c8cb91054f45139de9e4b0b1534cd9fa15d22fbf1eda8dc9b3afa446b7",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\build\\surefire-reports\\TEST-db.migration.CatalogMigrationTest.xml",
+      "sha256": "effc6928cde2fb5eaef0ded69cba580ef71de4e3604edbf92c2d5bbfccbad1a8",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "frontendCounts": {
+    "files": 35,
+    "tests": 190,
+    "passed": 190,
+    "failures": 0,
+    "executionParameter": "--maxWorkers=1"
+  },
+  "sourceFingerprint": "889d141ed1a924045540188614c0342f7f305122e84b6ff82631e107555a8ee8",
+  "sourceFileCount": 395,
+  "sourceWhitelistCount": 37,
+  "isolatedPomSha256": "17514d909726decc81e0a881081167ba2733436dbe906eb4b707779d9a7a524e",
+  "authoritativeCommands": [
+    "final-review-java8-full-corrected-command.json",
+    "final-review-frontend-full-cleanup-command.json",
+    "final-review-frontend-build-command.json",
+    "final-review-isolated-package-command.json"
+  ],
+  "browserFocusedResult": {
+    "editRowVersion": 20,
+    "deletedRowVersion": 21,
+    "actualDeleteSucceededBeforeAbort": true,
+    "reloadNotifiedOnce": true,
+    "duplicateReloadNoExtraNotification": true,
+    "editDomRetained": true,
+    "wizardDomRetained": true,
+    "toolbarClickViaDomBecauseModalOverlay": true,
+    "batchId": "c0b47723-9a07-4121-bcbc-81a82ab9bcde",
+    "commitStatus": "COMMITTED",
+    "capabilitiesRequestsBlockedDuringBusy": true,
+    "originalFixtureBytesUploadedUnchanged": true,
+    "targetRestoredForPlanning": true
+  },
+  "priorCapacityAndFourFormatEvidenceRetainedWithoutRerun": true,
+  "capacityMeasuredAgainstPreviousNumericSource": true,
+  "indexUnchanged": true,
+  "allSevenFixtureDirectoryFilesUnchanged": true,
+  "persistedSnapshotResultUnchanged": true
+}

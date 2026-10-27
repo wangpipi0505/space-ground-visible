@@ -1,0 +1,164 @@
+from pathlib import Path
+import json,hashlib,datetime
+root=Path.cwd();ev=root/'verification/C08'
+read=lambda name:json.loads((ev/name).read_text(encoding='utf-8'))
+handoff=read('最终运行交接.json');summary=read('最终验证摘要.json');cap=read('capacity-20k.json');perf=read('capacity-100k-samples.json');reval=read('capacity-actual-revalidation.json');package={**read('package-runtime.json'),**read('package-runtime-numeric-final.json')};whitelist=read('源码白名单.json')
+front=read('fix2-final-frontend-test-command.json');build=read('fix2-final-frontend-build-command.json');java=read('numeric-final-java8-full-command.json');jar=read('numeric-final-isolated-package-command.json')
+assert all(m['exitCode']==0 for m in (front,build,java,jar));assert handoff['frontendUnchangedSinceNumericFix']
+sourceRows='\n'.join('| `'+name+'` | `'+sha+'` |' for name,sha in whitelist.items())
+commands='\n'.join('| `'+label+'` | '+str(value['exitCode'])+' | '+f"{value['elapsedSeconds']:.3f}"+'s | `'+value['startUtc']+'` → `'+value['endUtc']+'` |' for label,value in handoff['moduleEvidence'].items())
+report=f'''# C08 实现报告：全链路、容量、安全恢复与独立部署验收
+
+基线 `70661ad58afde75ed6833a98eefa54b27e087466`，分支 `codex/space-catalog-management`。本项按 `执行说明.md` 完成当前 C08，实现与报告交回根代理独审；未提交、未改索引/标签、未推进 D 阶段或部署生产。台账及总计划原有修改归根代理维护。本报告不把历史 C06/C07 结果冒充本轮通过。
+
+## 1. 最终结果与范围
+
+- Java8 完整测试 **534项：532实际通过、0失败、0错误、2个旧Windows符号链接权限skip**；仅统计最终命令UTC时间窗内新写XML，共 {len(summary['onlyCommandWindowReports'])} 份，目录与每份SHA见 `最终验证摘要.json`。两个skip不计通过。
+- 最终前端 **35文件184项全部通过**，`pnpm build` 退出0；保留初轮180项、首修182项以及最终184项各自源SHA与双流。
+- 真实 Vue 四格式 multipart→批次/行预览→确认提交→旧工作台→真实下传/异步规划 SUCCEEDED→历史详情；CSV星与TLE星分别得到8窗、6窗，任务均完成2/2组合。观测结果本场景为空弧段，属于实际计算结果，不声称存在非空观测弧段。
+- 20k纯解析 **0.747844s**；真实上传、排队、解析及首次含库比对校验总等待 **{cap['uploadParseValidateSeconds']:.6f}s**；实际新轮重校验（含重解析及10万库比对） **{reval['totalRevalidationSeconds']:.6f}s**；提交 **{cap['commitSeconds']:.6f}s**。实入库/审计各20,000，版本与抽样米值正确。
+- 最终后端冻结字节、同一100k业务数据、原V1—V14 schema：50样本目录P95 **{perf['catalog']['p95Ms']:.6f}ms**，100k审计历史 **{perf['auditHistory']['p95Ms']:.6f}ms**，3条实际导入批次历史 **{perf['importHistory']['p95Ms']:.6f}ms**；达成本机H2验收目标，不外推生产SLA。
+- 实际中断 RUNNING 任务与 UPLOADED 批次并重启，均明确失败且未自动续算；已持久化成功结果、完整快照与回滚审计仍可查。单独JAR实际启动、外置Orekit/运行根、独立最终静态前端和标准库同源网关已验证。
+
+保留 Java8、Boot2.7.18、Orekit12.0、Vue/TS/ElementPlus及锁文件；数值模型/时间坐标/扫描口径和旧HTTP字段/格式不变。生产目录写入保持关闭，未接生产身份，未访问原版算法目录或停止原服务。
+
+## 2. 本项实际缺陷、RED/GREEN及最小修复
+
+### 2.1 保留段稳定键与解析资源边界
+
+隔离空库成功提交稳定键 `.`，浏览器实际 `/items/stations/.` 被URL规范化到列表URL并返回分页对象，证明对象无法通过该详情入口往返。有限增长探针只取10行、16/128/512未知列，835/3561/13161字节分别产生160/1280/5120个issue；这是实测线性放大，不是实测OOM。
+
+`red-parser`：3项断言级失败/0错误；新增键、列数、全文件未知字段预算回归。`red-field-name`：长字段名断言真实失败。修复仅拒绝新增`.`/`..`，不批改存量键；每行/JSON对象64字段、字段名128字符、全文件未知字段20,000个、JSON2,000,000 token（原20MiB、20k行、65536单元格字符、64层深度保持）。CSV/JSON/XLSX在构造大量行/诊断前施加适用边界；失败明确，不截断后仍标VALIDATED。相应CSV/XLSX/JSON边界与既有38项解析回归进入最终完整测试。
+
+异步合同按实际观测表述：上传可能先202，随后批次VALIDATION_FAILED带FIELD_LIMIT等问题，GET仍200；只有前置流/容器超限直接413。错误下载不证明未处理行已全部校验。修正原文件后重传；超限失败无部分目录写入。旧宽表探针仅留在隔离历史中，未确认提交。
+
+### 2.2 真实深分页瓶颈
+
+初始100k目录P95 305.878700ms，未达300ms；原审计460.875900ms。完整SELECT投影大量字段后排序，H2优先选择单列软删除/审计过滤索引。曾试加联合索引、调整排序、移除冗余旧索引；保留实际未达样本与EXPLAIN/断言失败。中间删除旧索引的实验不进入最终代码或最终库，未改已交付V11—V14，也没有V15交付。
+
+分页最终只修改 `CatalogWriteRepository`：同一短事务内按原where/order/limit/offset先选目标稳定键或审计ID，再回表取本页完整对象/JSON，外层保持原稳定顺序。没有缓存、分页协议、字段或索引DDL变化。真实深页/状态筛选/全字段、相同时间审计ID倒序回归6项定向通过；进入最终完整534项。
+
+`red-pagination-index`/`green-pagination-index`/`red-pagination-order`/`red-audit-order`为当时实际断言证据，索引实验类已撤。曾有目录305.959700ms、审计463.668100ms仍排序；中间前缀/删索引方案目录36.543000ms而审计513.401400ms仍未达，不作为最终通过。最终新Temp输出无已删class，JAR不含V15或测试类。
+
+严格同数据处理：初次原schema新库纯seed的185.88/99.01ms只作探索，不当作同数据前后比较。随后以受控JDBC只复制5张业务表，不复制DDL/索引/Flyway，逐表有序内容摘要完全相同（`capacity-same-data-copy`）：批次3、批次行40000、目标100000、审计100000、状态3。包含原20k真实导入和其余受控seed；原目标总数含1条demo，seed目标79,999。最终源重启后才采最终50样本，`capacity-schema-explain`保存真实repository完整SELECT/实际参数/EXPLAIN、原索引集合及Flyway1—14；摘要与版本保持。
+
+### 2.3 历史快照提示及三态差异展示
+
+原任务ID服务本来就返回字符串，真实ID `2114864694660472834` 成功在浏览器详情打开；关闭该风险候选，没有改ID解析或旧HTTP类型。
+
+原历史抽屉没有明确快照状态。`red-history-snapshot`新增真实组件3项失败，修复后新记录只读显示“目录输入已冻结”、schema 1.0和目录版本；旧/缺失flag显示“无完整目录快照，不能按历史目录重算”。不查当前目录、不加重算按钮、不默认展开大快照。
+
+人工查看真实清空预览发现未提供id/name/轨道等被误标“更新”。`red-diff-missing-keys`真实组件1失败1通过；`CatalogDiff`先判断after是否有键，缺键保留，显式null/0/false含义保持。首修静态浏览器又证明真实预览行after:null、规范化补丁在normalized，故只改state不足。`red-preview-normalized-source`实际 `CatalogBatchRows` 组件1失败1通过（断言DOM保留/将清空及旧值），最小补上after空时用normalized，已提交真实after仍优先；ImportRow仅补准确nullable类型。两级修复最终8项相关组件定向通过，最终35文件184项全通过。真实最终静态浏览器核对id/名称/米值保留、备注将清空，见 `fix2-browser-diff-state-static`。
+
+所有失败原双流/命令不覆盖。差异修复阶段仅5个前端文件相对初轮冻结改变，当时后端源SHA一致，没有重复后端529；随后数值资源实证导致后端修复，已另外重新运行最终534项、打包、启动及相关容量，见下节。
+
+### 2.4 独立小堆实证的极端JSON指数raw放大
+
+根代理复核提出具体数值候选。读代码确认原`CatalogRowNormalizer.decimal`已有precision<=1000/abs(scale)<=1000，故关闭“文本/CSV在乘1000/setScale前无守卫”的假设，没有改该既有守卫。探针仅在独立`-Xms32m -Xmx128m` JVM、每次10秒超时，未将危险输入投递预览服务。
+
+实际正指数1e1000000000被Jackson转为DoubleNode Infinity，归一化行错误，直接exact为NumberFormatException；持久化后quoted Infinity有界。实际负指数1e-1000000000保留DecimalNode，归一化虽有行错误，但对raw调用CatalogJson.exact真实触发小堆OOM、受控退出23。首探针因预设DecimalNode读取正指数而先NumberFormatException的失败原字节保留，不冒称该轮OOM。证据为`isolated-numeric-actual-raw`。
+
+`red-numeric-resource`实际4项/3断言失败/0错误；历史raw防线的RED也在子JVM内完成（主JUnit不承受OOM）。最小修复仅在JSON数值token建树前、HTTP补丁入口及历史raw精确输出前检查：数值token<=1100字符，precision及abs(scale)<=1000；异常明确NUMBER_LIMIT/413，禁止toPlainString展开异常指数，不静默丢值。正常1e3/1e-3精确值保持；CSV/JSON文本原INVALID_NUMBER行语义不变。JSON文件仍是202接收后异步批次NUMBER_LIMIT失败；直接JSON补丁或历史raw出站资源拒绝是HTTP413。新增真实MVC补丁及异步上传断言证明无审计/目录写入、无危险raw预览遗留。
+
+修复后61项相关解析/HTTP定向、18项数值/HTTP复核通过；独立小堆正负指数都明确NUMBER_LIMIT/413并退出0，历史raw子JVM回归也安全拒绝。最终Java8完整534项（532通过、2skip）、同源新JAR打包/实际启动、真实TLE页面及同数据50容量样本均重跑通过。只有后端与两份限额文档变化，前端184项相关字节完全相同，因此不重复前端整套。正常资源边界为校验限额，不是新增数值模型。
+
+## 3. 真实HTTP与Vue矩阵
+
+| 场景 | 本轮证据及实际结论 |
+| --- | --- |
+| CSV含BOM、引号、空comment | `c08-satellite.csv`真实控件上传/202→VALIDATED→COMMITTED，C08-SAT；原成功CSV在`browser-four-formats-corrected-selectors`首段/截图，命令整体随后因其他fixture警告终止，不能把整条命令当通过；最终HTTP批次和规划快照复核该成功事实 |
+| JSON省略/null/空字符串 | C08-TARGET原文件省略country、comment:null；修正fixture归属为已知US后无警告提交；空字符串另批VALIDATION_FAILED，allowWarnings=true仍422、原名称不变；`functional-followup`及浏览器错误下载 |
+| XLSX真实OOXML | `c08-station.xlsx`真实上传C08-STATION，无警告提交；初夹具误加站点不适用comment的失败保留，没有绕过ERROR |
+| TLE三行/两行 | 三行合成NORAD99981真实浏览器导入；唯一TIME_PRECISION_NORMALIZED合法WARN先阻断、逐项认可后提交；双行HTTP更新保留名称，WARN不认可422、明确认可200 |
+| 批次/行预览/校验/确认/查询 | 浏览器四格式全走真实服务，包含真实multipart、异步轮询、行差异和旧工作台刷新；成功/失败夹具分开，不把ERROR靠allowWarnings绕过 |
+| 下载 | 真实Vue下载CSV/XLSX模板、完整错误CSV；文件在ignored runtime，`browser-management`/`browser-error-download-final`；MIME/BOM/公式中和合同另由本轮完整后端测试覆盖 |
+| 清空/并发冲突/重校验 | `browser-management`真实comment旧值差异；并发PUT后409含请求号/冲突键C08-TARGET，重新校验确认后成功；最后静态保留/清空语义经新组件与浏览器复核 |
+| 编辑/删除/恢复 | 真实Vue编辑，软删确认及原因、恢复无需额外口令；`functional-followup`另HTTP404/版本冲突/恢复与历史快照不变 |
+| 最近/反向回滚/审计 | `browser-management`最新SYSTEM恢复批次→反向批次→再次反向回滚，实际审计前后像可见，未删除审计 |
+| CSV星/XLSX站/JSON目标实际计算 | `browser-planning-corrected`：站星下传8窗、选第一868s窗口，观测任务9ff4492d-8d76-492e-bb93-985bd10f9029实际SUCCEEDED 2/2，历史详情200，含C08-SAT/C08-TARGET完整对象与SATELLITE3/TARGET1、米值7078137/7278137 |
+| TLE也进入实际计算 | `browser-tle-planning-package-final`：最终独立JAR+静态页面，SAT-99981下传6窗、908s首窗，观测SUCCEEDED 2/2、历史详情200；原始结果在双流，不仅taskId |
+| 历史冻结 | 原成功记录 `2114864694660472834` 在编辑/软删后快照与结果JSON原字节不变，恢复/回滚/真实重启/最终静态页面仍一致；`functional-followup`、`recovery-result.json`、`最终运行交接.json` |
+| 视口 | 未变布局不重做C07全部三视口排列；本轮人工检查最终历史提示、保留/清空差异，C07三视口证据仍为历史，不冒称本轮重跑 |
+
+夹具来源/生成规则/每文件SHA在 `test-data/reference/catalog/C08/来源与校验.md`，TLE仅替换既有回归NORAD并重算校验位，不代表真实星。所有目录为隔离合成数据；没有生产运行输出。
+
+截图取证首轮曾在ElementPlus过渡动画/加载遮罩中截图，原图保留（含`*-first-transition.png`）；最终等待加载遮罩隐藏并禁用动画，保留字段顶部与清空行分别截图、人工复核，不拿被遮挡截图宣称可读。旧错误蓝标截图 `c08-diff-missing-keys-wrong-update.png` 与最终 `c08-diff-fixed-retained.png`/`c08-diff-fixed-cleared.png`均保留。
+
+## 4. 性能环境、计时边界与容量事实
+
+机器Windows11专业版10.0.26200，i5-14600KF（14核/20逻辑），可见内存33,337,620KiB；Java Temurin1.8.0_472，`-Xms256m -Xmx1536m`，H2 1.4.200文件库/MySQL模式。容量服务独立loopback18089，目录小demo18088不加载10万活动对象，未给仍供预览的服务投递OOM。
+
+20k生成规则为唯一C08-CAP-000000..019999稳定键/名称、固定合成KEPLER/US/120kg；CSV **{cap['fileBytes']}字节**，SHA `{cap['fileSha256']}`。首次文件未预热导入，服务已启动并初始化demo。纯解析是冷JVM main内计时，含ObjectMapper初始化与解析规范化，不含JVM进程创建或DB。上传总等待包含multipart构造/网络/可靠存储/排队/解析/校验/结果保存/100ms轮询，不能拆造独立解析阶段。实际重校验版本4→9、validatedAt推进，2.490431s还包括重解析及10万比对；最早8.6ms请求命中仍在scheduled中的no-op，不作为实际重校验指标。
+
+| 指标 | 目标 | 最终实测 | 边界/样本 |
+| --- | --- | --- | --- |
+| 20k CSV纯解析 | ≤10s | 0.747844s | 单次冷JVM、真实文件、20000行 |
+| 初次上传+解析+校验总等待 | 校验≤20s | {cap['uploadParseValidateSeconds']:.6f}s | 含排队等更宽边界，不伪造独立阶段 |
+| 真实新轮20k重校验 | ≤20s | {reval['totalRevalidationSeconds']:.6f}s | 版本/validatedAt真实推进；含10万库比对 |
+| 20k提交 | ≤30s | {cap['commitSeconds']:.6f}s | 客户端发起前至响应体读完；事务、审计/版本均含 |
+| 100k目标ACTIVE分页P95 | ≤300ms | {perf['catalog']['p95Ms']:.6f}ms | 原schema/同数据、pageSize50 |
+| 100k审计历史P95 | ≤500ms | {perf['auditHistory']['p95Ms']:.6f}ms | catalogType=TARGET、pageSize50 |
+| 实际导入历史P95 | ≤500ms | {perf['importHistory']['p95Ms']:.6f}ms | 真实3条批次；不声称有10万批次 |
+
+每类10次预热后50次串行样本；目录/审计页序列page=(i×37)%2000+1（i=0..49，最深1814页/offset90650），筛选/页深与初始失败一致。P95为排序后第ceil(0.95×50)=48个样本，nearest rank；起点在urllib请求前，终点原始响应体read完成，含网络/服务查询/序列化/传输，不含客户端随后JSON解码。重启后预热/暖态实测，不声称冷盘P95。完整50个毫秒样本在`capacity-100k-samples.json`，前后失败和所有中间样本分别留文件，未挑选一次通过。
+
+提交复核20,000活动匹配行、20,000审计，行版本1、目录版本1；样本首/中/末名/半长轴7278137米正确。20,001另批异步ROW_LIMIT失败、目录仍20,000匹配且无部分提交。100k来自20k真实API、1条demo与79,999受控seed，另补80,000标明C08_SEED的审计；不是全走同一路径上传。最终新原schema库复制业务行后的SHA与原数据完全匹配，索引/迁移元数据未复制。H2性能不能外推MySQL/达梦生产SLA，二者未实机。
+
+## 5. 权限、异常、安全及恢复矩阵
+
+以下是本轮最终完整Java测试的实际覆盖，非只引用历史结果；没有为每个边界重复开浏览器。
+
+| 边界 | 实际覆盖位置/结论 |
+| --- | --- |
+| 默认关闭/只读demo/唯一demo显式写/生产及混合profile关闭 | CatalogDisabledHttpTest、CatalogHttpTest及策略相关测试；功能关闭不创建worker/存储，生产写失败关闭 |
+| 伪身份/角色 | CatalogHttpTest头/Cookie/JSON未知身份字段拒绝，固定DEMO_USER审计，未接生产身份 |
+| 400/404/409/413/422/503与请求号/冲突键 | CatalogHttpTest/CatalogMultipartHttpTest、队列真实拒绝测试；本轮Vue实际409与错误422、HTTP恢复/404另有双流 |
+| 文件/DB一致性、失败无部分写、队列恢复 | CatalogImportServiceTest、CatalogWriteFailureTest、CatalogWriteConcurrencyTest、CatalogRollbackServiceTest；不删除审计 |
+| ZIP/宏/XXE/公式/文件名 | CatalogFileParserTest真实ZIP/XLSX宏和编码宏、压缩展开量、XXE、公式缓存拒绝、非法文件名；CatalogFileStorage/原弹道文件回归 |
+| 单位、重复键、三态、deleted不可隐式复活 | CatalogFileParserTest、CatalogWriteServiceTest/CatalogReadServiceTest及新增真实深页测试；旧数值接口不改 |
+| 原payload独立门控、审计与取消 | CatalogPayloadWriteTest/CatalogPayload相关HTTP、PlanningTaskControllerIntegrationTest及既有取消/快照回归全部在本轮完整命令中运行 |
+| 新资源限制/保留段 | CatalogResourceBoundaryTest的6个用例及本轮实际HTTP异步失败；未实测OOM |
+| 两个符号链接权限缺失 | CatalogImportServiceTest.rejectsPreexistingSymbolicStorageRoot、BallisticFileStorageTest旧结果符号链接用例skip；理由与完整XML索引见摘要，不计通过 |
+
+真实重启恢复 `actual-restart-recovery-corrected`：实际RUNNING任务c0a00ae4-73d1-4fce-ad14-5272d76d54be、实际UPLOADED批次a0c46207-5718-447d-88c1-1db55f60570f；核对本任务PID/命令/Temp根后停止并重启。批次变VALIDATION_FAILED+INTERRUPTED，任务FAILED“上次进程未保存终态，未自动续算”；未使用受控seed非终态冒充。原文件source.bin SHA与上传SHA一致，成功记录结果/快照原字节不变，至少8条目标审计仍可查；快照、回滚审计及终态均持久化。首轮驱动误期待IMPORT_INTERRUPTED而真实码为INTERRUPTED的失败保留，修正驱动后再做一次真实中断，非改产品掩盖。
+
+## 6. 冻结、原始命令与模块绑定
+
+最终源映射{summary['sourceFileCount']}文件，整体指纹 `{handoff['sourceFingerprint']}`；后端指纹 `{handoff['backendFingerprint']}`，前端指纹 `{handoff['frontendFingerprint']}`。`最终冻结源码.json`给逐文件SHA，`源码白名单.json`给本项{len(whitelist)}个源/文档/夹具SHA；旧初轮/差异首修/数值修复前冻结文件保留。
+
+每条命令有startUtc/endUtc/exitCode/command/实际argv/cwd、执行前后source映射及原始分离stdout.bin/stderr.bin。权威命令如下（完整参数以同名-command.json为准，不把摘要当实际执行命令）：
+
+| 命令标签 | exit | 时长 | UTC时间窗 |
+| --- | --- | --- | --- |
+{commands}
+
+后端最终真实命令为Java8环境下 `mvn -f <Temp>/pom.xml test`，Surefire工作目录真实backend；前端最终 `pnpm test`、`pnpm build`；同源 `mvn -f <Temp>/pom.xml package -DskipTests`。Temp POM保持原父版本/依赖/插件，真实绝对source/test/resource与全新build目录，额外Surefire工作目录只修旧测试相对资料定位，排除本地私有配置/历史static；实际POM SHA `{package['isolatedPomSha256']}`。
+
+差异显示修复涉及CatalogDiff.vue/spec、CatalogBatchRows.vue/spec及api/catalog.ts五个前端文件；其后数值实证涉及后端3个产品文件、2个测试及限额合同。`最终运行交接.json`按模块逐项验证：最终后端534、numeric package及numeric容量的相关后端SHA等于最终源；前端184项完整/构建SHA仍等于最终前端，且数值修复前后前端完全相同。最终冻结后仅报告、证据与运行驱动整理，不再修改被测产品源。
+
+保留的非通过历史：首Temp POM默认cwd导致相对test-data/Orekit丢失（529项20失败88错误2skip），只修ignored POM工作目录后完整通过；前端与大套件并行时一个旧App/T25用例超20s（179通过1失败），无并发负载原样完整复跑180项通过，未增超时；两个显示修复后各自完整182/184项通过。另有CLI/cmd多行转义、旧按钮名称/过早筛选、fixture NEW_BELONG/站点comment、截图动画/遮罩、重复相同值保存被禁用等驱动失败，均留双流/命令，不冒充产品RED。TLE最终独立静态链路命令exit0，旧待响应Promise超时的混合CLI输出不算整条通过。
+
+## 7. 独立打包与本地交接
+
+独立新JAR SHA **`{package['jarSha256']}`**，365个产品class全部major52；确认不含V15、旧索引测试类、任何test class、历史static或application-local。没有mvn clean，没有改主finalName、覆盖/解锁backend/target主JAR；运行中的原服务文件保持。
+
+- 最终后端loopback18088 / PID **{handoff['backend']['pid']}**，实际 `java -jar`，运行根 `{handoff['backend']['runRoot']}`。
+- 最终页面 [http://127.0.0.1:5188](http://127.0.0.1:5188)，标准库同源静态网关PID **{handoff['gateway']['pid']}**，静态根 `{handoff['frontendRoot']}`。最终HTTP index原字节与该根/新dist一致，前后端仍独立。
+- 独立交付根 `{package['deliveryRoot']}`，最终JAR位于backend-final/server.jar，原backend/server.jar保持原字节；外置orekit-data、初轮frontend及最终frontend-final-2分别保存，最终只由frontend-final-2提供页面。初轮和前端首修运行manifest仍留历史，最终权威为`最终运行交接.json`及`package-runtime-numeric-final.json`；首修元数据“两文件”描述只适用于那一轮，最终模块差异由SHA明确列出。
+- H2、catalog、ballistic、multipart、日志全部在外置Temp运行根；唯一demo profile+显式写，仅本地演示。原18080/PID25384、18086/PID31456及C07自建18087/PID43532、5187/PID50616均仍监听，未停止。容量18089进程与Temp根在最终交接JSON，不与小demo混用。
+
+包启动后已真实TLE规划/历史和最终静态差异/历史提示复核，不仅health。健康UP、原成功快照/结果原字节一致、最终index/assets对应新dist均由`final-delivery-check`及末轮静态命令证明。标准库网关仅验收代理，不声称生产Nginx已实跑。
+
+新增 `docs/空间目录使用与部署说明.md`，更新README及原全接口文档分册指引/51操作43路径，保留A02历史35操作验收事实。运行根单实例、停机一致备份、原文件保留、明确重校验/重新提交恢复、旧无快照限制、三态/单位/权限/版本/错误及未测生产数据库均有说明，未新增监控框架。
+
+## 8. 交付白名单与限制
+
+本项源码/合同/必要夹具白名单如下；原用户文件、两原版、storage/output生产运行结果、实际Temp POM/DB/JAR/大容量CSV/本地配置/密码均不在白名单。截图复制入verification/C08/screenshots，output原图保留。`证据白名单.json`列本项报告/命令/双流/小型驱动/截图摘要，不覆盖根代理核验文件。
+
+| 文件 | SHA256 |
+| --- | --- |
+{sourceRows}
+
+MySQL/达梦实机、生产身份、多实例、生产规模运维备份恢复、独立STK传播精度未在C08新增验收；H2、标准库网关和本地demo结果不替代这些环境。宽表仅有限增长探针、未实测OOM；负指数OOM仅在独立128MiB子JVM实证并已修复，无生产压力或预览服务OOM。已知Windows符号链接权限场景仍skip。本报告交回根代理独立任务审查及最终全分支审查，审查后按明确缺陷继续本项收口。
+'''
+(ev/'实现报告.md').write_text(report,encoding='utf-8',newline='\n');print('report written',len(report),'chars')

@@ -1,0 +1,164 @@
+{
+  "utc": "2026-10-27T01:32:57.197146+00:00",
+  "jarPath": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\delivery\\backend\\server.jar",
+  "jarSha256": "c9d674455d4cdf56c322763a47dd217d1046473449c68dae0ab947e1b2258a05",
+  "isolatedPomPath": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\pom.xml",
+  "isolatedPomSha256": "17514d909726decc81e0a881081167ba2733436dbe906eb4b707779d9a7a524e",
+  "deliveryRoot": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\delivery",
+  "runtimeRoot": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3",
+  "dataRoot": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-b4fx7fyr",
+  "backend": {
+    "pid": 59884,
+    "argv": [
+      "C:/Program Files/Eclipse Adoptium/jdk-8.0.472.8-hotspot/bin/java.exe",
+      "-Xms256m",
+      "-Xmx1536m",
+      "-jar",
+      "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\delivery\\backend\\server.jar",
+      "--server.address=127.0.0.1",
+      "--server.port=18088",
+      "--spring.profiles.active=demo",
+      "--space.catalog.import.enabled=true",
+      "--space.catalog.demo-allow-anonymous-write=true",
+      "--spring.datasource.url=jdbc:h2:file:C:/Users/ADMINI~1/AppData/Local/Temp/space-c08-b4fx7fyr/db;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1",
+      "--spring.datasource.username=sa",
+      "--spring.datasource.password=",
+      "--spring.datasource.driver-class-name=org.h2.Driver",
+      "--space.catalog.import.storage-root=C:/Users/ADMINI~1/AppData/Local/Temp/space-c08-b4fx7fyr/catalog",
+      "--ballistic.files.root=C:/Users/ADMINI~1/AppData/Local/Temp/space-c08-b4fx7fyr/ballistic",
+      "--spring.servlet.multipart.location=C:/Users/ADMINI~1/AppData/Local/Temp/space-c08-b4fx7fyr",
+      "--logging.file.name=C:/Users/ADMINI~1/AppData/Local/Temp/space-c08-b4fx7fyr/server.log"
+    ],
+    "cwd": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\delivery",
+    "runRoot": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-b4fx7fyr"
+  },
+  "gateway": {
+    "pid": 54384,
+    "argv": [
+      "C:\\Python314\\python.exe",
+      "G:\\5-YG\\space-ground-visible\\verification\\runtime\\C08\\same_origin_gateway.py",
+      "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\delivery\\frontend"
+    ],
+    "port": 5188
+  },
+  "frontendRoot": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-final-review-rwklo9a3\\delivery\\frontend",
+  "frontendManifest": {
+    "favicon.svg": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66",
+    "icons.svg": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a",
+    "index.html": "f553e84bd9c29fbea89be59f747af9445745cb2b9c19ebd0437523b04b65412e",
+    "assets/CatalogManagement-Bnp8Eug7.js": "c2dc599c24d7db05bb809f9b43308aeaf7b7a63d35c0a0a1e72032c0f00367be",
+    "assets/CatalogManagement-CDAbDWD9.css": "4384075ff3cdea81ad013169ed1a2aa1c0c804ec584c2f7162554fcd83050b4c",
+    "assets/index-Cy7tEKHD.css": "8e87ccc48b0a264e31ed4eb59baee5212d82469196c5efcde5b4c7d428b846f7",
+    "assets/index-DYjWadOw.js": "7eb7845c489f0769b90bad0a26568ceed8fa35822d4424b159652dd0046e2297",
+    "samples/trajectory-0.1s-standard.csv": "5734dbfce47108374d390497f40b61a1246c451d945604c0d61c5b6f2005fec8"
+  },
+  "productClassCount": 365,
+  "allProductClassMajor52": true,
+  "removedMigrationAndTestsAbsent": true,
+  "jarHealth": {
+    "status": "UP"
+  },
+  "identityMode": "DEMO_ANONYMOUS",
+  "portsBefore": [
+    {
+      "LocalAddress": "::",
+      "LocalPort": 18086,
+      "OwningProcess": 31456
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 18089,
+      "OwningProcess": 30256
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 18088,
+      "OwningProcess": 32848
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 18080,
+      "OwningProcess": 38776
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 5188,
+      "OwningProcess": 17116
+    }
+  ],
+  "portsAfter": [
+    {
+      "LocalAddress": "::",
+      "LocalPort": 18086,
+      "OwningProcess": 31456
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 18089,
+      "OwningProcess": 30256
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 18088,
+      "OwningProcess": 59884
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 18080,
+      "OwningProcess": 38776
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 5188,
+      "OwningProcess": 54384
+    }
+  ],
+  "sourceFingerprint": "889d141ed1a924045540188614c0342f7f305122e84b6ff82631e107555a8ee8",
+  "backendFingerprint": "d6f70deb78ac79efd9ee47527968aee4a6e226920326216086bbd1aeb9a2346a",
+  "frontendFingerprint": "1c73c8b73c86dbec8abdc4f36ae7d547552616014538b63923a058c7dce70491",
+  "sourceWhitelistCount": 37,
+  "moduleEvidence": {
+    "final-review-java8-full-corrected": {
+      "exitCode": 0,
+      "startUtc": "2026-10-27T01:21:18.772499+00:00",
+      "endUtc": "2026-10-27T01:23:28.511349+00:00",
+      "elapsedSeconds": 129.73876850004308,
+      "sourcesUnchanged": true,
+      "relevantModuleShaMatchesFinal": true
+    },
+    "final-review-frontend-full-cleanup": {
+      "exitCode": 0,
+      "startUtc": "2026-10-27T01:29:18.561463+00:00",
+      "endUtc": "2026-10-27T01:30:37.675892+00:00",
+      "elapsedSeconds": 79.11434830003418,
+      "sourcesUnchanged": true,
+      "relevantModuleShaMatchesFinal": true
+    },
+    "final-review-frontend-build": {
+      "exitCode": 0,
+      "startUtc": "2026-10-27T01:31:07.737048+00:00",
+      "endUtc": "2026-10-27T01:31:28.055716+00:00",
+      "elapsedSeconds": 20.318594799842685,
+      "sourcesUnchanged": true,
+      "relevantModuleShaMatchesFinal": true
+    },
+    "final-review-isolated-package": {
+      "exitCode": 0,
+      "startUtc": "2026-10-27T01:30:42.571051+00:00",
+      "endUtc": "2026-10-27T01:30:46.405545+00:00",
+      "elapsedSeconds": 3.8344151000492275,
+      "sourcesUnchanged": true,
+      "relevantModuleShaMatchesFinal": true
+    }
+  },
+  "authoritativeCommands": [
+    "final-review-java8-full-corrected-command.json",
+    "final-review-frontend-full-cleanup-command.json",
+    "final-review-frontend-build-command.json",
+    "final-review-isolated-package-command.json"
+  ],
+  "focusedBrowserEvidence": "final-review-browser-static-complete-command.json",
+  "persistedSnapshotResultUnchanged": true,
+  "priorCapacityEvidence": "numeric-final-capacity-sample-command.json",
+  "capacityNotRerunForTheseChanges": true
+}

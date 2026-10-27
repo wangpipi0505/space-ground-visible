@@ -1,0 +1,27 @@
+$ vitest run "src/components/catalog/CatalogBatchRows.spec.ts"
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/catalog/CatalogBatchRows.spec.ts > CatalogBatchRows 差异数据来源 > uses normalized partial values for a real preview with after:null
+AssertionError: expected { id: '保留', '名称': '保留', '备注': '保留' } to match object { id: '保留', '名称': '保留', '备注': '将清空' }
+
+- Expected
++ Received
+
+  {
+    "id": "保留",
+    "名称": "保留",
+-   "备注": "将清空",
++   "备注": "保留",
+  }
+
+ ❯ src/components/catalog/CatalogBatchRows.spec.ts:31:20
+     29|     const rows = wrapper.findAll('.catalog-diff tbody tr')
+     30|     const states = Object.fromEntries(rows.map(row => [row.find('th').…
+     31|     expect(states).toMatchObject({ id: '保留', 名称: '保留', 备注: '将清空' })
+       |                    ^
+     32|     expect(rows.find(row => row.find('th').text() === '备注')!.text()).t…
+     33|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

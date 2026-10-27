@@ -1,7 +1,10 @@
 package com.runisys.orbit.spacevisibility.api.space.catalog;
 
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.core.JsonToken;
 import com.fasterxml.jackson.databind.*;
 import com.fasterxml.jackson.databind.node.*;
+import com.runisys.orbit.spacevisibility.application.space.catalog.CatalogFileParser;
 import com.runisys.orbit.spacevisibility.application.space.catalog.CatalogModels.CatalogException;
 import java.math.BigInteger;
 import java.util.*;
@@ -17,8 +20,17 @@ final class CatalogJson {
     private CatalogJson() {}
 
     static JsonNode exact(JsonNode node) {
-        if (node.isFloatingPointNumber())
-            return TextNode.valueOf(node.decimalValue().toPlainString());
+        if (node.isFloatingPointNumber()) {
+            java.math.BigDecimal value;
+            try {
+                value = node.decimalValue();
+            } catch (NumberFormatException e) {
+                throw CatalogFileParser.numberLimit();
+            }
+            // 历史raw也可能已有极端指数，不能因行校验失败就跳过出站资源防线。
+            CatalogFileParser.checkNumber(value);
+            return TextNode.valueOf(value.toPlainString());
+        }
         if (node.isIntegralNumber() && node.bigIntegerValue().abs().compareTo(SAFE) > 0)
             return TextNode.valueOf(node.bigIntegerValue().toString());
         if (node.isObject()) {
@@ -36,6 +48,14 @@ final class CatalogJson {
 
     static ObjectNode body(String text, String... fields) {
         try {
+            // HTTP补丁在建树前复用数值token守卫；不改变正常科学记数及精确文本合同。
+            try (JsonParser parser = INPUT.getFactory().createParser(text)) {
+                JsonToken token;
+                while ((token = parser.nextToken()) != null)
+                    if (token == JsonToken.VALUE_NUMBER_INT
+                            || token == JsonToken.VALUE_NUMBER_FLOAT)
+                        CatalogFileParser.checkNumberToken(parser.getText());
+            }
             JsonNode node = INPUT.readTree(text);
             if (node == null || !node.isObject()) throw invalid();
             Set<String> allowed = new HashSet<>(Arrays.asList(fields));

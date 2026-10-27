@@ -56,6 +56,8 @@ class CatalogPayloadWriteTest extends CatalogWriteFixture {
         String old = db(CatalogType.SATELLITE, "SAT-P").path("payloadJson").asText();
         ObjectNode second = service.updateSatellitePayload(1L, value -> "{ \"x\" : 1 }", actor);
         String newer = db(CatalogType.SATELLITE, "SAT-P").path("payloadJson").asText();
+        // H2的JSON对象存储会规范化空格；这一旧用例实际未制造原文本差异，不能代替下面的双层JSON探针。
+        assertThat(newer).isEqualTo(old);
         ObjectNode reversed =
                 service.rollback(
                         second.path("batchId").asText(),
@@ -68,6 +70,72 @@ class CatalogPayloadWriteTest extends CatalogWriteFixture {
                 actor);
         assertThat(db(CatalogType.SATELLITE, "SAT-P").path("payloadJson").asText())
                 .isEqualTo(newer);
+    }
+
+    /** 内部公开载荷服务及历史记录允许双层JSON；外层字符串使H2保留内部空格，HTTP强类型入口不接受任意根字符串。 */
+    @Test
+    void internallyEncodedJsonPayloadRestoresDistinctRawTextAcrossBothRollbacks() throws Exception {
+        seed();
+        String firstText = json.writeValueAsString("{\"x\":1}");
+        String secondText = json.writeValueAsString("{ \"x\" : 1 }");
+        service.updateSatellitePayload(1L, old -> firstText, actor);
+        ObjectNode before = db(CatalogType.SATELLITE, "SAT-P");
+        ObjectNode second = service.updateSatellitePayload(1L, old -> secondText, actor);
+        ObjectNode after = db(CatalogType.SATELLITE, "SAT-P");
+        String old = before.path("payloadJson").asText(),
+                newer = after.path("payloadJson").asText();
+        assertThat(old).isEqualTo(firstText);
+        assertThat(newer).isEqualTo(secondText).isNotEqualTo(old);
+        assertThat(after.path("payload"))
+                .isEqualTo(before.path("payload"))
+                .isEqualTo(json.readTree("{\"x\":1}"));
+        assertThat(
+                        new String(
+                                jdbc.queryForObject(
+                                        "SELECT PAYLOAD_JSON_ FROM ZG_XZ_MANAGE WHERE ID_=1",
+                                        byte[].class),
+                                java.nio.charset.StandardCharsets.UTF_8))
+                .isEqualTo(newer);
+        System.out.println(
+                "C08 raw payload probe: before="
+                        + old
+                        + "; after="
+                        + newer
+                        + "; distinctRaw=true; equalSemanticPayload=true; entry=internal-service-not-arbitrary-HTTP");
+        ObjectNode reversed =
+                service.rollback(
+                        second.path("batchId").asText(),
+                        new RollbackRequest(1L, 2L, REASON, "确认回滚"),
+                        actor);
+        assertThat(db(CatalogType.SATELLITE, "SAT-P").path("payloadJson").asText()).isEqualTo(old);
+        ObjectNode reversedAgain =
+                service.rollback(
+                        reversed.path("batchId").asText(),
+                        new RollbackRequest(1L, 3L, REASON, "确认回滚"),
+                        actor);
+        assertThat(db(CatalogType.SATELLITE, "SAT-P").path("payloadJson").asText())
+                .isEqualTo(newer);
+        assertThat(version(CatalogType.SATELLITE)).isEqualTo(4);
+        assertThat(events).hasSize(4);
+        // 审计摘要必须标记真实改变的载荷原文；两次反向各有且仅有payload，不能以相同语义树吞掉字段。
+        String firstAudit =
+                jdbc.queryForObject(
+                        "SELECT CHANGED_FIELDS_ FROM ZG_CATALOG_CHANGE_LOG WHERE BATCH_ID_=?",
+                        String.class,
+                        reversed.path("batchId").asText());
+        String secondAudit =
+                jdbc.queryForObject(
+                        "SELECT CHANGED_FIELDS_ FROM ZG_CATALOG_CHANGE_LOG WHERE BATCH_ID_=?",
+                        String.class,
+                        reversedAgain.path("batchId").asText());
+        com.fasterxml.jackson.databind.JsonNode expected = json.readTree("[\"payload\"]");
+        com.fasterxml.jackson.databind.JsonNode firstChanged = json.readTree(firstAudit),
+                secondChanged = json.readTree(secondAudit);
+        org.assertj.core.api.SoftAssertions.assertSoftly(
+                softly -> {
+                    softly.assertThat(firstChanged).as("首次逆批次真实DB审计摘要").isEqualTo(expected);
+                    softly.assertThat(secondChanged).as("再次逆批次真实DB审计摘要").isEqualTo(expected);
+                });
     }
 
     @Test

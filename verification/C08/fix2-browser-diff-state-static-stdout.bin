@@ -1,0 +1,15 @@
+### Result
+{"missingKeysRemain":true,"explicitNullCleared":true,"states":{"id":"保留","catalogKey":"保留","rowVersion":"保留","deleted":"保留","名称":"保留","scid":"保留","noradCatId":"保留","objectId":"保留","modelType":"保留","历元（UTC）":"保留","TLE 第一行":"保留","TLE 第二行":"保留","半长轴（米）":"保留","偏心率":"保留","轨道倾角（度）":"保留","平近点角（度）":"保留","升交点赤经（度）":"保留","近地点幅角（度）":"保留","国家":"保留","质量（千克）":"保留","发射日期":"保留","雷达截面分类":"保留","备注":"将清空","目标归属":"保留","type":"保留","libraryModelId":"保留","objectName":"保留","period":"保留","inclination":"保留","apogee":"保留","perigee":"保留","rcsValue":"保留","source":"保留","sourceBatchId":"保留","deletedAt":"保留","deletedBy":"保留","deleteReason":"保留","createTime":"保留","updateBy":"保留","updateTime":"保留","createBy":"保留","createOrgId":"保留"}}
+### Ran Playwright code
+```js
+await (async page => {
+  await page.goto('http://127.0.0.1:5188');await page.getByRole('tab',{name:'目录管理',exact:true}).click();await page.getByRole('button',{name:'新建导入',exact:true}).click();await page.getByRole('combobox',{name:'导入目录类型',exact:true}).selectOption('TARGET');await page.getByRole('combobox',{name:'文件格式',exact:true}).selectOption('JSON');await page.getByLabel('选择目录文件',{exact:true}).setInputFiles('test-data/reference/catalog/C08/c08-clear.json');await page.getByRole('button',{name:'上传并解析',exact:true}).click();await page.getByRole('button',{name:'查看第1行差异',exact:true}).click();
+  const dialog=page.getByRole('dialog',{name:'导入行字段差异',exact:true});
+  const states=await dialog.locator('tbody tr').evaluateAll(rows=>Object.fromEntries(rows.map(row=>[row.querySelector('th')?.textContent?.trim(),row.querySelector('.catalog-state')?.textContent?.trim()])));
+  for(const label of ['id','名称','半长轴（米）'])if(states[label]!=='保留')throw new Error(label+'缺键误标:'+states[label]);
+  await page.screenshot({path:'output/playwright/c08-diff-fixed-retained.png',fullPage:true,animations:'disabled'});
+  const cleared=dialog.getByRole('cell',{name:'将清空',exact:true});await cleared.scrollIntoViewIfNeeded();await page.screenshot({path:'output/playwright/c08-diff-fixed-cleared.png',fullPage:true,animations:'disabled'});
+  return {missingKeysRemain:true,explicitNullCleared:true,states};
+}
+)(page);
+```

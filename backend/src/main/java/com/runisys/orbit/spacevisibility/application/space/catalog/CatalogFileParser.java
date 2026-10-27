@@ -14,6 +14,9 @@ import org.springframework.stereotype.Component;
 @Component
 public class CatalogFileParser {
     public static final int MAX_ROWS = 20000, MAX_CELL_CHARS = 65536;
+    /** 官方字段不足32个；限制宽表及全文件未知字段诊断，避免小文件放大成海量issue。 */
+    public static final int MAX_FIELDS = 64, MAX_UNKNOWN_FIELDS = 20000;
+
     public static final long MAX_BYTES = 20L * 1024 * 1024;
     private final ObjectMapper mapper;
 
@@ -22,8 +25,7 @@ public class CatalogFileParser {
     }
 
     /**
-     * 读取调用方提供的文件流并返回纯补丁。文件名仅校验，不参与路径构造。
-     * mode只用于文件内动作约束；defaultBelong仅校验形态，留给C03在确认新建目标后使用。
+     * 读取调用方提供的文件流并返回纯补丁。文件名仅校验，不参与路径构造。 mode只用于文件内动作约束；defaultBelong仅校验形态，留给C03在确认新建目标后使用。
      * 本层不判断键是否存在、不补业务必填值、不访问部署目录或数据库。
      *
      * @throws CatalogException 文件级语法、文件名、参数、编码或资源边界错误
@@ -79,7 +81,17 @@ public class CatalogFileParser {
         }
         if (rows.isEmpty()) throw new CatalogException("EMPTY_FILE", "文件没有数据记录");
         CatalogRowNormalizer normalizer = new CatalogRowNormalizer(mapper);
-        for (Row row : rows) normalizer.normalize(row, type, mode);
+        int unknown = issues.size();
+        for (Row row : rows) {
+            checkFields(row.getRaw().size());
+            Iterator<String> names = row.getRaw().fieldNames();
+            while (names.hasNext()) {
+                if (!CatalogRowNormalizer.isOfficial(names.next())
+                        && ++unknown > MAX_UNKNOWN_FIELDS)
+                    throw new CatalogException("ISSUE_LIMIT", "全文件未知字段最多20000个", 413);
+            }
+            normalizer.normalize(row, type, mode);
+        }
         return new ParsedFile(rows, issues, stream.count);
     }
 
@@ -162,11 +174,50 @@ public class CatalogFileParser {
         if (length > MAX_CELL_CHARS)
             throw new CatalogException("CELL_LIMIT", "单元格或文本行超过65536字符", 413);
     }
+
+    /** JSON数值token先检查词法长度及precision/scale，避免原始树在输出普通十进制文本时放大。 */
+    public static void checkNumberToken(String text) {
+        if (text.length() > 1100) throw numberLimit();
+        try {
+            checkNumber(new java.math.BigDecimal(text));
+        } catch (NumberFormatException e) {
+            throw numberLimit();
+        }
+    }
+
+    /** 与原归一化decimal守卫保持1000位/scale边界；必须在toPlainString或scale换算之前调用。 */
+    public static void checkNumber(java.math.BigDecimal value) {
+        if (value.precision() > 1000 || Math.abs((long) value.scale()) > 1000) throw numberLimit();
+    }
+
+    /** 统一资源超限码，出站历史raw与入站JSON均安全返回413，绝不尝试展开异常指数。 */
+    public static CatalogException numberLimit() {
+        return new CatalogException(
+                "NUMBER_LIMIT", "数值有效位数或scale绝对值不能超过1000，JSON数值token不能超过1100字符", 413);
+    }
+    /** 在构造行对象/诊断前拒绝超宽记录；CSV、XLSX表头与JSON对象共用64字段合同。 */
+    public static void checkFields(int count) {
+        if (count > MAX_FIELDS) throw new CatalogException("FIELD_LIMIT", "每行或对象最多64个字段/列", 413);
+    }
+    /** 字段名会在每行raw及诊断中重复保存，128字符先于行构造检查。 */
+    public static void checkFieldName(String name) {
+        if (name != null && name.length() > 128)
+            throw new CatalogException("FIELD_NAME_LIMIT", "字段名最多128字符", 413);
+    }
+    /** 表头固定的CSV/XLSX可在每行构造前计算全文件未知字段数量，不静默截断校验。 */
+    public static void checkUnknownFields(List<String> headers, int rowCount) {
+        long unknown = 0;
+        for (String name : headers) if (!CatalogRowNormalizer.isOfficial(name)) unknown++;
+        if (unknown * rowCount > MAX_UNKNOWN_FIELDS)
+            throw new CatalogException("ISSUE_LIMIT", "全文件未知字段最多20000个", 413);
+    }
     /** CSV和Excel表头必须至少包含一个官方字段；未知字段保留在raw并在规范化时告警。 */
     public static void validateHeaders(List<String> headers) {
+        checkFields(headers.size());
         Set<String> names = new HashSet<>();
         boolean official = false;
         for (String h : headers) {
+            checkFieldName(h);
             if (h == null || h.trim().isEmpty() || !names.add(h))
                 throw new CatalogException("INVALID_HEADER", "表头为空或重复");
             official |= CatalogRowNormalizer.isOfficial(h);

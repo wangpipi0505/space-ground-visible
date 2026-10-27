@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "G:\5-YG\space-ground-visible\verification\C08\scripts\http_acceptance.py", line 58, in <module>
+    probes.append(dict(columns=cols,rows=10,bytes=len(data),status=batch['status'],issueCount=sum(len(x['issues']) for x in preview['records']),seconds=time.perf_counter()-start,batchId=batch['batchId']))
+                                                                                              ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\5-YG\space-ground-visible\verification\C08\scripts\http_acceptance.py", line 58, in <genexpr>
+    probes.append(dict(columns=cols,rows=10,bytes=len(data),status=batch['status'],issueCount=sum(len(x['issues']) for x in preview['records']),seconds=time.perf_counter()-start,batchId=batch['batchId']))
+                                                                                                      ~^^^^^^^^^^
+KeyError: 'issues'

@@ -1,0 +1,30 @@
+$ vitest run "src/components/catalog/CatalogDiff.spec.ts"
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/catalog/CatalogDiff.spec.ts > CatalogDiff 三态展示 > keeps missing identity/name/orbit keys when only comment is explicitly cleared
+AssertionError: expected { id: '更新', '名称': '更新', …(2) } to deeply equal { id: '保留', '名称': '保留', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "id": "保留",
+-   "半长轴（米）": "保留",
+-   "名称": "保留",
++   "id": "更新",
++   "半长轴（米）": "更新",
++   "名称": "更新",
+    "备注": "将清空",
+  }
+
+ ❯ src/components/catalog/CatalogDiff.spec.ts:16:29
+     14|       after: { comment: null }, changedFields: ['comment'], clearedFie…
+     15|     } })
+     16|     expect(states(wrapper)).toEqual({ id: '保留', 名称: '保留', '半长轴（米）': '保…
+       |                             ^
+     17|     expect(wrapper.text()).toContain('C08清空旧备注')
+     18|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,6 +1,9 @@
-import { flushPromises, mount } from '@vue/test-utils'
+import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
 import ElementPlus from 'element-plus'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
+// 每例释放完整工作台及Element Plus副作用；不能让前例页面累积拖慢后续T25用例。
+enableAutoUnmount(afterEach)
 
 vi.mock('./api/client', () => ({
   ApiRequestError: class ApiRequestError extends Error {},

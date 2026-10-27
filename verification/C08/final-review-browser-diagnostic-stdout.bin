@@ -1,0 +1,151 @@
+### Page
+- Page URL: http://127.0.0.1:5188/
+- Page Title: 空间目标可见窗口规划
+- Console: 1 errors, 0 warnings
+### Snapshot
+```yaml
+- main [ref=e3]:
+  - heading "空间目标可见窗口规划" [level=1] [ref=e5]
+  - generic [ref=e6]:
+    - tablist [ref=e10]:
+      - tab "规划工作台" [ref=e12]
+      - tab "任务结果记录" [ref=e13]
+      - tab "目录管理" [selected] [ref=e14]
+      - tab "可视窗口计算" [ref=e15]
+      - tab "目标弹道拟合" [ref=e16]
+    - tabpanel "目录管理" [ref=e18]:
+      - region "空间目录管理" [ref=e19]:
+        - generic [ref=e20]:
+          - generic [ref=e21]:
+            - heading "目录管理" [level=2] [ref=e22]
+            - paragraph [ref=e23]: 维护规划输入 · 预览差异 · 追溯每次变更
+          - generic [ref=e24]:
+            - generic [ref=e25]: 演示可写 · 演示操作人
+            - button "刷新能力与目录" [ref=e26] [cursor=pointer]
+            - button "新建导入" [ref=e27] [cursor=pointer]
+        - region "目录导入向导" [ref=e28]:
+          - generic [ref=e29]:
+            - heading "导入目录" [level=3] [ref=e30]
+            - button "关闭向导" [ref=e31] [cursor=pointer]
+          - navigation "导入步骤" [ref=e32]:
+            - generic [ref=e33]: 1 · 选择类型与文件
+            - generic [ref=e34]: 2 · 解析预览
+            - generic [ref=e35]: 3 · 校验结果
+            - generic [ref=e36]: 4 · 确认提交
+          - generic [ref=e37]:
+            - strong [ref=e38]: 5f4fef12-098c-429f-a7dd-2f740a9f1ee4
+            - generic [ref=e39]: VALIDATED · 批次版本 4 · 基准目录版本 19
+            - generic [ref=e40]: c08-clear.json · 100 字节 · 1 行
+            - code [ref=e41]: SHA-256 de367897046abc860cc53a177bc5d9b4562a7876d50eef522c0d38af5082cb19
+          - paragraph [ref=e42]: 文件级 WARN · DUPLICATE_FILE：24小时内已有同类型相同文件，请确认重复上传
+          - generic [ref=e43]:
+            - generic [ref=e44]:
+              - generic [ref=e45]: 总行
+              - strong [ref=e46]: "1"
+            - generic [ref=e47]:
+              - generic [ref=e48]: 有效
+              - strong [ref=e49]: "1"
+            - generic [ref=e50]:
+              - generic [ref=e51]: 错误
+              - strong [ref=e52]: "0"
+            - generic [ref=e53]:
+              - generic [ref=e54]: 警告
+              - strong [ref=e55]: "0"
+            - generic [ref=e56]:
+              - generic [ref=e57]: 新增
+              - strong [ref=e58]: "0"
+            - generic [ref=e59]:
+              - generic [ref=e60]: 更新
+              - strong [ref=e61]: "1"
+            - generic [ref=e62]:
+              - generic [ref=e63]: 保留
+              - strong [ref=e64]: "0"
+            - generic [ref=e65]:
+              - generic [ref=e66]: 删除
+              - strong [ref=e67]: "0"
+          - generic [ref=e68]:
+            - paragraph [ref=e69]: 请核对新增、更新、删除数量与每一项“将清空”原值。错误必须修正后新建导入；版本冲突可重新校验。
+            - generic [ref=e70]:
+              - text: 变更原因（10—200字）
+              - textbox "导入变更原因" [ref=e71]: 最终审查实际提交期间能力刷新不得卸载向导
+            - generic [ref=e72]:
+              - text: 输入“确认导入”
+              - textbox "导入确认文字" [ref=e73]: 确认导入
+            - generic [ref=e74]:
+              - checkbox "我已核对新增/更新/删除数量与将清空字段" [checked] [active] [ref=e75]
+              - text: 我已核对新增/更新/删除数量与将清空字段
+            - generic [ref=e76]:
+              - checkbox "我已逐项阅读并明确认可 WARN 警告" [ref=e77]
+              - text: 我已逐项阅读并明确认可 WARN 警告
+          - generic [ref=e78]:
+            - button "上一步" [ref=e79] [cursor=pointer]
+            - button "提交导入" [disabled] [ref=e80]
+            - button "重新读取批次" [ref=e81] [cursor=pointer]
+            - button "重新校验" [ref=e82] [cursor=pointer]
+            - button "新建导入" [ref=e83] [cursor=pointer]
+        - navigation "目录分类" [ref=e84]:
+          - button "卫星目录" [ref=e85] [cursor=pointer]
+          - button "目标目录" [ref=e86] [cursor=pointer]
+          - button "地面站目录" [ref=e87] [cursor=pointer]
+          - button "导入历史" [ref=e88] [cursor=pointer]
+          - button "变更审计" [ref=e89] [cursor=pointer]
+        - generic [ref=e90]:
+          - generic [ref=e91]:
+            - text: 记录状态
+            - combobox "记录状态" [ref=e92]:
+              - option "有效 ACTIVE" [selected]
+              - option "已删除 DELETED"
+              - option "全部 ALL"
+          - generic [ref=e93]:
+            - text: 名称或目录键
+            - textbox "目录关键词" [ref=e94]: C08-TARGET
+          - generic [ref=e95]:
+            - text: 来源
+            - textbox "来源" [ref=e96]
+          - generic [ref=e97]:
+            - text: 模型
+            - combobox "模型" [ref=e98]:
+              - option "全部" [selected]
+              - option "KEPLER_6"
+              - option "TLE_SGP4"
+          - generic [ref=e99]:
+            - text: 目标归属
+            - textbox "目标归属" [ref=e100]
+          - button "查询" [ref=e101] [cursor=pointer]
+        - paragraph [ref=e102]: 共 1 条 · 当前目录版本 19 · 点击查看完整详情与审计
+        - table [ref=e104]:
+          - rowgroup [ref=e105]:
+            - row [ref=e106]:
+              - columnheader "名称 / 目录键" [ref=e107]
+              - columnheader "模型 / 状态" [ref=e108]
+              - columnheader "标识 / 归属" [ref=e109]
+              - columnheader "历元（UTC）" [ref=e110]
+              - columnheader "来源 / 版本" [ref=e111]
+              - columnheader "操作" [ref=e112]
+          - rowgroup [ref=e113]:
+            - row [ref=e114]:
+              - cell "C08合成目标星 C08-TARGET" [ref=e115]:
+                - strong [ref=e116]: C08合成目标星
+                - generic [ref=e117]: C08-TARGET
+              - cell "KEPLER_6 有效" [ref=e118]:
+                - text: KEPLER_6
+                - generic [ref=e119]: 有效
+              - cell "3 US" [ref=e120]:
+                - text: "3"
+                - generic [ref=e121]: US
+              - cell "2026-07-01T10:00:00Z" [ref=e122]
+              - cell "MANUAL 行版本 19 f8e4da06-f03a-462b-8ca9-e6af35f568f8" [ref=e123]:
+                - text: MANUAL
+                - generic [ref=e124]: 行版本 19
+                - generic [ref=e125]: f8e4da06-f03a-462b-8ca9-e6af35f568f8
+              - cell [ref=e126]:
+                - button "查看详情" [ref=e127] [cursor=pointer]
+        - generic [ref=e128]:
+          - button "Go to previous page" [disabled] [ref=e129]
+          - list [ref=e130]:
+            - listitem "page 1" [ref=e131]: "1"
+          - button "Go to next page" [disabled] [ref=e132]
+          - generic [ref=e133]: Total 1
+```
+### Events
+- New console entries: .playwright-cli\console-2026-10-27T01-33-15-041Z.log#L1

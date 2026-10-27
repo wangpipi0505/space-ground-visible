@@ -51,6 +51,40 @@ class CatalogHttpTest {
 
     static final String BASE = "/api/v1/space/catalog", REASON = "为目录HTTP回归验证进行本次修改";
 
+    /** 极端JSON指数在建树/普通文本输出前拒绝；HTTP补丁无写入，异步导入明确失败而非遗留危险raw。 */
+    @Test
+    void extremeNumericResourcesFailSafelyWithoutCatalogOrAuditWrites() throws Exception {
+        long auditBefore =
+                jdbc.queryForObject("SELECT COUNT(*) FROM ZG_CATALOG_CHANGE_LOG", Long.class);
+        for (String value : Arrays.asList("1e1000000000", "1e-1000000000")) {
+            http.perform(
+                            put(BASE + "/items/satellites/C08-NUMERIC-NOTFOUND")
+                                    .contentType("application/json")
+                                    .content(
+                                            "{\"patch\":{\"weightKg\":"
+                                                    + value
+                                                    + "},\"expectedRowVersion\":0,\"reason\":\""
+                                                    + REASON
+                                                    + "\"}"))
+                    .andExpect(status().isPayloadTooLarge())
+                    .andExpect(jsonPath("$.code").value("NUMBER_LIMIT"))
+                    .andExpect(jsonPath("$.requestId").isNotEmpty());
+        }
+        JsonNode batch =
+                upload(
+                        "{\"schemaVersion\":\"1.0\",\"catalogType\":\"STATION\",\"items\":[{\"catalogKey\":\"C08-NUMERIC-"
+                                + UUID.randomUUID()
+                                + "\",\"longitudeDeg\":1e-1000000000}]}");
+        batch = ready(batch.path("batchId").asText());
+        assertThat(batch.path("status").asText()).isEqualTo("VALIDATION_FAILED");
+        assertThat(batch.path("issues").findValue("code").asText()).isEqualTo("NUMBER_LIMIT");
+        http.perform(get(BASE + "/imports/" + batch.path("batchId").asText() + "/rows"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.total").value(0));
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM ZG_CATALOG_CHANGE_LOG", Long.class))
+                .isEqualTo(auditBefore);
+    }
+
     JsonNode body(MvcResult r) throws Exception {
         return mapper.readTree(r.getResponse().getContentAsByteArray());
     }

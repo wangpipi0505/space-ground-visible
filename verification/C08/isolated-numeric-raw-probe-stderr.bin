@@ -1,0 +1,12 @@
+Exception in thread "main" java.lang.NumberFormatException
+	at java.math.BigDecimal.<init>(BigDecimal.java:501)
+	at java.math.BigDecimal.<init>(BigDecimal.java:387)
+	at java.math.BigDecimal.<init>(BigDecimal.java:813)
+	at java.math.BigDecimal.valueOf(BigDecimal.java:1291)
+	at com.fasterxml.jackson.databind.node.DoubleNode.decimalValue(DoubleNode.java:89)
+	at com.runisys.orbit.spacevisibility.api.space.catalog.NumericBoundaryProbe.main(NumericBoundaryProbe.java:12)
+Traceback (most recent call last):
+  File "G:\5-YG\space-ground-visible\verification\runtime\C08\probe_numeric.py", line 9, in <module>
+    assert r.returncode==23,'探针不符合预期，须按实际结果重新判断'
+           ^^^^^^^^^^^^^^^^
+AssertionError: 探针不符合预期，须按实际结果重新判断

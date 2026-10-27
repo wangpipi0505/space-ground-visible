@@ -1,0 +1,135 @@
+{
+  "utc": "2026-10-27T00:20:25.133633+00:00",
+  "sourceFingerprint": "35443926a076e3a5f2eedea0b4c39503a445627a8a1cd2ce5cb57c5586845120",
+  "backendFingerprint": "be014867cb530f45335756ea7e888cb2ae7b61c392dc901de6e5c0c932087317",
+  "frontendFingerprint": "b157305c52e08fcb7da1f3826cb524b18afdb97775617a871fcd632a5692083f",
+  "moduleEvidence": {
+    "final-java8-full-corrected": {
+      "exitCode": 0,
+      "startUtc": "2026-10-27T00:02:12.972914+00:00",
+      "endUtc": "2026-10-27T00:03:24.200464+00:00",
+      "elapsedSeconds": 71.22747360006906,
+      "relevantModuleShaMatchesFinal": true
+    },
+    "final-isolated-package": {
+      "exitCode": 0,
+      "startUtc": "2026-10-27T00:06:21.736230+00:00",
+      "endUtc": "2026-10-27T00:06:29.049797+00:00",
+      "elapsedSeconds": 7.313483400037512,
+      "relevantModuleShaMatchesFinal": true
+    },
+    "capacity-frozen-same-data-final": {
+      "exitCode": 0,
+      "startUtc": "2026-10-27T00:08:34.293609+00:00",
+      "endUtc": "2026-10-27T00:08:51.230472+00:00",
+      "elapsedSeconds": 16.93678759993054,
+      "relevantModuleShaMatchesFinal": true
+    },
+    "fix2-final-frontend-test": {
+      "exitCode": 0,
+      "startUtc": "2026-10-27T00:17:26.352074+00:00",
+      "endUtc": "2026-10-27T00:18:43.590747+00:00",
+      "elapsedSeconds": 77.23859689990059,
+      "relevantModuleShaMatchesFinal": true
+    },
+    "fix2-final-frontend-build": {
+      "exitCode": 0,
+      "startUtc": "2026-10-27T00:18:43.708231+00:00",
+      "endUtc": "2026-10-27T00:18:47.547198+00:00",
+      "elapsedSeconds": 3.8388899001292884,
+      "relevantModuleShaMatchesFinal": true
+    }
+  },
+  "backendUnchangedSinceFirstFreeze": true,
+  "frontendChangedAfterFirstFreeze": [
+    "frontend/src/api/catalog.ts",
+    "frontend/src/components/catalog/CatalogBatchRows.spec.ts",
+    "frontend/src/components/catalog/CatalogBatchRows.vue",
+    "frontend/src/components/catalog/CatalogDiff.spec.ts",
+    "frontend/src/components/catalog/CatalogDiff.vue"
+  ],
+  "backend": {
+    "pid": 19920,
+    "argv": [
+      "C:/Program Files/Eclipse Adoptium/jdk-8.0.472.8-hotspot/bin/java.exe",
+      "-Xms256m",
+      "-Xmx1536m",
+      "-jar",
+      "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-j9ua956m\\delivery\\backend\\server.jar",
+      "--server.address=127.0.0.1",
+      "--server.port=18088",
+      "--spring.profiles.active=demo",
+      "--space.catalog.import.enabled=true",
+      "--space.catalog.demo-allow-anonymous-write=true",
+      "--spring.datasource.url=jdbc:h2:file:C:/Users/ADMINI~1/AppData/Local/Temp/space-c08-b4fx7fyr/db;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1",
+      "--spring.datasource.username=sa",
+      "--spring.datasource.password=",
+      "--spring.datasource.driver-class-name=org.h2.Driver",
+      "--space.catalog.import.storage-root=C:/Users/ADMINI~1/AppData/Local/Temp/space-c08-b4fx7fyr/catalog",
+      "--ballistic.files.root=C:/Users/ADMINI~1/AppData/Local/Temp/space-c08-b4fx7fyr/ballistic",
+      "--spring.servlet.multipart.location=C:/Users/ADMINI~1/AppData/Local/Temp/space-c08-b4fx7fyr",
+      "--logging.file.name=C:/Users/ADMINI~1/AppData/Local/Temp/space-c08-b4fx7fyr/server.log"
+    ],
+    "cwd": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-j9ua956m\\delivery",
+    "runRoot": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-b4fx7fyr"
+  },
+  "gateway": {
+    "pid": 17116,
+    "argv": [
+      "C:\\Python314\\python.exe",
+      "G:\\5-YG\\space-ground-visible\\verification\\runtime\\C08\\same_origin_gateway.py",
+      "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-j9ua956m\\delivery\\frontend-final-2"
+    ],
+    "port": 5188
+  },
+  "frontendRoot": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-j9ua956m\\delivery\\frontend-final-2",
+  "frontendManifest": {
+    "favicon.svg": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66",
+    "icons.svg": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a",
+    "index.html": "2e441de467108503749121752c32610bd8bf2585e204ea381c6d7d44a803bff3",
+    "assets/CatalogManagement-CDAbDWD9.css": "4384075ff3cdea81ad013169ed1a2aa1c0c804ec584c2f7162554fcd83050b4c",
+    "assets/CatalogManagement-R_c_V0PZ.js": "661823229ff7ef6fb01a503d391ce9cc5d7783d3e70eeb55c4ddcafeec04631a",
+    "assets/index-CY0KmF7w.js": "48e110a0df22703b8397068ac618393de881b506902fa1803c6e9b0cc235500d",
+    "assets/index-Cy7tEKHD.css": "8e87ccc48b0a264e31ed4eb59baee5212d82469196c5efcde5b4c7d428b846f7",
+    "samples/trajectory-0.1s-standard.csv": "5734dbfce47108374d390497f40b61a1246c451d945604c0d61c5b6f2005fec8"
+  },
+  "ports": [
+    {
+      "LocalAddress": "::",
+      "LocalPort": 18087,
+      "OwningProcess": 43532
+    },
+    {
+      "LocalAddress": "::",
+      "LocalPort": 18086,
+      "OwningProcess": 31456
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 18089,
+      "OwningProcess": 23588
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 18088,
+      "OwningProcess": 19920
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 18080,
+      "OwningProcess": 25384
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 5188,
+      "OwningProcess": 17116
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 5187,
+      "OwningProcess": 50616
+    }
+  ],
+  "persistedSnapshotResultUnchanged": true,
+  "readOnlyProductionStillClosedByTest": true
+}

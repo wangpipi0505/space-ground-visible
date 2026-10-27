@@ -473,11 +473,29 @@ public class CatalogWriteRepository {
                             jdbc.query(
                                     "SELECT "
                                             + String.join(
-                                                    ",", CatalogRepository.fields(type).values())
+                                                    ",",
+                                                    CatalogRepository.fields(type).values().stream()
+                                                            .map(
+                                                                    field ->
+                                                                            type
+                                                                                            == CatalogType
+                                                                                                    .TARGET
+                                                                                    ? "c." + field
+                                                                                    : field)
+                                                            .collect(
+                                                                    java.util.stream.Collectors
+                                                                            .toList()))
                                             + " FROM "
                                             + CatalogRepository.table(type)
-                                            + where
-                                            + " ORDER BY CATALOG_KEY_ LIMIT ? OFFSET ?",
+                                            // 深分页先只排序稳定键，再读取本页完整业务列；原筛选、偏移、顺序和事务不变。
+                                            + (type == CatalogType.TARGET
+                                                    ? " c JOIN (SELECT CATALOG_KEY_ FROM "
+                                                            + CatalogRepository.table(type)
+                                                            + where
+                                                            + " ORDER BY CATALOG_KEY_ LIMIT ? OFFSET ?) p"
+                                                            + " ON c.CATALOG_KEY_=p.CATALOG_KEY_ ORDER BY c.CATALOG_KEY_"
+                                                    : where
+                                                            + " ORDER BY CATALOG_KEY_ LIMIT ? OFFSET ?"),
                                     (rs, n) ->
                                             com.runisys.orbit.spacevisibility.application.space
                                                     .catalog.CatalogWriteService.management(
@@ -555,9 +573,11 @@ public class CatalogWriteRepository {
                     paged.add(((long) p - 1) * z);
                     List<ObjectNode> list =
                             jdbc.query(
-                                    "SELECT * FROM ZG_CATALOG_CHANGE_LOG"
+                                    // 审计大JSON只为本页回表读取，不参与全库排序。
+                                    "SELECT c.* FROM ZG_CATALOG_CHANGE_LOG c JOIN (SELECT ID_,CREATED_AT_ FROM ZG_CATALOG_CHANGE_LOG"
                                             + where
-                                            + " ORDER BY CREATED_AT_ DESC,ID_ DESC LIMIT ? OFFSET ?",
+                                            + " ORDER BY CREATED_AT_ DESC,ID_ DESC LIMIT ? OFFSET ?) p"
+                                            + " ON c.ID_=p.ID_ ORDER BY c.CREATED_AT_ DESC,c.ID_ DESC",
                                     (rs, n) -> {
                                         ObjectNode r = mapper.createObjectNode();
                                         r.put("id", rs.getLong("ID_"));

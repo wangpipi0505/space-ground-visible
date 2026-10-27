@@ -28,7 +28,16 @@ async function save() {
   } catch(e) { error.value = errorText(e) }
   finally { busy.value = false; emit('busy', false) }
 }
-async function reload() { busy.value = true; try { current.value = await catalogApi.item(props.type, current.value.catalogKey); reset() } catch(e) { error.value = errorText(e) } finally { busy.value = false } }
+/** 写响应丢失后以服务重读为准；只对本次观察到的新行版本/删除状态通知，重复重读同一状态不重复刷新。 */
+async function reload() {
+  busy.value = true; emit('busy', true)
+  try {
+    const previous = current.value, latest = await catalogApi.item(props.type, previous.catalogKey)
+    current.value = latest; reset()
+    if (String(previous.rowVersion) !== String(latest.rowVersion) || !!previous.deleted !== !!latest.deleted) emit('changed')
+  } catch(e) { error.value = errorText(e) }
+  finally { busy.value = false; emit('busy', false) }
+}
 </script>
 <template>
   <section aria-label="目录对象详情">

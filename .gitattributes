@@ -109,3 +109,12 @@ verification/C[0-9][0-9]/**/*.txt -text -whitespace
 verification/C[0-9][0-9]/**/*.json -text whitespace=cr-at-eol
 # 二进制命名的原始双流也按实际字节保存，避免自动换行转换影响哈希。
 verification/C[0-9][0-9]/**/*.bin -text -whitespace
+# C08两份原始浏览器驱动包含实测输入模板CRLF且已绑定证据SHA，保留被执行的脚本字节。
+verification/C08/scripts/browser_clear_visual.js -text whitespace=cr-at-eol
+verification/C08/scripts/browser_tle_planning.js -text whitespace=cr-at-eol
+# 独立目录域审查报告采用CRLF生成，保留审查原件字节供最终证据校验。
+verification/C08/全分支-目录存储审查.md -text whitespace=cr-at-eol
+# 合同定向首轮Surefire原始XML为CRLF并已绑定SHA，保留工具输出字节。
+verification/C08/contract-fix-before-revalidate-CatalogOpenApiTest.xml -text -whitespace
+# 最强模型完整审查及增量复审报告按生成时原字节归档，允许CRLF行尾。
+verification/C08/最终全分支*.md -text whitespace=cr-at-eol

@@ -1,0 +1,37 @@
+$ vitest run "src/components/TaskResultDetailDrawer.spec.ts"
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/TaskResultDetailDrawer.spec.ts > TaskResultDetailDrawer > shows frozen schema and catalog versions without expanding the large snapshot JSON
+AssertionError: expected '任务标识C08-history状态已完成进度0 / 0提交时间—完成时间—…' to contain '目录输入已冻结'
+
+Expected: "目录输入已冻结"
+Received: "任务标识C08-history状态已完成进度0 / 0提交时间—完成时间—备注（无备注）请求参数（无内容）规划结果（无内容）"
+
+ ❯ src/components/TaskResultDetailDrawer.spec.ts:20:28
+     18|     const wrapper = snapshotDetail({ catalogSnapshotAvailable: true, s…
+     19|       catalogVersions: { SATELLITE: 3, TARGET: 1 }, catalogSnapshotJso…
+     20|     expect(wrapper.text()).toContain('目录输入已冻结')
+       |                            ^
+     21|     expect(wrapper.text()).toContain('schema 1')
+     22|     expect(wrapper.text()).toContain('SATELLITE: 3')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/components/TaskResultDetailDrawer.spec.ts > TaskResultDetailDrawer > marks unavailable or missing snapshot metadata as not reproducible (false)
+ FAIL  src/components/TaskResultDetailDrawer.spec.ts > TaskResultDetailDrawer > marks unavailable or missing snapshot metadata as not reproducible (undefined)
+AssertionError: expected '任务标识C08-history状态已完成进度0 / 0提交时间—完成时间—…' to contain '无完整目录快照，不能按历史目录重算'
+
+Expected: "无完整目录快照，不能按历史目录重算"
+Received: "任务标识C08-history状态已完成进度0 / 0提交时间—完成时间—备注（无备注）请求参数（无内容）规划结果（无内容）"
+
+ ❯ src/components/TaskResultDetailDrawer.spec.ts:29:28
+     27|   it.each([false, undefined])('marks unavailable or missing snapshot m…
+     28|     const wrapper = snapshotDetail(available === undefined ? {} : { ca…
+     29|     expect(wrapper.text()).toContain('无完整目录快照，不能按历史目录重算')
+       |                            ^
+     30|     expect(wrapper.text()).not.toContain('目录输入已冻结')
+     31|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+

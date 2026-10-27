@@ -219,6 +219,9 @@ public final class XlsxCatalogReader {
                 String ref = a.getValue("r");
                 col = ref == null ? cells.size() : new CellReference(ref).getCol();
                 if (col < 0 || col >= 16384) throw new CatalogException("INVALID_XLSX", "单元格列号超界");
+                // 表头和数据行共用列预算，稀疏远列也计入宽度；先拒绝，再读取值/构造公式错误诊断。
+                checkFields(col + 1);
+                checkFields(cells.size() + 1);
                 type = a.getValue("t");
                 style = a.getValue("s") == null ? -1 : Integer.parseInt(a.getValue("s"));
                 value.setLength(0);
@@ -315,6 +318,7 @@ public final class XlsxCatalogReader {
                 return;
             }
             if (cells.isEmpty()) return;
+            checkUnknownFields(headers, rows.size() + 1);
             ObjectNode raw = mapper.createObjectNode();
             for (int i = 0; i < headers.size(); i++) {
                 String text = cells.get(i);

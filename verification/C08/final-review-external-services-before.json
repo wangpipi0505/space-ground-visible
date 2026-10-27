@@ -1,0 +1,41 @@
+{
+  "ports": [
+    {
+      "LocalAddress": "::",
+      "LocalPort": 18086,
+      "OwningProcess": 31456
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 18089,
+      "OwningProcess": 30256
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 18088,
+      "OwningProcess": 32848
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 18080,
+      "OwningProcess": 38776
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 5188,
+      "OwningProcess": 17116
+    }
+  ],
+  "externalProcesses": {
+    "18080": {
+      "ProcessId": 38776,
+      "Name": "java.exe",
+      "CommandLine": "\"C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.12.8-hotspot\\bin\\java.exe\" -Djava.io.tmpdir=V:/.local/tmp -Djdk.net.unixdomain.tmpdir=V:/.local/tmp -Xms64m -Xmx384m -XX:+UseZGC -XX:+ZGenerational -XX:MaxDirectMemorySize=128m -jar \"G:\\207\\项目\\算法重组工具\\代码\\agent-platform\\platform-gateway\\target\\platform-gateway-0.1.0-SNAPSHOT.jar\" "
+    },
+    "18086": {
+      "ProcessId": 31456,
+      "Name": "java.exe",
+      "CommandLine": "\"C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.20.101-hotspot\\bin\\java.exe\" -jar backend/target/space-target-visible-1.0.0-SNAPSHOT.jar --spring.profiles.active=demo --server.port=18086"
+    }
+  }
+}

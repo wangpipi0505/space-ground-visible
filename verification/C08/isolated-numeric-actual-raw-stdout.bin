@@ -1,0 +1,7 @@
+PARSED rawClass=DoubleNode rawSerialized={"catalogKey":"C08-NUMERIC","weightKg":"Infinity"} normalized={"catalogKey":"C08-NUMERIC"} issues=1
+RAW_EXACT_EXCEPTION NumberFormatException
+SAFE_PERSISTED_RAW_OUTPUT
+INPUT 1e1000000000 EXIT 0
+PARSED rawClass=DecimalNode rawSerialized={"catalogKey":"C08-NUMERIC","weightKg":1E-1000000000} normalized={"catalogKey":"C08-NUMERIC"} issues=1
+CONTROLLED_OOM_IN_ISOLATED_128M_JVM
+INPUT 1e-1000000000 EXIT 23

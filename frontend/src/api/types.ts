@@ -481,6 +481,13 @@ export interface VisibilityTaskResultSummary {
 
 /** 异步可见性规划任务持久化结果记录的全字段明细，包含请求与结果 JSON 原文。 */
 export interface VisibilityTaskResultDetail extends VisibilityTaskResultSummary {
+  /** 提交时保存的目录快照是否完整；旧记录或旧响应缺失时按不可用提示，不能查询当前目录冒充历史。 */
+  catalogSnapshotAvailable?: boolean | null
+  /** 冻结快照的schema版本与涉及的目录版本，只用于只读说明。 */
+  snapshotSchemaVersion?: string | null
+  catalogVersions?: Record<string, number | string> | null
+  /** 完整历史输入JSON原文；抽屉默认不展开，避免大目录快照影响历史页面。 */
+  catalogSnapshotJson?: string | null
   requestJson?: string | null
   resultJson?: string | null
   /** 任务成功时保存的未截断 skippedPairs JSON 原文。 */

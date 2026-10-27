@@ -41,6 +41,9 @@ const requestJsonText = computed(() => formatJson(props.detail?.requestJson))
 const resultJsonText = computed(() => formatJson(props.detail?.resultJson))
 // 跳过清单独立持久化，不能只从受 500 条响应保护的 resultJson 中读取。
 const skippedPairsJsonText = computed(() => formatJson(props.detail?.skippedPairsJson))
+// 只格式化服务端已保存的轻量元数据，不解析或默认展开完整目录快照。
+const catalogVersionText = computed(() => Object.entries(props.detail?.catalogVersions ?? {})
+  .map(([catalogType, version]) => `${catalogType}: ${version}`).join('；') || '—')
 </script>
 
 <template>
@@ -53,6 +56,18 @@ const skippedPairsJsonText = computed(() => formatJson(props.detail?.skippedPair
   >
     <div v-loading="loading" class="task-result-detail">
       <template v-if="detail">
+        <el-alert
+          :title="detail.catalogSnapshotAvailable === true ? '目录输入已冻结' : '无完整目录快照，不能按历史目录重算'"
+          :type="detail.catalogSnapshotAvailable === true ? 'info' : 'warning'"
+          :closable="false"
+          show-icon
+          data-test="task-result-snapshot-status"
+        >
+          <template v-if="detail.catalogSnapshotAvailable === true" #default>
+            schema {{ detail.snapshotSchemaVersion ?? '—' }}；目录版本：
+            {{ catalogVersionText }}
+          </template>
+        </el-alert>
         <el-descriptions :column="2" border size="small">
           <el-descriptions-item label="任务标识" :span="2">{{ detail.taskId }}</el-descriptions-item>
           <el-descriptions-item label="状态">

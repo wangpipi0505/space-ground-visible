@@ -1,0 +1,5 @@
+from pathlib import Path
+import json,xml.etree.ElementTree as ET,shutil,hashlib
+root=Path.cwd();ev=root/'verification/C08';info=json.loads((root/'verification/runtime/C08/final-review-runtime.json').read_text());file=Path(info['pom']);shutil.copy2(file,file.with_name('initial-failed-pom.xml'));shutil.copytree(Path(info['build'])/'surefire-reports',Path(info['runRoot'])/'initial-failed-surefire-reports')
+ns='{http://maven.apache.org/POM/4.0.0}';ET.register_namespace('',ns[1:-1]);tree=ET.parse(file);plugins=tree.getroot().find(ns+'build').find(ns+'plugins');plugin=ET.SubElement(plugins,ns+'plugin');ET.SubElement(plugin,ns+'groupId').text='org.apache.maven.plugins';ET.SubElement(plugin,ns+'artifactId').text='maven-surefire-plugin';config=ET.SubElement(plugin,ns+'configuration');ET.SubElement(config,ns+'workingDirectory').text=(root/'backend').as_posix();ET.SubElement(config,ns+'argLine').text='-Dfile.encoding=UTF-8';tree.write(file,encoding='UTF-8',xml_declaration=True)
+print('Corrected isolated POM Surefire cwd only; product POM/sources unchanged; prior POM/reports preserved in Temp; final POM SHA',hashlib.sha256(file.read_bytes()).hexdigest())

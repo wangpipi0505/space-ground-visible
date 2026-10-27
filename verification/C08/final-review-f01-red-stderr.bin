@@ -1,0 +1,28 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/catalog/CatalogManagement.spec.ts > 目录页面真实组件 > 能力刷新不得卸载正在edit的真实详情，成功只通知一次并释放关闭锁
+ FAIL  src/components/catalog/CatalogManagement.spec.ts > 目录页面真实组件 > 能力刷新不得卸载正在delete的真实详情，成功只通知一次并释放关闭锁
+AssertionError: expected "vi.fn()" to be called 1 times, but got 2 times
+ ❯ src/components/catalog/CatalogManagement.spec.ts:31:37
+     29|     await button(action === 'edit' ? '保存更改' : '确认软删除').trigger('click')
+     30|     await wrapper.get('[data-test="retry-catalog"]').trigger('click');…
+     31|     expect(catalogApi.capabilities).toHaveBeenCalledTimes(1)
+       |                                     ^
+     32|     expect(wrapper.findComponent(CatalogItemDetail).vm.$.uid).toBe(uid)
+     33|     finish({ ...item, name: '新名', deleted: action === 'delete', rowVer…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/components/catalog/CatalogManagement.spec.ts > 目录页面真实组件 > 能力刷新保留真实向导提交中的UID与会话，提交完成后通知一次且可关闭
+AssertionError: expected "vi.fn()" to be called 1 times, but got 2 times
+ ❯ src/components/catalog/CatalogManagement.spec.ts:61:37
+     59|     await button('提交导入').trigger('click')
+     60|     await wrapper.get('[data-test="retry-catalog"]').trigger('click');…
+     61|     expect(catalogApi.capabilities).toHaveBeenCalledTimes(1)
+       |                                     ^
+     62|     expect(wrapper.findComponent(CatalogImportWizard).vm.$.uid).toBe(u…
+     63|     finish({ ...batch, status: 'COMMITTED' }); await flushPromises()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+

@@ -1,0 +1,16 @@
+verified owned 63016
+Error: org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "zg_xz_manage_target" not found; SQL statement:
+INSERT INTO ZG_XZ_MANAGE_TARGET (ID_,CATALOG_KEY_,NAME_,MODEL_TYPE_,EPOCH_TIME_,A_,E_,I_,M_,RAAN_,ARG_PER_,BELONG_,WEIGHT_,ROW_VERSION_,SOURCE_) SELECT 1000000+N, 'C08-SEED-'||N, 'C08-seed-'||N,'KEPLER_6',TIMESTAMP '2026-07-01 10:00:00',7278137,0,50,30,30,0,'US',120,1,'C08_CONTROLLED_SEED' FROM SYSTEM_RANGE(0,99998) R(N) [42102-200]
+Error: org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "zg_catalog_change_log" not found; SQL statement:
+
+INSERT INTO ZG_CATALOG_CHANGE_LOG (CATALOG_TYPE_,CATALOG_KEY_,ACTION_,OPERATOR_ID_,OPERATOR_NAME_,REASON_,CREATED_AT_) SELECT 'TARGET','C08-SEED-'||N,'CREATE','C08_SEED','C08 controlled seed','C08 isolated capacity fixture',CURRENT_TIMESTAMP FROM SYSTEM_RANGE(0,99999) R(N) [42102-200]
+Error: org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "zg_xz_manage_target" not found; SQL statement:
+
+SELECT COUNT(*) AS TARGET_TOTAL FROM ZG_XZ_MANAGE_TARGET [42102-200]
+Error: org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "zg_catalog_change_log" not found; SQL statement:
+
+SELECT COUNT(*) AS AUDIT_TOTAL FROM ZG_CATALOG_CHANGE_LOG [42102-200]
+Error: org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "zg_catalog_state" not found; SQL statement:
+ UPDATE ZG_CATALOG_STATE SET VERSION_=1 WHERE CATALOG_TYPE_='TARGET' [42102-200]
+
+

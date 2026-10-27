@@ -1,0 +1,151 @@
+{
+  "utc": "2026-10-27T02:18:13.304728+00:00",
+  "scope": "文案/结构轻量检查；只读对照既有HTTP断言及audit-final539历史XML，未重跑HTTP/全套/包/浏览器",
+  "changedDescriptionCount": 18,
+  "catalog413Count": 15,
+  "descriptions": [
+    {
+      "method": "POST",
+      "path": "/api/v1/space/catalog/imports",
+      "status": "413",
+      "before": "实际目录流超过20MiB/行数或容器multipart超限",
+      "after": "上传原始流实际字节超过20MiB或容器multipart限额时同步返回413。解析ROW_LIMIT/FIELD_LIMIT/NUMBER_LIMIT等资源失败不属于上传直接413：可先返回202，随后批次查询HTTP200且status=VALIDATION_FAILED，详见issues。"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/space/catalog/imports",
+      "status": "413",
+      "before": "实际目录流超过20MiB/行数或容器multipart超限",
+      "after": "同步JSON响应数值资源超限时可返回413/NUMBER_LIMIT。本路由查询批次历史，不接收文件，上传大小或解析行数不是本路由的直接413条件。"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/space/catalog/imports/template",
+      "status": "413",
+      "before": "实际目录流超过20MiB/行数或容器multipart超限",
+      "after": "保留统一413资源错误响应声明。本路由生成模板，不接收或解析上传文件，无上传文件大小或解析行数的直接413条件。"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/space/catalog/imports/{batchId}",
+      "status": "413",
+      "before": "实际目录流超过20MiB/行数或容器multipart超限",
+      "after": "同步JSON响应数值资源超限时可返回413/NUMBER_LIMIT。异步ROW_LIMIT/FIELD_LIMIT/NUMBER_LIMIT解析失败以批次status=VALIDATION_FAILED和issues呈现；正常批次查询仍为HTTP200，不将该批次失败改成HTTP413。"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/space/catalog/imports/{batchId}/rows",
+      "status": "413",
+      "before": "实际目录流超过20MiB/行数或容器multipart超限",
+      "after": "历史raw/normalized/before/after等同步JSON输出数值资源超限时返回413/NUMBER_LIMIT。本路由只分页读取预览，不上传文件；异步解析资源失败以批次VALIDATION_FAILED呈现，不是文件大小或行数导致本路由直接413。"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/space/catalog/imports/{batchId}/errors.csv",
+      "status": "413",
+      "before": "实际目录流超过20MiB/行数或容器multipart超限",
+      "after": "保留统一413资源错误响应声明。本路由下载批次错误CSV，不接收文件，也不重新解析原文件，无上传文件大小或解析行数的直接413条件。"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/space/catalog/imports/{batchId}/validate",
+      "status": "413",
+      "before": "实际目录流超过20MiB/行数或容器multipart超限",
+      "after": "本路由不上传文件。异步重解析/校验的ROW_LIMIT/FIELD_LIMIT/NUMBER_LIMIT等失败由批次VALIDATION_FAILED承载（接收202、批次查询200），不是重校验请求直接HTTP413；同步JSON响应数值资源超限时可返回413/NUMBER_LIMIT。"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/space/catalog/imports/{batchId}/commit",
+      "status": "413",
+      "before": "实际目录流超过20MiB/行数或容器multipart超限",
+      "after": "同步提交请求JSON数值资源超限时返回413/NUMBER_LIMIT。本路由不接收文件、不重新解析原文件；文件大小或解析行数不是直接413条件，应先核对原异步批次状态与issues。"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/space/catalog/imports/{batchId}/rollback",
+      "status": "413",
+      "before": "实际目录流超过20MiB/行数或容器multipart超限",
+      "after": "同步回滚请求JSON数值资源超限时返回413/NUMBER_LIMIT。本路由不接收或重新解析上传文件，上传大小或解析行数不是本路由的直接413条件。"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/space/catalog/items/{catalogType}",
+      "status": "413",
+      "before": "实际目录流超过20MiB/行数或容器multipart超限",
+      "after": "目录对象（包括历史载荷）同步JSON输出数值资源超限时返回413/NUMBER_LIMIT。本路由只查询目录，不接收文件，上传大小或解析行数不是直接413条件。"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/space/catalog/items/{catalogType}/{catalogKey}",
+      "status": "413",
+      "before": "实际目录流超过20MiB/行数或容器multipart超限",
+      "after": "对象详情（包括历史载荷）同步JSON输出数值资源超限时返回413/NUMBER_LIMIT。本路由不接收文件，上传大小或解析行数不是直接413条件。"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/space/catalog/items/{catalogType}/{catalogKey}",
+      "status": "413",
+      "before": "实际目录流超过20MiB/行数或容器multipart超限",
+      "after": "同步补丁JSON入站数值或对象响应出站数值超出安全资源预算时返回413/NUMBER_LIMIT。本路由不上传或解析文件，文件大小或解析行数不是直接413条件。"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/space/catalog/items/{catalogType}/{catalogKey}",
+      "status": "413",
+      "before": "实际目录流超过20MiB/行数或容器multipart超限",
+      "after": "同步删除请求JSON或所返回对象的历史数值资源超限时返回413/NUMBER_LIMIT。本路由不接收文件，上传大小或解析行数不是直接413条件。"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/space/catalog/items/{catalogType}/{catalogKey}/restore",
+      "status": "413",
+      "before": "实际目录流超过20MiB/行数或容器multipart超限",
+      "after": "同步恢复请求JSON或所返回对象的历史数值资源超限时返回413/NUMBER_LIMIT。本路由不接收文件，上传大小或解析行数不是直接413条件。"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/space/catalog/changes",
+      "status": "413",
+      "before": "实际目录流超过20MiB/行数或容器multipart超限",
+      "after": "审计before/after等历史JSON输出的数值资源超限时返回413/NUMBER_LIMIT。本路由不接收文件，上传大小或解析行数不是直接413条件。"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/space/catalog/imports",
+      "status": "202",
+      "before": "正常返回；202仅保证可靠保存并已调度，不承诺仍在PARSING。",
+      "after": "文件已可靠保存并调度异步处理；202不保证解析及行数/字段/数值资源校验通过，也不固定仍在PARSING。ROW_LIMIT/FIELD_LIMIT/NUMBER_LIMIT等失败随后以批次status=VALIDATION_FAILED和issues呈现，GET批次仍返回HTTP200。"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/space/catalog/imports/{batchId}/validate",
+      "status": "202",
+      "before": "正常返回；202仅保证可靠保存并已调度，不承诺仍在PARSING。",
+      "after": "请求已受理；已排队或运行时返回原状态，不重复调度。需要重校验时异步执行，202不保证资源解析通过。ROW_LIMIT/FIELD_LIMIT/NUMBER_LIMIT等失败随后以批次status=VALIDATION_FAILED和issues呈现，GET批次仍返回HTTP200。"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/space/catalog/imports/{batchId}",
+      "status": "200",
+      "before": "正常返回",
+      "after": "成功读取批次，包括status=VALIDATION_FAILED的失败批次。HTTP200仅表示查询成功，不代表文件已校验通过；异步ROW_LIMIT/FIELD_LIMIT/NUMBER_LIMIT等问题见issues。"
+    }
+  ],
+  "nonDescriptionStructureUnchanged": true,
+  "lineCountBomAndLineEndingsUnchanged": true,
+  "controllerSha256": "71faaae367748c60f95044f125b7c9a8c5e14820572d6f911391f374df4e2d6a",
+  "numericBoundarySha256": "fa003956091834bc1e54e2c9b0e9768bfc963216af2b71b3f2a42a15efbd766f",
+  "historicalHttpAssertions": {
+    "source": "G:\\5-YG\\space-ground-visible\\backend\\src\\test\\java\\com\\runisys\\orbit\\spacevisibility\\api\\space\\catalog\\CatalogHttpTest.java",
+    "sha256": "7bee57c3413f65360f95880816bd057391564560747a376a58fbdc379b5e92ad",
+    "priorCommand": "audit-final-java8-full-command.json",
+    "passedCase": "extremeNumericResourcesFailSafelyWithoutCatalogOrAuditWrites",
+    "reportSha256": "4217a15f7f4689c7935fe6a4089374868c28e0106e90351b82eb7ea5527cb9dd"
+  },
+  "old104SurefireReportsUnchanged": true,
+  "jarSha256": "193caefca64792e396a289fd0c5b0380cc162f848dfcf2f23612d647a1caa35a",
+  "jarDoesNotBundleStaticOpenApi": true,
+  "frontendManifestUnchanged": true,
+  "expectedBackendPid": 64696,
+  "expectedGatewayPid": 54384
+}

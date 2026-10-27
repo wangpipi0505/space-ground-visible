@@ -6,6 +6,8 @@ const props = defineProps<{ before?: Snapshot | null; after?: Snapshot | null; c
 /** 用真实键集合展示差异，未提供与null分开；服务标明的清空字段优先显示危险语义。 */
 const fields = computed(() => [...new Set([...Object.keys(props.before || {}), ...Object.keys(props.after || {}), ...(props.changedFields || []), ...(props.clearedFields || [])])])
 function state(field: string): string {
+  // 预览after可能只是三态补丁：缺键表示保留，必须先于值差异判定，不能把undefined当作清空或更新。
+  if (!props.after || !Object.prototype.hasOwnProperty.call(props.after, field)) return '保留'
   if (props.clearedFields?.includes(field) || (props.changedFields?.includes(field) && props.after?.[field] === null)) return '将清空'
   if (props.changedFields?.includes(field) || JSON.stringify(props.before?.[field]) !== JSON.stringify(props.after?.[field])) return '更新'
   return '保留'

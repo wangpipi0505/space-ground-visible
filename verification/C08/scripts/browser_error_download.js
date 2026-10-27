@@ -1,0 +1,6 @@
+async page => {
+  await page.goto('http://127.0.0.1:5188');await page.getByRole('tab',{name:'目录管理',exact:true}).click();await page.getByRole('button',{name:'新建导入',exact:true}).click();await page.getByRole('combobox',{name:'导入目录类型',exact:true}).selectOption('TARGET');await page.getByRole('combobox',{name:'文件格式',exact:true}).selectOption('JSON');
+  await page.getByLabel('选择目录文件',{exact:true}).setInputFiles({name:'c08-browser-error.json',mimeType:'application/json',buffer:Buffer.from('{"schemaVersion":"1.0","catalogType":"TARGET","items":[{"catalogKey":"C08-TARGET","name":""}]}')});
+  await page.getByRole('button',{name:'上传并解析',exact:true}).click();await page.getByRole('button',{name:'下载完整错误报告',exact:true}).waitFor();const wait=page.waitForEvent('download');await page.getByRole('button',{name:'下载完整错误报告',exact:true}).click();const download=await wait;await download.saveAs('verification/runtime/C08/browser-errors.csv');
+  await page.getByRole('button',{name:'下一步',exact:true}).click();await page.getByText('空字符串不能表达清空，请使用null',{exact:false}).waitFor();await page.screenshot({path:'output/playwright/c08-error-download.png',fullPage:true});return {download:download.suggestedFilename(),errorStillVisible:true};
+}

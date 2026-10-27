@@ -1,0 +1,16 @@
+verified owned 60520
+Error: org.h2.jdbc.JdbcSQLSyntaxErrorException: Column "x" not found; SQL statement:
+INSERT INTO ZG_XZ_MANAGE_TARGET (ID_,CATALOG_KEY_,NAME_,MODEL_TYPE_,EPOCH_TIME_,A_,E_,I_,M_,RAAN_,ARG_PER_,BELONG_,WEIGHT_,ROW_VERSION_,SOURCE_) SELECT 1000000+X, 'C08-SEED-'||X, 'C08-seed-'||X,'KEPLER_6',TIMESTAMP '2026-07-01 10:00:00',7278137,0,50,30,30,0,'US',120,1,'C08_CONTROLLED_SEED' FROM SYSTEM_RANGE(20000,99998) [42122-200]
+Error: org.h2.jdbc.JdbcSQLSyntaxErrorException: Column "catalog_version_" not found; SQL statement:
+
+INSERT INTO ZG_CATALOG_CHANGE_LOG (ID_,CATALOG_TYPE_,CATALOG_KEY_,CATALOG_VERSION_,ROW_VERSION_BEFORE_,ROW_VERSION_AFTER_,ACTION_,OPERATOR_ID_,OPERATOR_NAME_,REASON_,CREATED_AT_) SELECT 'C08-seed-audit-'||X,'TARGET','C08-SEED-'||X,1,NULL,1,'CREATE','C08_SEED','C08 controlled seed','C08 isolated capacity fixture',CURRENT_TIMESTAMP FROM SYSTEM_RANGE(20000,99999) [42122-200]
+target_total
+20001
+(1 row, 4 ms)
+audit_total
+20000
+(1 row, 0 ms)
+
+
+restarted 60824
+{"status":"UP"}

@@ -1,6 +1,6 @@
 # C06 空间目录 HTTP 使用说明
 
-本项连接已有导入、校验、事务、管理读及审计服务，仅实现 demo 验证边界。没有生产登录、Bearer 或可信网关认证。生产目录写入始终关闭，完整部署与容量验收留 C08。
+本分册连接导入、校验、事务、管理读及审计服务，使用 demo 验证边界。没有生产登录、Bearer 或可信网关认证。生产目录写入始终关闭；完整使用、外置运行根与部署流程见[目录使用与部署说明](空间目录使用与部署说明.md)，C08实际容量证据见[实现报告](../verification/C08/实现报告.md)。
 
 ## 能力与配置
 
@@ -61,5 +61,7 @@
 错误统一 `{code,error,requestId,conflictKeys?}`；requestId 每次失败生成 UUID，conflictKeys 仅非空时返回，最多 20 稳定键。非法参数/绑定/JSON 400，无身份读 401，写关闭 403，关闭/不存在 404，版本/动作/幂等冲突 409，字节/资源超限 413，WARN/ERROR 校验 422，导入队列满 503，安全持久化或意外故障 500。错误不输出 SQL、本地绝对路径或完整栈。
 
 CSV UTF-8 带 BOM，下载仅固定附件名 `catalog-errors.csv` 或 `catalog-template.csv`；XLSX MIME 为 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet，固定 `catalog-template.xlsx`。完整错误下载不截断为首屏 20 条；中文与公式前缀按已有 writer 中和，不改变数据库原值。仍用既有全局 multipart 配置（默认 64MiB 文件与额外 65536 字节请求开销），目录服务实际流固定 20MiB；仅目录精确上传 URL 适配容器 multipart 400/413。
+
+C08收紧解析放大边界：行/对象最多64字段、字段名128字符、全文件未知字段20,000个、JSON最多2,000,000 token（原深度64、单元格65,536字符、20MiB/20k行保持）。JSON数值token最多1100字符，有效位数/scale绝对值最多1000；正常1e3等科学记数仍精确接受。JSON文件在建树前超限则批次NUMBER_LIMIT失败；HTTP补丁及已有历史raw出站超限明确413 NUMBER_LIMIT，不展开异常指数，也不静默改为0或丢值。CSV/JSON文本既有数值守卫仍返回行INVALID_NUMBER。稳定键拒绝单独`.`/`..`。异步解析超限可能先202接收，随后批次VALIDATION_FAILED，GET仍200并带明确limit issue；不会截断后标为已校验，错误CSV不代表未处理行已全部校验，须修正重传。前置实际字节/容器或JSON补丁/历史数值资源超限直接413。
 
 任务详情保留 requestJson/resultJson/skippedPairsJson/selectionJson，C05 新增 snapshotSchemaVersion/catalogVersions/catalogSnapshotJson/catalogSnapshotAvailable。旧 NULL 快照显示不可用，不能用当前目录冒充历史输入或重算。

@@ -1,12 +1,14 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
 import type { Capabilities } from '../../api/catalog'
 import { catalogApi, catalogLabels } from '../../api/catalog'
 import { useCatalogImport } from './useCatalogImport'
 import CatalogBatchRows from './CatalogBatchRows.vue'
 const props = defineProps<{ capabilities: Capabilities }>()
-const emit = defineEmits<{ changed: []; close: [] }>()
+const emit = defineEmits<{ changed: []; close: []; busy: [value: boolean] }>()
 const { options, file, batch, step, busy, error, confirmation, ready, start, resume, revalidate, submit, invalidate } = useCatalogImport(catalogApi, () => emit('changed'))
+// 在请求启动的同一调用栈通知父级，能力刷新不能在异步渲染前卸载当前会话。
+watch(busy, value => emit('busy', value), { flush: 'sync' })
 const running = computed(() => batch.value && ['UPLOADED','PARSING','PARSED','VALIDATING'].includes(batch.value.status))
 const stats = computed(() => batch.value ? [['总行',batch.value.totalRows],['有效',batch.value.validRows || 0],['错误',batch.value.errorRows],['警告',batch.value.warnRows],['新增',batch.value.insertRows || 0],['更新',batch.value.updateRows || 0],['保留',batch.value.unchangedRows || 0],['删除',batch.value.deleteRows || 0]] : [])
 /** 浏览器只检查文件字节上限，不改原始内容；最终文件签名、列名、行数由服务校验。 */

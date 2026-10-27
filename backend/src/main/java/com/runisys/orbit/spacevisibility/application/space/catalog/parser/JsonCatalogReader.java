@@ -7,6 +7,7 @@ import com.fasterxml.jackson.core.*;
 import com.fasterxml.jackson.core.util.JsonParserDelegate;
 import com.fasterxml.jackson.databind.*;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.runisys.orbit.spacevisibility.application.space.catalog.CatalogRowNormalizer;
 import java.io.*;
 import java.util.*;
 
@@ -56,6 +57,8 @@ public final class JsonCatalogReader {
                 } else {
                     p.skipChildren();
                     issues.add(new Issue(Level.WARN, name, "UNKNOWN_FIELD", "未知信封字段"));
+                    if (issues.size() > MAX_UNKNOWN_FIELDS)
+                        throw new CatalogException("ISSUE_LIMIT", "全文件未知字段最多20000个", 413);
                 }
             }
             if (!"1.0".equals(version)
@@ -76,6 +79,9 @@ public final class JsonCatalogReader {
      */
     private static final class GuardedParser extends JsonParserDelegate {
         private int depth;
+        private final int[] fieldCounts = new int[64];
+        private int tokens;
+        private int unknownFields;
 
         private GuardedParser(JsonParser delegate) {
             super(delegate);
@@ -84,10 +90,25 @@ public final class JsonCatalogReader {
         @Override
         public JsonToken nextToken() throws IOException {
             JsonToken token = super.nextToken();
+            // 20MiB仍可容纳大量微小节点；限定token总数，先于readTree构造对象触发413。
+            if (token != null && ++tokens > 2000000)
+                throw new CatalogException("JSON_TOKEN_LIMIT", "JSON最多2000000个token", 413);
+            if (token == JsonToken.VALUE_NUMBER_INT || token == JsonToken.VALUE_NUMBER_FLOAT)
+                checkNumberToken(getText());
             if (token == JsonToken.START_OBJECT || token == JsonToken.START_ARRAY) {
                 if (++depth > 64)
                     throw new CatalogException("JSON_DEPTH_LIMIT", "JSON嵌套不能超过64层", 413);
+                fieldCounts[depth - 1] = 0;
             } else if (token == JsonToken.END_OBJECT || token == JsonToken.END_ARRAY) depth--;
+            if (token == JsonToken.FIELD_NAME) {
+                checkFields(++fieldCounts[depth - 1]);
+                String name = getText();
+                checkFieldName(name);
+                if (!CatalogRowNormalizer.isOfficial(name)
+                        && !Arrays.asList("schemaVersion", "catalogType", "items").contains(name)
+                        && ++unknownFields > MAX_UNKNOWN_FIELDS)
+                    throw new CatalogException("ISSUE_LIMIT", "全文件未知字段最多20000个", 413);
+            }
             if (token == JsonToken.VALUE_STRING || token == JsonToken.FIELD_NAME) {
                 String text = getText();
                 checkCell(text.length());

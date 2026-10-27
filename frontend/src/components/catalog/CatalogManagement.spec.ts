@@ -10,6 +10,83 @@ vi.mock('../../api/catalog', async original => ({ ...await original<typeof impor
 const caps = { enabled: true, readAllowed: true, writeAllowed: false, deleteAllowed: false, legacyPayloadWriteAllowed: true, identityMode: 'DEMO_READ_ONLY', maxFileSizeBytes: 20971520, maxRows: 20000, operatorName: null }
 afterEach(() => vi.clearAllMocks())
 describe('目录页面真实组件', () => {
+  it.each(['edit', 'delete', 'restore'] as const)('%s响应丢失后详情重读真实变更只通知一次，同版本删除状态改变也需通知', async action => {
+    const item = { catalogKey: 'lost-write', rowVersion: '9007199254740993', name: '旧名', modelType: 'TLE_SGP4', deleted: action === 'restore' }
+    vi.mocked(action === 'edit' ? catalogApi.edit : action === 'delete' ? catalogApi.remove : catalogApi.restore).mockRejectedValueOnce(new Error('服务已写入但响应丢失'))
+    const newer = { ...item, rowVersion: '9007199254740994', name: '新名', deleted: action === 'delete' }
+    vi.mocked(catalogApi.item).mockResolvedValue(newer)
+    const wrapper = mount(CatalogItemDetail, { props: { item, type: 'SATELLITE', capabilities: { ...caps, writeAllowed: true, deleteAllowed: true } }, global: { plugins: [ElementPlus] } })
+    const button = (text: string) => wrapper.findAll('button').find(button => button.text() === text)!
+    await button(action === 'edit' ? '编辑对象' : action === 'delete' ? '软删除' : '恢复对象').trigger('click')
+    if (action === 'edit') await wrapper.get('input[aria-label="名称"]').setValue('新名')
+    if (action === 'delete') await wrapper.get('input[aria-label="删除确认文字"]').setValue('确认删除')
+    await wrapper.get('textarea[aria-label="对象变更原因"]').setValue('核对服务已写入但响应丢失后的真实目录状态')
+    await button(action === 'edit' ? '保存更改' : action === 'delete' ? '确认软删除' : '确认恢复').trigger('click'); await flushPromises()
+    expect(wrapper.text()).toContain('响应丢失'); expect(wrapper.emitted('changed')).toBeUndefined()
+    await button('重新读取详情').trigger('click'); await flushPromises()
+    expect(wrapper.text()).toContain('9007199254740994'); expect(wrapper.text()).toContain('新名')
+    expect(wrapper.emitted('changed')).toHaveLength(1)
+    await button('重新读取详情').trigger('click'); await flushPromises(); expect(wrapper.emitted('changed')).toHaveLength(1)
+    vi.mocked(catalogApi.item).mockResolvedValue({ ...newer, deleted: !newer.deleted })
+    await button('重新读取详情').trigger('click'); await flushPromises(); expect(wrapper.emitted('changed')).toHaveLength(2)
+    await button('重新读取详情').trigger('click'); await flushPromises(); expect(wrapper.emitted('changed')).toHaveLength(2)
+    wrapper.unmount()
+  })
+  it.each(['edit', 'delete'] as const)('能力刷新不得卸载正在%s的真实详情，成功只通知一次并释放关闭锁', async action => {
+    const item = { catalogKey: 'refresh-saving', rowVersion: 1, name: '旧名', modelType: 'TLE_SGP4', deleted: false }
+    vi.mocked(catalogApi.capabilities).mockResolvedValue({ ...caps, writeAllowed: true, deleteAllowed: true })
+    vi.mocked(catalogApi.items).mockResolvedValue({ records: [item], total: 1, pageNumber: 1, pageSize: 50 })
+    vi.mocked(catalogApi.item).mockResolvedValue(item)
+    let finish!: (value: typeof item) => void
+    vi.mocked(action === 'edit' ? catalogApi.edit : catalogApi.remove).mockImplementationOnce(() => new Promise(resolve => { finish = resolve }))
+    const wrapper = mount(CatalogManagement, { global: { plugins: [ElementPlus], stubs: { teleport: true } } })
+    await flushPromises()
+    await wrapper.findAll('button').find(button => button.text() === '查看详情')!.trigger('click'); await flushPromises()
+    const detail = wrapper.findComponent(CatalogItemDetail), uid = detail.vm.$.uid
+    const button = (text: string) => detail.findAll('button').find(button => button.text() === text)!
+    await button(action === 'edit' ? '编辑对象' : '软删除').trigger('click')
+    if (action === 'edit') await detail.get('input[aria-label="名称"]').setValue('新名')
+    else await detail.get('input[aria-label="删除确认文字"]').setValue('确认删除')
+    await detail.get('textarea[aria-label="对象变更原因"]').setValue('实际核对能力刷新时保留正在保存的详情')
+    await button(action === 'edit' ? '保存更改' : '确认软删除').trigger('click')
+    await wrapper.get('[data-test="retry-catalog"]').trigger('click'); await flushPromises()
+    expect(catalogApi.capabilities).toHaveBeenCalledTimes(1)
+    expect(wrapper.findComponent(CatalogItemDetail).vm.$.uid).toBe(uid)
+    finish({ ...item, name: '新名', deleted: action === 'delete', rowVersion: 2 }); await flushPromises()
+    expect(wrapper.emitted('changed')).toHaveLength(1)
+    const dialog = wrapper.findAllComponents({ name: 'ElDialog' }).find(dialog => dialog.props('title') === '目录对象详情')!
+    const done = vi.fn(); dialog.props('beforeClose')(done); expect(done).toHaveBeenCalledTimes(1)
+    dialog.vm.$emit('close'); await flushPromises(); expect(wrapper.findComponent(CatalogItemDetail).exists()).toBe(false)
+    await wrapper.get('[data-test="retry-catalog"]').trigger('click'); await flushPromises()
+    expect(catalogApi.capabilities).toHaveBeenCalledTimes(2)
+    wrapper.unmount()
+  })
+  it('能力刷新保留真实向导提交中的UID与会话，提交完成后通知一次且可关闭', async () => {
+    vi.mocked(catalogApi.capabilities).mockResolvedValue({ ...caps, writeAllowed: true })
+    vi.mocked(catalogApi.items).mockResolvedValue({ records: [], total: 0, pageNumber: 1, pageSize: 50 })
+    const batch = { batchId: 'refresh-commit', catalogType: 'SATELLITE' as const, status: 'VALIDATED', version: 4, baseCatalogVersion: 1, totalRows: 1, errorRows: 0, warnRows: 0 }
+    vi.mocked(catalogApi.upload).mockResolvedValue(batch)
+    vi.mocked(catalogApi.rows).mockResolvedValue({ records: [], total: 0, pageNumber: 1, pageSize: 50 })
+    let finish!: (value: typeof batch) => void
+    vi.mocked(catalogApi.commit).mockImplementationOnce(() => new Promise(resolve => { finish = resolve }))
+    const wrapper = mount(CatalogManagement, { global: { plugins: [ElementPlus], stubs: { teleport: true } } })
+    await flushPromises(); await wrapper.get('[data-test="new-import"]').trigger('click')
+    const wizard = wrapper.findComponent(CatalogImportWizard), uid = wizard.vm.$.uid
+    const input = wizard.get('input[type=file]'); Object.defineProperty(input.element, 'files', { configurable: true, value: [new File(['{}'], 'pending.json')] }); await input.trigger('change')
+    const button = (text: string) => wizard.findAll('button').find(button => button.text() === text)!
+    await button('上传并解析').trigger('click'); await flushPromises()
+    await button('下一步').trigger('click'); await button('下一步').trigger('click')
+    await wizard.get('textarea[aria-label="导入变更原因"]').setValue('核对能力刷新必须保留真实向导会话')
+    await wizard.get('input[aria-label="导入确认文字"]').setValue('确认导入'); await wizard.get('input[type=checkbox]').setValue(true)
+    await button('提交导入').trigger('click')
+    await wrapper.get('[data-test="retry-catalog"]').trigger('click'); await flushPromises()
+    expect(catalogApi.capabilities).toHaveBeenCalledTimes(1)
+    expect(wrapper.findComponent(CatalogImportWizard).vm.$.uid).toBe(uid)
+    finish({ ...batch, status: 'COMMITTED' }); await flushPromises()
+    expect(wrapper.emitted('changed')).toHaveLength(1); expect(wizard.text()).toContain('导入已提交')
+    await button('关闭向导').trigger('click'); expect(wrapper.findComponent(CatalogImportWizard).exists()).toBe(false)
+    wrapper.unmount()
+  })
   it('关闭/未知不加载数据，读取失败显示重试；只读模式禁止写入口', async () => {
     vi.mocked(catalogApi.capabilities).mockResolvedValue({ ...caps, enabled: false, readAllowed: false })
     const wrapper = mount(CatalogManagement, { global: { plugins: [ElementPlus] } })

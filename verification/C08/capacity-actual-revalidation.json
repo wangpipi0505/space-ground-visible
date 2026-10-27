@@ -1,0 +1,89 @@
+{
+  "before": {
+    "batchId": "bf68e40b-0566-4ae2-9d16-c7baae288a11",
+    "catalogType": "TARGET",
+    "format": "CSV",
+    "mode": "UPSERT",
+    "fileName": "c08-revalidation.csv",
+    "fileSha256": "25bfe2b8bb95a4471c88cf500eacbdb61359b205d65fc04d8fc4c125de8e2975",
+    "fileSize": 1780135,
+    "defaultBelong": null,
+    "status": "VALIDATED",
+    "version": 4,
+    "baseCatalogVersion": 1,
+    "totalRows": 20000,
+    "validRows": 20000,
+    "errorRows": 0,
+    "warnRows": 0,
+    "insertRows": 0,
+    "updateRows": 0,
+    "unchangedRows": 20000,
+    "operatorId": "DEMO_USER",
+    "operatorName": "演示操作人",
+    "sourceNote": "C08隔离合成验收数据",
+    "createdAt": "2026-10-26T23:44:41.133Z",
+    "validatedAt": "2026-10-26T23:44:43.569Z",
+    "committedCatalogVersion": null,
+    "committedAt": null,
+    "rolledBackAt": null,
+    "rollbackOf": null,
+    "deleteRows": 0,
+    "snapshotSha256": null,
+    "issues": [
+      {
+        "level": "WARN",
+        "field": null,
+        "code": "DUPLICATE_FILE",
+        "message": "24小时内已有同类型相同文件，请确认重复上传"
+      }
+    ]
+  },
+  "after": {
+    "batchId": "bf68e40b-0566-4ae2-9d16-c7baae288a11",
+    "catalogType": "TARGET",
+    "format": "CSV",
+    "mode": "UPSERT",
+    "fileName": "c08-revalidation.csv",
+    "fileSha256": "25bfe2b8bb95a4471c88cf500eacbdb61359b205d65fc04d8fc4c125de8e2975",
+    "fileSize": 1780135,
+    "defaultBelong": null,
+    "status": "VALIDATED",
+    "version": 9,
+    "baseCatalogVersion": 1,
+    "totalRows": 20000,
+    "validRows": 20000,
+    "errorRows": 0,
+    "warnRows": 0,
+    "insertRows": 0,
+    "updateRows": 0,
+    "unchangedRows": 20000,
+    "operatorId": "DEMO_USER",
+    "operatorName": "演示操作人",
+    "sourceNote": "C08隔离合成验收数据",
+    "createdAt": "2026-10-26T23:44:41.133Z",
+    "validatedAt": "2026-10-26T23:44:46.130Z",
+    "committedCatalogVersion": null,
+    "committedAt": null,
+    "rolledBackAt": null,
+    "rollbackOf": null,
+    "deleteRows": 0,
+    "snapshotSha256": null,
+    "issues": [
+      {
+        "level": "WARN",
+        "field": null,
+        "code": "DUPLICATE_FILE",
+        "message": "24小时内已有同类型相同文件，请确认重复上传"
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "version": 5,
+      "status": "UPLOADED"
+    }
+  ],
+  "totalRevalidationSeconds": 2.4904308998957276,
+  "boundary": "调用前100ms等待、202投递、解析原文件、库内10万条目录比对、持久化校验结果和100ms轮询均计入；不是no-op",
+  "catalogTotal": 100000
+}

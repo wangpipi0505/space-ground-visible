@@ -70,8 +70,7 @@ public final class CatalogRowNormalizer {
     }
 
     /**
-     * 逐字段执行白名单、三态、类型、标识、时间和局部数值约束；非法字段只产生行错误。
-     * 半长轴唯一入口是公里，精确乘1000后要求DECIMAL(22,6)，不借助double或舍入。
+     * 逐字段执行白名单、三态、类型、标识、时间和局部数值约束；非法字段只产生行错误。 半长轴唯一入口是公里，精确乘1000后要求DECIMAL(22,6)，不借助double或舍入。
      * 库内必填与模型切换需要旧值，本方法不会以缺列为理由误判业务字段缺失。
      */
     public void normalize(Row row, CatalogType type, ImportMode mode) {
@@ -146,8 +145,10 @@ public final class CatalogRowNormalizer {
                                                 ? 50
                                                 : 255;
                 if (s.length() > max) throw bad("TOO_LONG", "字段超过最大长度" + max);
-                if (f.equals("catalogKey") && !s.matches("[A-Za-z0-9._:-]{1,128}"))
-                    throw bad("INVALID_KEY", "稳定键字符集无效");
+                if (f.equals("catalogKey")
+                        && (!s.matches("[A-Za-z0-9._:-]{1,128}")
+                                || s.equals(".")
+                                || s.equals(".."))) throw bad("INVALID_KEY", "稳定键字符集无效");
                 if (f.equals("modelType") && !Arrays.asList("KEPLER_6", "TLE_SGP4").contains(s)
                         || f.equals("action")
                                 && !Arrays.asList("INSERT", "UPDATE", "UNCHANGED").contains(s))

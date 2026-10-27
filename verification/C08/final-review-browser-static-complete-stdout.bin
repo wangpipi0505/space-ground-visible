@@ -1,0 +1,85 @@
+### Result
+{"editRowVersion":20,"deletedRowVersion":21,"actualDeleteSucceededBeforeAbort":true,"reloadNotifiedOnce":true,"duplicateReloadNoExtraNotification":true,"editDomRetained":true,"wizardDomRetained":true,"toolbarClickViaDomBecauseModalOverlay":true,"batchId":"c0b47723-9a07-4121-bcbc-81a82ab9bcde","commitStatus":"COMMITTED","capabilitiesRequestsBlockedDuringBusy":true,"originalFixtureBytesUploadedUnchanged":true,"targetRestoredForPlanning":true}
+### Ran Playwright code
+```js
+await (async (page) => {
+  await page.unrouteAll({ behavior: 'ignoreErrors' });
+  await page.goto('http://127.0.0.1:5188');
+  const caps = await page.evaluate(async () => (await fetch('/api/v1/space/catalog/capabilities')).json());
+  if (caps.identityMode !== 'DEMO_ANONYMOUS') throw new Error('仅隔离demo允许本验证');
+  let capabilityGets = 0, referenceGets = 0;
+  page.on('request', r => { if (r.method() === 'GET' && r.url().endsWith('/catalog/capabilities')) capabilityGets++; if (r.method() === 'GET' && r.url().endsWith('/satellites/options')) referenceGets++; });
+  await page.getByRole('tab', { name: '目录管理', exact: true }).click();
+  await page.getByRole('button', { name: '目标目录', exact: true }).click();
+  await page.getByRole('textbox', { name: '目录关键词', exact: true }).fill('C08-TARGET');
+  await page.getByRole('button', { name: '查询', exact: true }).click();
+  await page.getByRole('button', { name: '查看详情', exact: true }).click();
+  const detail = page.getByRole('region', { name: '目录对象详情', exact: true });
+  await page.getByRole('button', { name: '编辑对象', exact: true }).click();
+  await page.getByRole('textbox', { name: '备注', exact: true }).fill('最终审查聚焦刷新 ' + Date.now());
+  await page.getByRole('textbox', { name: '对象变更原因', exact: true }).fill('最终审查实际浏览器验证能力刷新期间保留写入组件');
+  let release, mark; const held = new Promise(resolve => { release = resolve; }), reached = new Promise(resolve => { mark = resolve; });
+  let saved;
+  const path = '**/catalog/items/targets/C08-TARGET';
+  const delayed = async route => { if (route.request().method() !== 'PUT') return route.continue(); const response = await route.fetch(); saved = await response.json(); mark(); await held; await route.fulfill({ response }); };
+  await page.route(path, delayed);
+  await page.getByRole('button', { name: '保存更改', exact: true }).click(); await reached;
+  const original = await detail.elementHandle(), beforeCaps = capabilityGets, beforeRefs = referenceGets;
+  // 模态遮罩会拦截指针；这里在真实DOM上触发同一按钮click入口，核对父组件同步守卫，而非假称遮罩内可直接点到背景。
+  await page.getByRole('button', { name: '刷新能力与目录', exact: true }).evaluate(button => button.click());
+  if (capabilityGets !== beforeCaps || !await original.evaluate(el => el.isConnected)) throw new Error('编辑中能力刷新卸载了详情');
+  await page.screenshot({ path: 'verification/C08/screenshots/c08-final-review-edit-held.png', fullPage: true, animations: 'disabled' });
+  const refreshed = page.waitForResponse(r => r.url().endsWith('/satellites/options'));
+  release(); await page.getByRole('button', { name: '编辑对象', exact: true }).waitFor(); await refreshed; await page.unroute(path, delayed);
+  if (referenceGets !== beforeRefs + 1) throw new Error('编辑成功引用刷新次数异常');
+  let lostResult;
+  const lost = async route => { if (route.request().method() !== 'DELETE') return route.continue(); const response = await route.fetch(); lostResult = await response.json(); await route.abort('failed'); };
+  await page.route(path, lost);
+  await page.getByRole('button', { name: '软删除', exact: true }).click();
+  await page.getByRole('textbox', { name: '对象变更原因', exact: true }).fill('最终审查真实服务删除成功但浏览器收到网络失败');
+  await page.getByRole('textbox', { name: '删除确认文字', exact: true }).fill('确认删除');
+  await page.getByRole('button', { name: '确认软删除', exact: true }).click(); await page.getByRole('alert').filter({ hasText: '冲突时重新读取' }).waitFor();
+  if (!lostResult?.deleted) throw new Error('服务器没有实际完成删除');
+  const refsBeforeReload = referenceGets, reloadRefresh = page.waitForResponse(r => r.url().endsWith('/satellites/options'));
+  await page.getByRole('button', { name: '重新读取详情', exact: true }).click(); await page.getByRole('button', { name: '恢复对象', exact: true }).waitFor(); await reloadRefresh;
+  await page.getByRole('button', { name: '重新读取详情', exact: true }).click(); await page.getByRole('button', { name: '恢复对象', exact: true }).waitFor();
+  if (referenceGets !== refsBeforeReload + 1) throw new Error('同版本重读重复或遗漏引用刷新');
+  await page.screenshot({ path: 'verification/C08/screenshots/c08-final-review-lost-response-reloaded.png', fullPage: true, animations: 'disabled' });
+  await page.unroute(path, lost);
+  await page.getByRole('button', { name: '恢复对象', exact: true }).click();
+  await page.getByRole('textbox', { name: '对象变更原因', exact: true }).fill('最终审查完成丢响应验证后恢复小型可规划目标');
+  await page.getByRole('button', { name: '确认恢复', exact: true }).click(); await page.getByRole('button', { name: '软删除', exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Close this dialog', exact: true }).click();
+  await page.getByRole('button', { name: '新建导入', exact: true }).click();
+  await page.getByRole('combobox', { name: '导入目录类型', exact: true }).selectOption('TARGET');
+  await page.getByLabel('选择目录文件', { exact: true }).setInputFiles('test-data/reference/catalog/C08/c08-clear.json');
+  await page.getByRole('button', { name: '上传并解析', exact: true }).click();
+  await page.getByRole('button', { name: '下一步', exact: true }).click(); await page.getByRole('button', { name: '下一步', exact: true }).click();
+  await page.getByRole('textbox', { name: '导入变更原因', exact: true }).fill('最终审查实际提交期间能力刷新不得卸载向导');
+  await page.getByRole('textbox', { name: '导入确认文字', exact: true }).fill('确认导入');
+  await page.getByRole('checkbox', { name: '我已核对新增/更新/删除数量与将清空字段', exact: true }).check();
+  const warning = page.getByRole('checkbox', { name: '我已逐项阅读并明确认可 WARN 警告', exact: true });
+  if (await warning.isVisible()) {
+    if (!await page.getByText('24小时内已有同类型相同文件，请确认重复上传', { exact: false }).isVisible()) throw new Error('需要人工核对的新WARN，不能盲目提交');
+    await warning.check();
+  }
+  let finishCommit, markCommit; const commitHeld = new Promise(resolve => { finishCommit = resolve; }), commitReached = new Promise(resolve => { markCommit = resolve; });
+  let committed;
+  const commitPath = '**/catalog/imports/*/commit';
+  const commitRoute = async route => { const response = await route.fetch(); committed = await response.json(); markCommit(); await commitHeld; await route.fulfill({ response }); };
+  await page.route(commitPath, commitRoute);
+  await page.getByRole('button', { name: '提交导入', exact: true }).click(); await commitReached;
+  const wizard = await page.getByRole('region', { name: '目录导入向导', exact: true }).elementHandle(), commitCaps = capabilityGets, commitRefs = referenceGets;
+  await page.getByRole('button', { name: '刷新能力与目录', exact: true }).evaluate(button => button.click());
+  if (capabilityGets !== commitCaps || !await wizard.evaluate(el => el.isConnected)) throw new Error('提交中向导被卸载');
+  const commitRefreshed = page.waitForResponse(r => r.url().endsWith('/satellites/options'));
+  finishCommit(); await page.getByText('导入已提交，目录版本', { exact: false }).waitFor(); await commitRefreshed;
+  if (committed.status !== 'COMMITTED' || referenceGets !== commitRefs + 1) throw new Error('提交结果或引用刷新不符');
+  await page.screenshot({ path: 'verification/C08/screenshots/c08-final-review-commit-completed.png', fullPage: true, animations: 'disabled' });
+  await page.unroute(commitPath, commitRoute); await page.getByRole('button', { name: '关闭向导', exact: true }).click();
+  return { editRowVersion: saved.rowVersion, deletedRowVersion: lostResult.rowVersion, actualDeleteSucceededBeforeAbort: true, reloadNotifiedOnce: true, duplicateReloadNoExtraNotification: true, editDomRetained: true, wizardDomRetained: true, toolbarClickViaDomBecauseModalOverlay: true, batchId: committed.batchId, commitStatus: committed.status, capabilitiesRequestsBlockedDuringBusy: true, originalFixtureBytesUploadedUnchanged: true, targetRestoredForPlanning: true };
+}
+)(page);
+```
+### Events
+- New console entries: .playwright-cli\console-2026-10-27T01-33-15-041Z.log#L2

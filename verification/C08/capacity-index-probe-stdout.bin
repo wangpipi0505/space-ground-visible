@@ -1,0 +1,31 @@
+verified owned 24008
+PLAN
+SELECT
+    "id_",
+    "catalog_key_"
+FROM "public"."zg_xz_manage_target"
+    /* public.idx_cat_tgt_deleted: deleted_ = 0 */
+WHERE "deleted_" = 0
+ORDER BY 2
+OFFSET 50000 ROWS
+FETCH NEXT 50 ROWS ONLY
+(1 row, 6 ms)
+(Update count: 0, 453 ms)
+PLAN
+SELECT
+    "id_",
+    "catalog_key_"
+FROM "public"."zg_xz_manage_target"
+    /* public.idx_cat_tgt_deleted: deleted_ = 0 */
+WHERE "deleted_" = 0
+ORDER BY 2
+OFFSET 50000 ROWS
+FETCH NEXT 50 ROWS ONLY
+(1 row, 0 ms)
+COUNT(*)
+100000
+(1 row, 0 ms)
+
+
+restarted 54472
+{"status":"UP"}

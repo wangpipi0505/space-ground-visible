@@ -14,7 +14,7 @@ const capabilities = shallowRef<Capabilities | null>(null), error = ref(''), loa
 const items = shallowRef<CatalogItem[]>([]), history = shallowRef<CatalogBatch[]>([]), changes = shallowRef<Change[]>([])
 const page = ref(1), total = ref(0), version = ref<Exact>(), showWizard = ref(false)
 const item = shallowRef<{ type: CatalogType; data: CatalogItem } | null>(null), selectedBatch = shallowRef<CatalogBatch | null>(null), selectedChange = shallowRef<Change | null>(null), batchCatalogVersion = ref<Exact>()
-let itemSaving = false
+let itemSaving = false, importBusy = false
 const detailError = ref(''), detailBusy = ref(false), rollbackReason = ref(''), rollbackPhrase = ref(''), rollbackOpen = ref(false)
 const filters = reactive({ state: 'ACTIVE', keyword: '', source: '', modelType: '', belong: '', catalogType: '', status: '', operatorId: '', catalogKey: '', batchId: '', action: '', from: '', to: '' })
 const isItems = computed(() => ['SATELLITE','TARGET','STATION'].includes(entry.value))
@@ -42,12 +42,16 @@ async function load(reset = false) {
   finally { if (token === generation) loading.value = false }
 }
 async function initialize() {
+  // 与关闭/导航共用同步锁；不把保存锁改成响应式，避免Element Plus重新渲染时替换详情UID。
+  // 能力对象是详情和向导的挂载条件，写入未返回时不得置空而丢失最终changed通知。
+  if (itemSaving || importBusy) return
   generation++; capabilities.value = null; emit('capabilities', null); error.value = ''; loading.value = true
   try { capabilities.value = await catalogApi.capabilities(); emit('capabilities', capabilities.value); await load() } catch(e) { error.value = errorText(e) } finally { loading.value = false }
 }
 function changed() { emit('changed'); void load() }
 /** 导航和关闭共同撤销详情请求；详情携带请求时的稳定目录类型，绝不随当前入口改变写入路径。 */
 function setItemSaving(value: boolean) { itemSaving = value }
+function setImportBusy(value: boolean) { importBusy = value }
 /** 采用Element Plus固定关闭回调，保存中不调用done，不通过动态关闭属性重建内容。 */
 function beforeItemClose(done: () => void) { if (!itemSaving) done() }
 function closeDetails(): boolean {
@@ -95,7 +99,7 @@ onBeforeUnmount(() => { generation++; detailGeneration++ })
     <p v-if="!loading && capabilities && !capabilities.readAllowed" class="catalog-warning">{{ capabilities.enabled ? '当前身份不允许读取目录，请核对演示服务配置。' : '目录管理未开放，请启用演示目录后刷新能力。' }}</p>
     <template v-if="capabilities?.readAllowed">
       <p v-if="!capabilities.writeAllowed" class="catalog-warning">当前目录为只读模式，导入、编辑、删除和回滚入口已关闭。</p>
-      <CatalogImportWizard v-if="showWizard" :capabilities="capabilities" @close="showWizard = false" @changed="changed" />
+      <CatalogImportWizard v-if="showWizard" :capabilities="capabilities" @close="showWizard = false" @changed="changed" @busy="setImportBusy" />
       <nav class="catalog-nav" aria-label="目录分类"><button v-for="(label,type) in catalogLabels" :key="type" class="catalog-button" :aria-current="entry === type ? 'page' : undefined" @click="navigate(type)">{{ label }}目录</button><button class="catalog-button" :aria-current="entry === 'history' ? 'page' : undefined" @click="navigate('history')">导入历史</button><button class="catalog-button" :aria-current="entry === 'audit' ? 'page' : undefined" @click="navigate('audit')">变更审计</button></nav>
       <form class="catalog-filter" @submit.prevent="load(true)">
         <template v-if="isItems"><label>记录状态<select v-model="filters.state"><option value="ACTIVE">有效 ACTIVE</option><option value="DELETED">已删除 DELETED</option><option value="ALL">全部 ALL</option></select></label><label>名称或目录键<input v-model="filters.keyword" aria-label="目录关键词" /></label><label>来源<input v-model="filters.source" /></label><template v-if="entry !== 'STATION'"><label>模型<select v-model="filters.modelType"><option value="">全部</option><option>KEPLER_6</option><option>TLE_SGP4</option></select></label><label v-if="entry === 'TARGET'">目标归属<input v-model="filters.belong" /></label></template></template>

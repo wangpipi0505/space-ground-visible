@@ -1,0 +1,143 @@
+{
+  "utc": "2026-10-27T00:35:37.899593+00:00",
+  "sourceFingerprint": "18ba233f1e44eae391384b877eaafbfbbc37f9f93860220ae14b14ae8a4b815d",
+  "backendFingerprint": "40ad028e166bbf3c1c90ef60f0c5ed46b81ef3d26c98c1278e930abf0fbf82b4",
+  "frontendFingerprint": "b157305c52e08fcb7da1f3826cb524b18afdb97775617a871fcd632a5692083f",
+  "moduleEvidence": {
+    "numeric-final-java8-full": {
+      "exitCode": 0,
+      "startUtc": "2026-10-27T00:31:42.784425+00:00",
+      "endUtc": "2026-10-27T00:32:55.442696+00:00",
+      "elapsedSeconds": 72.65818659984507,
+      "relevantModuleShaMatchesFinal": true
+    },
+    "numeric-final-isolated-package": {
+      "exitCode": 0,
+      "startUtc": "2026-10-27T00:33:11.110690+00:00",
+      "endUtc": "2026-10-27T00:33:17.766942+00:00",
+      "elapsedSeconds": 6.6561738001182675,
+      "relevantModuleShaMatchesFinal": true
+    },
+    "numeric-final-capacity-sample": {
+      "exitCode": 0,
+      "startUtc": "2026-10-27T00:34:47.394122+00:00",
+      "endUtc": "2026-10-27T00:35:04.128310+00:00",
+      "elapsedSeconds": 16.734105499926955,
+      "relevantModuleShaMatchesFinal": true
+    },
+    "fix2-final-frontend-test": {
+      "exitCode": 0,
+      "startUtc": "2026-10-27T00:17:26.352074+00:00",
+      "endUtc": "2026-10-27T00:18:43.590747+00:00",
+      "elapsedSeconds": 77.23859689990059,
+      "relevantModuleShaMatchesFinal": true
+    },
+    "fix2-final-frontend-build": {
+      "exitCode": 0,
+      "startUtc": "2026-10-27T00:18:43.708231+00:00",
+      "endUtc": "2026-10-27T00:18:47.547198+00:00",
+      "elapsedSeconds": 3.8388899001292884,
+      "relevantModuleShaMatchesFinal": true
+    }
+  },
+  "backendUnchangedSinceFirstFreeze": false,
+  "frontendUnchangedSinceNumericFix": true,
+  "backendChangedByNumericFix": [
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/api/space/catalog/CatalogJson.java",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/catalog/CatalogFileParser.java",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/application/space/catalog/parser/JsonCatalogReader.java",
+    "backend/src/test/java/com/runisys/orbit/spacevisibility/api/space/catalog/CatalogHttpTest.java",
+    "backend/src/test/java/com/runisys/orbit/spacevisibility/api/space/catalog/CatalogNumericResourceTest.java"
+  ],
+  "frontendChangedAfterFirstFreeze": [
+    "frontend/src/api/catalog.ts",
+    "frontend/src/components/catalog/CatalogBatchRows.spec.ts",
+    "frontend/src/components/catalog/CatalogBatchRows.vue",
+    "frontend/src/components/catalog/CatalogDiff.spec.ts",
+    "frontend/src/components/catalog/CatalogDiff.vue"
+  ],
+  "backend": {
+    "pid": 32848,
+    "argv": [
+      "C:/Program Files/Eclipse Adoptium/jdk-8.0.472.8-hotspot/bin/java.exe",
+      "-Xms256m",
+      "-Xmx1536m",
+      "-jar",
+      "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-j9ua956m\\delivery\\backend-final\\server.jar",
+      "--server.address=127.0.0.1",
+      "--server.port=18088",
+      "--spring.profiles.active=demo",
+      "--space.catalog.import.enabled=true",
+      "--space.catalog.demo-allow-anonymous-write=true",
+      "--spring.datasource.url=jdbc:h2:file:C:/Users/ADMINI~1/AppData/Local/Temp/space-c08-b4fx7fyr/db;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1",
+      "--spring.datasource.username=sa",
+      "--spring.datasource.password=",
+      "--spring.datasource.driver-class-name=org.h2.Driver",
+      "--space.catalog.import.storage-root=C:/Users/ADMINI~1/AppData/Local/Temp/space-c08-b4fx7fyr/catalog",
+      "--ballistic.files.root=C:/Users/ADMINI~1/AppData/Local/Temp/space-c08-b4fx7fyr/ballistic",
+      "--spring.servlet.multipart.location=C:/Users/ADMINI~1/AppData/Local/Temp/space-c08-b4fx7fyr",
+      "--logging.file.name=C:/Users/ADMINI~1/AppData/Local/Temp/space-c08-b4fx7fyr/server.log"
+    ],
+    "cwd": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-j9ua956m\\delivery",
+    "runRoot": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-b4fx7fyr"
+  },
+  "gateway": {
+    "pid": 17116,
+    "argv": [
+      "C:\\Python314\\python.exe",
+      "G:\\5-YG\\space-ground-visible\\verification\\runtime\\C08\\same_origin_gateway.py",
+      "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-j9ua956m\\delivery\\frontend-final-2"
+    ],
+    "port": 5188
+  },
+  "frontendRoot": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\space-c08-j9ua956m\\delivery\\frontend-final-2",
+  "frontendManifest": {
+    "favicon.svg": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66",
+    "icons.svg": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a",
+    "index.html": "2e441de467108503749121752c32610bd8bf2585e204ea381c6d7d44a803bff3",
+    "assets/CatalogManagement-CDAbDWD9.css": "4384075ff3cdea81ad013169ed1a2aa1c0c804ec584c2f7162554fcd83050b4c",
+    "assets/CatalogManagement-R_c_V0PZ.js": "661823229ff7ef6fb01a503d391ce9cc5d7783d3e70eeb55c4ddcafeec04631a",
+    "assets/index-CY0KmF7w.js": "48e110a0df22703b8397068ac618393de881b506902fa1803c6e9b0cc235500d",
+    "assets/index-Cy7tEKHD.css": "8e87ccc48b0a264e31ed4eb59baee5212d82469196c5efcde5b4c7d428b846f7",
+    "samples/trajectory-0.1s-standard.csv": "5734dbfce47108374d390497f40b61a1246c451d945604c0d61c5b6f2005fec8"
+  },
+  "ports": [
+    {
+      "LocalAddress": "::",
+      "LocalPort": 18087,
+      "OwningProcess": 43532
+    },
+    {
+      "LocalAddress": "::",
+      "LocalPort": 18086,
+      "OwningProcess": 31456
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 18089,
+      "OwningProcess": 30256
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 18088,
+      "OwningProcess": 32848
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 18080,
+      "OwningProcess": 25384
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 5188,
+      "OwningProcess": 17116
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 5187,
+      "OwningProcess": 50616
+    }
+  ],
+  "persistedSnapshotResultUnchanged": true,
+  "readOnlyProductionStillClosedByTest": true
+}

@@ -1,0 +1,59 @@
+{
+  "scope": "P2说明/驱动与派生证据，仅工作区；不改产品/六输入/索引/历史命令",
+  "modifiedLogicalFiles": [
+    "test-data/reference/catalog/C08/来源与校验.md",
+    "verification/C08/scripts/runtime-drivers/freeze.py",
+    "verification/C08/实现报告.md"
+  ],
+  "newVerificationDriver": "verification/C08/scripts/provenance_check.py",
+  "updatedDerivedFiles": [
+    "verification/C08/源码白名单.json",
+    "verification/C08/最终冻结源码.json",
+    "verification/C08/运行驱动源码摘要.json",
+    "verification/C08/证据白名单.json"
+  ],
+  "newRecordsAndByteExactSnapshots": [
+    "verification/C08/provenance-fix-baseline.json",
+    "verification/C08/provenance-fix-before-freeze.py",
+    "verification/C08/provenance-fix-before-实现报告.md",
+    "verification/C08/provenance-fix-before-最终冻结源码.json",
+    "verification/C08/provenance-fix-before-最终运行交接.json",
+    "verification/C08/provenance-fix-before-最终验证摘要.json",
+    "verification/C08/provenance-fix-before-来源与校验.md",
+    "verification/C08/provenance-fix-before-源码白名单.json",
+    "verification/C08/provenance-fix-before-证据白名单.json",
+    "verification/C08/provenance-fix-before-运行驱动源码摘要.json",
+    "verification/C08/provenance-fix-changed-files.json",
+    "verification/C08/provenance-fix-evidence-check.json",
+    "verification/C08/provenance-fix-final-check-command.json",
+    "verification/C08/provenance-fix-final-check-stderr.bin",
+    "verification/C08/provenance-fix-final-check-stdout.bin",
+    "verification/C08/provenance-fix-final-check.json",
+    "verification/C08/provenance-fix-freeze-check-command.json",
+    "verification/C08/provenance-fix-freeze-check-stderr.bin",
+    "verification/C08/provenance-fix-freeze-check-stdout.bin",
+    "verification/C08/provenance-fix-history-response.bin",
+    "verification/C08/provenance-fix-inventory-command.json",
+    "verification/C08/provenance-fix-inventory-stderr.bin",
+    "verification/C08/provenance-fix-inventory-stdout.bin",
+    "verification/C08/provenance-fix-inventory.json",
+    "verification/C08/provenance-fix-prepare-command.json",
+    "verification/C08/provenance-fix-prepare-stderr.bin",
+    "verification/C08/provenance-fix-prepare-stdout.bin",
+    "verification/C08/provenance-fix-report-command.json",
+    "verification/C08/provenance-fix-report-stderr.bin",
+    "verification/C08/provenance-fix-report-stdout.bin",
+    "verification/C08/provenance-fix-verification-command.json",
+    "verification/C08/provenance-fix-verification-stderr.bin",
+    "verification/C08/provenance-fix-verification-stdout.bin",
+    "verification/C08/provenance-fix-verification.json"
+  ],
+  "ignoredRuntimeOnly": [
+    "verification/runtime/C08/provenance_inventory.py",
+    "verification/runtime/C08/provenance_fix_prepare.py",
+    "verification/runtime/C08/provenance_fix_report.py",
+    "verification/runtime/C08/provenance_fix_close.py",
+    "verification/runtime/C08/freeze.py",
+    "verification/runtime/C08/provenance_fix_manifest.py"
+  ]
+}

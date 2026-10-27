@@ -539,20 +539,18 @@ public class CatalogWriteService {
                                 } else if ("UPDATE".equals(oldAction)) {
                                     action = "UPDATE";
                                     updates++;
-                                    for (String f : CatalogRepository.fields(type).keySet())
+                                    for (String f : CatalogRepository.fields(type).keySet()) {
+                                        // 内部载荷旧入口按原文本判定修改；反向链同样比较原文本，不能被相同语义JSON掩盖。
+                                        String snapshotField =
+                                                "payload".equals(f) ? "payloadJson" : f;
                                         if ((writable(type, f)
                                                         || "payload".equals(f)
                                                                 && internalPayload(original, row))
                                                 && !CatalogRepository.same(
-                                                        row.path("before").get(f),
-                                                        row.path("after").get(f)))
-                                            patch.set(
-                                                    f,
-                                                    row.path("before")
-                                                            .path(
-                                                                    "payload".equals(f)
-                                                                            ? "payloadJson"
-                                                                            : f));
+                                                        row.path("before").get(snapshotField),
+                                                        row.path("after").get(snapshotField)))
+                                            patch.set(f, row.path("before").path(snapshotField));
+                                    }
                                 } else throw validation();
                                 actions.put(k, action);
                                 repository.mutate(
@@ -836,10 +834,14 @@ public class CatalogWriteService {
 
     private List<String> changedFields(CatalogType type, ObjectNode before, ObjectNode after) {
         List<String> fields = new ArrayList<>();
-        for (String f : CatalogRepository.fields(type).keySet())
+        for (String f : CatalogRepository.fields(type).keySet()) {
+            // 审计沿用载荷旧入口/反向链的原文本差异，输出仍是业务字段payload，不泄露内部快照字段名。
+            String snapshotField = "payload".equals(f) ? "payloadJson" : f;
             if ((writable(type, f) || "deleted".equals(f) || "payload".equals(f))
-                    && !CatalogRepository.same(before == null ? null : before.get(f), after.get(f)))
-                fields.add(f);
+                    && !CatalogRepository.same(
+                            before == null ? null : before.get(snapshotField),
+                            after.get(snapshotField))) fields.add(f);
+        }
         return fields;
     }
     /** 管理对象使用米字段semiMajorAxis，移除内部canonical别名；deleted统一为boolean。 */
