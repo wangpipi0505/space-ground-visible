@@ -207,9 +207,10 @@ public class CatalogWriteRepository {
         if (value == null || value.isNull()) return null;
         if ("payload".equals(field) && h2)
             return value.asText().getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        // 历元是 UTC 无时区 DATETIME 字面值；直接绑定 LocalDateTime，避免 Timestamp
+        // 先按 JVM 本地时区构造时刻，再被 UTC JDBC 连接转换而产生八小时等偏移。
         if ("epochTime".equals(field))
-            return Timestamp.valueOf(
-                    LocalDateTime.ofInstant(Instant.parse(value.asText()), ZoneOffset.UTC));
+            return LocalDateTime.ofInstant(Instant.parse(value.asText()), ZoneOffset.UTC);
         if ("launchDate".equals(field)) return java.sql.Date.valueOf(value.asText());
         if (value.isIntegralNumber()) return value.longValue();
         if (value.isNumber()) return value.decimalValue();

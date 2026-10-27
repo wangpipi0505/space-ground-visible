@@ -1,0 +1,89 @@
+{
+  "database": "space_catalog_demo_20261027",
+  "migrations": [
+    [
+      "1",
+      "create space visibility tables",
+      1
+    ],
+    [
+      "2",
+      "ReplaceNameUniqueKeys",
+      1
+    ],
+    [
+      "3",
+      "AddSpaceTrackCatalogFields",
+      1
+    ],
+    [
+      "4",
+      "AddSatelliteWeight",
+      1
+    ],
+    [
+      "5",
+      "create visibility task result",
+      1
+    ],
+    [
+      "6",
+      "normalize space payload distance unit",
+      1
+    ],
+    [
+      "7",
+      "add skipped pairs to visibility task result",
+      1
+    ],
+    [
+      "8",
+      "align wintool space payload rate markers",
+      1
+    ],
+    [
+      "9",
+      "add selection json to visibility task result",
+      1
+    ],
+    [
+      "10",
+      "align station max elevation with wintool",
+      1
+    ],
+    [
+      "11",
+      "catalog import and audit",
+      1
+    ],
+    [
+      "12",
+      "catalog upload metadata",
+      1
+    ],
+    [
+      "13",
+      "catalog commit idempotency",
+      1
+    ],
+    [
+      "14",
+      "task catalog snapshot",
+      1
+    ]
+  ],
+  "counts": {
+    "ZG_STATION": 1,
+    "ZG_XZ_MANAGE": 0,
+    "ZG_XZ_MANAGE_TARGET": 0,
+    "ZG_CATALOG_IMPORT_BATCH": 0,
+    "ZG_CATALOG_CHANGE_LOG": 0,
+    "ZG_CATALOG_STATE": 3
+  },
+  "catalogKeyColumn": [
+    "ascii_bin",
+    "varchar(128)"
+  ],
+  "transactionIsolation": "REPEATABLE-READ",
+  "seedStartupFailedAt": "DemoDataInitializer H2-only FORMAT JSON"
+}

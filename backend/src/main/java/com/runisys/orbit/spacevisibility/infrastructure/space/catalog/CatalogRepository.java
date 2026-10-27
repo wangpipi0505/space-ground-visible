@@ -648,6 +648,10 @@ public class CatalogRepository {
 
     private void putSql(ObjectNode n, String key, Object value) {
         if (value == null) n.putNull(key);
+        else if (value instanceof LocalDateTime)
+            // MySQL DATETIME 的 getObject 返回无时区值；历元本就采用 UTC 字面值，
+            // 审计列依赖连接会话强制 UTC，统一显式输出 Z，避免浏览器按本地时区解释。
+            n.put(key, ((LocalDateTime) value).toInstant(ZoneOffset.UTC).toString());
         else if (value instanceof Timestamp)
             // 历元列按既有UTC无时区业务值解释；审计CURRENT_TIMESTAMP由JDBC还原实际时刻。
             n.put(

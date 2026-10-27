@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "G:\5-YG\space-ground-visible\verification\runtime\mysql-local\check_mysql_catalog.py", line 60, in <module>
+    assert not ok('/catalog/items/stations/C08-STA')['deleted']
+               ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\5-YG\space-ground-visible\verification\runtime\mysql-local\check_mysql_catalog.py", line 21, in ok
+    code,value=request(path,method,body,headers);assert code==status,(method,path,code,value);return value
+                                                        ^^^^^^^^^^^^
+AssertionError: ('GET', '/catalog/items/stations/C08-STA', 404, {'code': 'CATALOG_NOT_FOUND', 'error': '目录记录不存在', 'requestId': 'a9c24e2b-5894-4f93-aeb9-4397a19a8c95'})

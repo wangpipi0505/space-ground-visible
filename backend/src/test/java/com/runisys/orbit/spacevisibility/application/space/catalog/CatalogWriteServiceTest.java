@@ -155,6 +155,10 @@ class CatalogWriteServiceTest extends CatalogWriteFixture {
             assertThat(row.path("eccentricity").decimalValue())
                     .isEqualByComparingTo("0.000123456789");
             assertThat(row.path("epochTime").asText()).isEqualTo("2026-01-02T00:00:00Z");
+            // 直接读取持久化字面值，避免规范化读写两端的相反时区偏移抵消后误判。
+            assertThat(jdbc.queryForObject("SELECT CAST(EPOCH_TIME_ AS VARCHAR) FROM "
+                            + CatalogRepository.table(t) + " WHERE CATALOG_KEY_=?", String.class, key))
+                    .startsWith("2026-01-02 00:00:00");
             assertThat(row.path("scid").isNull()).isTrue();
             assertThat(row.path("id").asLong()).isPositive();
             ObjectNode managed = new CatalogReadService(writes).item(t, key, false);

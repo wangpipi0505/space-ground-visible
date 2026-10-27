@@ -118,3 +118,8 @@ verification/C08/全分支-目录存储审查.md -text whitespace=cr-at-eol
 verification/C08/contract-fix-before-revalidate-CatalogOpenApiTest.xml -text -whitespace
 # 最强模型完整审查及增量复审报告按生成时原字节归档，允许CRLF行尾。
 verification/C08/最终全分支*.md -text whitespace=cr-at-eol
+# C09真实Surefire XML和审查报告已按原字节绑定SHA，保留工具行尾而不放宽产品源规则。
+verification/C09/**/*.xml -text -whitespace
+verification/C09/**/*.md -text whitespace=cr-at-eol
+# C09已执行的验收驱动同样保持绑定时字节，产品Java/YAML仍统一LF。
+verification/C09/scripts/**/*.py -text whitespace=cr-at-eol

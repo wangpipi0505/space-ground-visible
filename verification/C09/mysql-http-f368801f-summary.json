@@ -1,0 +1,536 @@
+{
+  "session": "f368801f",
+  "database": "space_catalog_demo_20261027_02",
+  "port": 18091,
+  "imports": [
+    {
+      "file": "c08-satellite.csv",
+      "fileSha256": "6e74310ff2efbe5994524c424d0e9675a94e77175ae4ed7eaa9a8532960ed47f",
+      "batch": {
+        "batchId": "0dda40de-341f-4393-8e79-ca445bdb57a6",
+        "catalogType": "SATELLITE",
+        "format": "CSV",
+        "mode": "UPSERT",
+        "fileName": "c08-satellite.csv",
+        "fileSha256": "6e74310ff2efbe5994524c424d0e9675a94e77175ae4ed7eaa9a8532960ed47f",
+        "fileSize": 228,
+        "defaultBelong": null,
+        "status": "COMMITTED",
+        "version": 5,
+        "baseCatalogVersion": 0,
+        "totalRows": 1,
+        "validRows": 1,
+        "errorRows": 0,
+        "warnRows": 0,
+        "insertRows": 1,
+        "updateRows": 0,
+        "unchangedRows": 0,
+        "operatorId": "DEMO_USER",
+        "operatorName": "演示操作人",
+        "sourceNote": "C09独立MySQL合成数据验收核对目录变化",
+        "createdAt": "2026-10-27T07:08:25Z",
+        "validatedAt": "2026-10-27T07:08:25Z",
+        "committedCatalogVersion": 1,
+        "committedAt": "2026-10-27T07:08:25Z",
+        "rolledBackAt": null,
+        "rollbackOf": null,
+        "deleteRows": 0,
+        "snapshotSha256": "aea12eb9f4c703e031b3ffce8ceb66e6225506ca8f77c27ad88c2f733e7b3f49",
+        "issues": []
+      },
+      "resumedEarlierCommittedBatch": false
+    },
+    {
+      "file": "c08-target.json",
+      "fileSha256": "c7c5b4608d0632135506840b5edc949867ff1ad61ae2e94baf527bb5958b3b45",
+      "batch": {
+        "batchId": "8a9fc5cc-71ff-4ad0-a2be-3f5e5d53b34a",
+        "catalogType": "TARGET",
+        "format": "JSON",
+        "mode": "UPSERT",
+        "fileName": "c08-target.json",
+        "fileSha256": "c7c5b4608d0632135506840b5edc949867ff1ad61ae2e94baf527bb5958b3b45",
+        "fileSize": 451,
+        "defaultBelong": null,
+        "status": "COMMITTED",
+        "version": 5,
+        "baseCatalogVersion": 0,
+        "totalRows": 1,
+        "validRows": 1,
+        "errorRows": 0,
+        "warnRows": 0,
+        "insertRows": 1,
+        "updateRows": 0,
+        "unchangedRows": 0,
+        "operatorId": "DEMO_USER",
+        "operatorName": "演示操作人",
+        "sourceNote": "C09独立MySQL合成数据验收核对目录变化",
+        "createdAt": "2026-10-27T07:08:25Z",
+        "validatedAt": "2026-10-27T07:08:25Z",
+        "committedCatalogVersion": 1,
+        "committedAt": "2026-10-27T07:08:25Z",
+        "rolledBackAt": null,
+        "rollbackOf": null,
+        "deleteRows": 0,
+        "snapshotSha256": "4bf085521220b7f346a449701cd82997475917c5bfe26f35de2ba5e2d6b43290",
+        "issues": []
+      },
+      "resumedEarlierCommittedBatch": false
+    },
+    {
+      "file": "c08-station.xlsx",
+      "fileSha256": "12efe0f029bfa5e68cd2cfcaf958af52368a2a77f16974c18a665b948f98b4d9",
+      "batch": {
+        "batchId": "b7348772-98a4-4d17-bfb5-a5aa9696c6f7",
+        "catalogType": "STATION",
+        "format": "EXCEL",
+        "mode": "UPSERT",
+        "fileName": "c08-station.xlsx",
+        "fileSha256": "12efe0f029bfa5e68cd2cfcaf958af52368a2a77f16974c18a665b948f98b4d9",
+        "fileSize": 1519,
+        "defaultBelong": null,
+        "status": "COMMITTED",
+        "version": 5,
+        "baseCatalogVersion": 0,
+        "totalRows": 1,
+        "validRows": 1,
+        "errorRows": 0,
+        "warnRows": 0,
+        "insertRows": 1,
+        "updateRows": 0,
+        "unchangedRows": 0,
+        "operatorId": "DEMO_USER",
+        "operatorName": "演示操作人",
+        "sourceNote": "C09独立MySQL合成数据验收核对目录变化",
+        "createdAt": "2026-10-27T07:08:26Z",
+        "validatedAt": "2026-10-27T07:08:26Z",
+        "committedCatalogVersion": 1,
+        "committedAt": "2026-10-27T07:08:26Z",
+        "rolledBackAt": null,
+        "rollbackOf": null,
+        "deleteRows": 0,
+        "snapshotSha256": "4f16ad519db6183213ca8b92085136fea9eac76d56aabc36f7e260c994568dbf",
+        "issues": []
+      },
+      "resumedEarlierCommittedBatch": false
+    },
+    {
+      "file": "c08-satellite-three.tle",
+      "fileSha256": "f8a4cb69c253170edf6836b8e829d49a4da30db996d35225be4275dac370f402",
+      "batch": {
+        "batchId": "79e1e995-5660-403e-95da-a9dd40d2ac70",
+        "catalogType": "SATELLITE",
+        "format": "TLE",
+        "mode": "UPSERT",
+        "fileName": "c08-satellite-three.tle",
+        "fileSha256": "f8a4cb69c253170edf6836b8e829d49a4da30db996d35225be4275dac370f402",
+        "fileSize": 162,
+        "defaultBelong": null,
+        "status": "COMMITTED",
+        "version": 5,
+        "baseCatalogVersion": 1,
+        "totalRows": 1,
+        "validRows": 1,
+        "errorRows": 0,
+        "warnRows": 1,
+        "insertRows": 1,
+        "updateRows": 0,
+        "unchangedRows": 0,
+        "operatorId": "DEMO_USER",
+        "operatorName": "演示操作人",
+        "sourceNote": "C09独立MySQL合成数据验收核对目录变化",
+        "createdAt": "2026-10-27T07:08:26Z",
+        "validatedAt": "2026-10-27T07:08:26Z",
+        "committedCatalogVersion": 2,
+        "committedAt": "2026-10-27T07:08:26Z",
+        "rolledBackAt": null,
+        "rollbackOf": null,
+        "deleteRows": 0,
+        "snapshotSha256": "51c4a85a51b10dc5c2e58fb821e614bb51cd9e116af33b80d1b39539e599f390",
+        "issues": []
+      },
+      "resumedEarlierCommittedBatch": false
+    }
+  ],
+  "exactMeterValues": true,
+  "epochUtcRoundtrip": true,
+  "editDeleteRestore": true,
+  "staleConflict409": true,
+  "doubleInverseRollback": true,
+  "commitIdempotencyReplay": true,
+  "downlinkWindowCount": 8,
+  "task": {
+    "taskId": "222dfbc6-f5d3-4cae-a6cc-d4ec807d4288",
+    "status": "SUCCEEDED",
+    "totalPairs": 1,
+    "completedPairs": 1,
+    "totalTargets": 1,
+    "completedTargets": 1,
+    "errorMessage": null,
+    "createdAt": "2026-10-27T07:09:45.282Z",
+    "completedAt": "2026-10-27T07:09:45.330Z"
+  },
+  "historyId": "2114977836220575745",
+  "snapshotSha256": "9cea1c52c12794c8534b94b8b37db350a8cd7613c541cabe4885ff8e13be4b7a",
+  "snapshotUnchangedAfterCatalogEdit": true,
+  "auditTotal": 10,
+  "trace": [
+    {
+      "method": "GET",
+      "path": "/catalog/capabilities",
+      "status": 200,
+      "response": "mysql-http-f368801f-001-response.bin",
+      "sha256": "a044490c1583107cfae7b392d6b76adb9d915aff848d757a0ef2796aa588b0e1"
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/imports?pageSize=200",
+      "status": 200,
+      "response": "mysql-http-f368801f-002-response.bin",
+      "sha256": "1d02d16e1fd9a1bd4b8e012d7a1b708eb90b0ae0646b0701f7bfebc3fe544ee9"
+    },
+    {
+      "method": "POST",
+      "path": "/catalog/imports",
+      "status": 202,
+      "response": "mysql-http-f368801f-003-response.bin",
+      "sha256": "d36168247cca9d496016c29310159167c6d0e1917e4d815108cd01d2fd376dc5"
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/imports/0dda40de-341f-4393-8e79-ca445bdb57a6",
+      "status": 200,
+      "response": "mysql-http-f368801f-004-response.bin",
+      "sha256": "94613ed544d8d2c1326bec4f40c60b75178f0c9ea26530d1a4b724bc8ec906b6"
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/imports/0dda40de-341f-4393-8e79-ca445bdb57a6",
+      "status": 200,
+      "response": "mysql-http-f368801f-005-response.bin",
+      "sha256": "db1590a513a926e4fa15e88c64ef911595268475c92cf8409cf5262504974251"
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/imports/0dda40de-341f-4393-8e79-ca445bdb57a6/rows?pageSize=20",
+      "status": 200,
+      "response": "mysql-http-f368801f-006-response.bin",
+      "sha256": "dd0336a6fd1ec5c57897d7e1fd49c66e670540a55940417473aeeacf360a884e"
+    },
+    {
+      "method": "POST",
+      "path": "/catalog/imports/0dda40de-341f-4393-8e79-ca445bdb57a6/commit",
+      "status": 200,
+      "response": "mysql-http-f368801f-007-response.bin",
+      "sha256": "ca212d5f099aadba80ea9ac31183919ed280dd4da57cde2b1afa2428c6dd336c"
+    },
+    {
+      "method": "POST",
+      "path": "/catalog/imports/0dda40de-341f-4393-8e79-ca445bdb57a6/commit",
+      "status": 200,
+      "response": "mysql-http-f368801f-008-response.bin",
+      "sha256": "ca212d5f099aadba80ea9ac31183919ed280dd4da57cde2b1afa2428c6dd336c"
+    },
+    {
+      "method": "POST",
+      "path": "/catalog/imports",
+      "status": 202,
+      "response": "mysql-http-f368801f-009-response.bin",
+      "sha256": "061b89633a79b39b069da98f33b6d13501ceb3b29beaf1fd05cbbd6fff1892bb"
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/imports/8a9fc5cc-71ff-4ad0-a2be-3f5e5d53b34a",
+      "status": 200,
+      "response": "mysql-http-f368801f-010-response.bin",
+      "sha256": "efc623d2ea51ed2e290c1656e3ff19381e0ff4642fdf3a4cd61e0832e4b4b560"
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/imports/8a9fc5cc-71ff-4ad0-a2be-3f5e5d53b34a",
+      "status": 200,
+      "response": "mysql-http-f368801f-011-response.bin",
+      "sha256": "bf609faaa50431a43fd48812baad98c166f25259392672c25b6df9956f15dfa3"
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/imports/8a9fc5cc-71ff-4ad0-a2be-3f5e5d53b34a/rows?pageSize=20",
+      "status": 200,
+      "response": "mysql-http-f368801f-012-response.bin",
+      "sha256": "ccc9799e5a5a4023eefa26b71fbeca716537d7881d96cc6cce8365b62fab9892"
+    },
+    {
+      "method": "POST",
+      "path": "/catalog/imports/8a9fc5cc-71ff-4ad0-a2be-3f5e5d53b34a/commit",
+      "status": 200,
+      "response": "mysql-http-f368801f-013-response.bin",
+      "sha256": "233d0c8eed17cd0287032144856e3f2b8bde90f322d6bc5242140c2ab116114b"
+    },
+    {
+      "method": "POST",
+      "path": "/catalog/imports/8a9fc5cc-71ff-4ad0-a2be-3f5e5d53b34a/commit",
+      "status": 200,
+      "response": "mysql-http-f368801f-014-response.bin",
+      "sha256": "233d0c8eed17cd0287032144856e3f2b8bde90f322d6bc5242140c2ab116114b"
+    },
+    {
+      "method": "POST",
+      "path": "/catalog/imports",
+      "status": 202,
+      "response": "mysql-http-f368801f-015-response.bin",
+      "sha256": "42105d9c5c7eb933df6d4ab25ef73f2fd8783812abd80b79da07736c610e3391"
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/imports/b7348772-98a4-4d17-bfb5-a5aa9696c6f7",
+      "status": 200,
+      "response": "mysql-http-f368801f-016-response.bin",
+      "sha256": "ff46bc243773c34c0c41a2d50743ea19eb1b256b59943dd0f792f94eb86d9f59"
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/imports/b7348772-98a4-4d17-bfb5-a5aa9696c6f7",
+      "status": 200,
+      "response": "mysql-http-f368801f-017-response.bin",
+      "sha256": "e7f619dc6fd8b8b32240d4e5ea81009cb8e9676d0f8916194a30922ed7c7f2d4"
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/imports/b7348772-98a4-4d17-bfb5-a5aa9696c6f7/rows?pageSize=20",
+      "status": 200,
+      "response": "mysql-http-f368801f-018-response.bin",
+      "sha256": "d3b80a89be594ea2117750fefd6d2f5d6d59dd6c4a0ed31e9a6e4393e1791ee1"
+    },
+    {
+      "method": "POST",
+      "path": "/catalog/imports/b7348772-98a4-4d17-bfb5-a5aa9696c6f7/commit",
+      "status": 200,
+      "response": "mysql-http-f368801f-019-response.bin",
+      "sha256": "0dc746d107ec5e2e22b0bd80f0420e84e8b95386012685277c8448a80ecceff7"
+    },
+    {
+      "method": "POST",
+      "path": "/catalog/imports/b7348772-98a4-4d17-bfb5-a5aa9696c6f7/commit",
+      "status": 200,
+      "response": "mysql-http-f368801f-020-response.bin",
+      "sha256": "0dc746d107ec5e2e22b0bd80f0420e84e8b95386012685277c8448a80ecceff7"
+    },
+    {
+      "method": "POST",
+      "path": "/catalog/imports",
+      "status": 202,
+      "response": "mysql-http-f368801f-021-response.bin",
+      "sha256": "6c3f17606a6b2dc7a58443de1a3e97884397f1c9995c6c21c1406b7d1090fa88"
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/imports/79e1e995-5660-403e-95da-a9dd40d2ac70",
+      "status": 200,
+      "response": "mysql-http-f368801f-022-response.bin",
+      "sha256": "9ece4432ce4ea2c056da4dfb6040928dde432a5bec8c8568b4657b3b9d1e28aa"
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/imports/79e1e995-5660-403e-95da-a9dd40d2ac70",
+      "status": 200,
+      "response": "mysql-http-f368801f-023-response.bin",
+      "sha256": "9ece4432ce4ea2c056da4dfb6040928dde432a5bec8c8568b4657b3b9d1e28aa"
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/imports/79e1e995-5660-403e-95da-a9dd40d2ac70",
+      "status": 200,
+      "response": "mysql-http-f368801f-024-response.bin",
+      "sha256": "66eb8631fdfd6886db961def0dd9e5f5ab0d74e8e6df4404c8d809d0f6adbfb3"
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/imports/79e1e995-5660-403e-95da-a9dd40d2ac70/rows?pageSize=20",
+      "status": 200,
+      "response": "mysql-http-f368801f-025-response.bin",
+      "sha256": "93c257c1da715aa29d24658fbf1ad8bacd608eff302fd8ba4c7efedb31e30dc1"
+    },
+    {
+      "method": "POST",
+      "path": "/catalog/imports/79e1e995-5660-403e-95da-a9dd40d2ac70/commit",
+      "status": 200,
+      "response": "mysql-http-f368801f-026-response.bin",
+      "sha256": "efa855a2853c4776317ce0c79db303402c75617502655bfbf21034f54bbf7b2f"
+    },
+    {
+      "method": "POST",
+      "path": "/catalog/imports/79e1e995-5660-403e-95da-a9dd40d2ac70/commit",
+      "status": 200,
+      "response": "mysql-http-f368801f-027-response.bin",
+      "sha256": "efa855a2853c4776317ce0c79db303402c75617502655bfbf21034f54bbf7b2f"
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/items/satellites/C08-SAT",
+      "status": 200,
+      "response": "mysql-http-f368801f-028-response.bin",
+      "sha256": "924b053adb46c3ddb7dc83543d00c5ee45d7cb246140401037bacc2e4da5fcb9"
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/items/targets/C08-TARGET",
+      "status": 200,
+      "response": "mysql-http-f368801f-029-response.bin",
+      "sha256": "9281067e01d566f2f487f25056327dc3e76dd18fa1c139d6278c7dbeb9543a54"
+    },
+    {
+      "method": "PUT",
+      "path": "/catalog/items/targets/C08-TARGET",
+      "status": 200,
+      "response": "mysql-http-f368801f-030-response.bin",
+      "sha256": "6cea1e6407df4ae2799cc4a7f4f4e68e2859567e48a3d388b7e3a3b47a732df9"
+    },
+    {
+      "method": "PUT",
+      "path": "/catalog/items/targets/C08-TARGET",
+      "status": 409,
+      "response": "mysql-http-f368801f-031-response.bin",
+      "sha256": "11c8c7a290f5676d997dff8c34f72613a528a17905e857b1027db734b1c152df"
+    },
+    {
+      "method": "DELETE",
+      "path": "/catalog/items/targets/C08-TARGET",
+      "status": 200,
+      "response": "mysql-http-f368801f-032-response.bin",
+      "sha256": "4c7508d56f90a4713146ea67a8f96add905ddf50dbec3f021ef877b1ab495f8b"
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/items/targets/C08-TARGET",
+      "status": 404,
+      "response": "mysql-http-f368801f-033-response.bin",
+      "sha256": "43a0f2eaf848dc2aba69ca1d775785d233fc6ff5821ccbb5cdfab0ae0f37b602"
+    },
+    {
+      "method": "POST",
+      "path": "/catalog/items/targets/C08-TARGET/restore",
+      "status": 200,
+      "response": "mysql-http-f368801f-034-response.bin",
+      "sha256": "cbe2bd4862068e7729bc371e2a80d2eb42b6e318c7e60dd21a245cd9bcaf09dd"
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/items/stations?pageSize=1",
+      "status": 200,
+      "response": "mysql-http-f368801f-035-response.bin",
+      "sha256": "6f66322e5c5b706807ccf8ed3a5b9e4b2a8ffd3a429fad79e729246aad5f2330"
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/imports/b7348772-98a4-4d17-bfb5-a5aa9696c6f7",
+      "status": 200,
+      "response": "mysql-http-f368801f-036-response.bin",
+      "sha256": "0dc746d107ec5e2e22b0bd80f0420e84e8b95386012685277c8448a80ecceff7"
+    },
+    {
+      "method": "POST",
+      "path": "/catalog/imports/b7348772-98a4-4d17-bfb5-a5aa9696c6f7/rollback",
+      "status": 200,
+      "response": "mysql-http-f368801f-037-response.bin",
+      "sha256": "855ae47739dcf1062250667515854ab6fcab3fa47f32dd732535b05fbd6022d5"
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/items/stations?pageSize=1",
+      "status": 200,
+      "response": "mysql-http-f368801f-038-response.bin",
+      "sha256": "5799f9df661fe7cc99252a4746eebd5ce5cb480c82fed39992d79025f57cda0d"
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/imports/722fbd1f-7c24-4efe-b154-3734ed5e9501",
+      "status": 200,
+      "response": "mysql-http-f368801f-039-response.bin",
+      "sha256": "855ae47739dcf1062250667515854ab6fcab3fa47f32dd732535b05fbd6022d5"
+    },
+    {
+      "method": "POST",
+      "path": "/catalog/imports/722fbd1f-7c24-4efe-b154-3734ed5e9501/rollback",
+      "status": 200,
+      "response": "mysql-http-f368801f-040-response.bin",
+      "sha256": "714d13f5c8105534a449c22bba077888b5ff580979578e116ee4308bd1955f16"
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/items/stations/C08-STATION",
+      "status": 200,
+      "response": "mysql-http-f368801f-041-response.bin",
+      "sha256": "a9028c20e8f02298cc11e927a3cb5b7705864a72c930bd0dcc7106be0a6f6589"
+    },
+    {
+      "method": "POST",
+      "path": "/downlink/plan",
+      "status": 200,
+      "response": "mysql-http-f368801f-042-response.bin",
+      "sha256": "fc1af11a6a304b5df50d5140c05d08f22789e4bc198ad2a06363a9764d2db63e"
+    },
+    {
+      "method": "POST",
+      "path": "/visibility/tasks",
+      "status": 200,
+      "response": "mysql-http-f368801f-043-response.bin",
+      "sha256": "cb89606043f1c40294e7175b47cb601eedd8653d62f967fc9376cf7d111293f6"
+    },
+    {
+      "method": "GET",
+      "path": "/visibility/tasks/222dfbc6-f5d3-4cae-a6cc-d4ec807d4288",
+      "status": 200,
+      "response": "mysql-http-f368801f-044-response.bin",
+      "sha256": "45cb6864d71406bfc873853c4fe515a8b4a59adde806d6b6dded08581d724cfc"
+    },
+    {
+      "method": "GET",
+      "path": "/visibility/tasks/222dfbc6-f5d3-4cae-a6cc-d4ec807d4288",
+      "status": 200,
+      "response": "mysql-http-f368801f-045-response.bin",
+      "sha256": "4b38e5e5c25a1d0d342684542fe70cd1a3db40556beb181f9bcab2a8803d1702"
+    },
+    {
+      "method": "GET",
+      "path": "/visibility/task-results?keyword=222dfbc6-f5d3-4cae-a6cc-d4ec807d4288&pageSize=10",
+      "status": 200,
+      "response": "mysql-http-f368801f-046-response.bin",
+      "sha256": "3d5257d5f1339f8b4ac90d72afa9705d73b86dc86dc67627741b7d4d743f18b8"
+    },
+    {
+      "method": "GET",
+      "path": "/visibility/task-results/2114977836220575745",
+      "status": 200,
+      "response": "mysql-http-f368801f-047-response.bin",
+      "sha256": "87ba70ed3d8b5fa03a581dd7fa5785019f3a0f34070048e4a3d602843b1c07a9"
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/items/targets/TGT-LEGACY-2",
+      "status": 200,
+      "response": "mysql-http-f368801f-048-response.bin",
+      "sha256": "a7c2f5361a80784749eb97fa22b85941d8710ca43ecc19bd4b9bb731480e6b87"
+    },
+    {
+      "method": "PUT",
+      "path": "/catalog/items/targets/TGT-LEGACY-2",
+      "status": 200,
+      "response": "mysql-http-f368801f-049-response.bin",
+      "sha256": "3d8eee2980e1cb8027feb86a2eb1cb295e0d2dbf0b404667f97ad547d3cd1cbe"
+    },
+    {
+      "method": "GET",
+      "path": "/visibility/task-results/2114977836220575745",
+      "status": 200,
+      "response": "mysql-http-f368801f-050-response.bin",
+      "sha256": "87ba70ed3d8b5fa03a581dd7fa5785019f3a0f34070048e4a3d602843b1c07a9"
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/changes?pageSize=200",
+      "status": 200,
+      "response": "mysql-http-f368801f-051-response.bin",
+      "sha256": "7df96cb3305d34ef33e43ca4f96e45ab69e6ca6b408707e20851ab7be1592cd1"
+    }
+  ]
+}
