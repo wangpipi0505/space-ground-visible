@@ -1,0 +1,77 @@
+{
+  "deliveryDirectory": "G:\\5-YG\\space-ground-visible\\output\\deliverables\\20261028-111000",
+  "sourceFilesMatchArchiveAndWorkspace": 561,
+  "databaseDumpsExcluded": true,
+  "vue2DocumentationPathsCorrect": true,
+  "compiledApplicationClassesEqualToTestedBusinessBaseline": 299,
+  "browser": {
+    "actualUiCalculation": true,
+    "mocked": false,
+    "vue": "2.7.16",
+    "status": 200,
+    "groups": [
+      {
+        "payloadType": "SPACE",
+        "candidates": 3,
+        "bestOffset": 2880,
+        "arcs": 2,
+        "points": 246,
+        "duration": 244
+      },
+      {
+        "payloadType": "GROUND",
+        "candidates": 3,
+        "bestOffset": 2880,
+        "arcs": 1,
+        "points": 719,
+        "duration": 718
+      }
+    ],
+    "downloadFilename": "弹道窗口原始响应.json",
+    "downloadBytes": 39306,
+    "downloadEqualsHttpBytes": true,
+    "pageErrors": []
+  },
+  "downloadSha256": "ddf379bac9a7a2d81b8ea9598ffa80dde5a8bcf290d50a3524173da78748beb5",
+  "aJsonSha256": "b6443fa8fd8c656c37f254a7ab55320a6808118d2fc3e529a250bbcbc60b8e5d",
+  "aStructureComparison": {
+    "matches": true,
+    "objectPaths": 28,
+    "valuePaths": 210,
+    "nullableConstraintPaths": [
+      "$.payloadResults[].best.visibilityConstraint.halfConeAngleDeg",
+      "$.payloadResults[].best.visibilityConstraint.innerConeAngleDeg",
+      "$.payloadResults[].best.visibilityConstraint.outerConeAngleDeg",
+      "$.payloadResults[].best.visibleSatellites[].payloadResults[].visibilityConstraint.halfConeAngleDeg",
+      "$.payloadResults[].best.visibleSatellites[].payloadResults[].visibilityConstraint.innerConeAngleDeg",
+      "$.payloadResults[].best.visibleSatellites[].payloadResults[].visibilityConstraint.outerConeAngleDeg",
+      "$.payloadResults[].allResults[].visibilityConstraint.halfConeAngleDeg",
+      "$.payloadResults[].allResults[].visibilityConstraint.innerConeAngleDeg",
+      "$.payloadResults[].allResults[].visibilityConstraint.outerConeAngleDeg",
+      "$.payloadResults[].allResults[].visibleSatellites[].payloadResults[].visibilityConstraint.halfConeAngleDeg",
+      "$.payloadResults[].allResults[].visibleSatellites[].payloadResults[].visibilityConstraint.innerConeAngleDeg",
+      "$.payloadResults[].allResults[].visibleSatellites[].payloadResults[].visibilityConstraint.outerConeAngleDeg"
+    ],
+    "notes": "层级和字段集合完全一致；双方非空值类型一致；标准载荷按既有合同将旧锥角摘要置null。"
+  },
+  "originalServiceHealth": {
+    "http://127.0.0.1:8080/api/v1/space/health": 200,
+    "http://127.0.0.1:5173/": 200
+  },
+  "finalArchives": [
+    {
+      "kind": "dist",
+      "path": "G:\\5-YG\\space-ground-visible\\output\\deliverables\\20261028-111000\\dist.zip",
+      "bytes": 1011341,
+      "sha256": "5bf0c932ea8437f8f6019f2efbc4ea02563983da81b5744bae2beea1c526bd00",
+      "sha256Rechecked": "5bf0c932ea8437f8f6019f2efbc4ea02563983da81b5744bae2beea1c526bd00"
+    },
+    {
+      "kind": "complete",
+      "path": "G:\\5-YG\\space-ground-visible\\output\\deliverables\\20261028-111000\\space-ground-visible-vue2-source-dist.zip",
+      "bytes": 152970881,
+      "sha256": "52bc8d7c86114e11972d5c7d0f7e8c92b91d59455d71037cfd0dbd3aaad6afac",
+      "sha256Rechecked": "52bc8d7c86114e11972d5c7d0f7e8c92b91d59455d71037cfd0dbd3aaad6afac"
+    }
+  ]
+}

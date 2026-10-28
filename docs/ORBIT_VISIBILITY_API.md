@@ -275,10 +275,15 @@ parseBallisticCsvWithReference(Reader reader)
 | 字段 | 说明 |
 | --- | --- |
 | `referenceUtc` | 第一个目标弹道文件首行 UTC，只表示输入文件参考时间。 |
-| `payloadType` | 本次计算使用的载荷分类。 |
-| `visibilityConstraint` | 本次计算使用的可见性约束摘要，包含载荷分类、探测距离、太阳夹角和视场角配置。 |
-| `best` | 最优偏移量结果。 |
-| `allResults` | 所有偏移量结果，长度为 `numCalculations`。 |
+| `payloadResults` | 按载荷类型分组的结果数组，顺序为请求中类型首次出现的顺序。 |
+
+每个`payloadResults[]`分组：
+
+| 字段 | 说明 |
+| --- | --- |
+| `payloadType` | 本组载荷分类；标准类型为GROUND/SPACE，旧中文四类保持原显示名称。已配置但无窗口的类型也保留。 |
+| `best` | 本组独立选出的最优偏移结果；累计时长并列时取首项，无候选时为null。 |
+| `allResults` | 本组所有偏移量结果，长度为 `numCalculations`，保留零计数候选和搜索顺序。 |
 
 单个偏移量结果：
 
@@ -287,9 +292,9 @@ parseBallisticCsvWithReference(Reader reader)
 | `offsetSecond` | 当前偏移量，单位秒。 |
 | `launchTimeUtc` | 兼容字段，取该偏移下第一目标发射时间。 |
 | `launchTimeJ2000Sec` | 兼容字段，取该偏移下第一目标发射 J2000 秒。 |
-| `payloadType` | 顶层兼容字段。多载荷请求时不表示某一个具体载荷，具体分类以 `visibleSatellites[].payloadResults[]` 中的字段为准。 |
-| `visibilityConstraint` | 顶层兼容字段。多载荷请求时不表示某一个具体载荷的完整约束，具体约束以 `payloadResults[].visibilityConstraint` 为准。 |
-| `finalVisibleWindow` | 当前偏移下所有目标、所有卫星、所有弧段的外包可见时间窗口。 |
+| `payloadType` | 本组类型，与外层分组一致；具体载荷由 `visibleSatellites[].payloadResults[]` 标识。 |
+| `visibilityConstraint` | 本组约束摘要，优先取当前偏移首条可见弧段的约束；无窗口时取请求中该类型首个载荷的约束。具体载荷约束以 `visibleSatellites[].payloadResults[].visibilityConstraint` 为准。 |
+| `finalVisibleWindow` | 当前偏移下本组所有目标、所有卫星、所有弧段的外包可见时间窗口。 |
 | `visibleArcCount` | 当前偏移下可见弧段总数。 |
 | `visiblePointCount` | 当前偏移下可见采样点总数。 |
 | `visibleDurationSec` | 当前偏移下按弧段累计的可见时长。 |
