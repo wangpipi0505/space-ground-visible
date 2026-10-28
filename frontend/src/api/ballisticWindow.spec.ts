@@ -29,7 +29,7 @@ describe('T22 原文件与窗口 HTTP/协议', () => {
     expect([...new Uint8Array(await result.blob.arrayBuffer())]).toEqual([0, 10, 128, 255])
   })
   it('原计算路径独立且原响应空白/数值/字节不重新序列化，失败下载不返回错误文件', async () => {
-    const raw = '{\n "referenceUtc":"UTC", "best":null, "allResults":[], "v":1.230000\n}\n'
+    const raw = '{\n "referenceUtc":"UTC", "payloadResults":[], "v":1.230000\n}\n'
     const fetchMock = vi.fn().mockResolvedValueOnce(new Response(raw)).mockResolvedValueOnce(new Response('{"error":"文件不存在"}', { status: 404 }))
     vi.stubGlobal('fetch', fetchMock)
     const result = await searchBallisticWindows(request())
@@ -72,7 +72,7 @@ describe('T22 原文件与窗口 HTTP/协议', () => {
     vi.stubEnv('VITE_API_BASE_URL', 'https://space.example/api/v1/space')
     vi.stubEnv('VITE_BALLISTIC_API_BASE_URL', 'https://files.example/api/v1/ballistic/')
     vi.stubEnv('VITE_BALLISTIC_COMPUTE_BASE_URL', 'https://compute.example/api/')
-    const fetchMock = vi.fn().mockResolvedValueOnce(new Response('{"best":null,"allResults":[]}')).mockResolvedValueOnce(new Response('{}', { status: 201 }))
+    const fetchMock = vi.fn().mockResolvedValueOnce(new Response('{"referenceUtc":"UTC","payloadResults":[]}')).mockResolvedValueOnce(new Response('{}', { status: 201 }))
     vi.stubGlobal('fetch', fetchMock)
     const isolatedCompute = await import('./ballisticWindow')
     const isolatedFiles = await import('./ballisticFiles')

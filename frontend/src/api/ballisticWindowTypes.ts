@@ -127,10 +127,14 @@ export interface BallisticOffsetResult {
   targets: BallisticTargetResult[]
   visibleSatellites: BallisticSatelliteResult[]
 }
-export interface BallisticWindowResponse {
-  referenceUtc: string
+/** 同一载荷类型的全部偏移及独立最优；并列最优保留服务返回的首项。 */
+export interface BallisticPayloadGroupResult {
   payloadType: string
-  visibilityConstraint: VisibilityConstraintSummary
   best: BallisticOffsetResult | null
   allResults: BallisticOffsetResult[]
+}
+/** 地面/弹道窗口采用a.json的分组合同；空间目标响应使用独立的space类型。 */
+export interface BallisticWindowResponse {
+  referenceUtc: string
+  payloadResults: BallisticPayloadGroupResult[]
 }

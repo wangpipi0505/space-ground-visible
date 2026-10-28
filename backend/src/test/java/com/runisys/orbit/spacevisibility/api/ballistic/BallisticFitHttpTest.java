@@ -103,7 +103,7 @@ class BallisticFitHttpTest {
                 .put("trajectoryPointOutput", 0).put("payloadType", "对空跟踪").put("sunExclusionAngleDeg", 0);
         ResponseEntity<JsonNode> windows = http.postForEntity("/api/orbit/visibility/search", window, JsonNode.class);
         assertEquals(200, windows.getStatusCodeValue());
-        assertTrue(windows.getBody().has("allResults"));
+        assertTrue(windows.getBody().path("payloadResults").path(0).has("allResults"));
     }
 
     @Test

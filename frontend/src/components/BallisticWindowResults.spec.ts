@@ -15,10 +15,10 @@ describe('T22 原结果层级与真实点展示', () => {
   }
   it('全部偏移可选、两弧层级及点表保持服务累计，跨180度不画贯穿假线', async () => {
     const allResults = [offset(10), offset(20, false), offset(30)]
-    const result: BallisticWindowResponse = { referenceUtc: 'UTC', payloadType: 'SPACE', visibilityConstraint: constraint, best: allResults[2]!, allResults }
+    const result: BallisticWindowResponse = { referenceUtc: 'UTC', payloadResults: [{ payloadType: 'SPACE', best: allResults[2]!, allResults }] }
     const wrapper = mount(BallisticWindowResults, { props: { result, pointOutput: 1 } })
     await flushPromises()
-    expect(wrapper.findAllComponents({ name: 'ElOption' })).toHaveLength(3)
+    expect(wrapper.getComponent('[data-test=offset-select]').findAllComponents({ name: 'ElOption' })).toHaveLength(3)
     expect(wrapper.text()).toContain('星甲')
     expect(wrapper.text()).toContain('独立载荷')
     expect(wrapper.text()).toContain('目标甲')
@@ -38,12 +38,34 @@ describe('T22 原结果层级与真实点展示', () => {
   it('point0和全空如实说明，不生成人工轨迹', async () => {
     const value = offset(10)
     value.visibleSatellites[0]!.payloadResults[0]!.targets[0]!.visibleArcs.forEach((arc) => { arc.trajectoryPoints = [] })
-    const wrapper = mount(BallisticWindowResults, { props: { result: { referenceUtc: 'UTC', payloadType: 'SPACE', visibilityConstraint: constraint, best: value, allResults: [value] }, pointOutput: 0 } })
+    const wrapper = mount(BallisticWindowResults, { props: { result: { referenceUtc: 'UTC', payloadResults: [{ payloadType: 'SPACE', best: value, allResults: [value] }] }, pointOutput: 0 } })
     await flushPromises()
     await wrapper.findAll('[data-test=show-trajectory]')[0]!.trigger('click')
     expect(wrapper.text()).toContain('本次轨迹点输出为0')
     expect(wrapper.find('svg[role=img]').exists()).toBe(false)
-    await wrapper.setProps({ result: { referenceUtc: 'UTC', payloadType: 'SPACE', visibilityConstraint: constraint, best: null, allResults: [] } })
+    await wrapper.setProps({ result: { referenceUtc: 'UTC', payloadResults: [] } })
     expect(wrapper.text()).toContain('服务未返回候选偏移')
+  })
+  it('按载荷组显示独立最优，切换组或新响应时清除旧轨迹并定位本组最优偏移', async () => {
+    const first = [offset(10), offset(20)]
+    const second = [offset(100, false), offset(200)]
+    const result: BallisticWindowResponse = { referenceUtc: 'UTC', payloadResults: [
+      { payloadType: 'SPACE', best: first[0]!, allResults: first },
+      { payloadType: 'GROUND', best: second[1]!, allResults: second },
+    ] }
+    const wrapper = mount(BallisticWindowResults, { props: { result, pointOutput: 1 } })
+    await flushPromises()
+    expect(wrapper.get('[data-test=best-summary]').text()).toContain('10')
+    await wrapper.findAll('[data-test=show-trajectory]')[0]!.trigger('click')
+    expect(wrapper.find('[data-test=trajectory-view]').exists()).toBe(true)
+    await setElementSelect(wrapper, '[data-test=payload-group-select]', 1)
+    expect(wrapper.get('[data-test=best-summary]').text()).toContain('200')
+    expect(wrapper.find('[data-test=trajectory-view]').exists()).toBe(false)
+    expect(wrapper.get('[data-test=offset-select]').text()).toContain('200 秒')
+    await setElementSelect(wrapper, '[data-test=offset-select]', 0)
+    expect(wrapper.find('[data-test=window-empty]').exists()).toBe(true)
+    await wrapper.setProps({ result: { referenceUtc: '新UTC', payloadResults: [result.payloadResults[0]!] } })
+    expect(wrapper.get('[data-test=best-summary]').text()).toContain('10')
+    expect(wrapper.get('[data-test=offset-select]').text()).toContain('10 秒')
   })
 })

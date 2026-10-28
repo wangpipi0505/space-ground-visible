@@ -19,7 +19,7 @@ describe('T22 单一草稿文件与计算状态', () => {
   it('T24 显式选择真实登记结果、Windows精确来源、UTC沿文件，注销后禁止旧成功回退', async () => {
     const reference = { fileId: 'generated-1', originalName: '模拟.csv', serverPath: 'G:\\服务运行根\\模拟.csv', sizeBytes: 561736, contentType: 'text/csv' }
     const generatedResults = [{ targetId: 'SIM-001', targetName: '默认模拟/SIM-001', reference }]
-    const fetchMock = vi.fn().mockImplementation((url: string) => Promise.resolve(url.includes('/preview') ? new Response('{"header":["原头"],"rows":[["原值"]],"page":1,"limit":50,"totalRows":2576,"metadata":{}}') : new Response('{"referenceUtc":"2026-06-04 04:00:00.000","best":null,"allResults":[]}')))
+    const fetchMock = vi.fn().mockImplementation((url: string) => Promise.resolve(url.includes('/preview') ? new Response('{"header":["原头"],"rows":[["原值"]],"page":1,"limit":50,"totalRows":2576,"metadata":{}}') : new Response('{"referenceUtc":"2026-06-04 04:00:00.000","payloadResults":[]}')))
     vi.stubGlobal('fetch', fetchMock)
     const wrapper = mount(BallisticWindowControls, { props: { satellites, generatedResults } })
     await setElementSelect(wrapper, '[data-test=window-source]', 'generated')
@@ -43,7 +43,7 @@ describe('T22 单一草稿文件与计算状态', () => {
     const fetchMock = vi.fn().mockImplementation((url: string) => {
       if (url.endsWith('/files')) return Promise.resolve(failUpload ? new Response('{"error":"扩展名无效"}', { status: 400 }) : new Response(JSON.stringify({ fileId: 'f1', originalName: '原.csv', sizeBytes: 4, contentType: 'text/csv', serverPath: 'G:\\自定义运行根\\登记文件.csv' }), { status: 201 }))
       if (url.includes('/preview')) return Promise.resolve(new Response('{"fileId":"f1","header":["原表头"],"rows":[["原值"]],"totalRows":1,"page":1,"limit":50,"metadata":{}}'))
-      return Promise.resolve(failCompute ? new Response('{"error":"原服务拒绝文件"}', { status: 400 }) : new Response('{"referenceUtc":"UTC","best":null,"allResults":[],"payloadType":"SPACE","visibilityConstraint":{}}'))
+      return Promise.resolve(failCompute ? new Response('{"error":"原服务拒绝文件"}', { status: 400 }) : new Response('{"referenceUtc":"UTC","payloadResults":[]}'))
     })
     vi.stubGlobal('fetch', fetchMock)
     const wrapper = mount(BallisticWindowControls, { props: { satellites } })

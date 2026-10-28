@@ -18,12 +18,13 @@ com.runisys.orbit.spacevisibility.api.ballistic.BallisticVisibilityController
 
 模块根据目标弹道文件、卫星六根数、标准载荷约束和发射时间偏移搜索参数，计算每个偏移量下所有目标、所有卫星的可见弧段，并给出最优偏移量。目标弹道文件支持 CSV 和 Excel，系统会根据文件扩展名自动识别。
 
-计算结果保持两层结构：
+2026-10-28起，地面/弹道HTTP结果采用用户提供的a.json结构，顶层仅含`referenceUtc`和`payloadResults`；独立Java序列化和空间目标接口不变。`payloadResults`按请求中载荷类型首次出现顺序分组，每组包含：
 
-- `best`：所有偏移量中可见时长最大的结果。
+- `payloadType`：本组载荷类型。
+- `best`：本组所有偏移量中可见时长最大的结果；并列保留首项，没有候选时为null。
 - `allResults`：所有偏移量结果，数组顺序与偏移量搜索顺序一致。
 
-多目标输入时，`allResults[i]` 表示同一个 `offsetSecond` 下所有目标、所有卫星、所有可见弧段的聚合结果。
+多目标输入时，`payloadResults[g].allResults[i]`表示同一载荷类型、同一`offsetSecond`下所有目标、所有卫星的聚合结果。已配置但无可见窗口的类型仍保留全部偏移，计数为0、窗口为null、可见卫星为空数组；目标源信息保留，窗口列表仅含本组类型。类型及约束摘要随本组重映射，同类型不同载荷的实际约束保留在卫星载荷明细中。前端可按类型切换结果，下载保存新HTTP响应原字节。
 
 ## 二、Spring Boot 接口示例
 
@@ -541,54 +542,28 @@ OrbitCalculator.LaunchSearchResultV2 result =
 
 ### 9.2 输出参数 JSON 示例
 
-`trajectoryPointOutput=1` 时，窗口内轨迹点会输出在 `visibleSatellites[].payloadResults[].targets[].visibleArcs[].trajectoryPoints[]` 中：
+`trajectoryPointOutput=1`时，窗口内轨迹点位于`payloadResults[].best.visibleSatellites[].payloadResults[].targets[].visibleArcs[].trajectoryPoints[]`，各偏移明细也保留相同内层结构：
 
 ```json
 {
   "referenceUtc": "2026/07/01 07:57:00.000",
-  "payloadType": "GROUND",
-  "visibilityConstraint": {
-    "payloadType": "GROUND",
-    "maxDetectRangeKm": 0.0,
-    "sunExclusionAngleDeg": 45.0,
-    "simpleConeHalfAngleDeg": null,
-    "halfConeAngleDeg": null,
-    "innerConeAngleDeg": null,
-    "outerConeAngleDeg": null
-  },
-  "best": {
-    "offsetSecond": 2860,
-    "launchTimeUtc": "2026/07/01 08:44:40.000",
-    "launchTimeJ2000Sec": 836167480.0,
-    "payloadType": "GROUND",
-    "visibilityConstraint": {
+  "payloadResults": [
+    {
       "payloadType": "GROUND",
-      "maxDetectRangeKm": 0.0,
-      "sunExclusionAngleDeg": 45.0,
-      "simpleConeHalfAngleDeg": null,
-      "halfConeAngleDeg": null,
-      "innerConeAngleDeg": null,
-      "outerConeAngleDeg": null
-    },
-    "finalVisibleWindow": {
-      "startTime": "2026/07/01 08:47:12.000",
-      "endTime": "2026/07/01 08:49:36.000",
-      "startJ2000Sec": 836167632.0,
-      "endJ2000Sec": 836167776.0,
-      "durationSeconds": 144.0
-    },
-    "visibleArcCount": 1,
-    "visiblePointCount": 145,
-    "visibleDurationSec": 144.0,
-    "targets": [
-      {
-        "targetId": "TGT-001",
-        "targetName": "目标一",
-        "csvPath": "C:/service-data/trajectory/trajectory_A.csv",
-        "baseLaunchUTC": "2026/07/01 07:57:00.000",
-        "launchUTC": "2026/07/01 08:44:40.000",
-        "payloadType": "GROUND",
+      "best": {
+        "offsetSecond": 2860,
+        "launchTimeUtc": "2026/07/01 08:44:40.000",
         "launchTimeJ2000Sec": 836167480.0,
+        "payloadType": "GROUND",
+        "visibilityConstraint": {
+          "payloadType": "GROUND",
+          "maxDetectRangeKm": 0.0,
+          "sunExclusionAngleDeg": 45.0,
+          "simpleConeHalfAngleDeg": null,
+          "halfConeAngleDeg": null,
+          "innerConeAngleDeg": null,
+          "outerConeAngleDeg": null
+        },
         "finalVisibleWindow": {
           "startTime": "2026/07/01 08:47:12.000",
           "endTime": "2026/07/01 08:49:36.000",
@@ -596,51 +571,18 @@ OrbitCalculator.LaunchSearchResultV2 result =
           "endJ2000Sec": 836167776.0,
           "durationSeconds": 144.0
         },
-        "visibleWindows": [
+        "visibleArcCount": 1,
+        "visiblePointCount": 145,
+        "visibleDurationSec": 144.0,
+        "targets": [
           {
-            "satelliteId": "SAT-A",
-            "satelliteName": "SAT-A",
-            "satelliteIndex": 1,
-            "arcIndex": 1,
-            "payloadId": "PAYLOAD-A-01",
-            "payloadName": "对地监视载荷",
+            "targetId": "TGT-001",
+            "targetName": "目标一",
+            "csvPath": "C:/service-data/trajectory/trajectory_A.csv",
+            "baseLaunchUTC": "2026/07/01 07:57:00.000",
+            "launchUTC": "2026/07/01 08:44:40.000",
             "payloadType": "GROUND",
-            "startTime": "2026/07/01 08:47:12.000",
-            "endTime": "2026/07/01 08:49:36.000",
-            "startJ2000Sec": 836167632.0,
-            "endJ2000Sec": 836167776.0,
-            "durationSeconds": 144.0,
-            "pointCount": 145
-          }
-        ]
-      }
-    ],
-    "visibleSatellites": [
-      {
-        "satelliteId": "SAT-A",
-        "satelliteName": "SAT-A",
-        "satelliteIndex": 1,
-        "finalVisibleWindow": {
-          "startTime": "2026/07/01 08:47:12.000",
-          "endTime": "2026/07/01 08:49:36.000",
-          "startJ2000Sec": 836167632.0,
-          "endJ2000Sec": 836167776.0,
-          "durationSeconds": 144.0
-        },
-        "payloadResults": [
-          {
-            "payloadId": "PAYLOAD-A-01",
-            "payloadName": "对地监视载荷",
-            "payloadType": "GROUND",
-            "visibilityConstraint": {
-              "payloadType": "GROUND",
-              "maxDetectRangeKm": 2500.0,
-              "sunExclusionAngleDeg": 45.0,
-              "simpleConeHalfAngleDeg": null,
-              "halfConeAngleDeg": null,
-              "innerConeAngleDeg": null,
-              "outerConeAngleDeg": null
-            },
+            "launchTimeJ2000Sec": 836167480.0,
             "finalVisibleWindow": {
               "startTime": "2026/07/01 08:47:12.000",
               "endTime": "2026/07/01 08:49:36.000",
@@ -648,34 +590,88 @@ OrbitCalculator.LaunchSearchResultV2 result =
               "endJ2000Sec": 836167776.0,
               "durationSeconds": 144.0
             },
-            "targets": [
+            "visibleWindows": [
               {
-                "targetId": "TGT-001",
-                "targetName": "目标一",
+                "satelliteId": "SAT-A",
+                "satelliteName": "SAT-A",
+                "satelliteIndex": 1,
+                "arcIndex": 1,
                 "payloadId": "PAYLOAD-A-01",
                 "payloadName": "对地监视载荷",
                 "payloadType": "GROUND",
-                "visibleArcs": [
+                "startTime": "2026/07/01 08:47:12.000",
+                "endTime": "2026/07/01 08:49:36.000",
+                "startJ2000Sec": 836167632.0,
+                "endJ2000Sec": 836167776.0,
+                "durationSeconds": 144.0,
+                "pointCount": 145
+              }
+            ]
+          }
+        ],
+        "visibleSatellites": [
+          {
+            "satelliteId": "SAT-A",
+            "satelliteName": "SAT-A",
+            "satelliteIndex": 1,
+            "finalVisibleWindow": {
+              "startTime": "2026/07/01 08:47:12.000",
+              "endTime": "2026/07/01 08:49:36.000",
+              "startJ2000Sec": 836167632.0,
+              "endJ2000Sec": 836167776.0,
+              "durationSeconds": 144.0
+            },
+            "payloadResults": [
+              {
+                "payloadId": "PAYLOAD-A-01",
+                "payloadName": "对地监视载荷",
+                "payloadType": "GROUND",
+                "visibilityConstraint": {
+                  "payloadType": "GROUND",
+                  "maxDetectRangeKm": 2500.0,
+                  "sunExclusionAngleDeg": 45.0,
+                  "simpleConeHalfAngleDeg": null,
+                  "halfConeAngleDeg": null,
+                  "innerConeAngleDeg": null,
+                  "outerConeAngleDeg": null
+                },
+                "finalVisibleWindow": {
+                  "startTime": "2026/07/01 08:47:12.000",
+                  "endTime": "2026/07/01 08:49:36.000",
+                  "startJ2000Sec": 836167632.0,
+                  "endJ2000Sec": 836167776.0,
+                  "durationSeconds": 144.0
+                },
+                "targets": [
                   {
-                    "arcIndex": 1,
+                    "targetId": "TGT-001",
+                    "targetName": "目标一",
                     "payloadId": "PAYLOAD-A-01",
                     "payloadName": "对地监视载荷",
                     "payloadType": "GROUND",
-                    "startTime": "2026/07/01 08:47:12.000",
-                    "endTime": "2026/07/01 08:49:36.000",
-                    "startJ2000Sec": 836167632.0,
-                    "endJ2000Sec": 836167776.0,
-                    "durationSeconds": 144.0,
-                    "pointCount": 145,
-                    "trajectoryPoints": [
+                    "visibleArcs": [
                       {
-                        "longitudeDeg": 111.5712,
-                        "latitudeDeg": 38.7041,
-                        "heightM": 50212.4,
-                        "absoluteTimeJ2000Sec": 836167632.0,
-                        "absoluteTimeUtc": "2026/07/01 08:47:12.000",
-                        "relativeTimeSec": 152.0,
-                        "sourceTrajectoryUtc": "2026/07/01 07:59:32.000"
+                        "arcIndex": 1,
+                        "payloadId": "PAYLOAD-A-01",
+                        "payloadName": "对地监视载荷",
+                        "payloadType": "GROUND",
+                        "startTime": "2026/07/01 08:47:12.000",
+                        "endTime": "2026/07/01 08:49:36.000",
+                        "startJ2000Sec": 836167632.0,
+                        "endJ2000Sec": 836167776.0,
+                        "durationSeconds": 144.0,
+                        "pointCount": 145,
+                        "trajectoryPoints": [
+                          {
+                            "longitudeDeg": 111.5712,
+                            "latitudeDeg": 38.7041,
+                            "heightM": 50212.4,
+                            "absoluteTimeJ2000Sec": 836167632.0,
+                            "absoluteTimeUtc": "2026/07/01 08:47:12.000",
+                            "relativeTimeSec": 152.0,
+                            "sourceTrajectoryUtc": "2026/07/01 07:59:32.000"
+                          }
+                        ]
                       }
                     ]
                   }
@@ -684,42 +680,42 @@ OrbitCalculator.LaunchSearchResultV2 result =
             ]
           }
         ]
-      }
-    ]
-  },
-  "allResults": [
-    {
-      "offsetSecond": -1800,
-      "launchTimeUtc": "2026/07/01 07:27:00.000",
-      "launchTimeJ2000Sec": 836162620.0,
-      "payloadType": "GROUND",
-      "visibilityConstraint": {
-        "payloadType": "GROUND",
-        "maxDetectRangeKm": 0.0,
-        "sunExclusionAngleDeg": 45.0,
-        "simpleConeHalfAngleDeg": null,
-        "halfConeAngleDeg": null,
-        "innerConeAngleDeg": null,
-        "outerConeAngleDeg": null
       },
-      "finalVisibleWindow": null,
-      "visibleArcCount": 0,
-      "visiblePointCount": 0,
-      "visibleDurationSec": 0.0,
-      "targets": [
+      "allResults": [
         {
-          "targetId": "TGT-001",
-          "targetName": "目标一",
-          "csvPath": "C:/service-data/trajectory/trajectory_A.csv",
-          "baseLaunchUTC": "2026/07/01 07:57:00.000",
-          "launchUTC": "2026/07/01 07:27:00.000",
-          "payloadType": "GROUND",
+          "offsetSecond": -1800,
+          "launchTimeUtc": "2026/07/01 07:27:00.000",
           "launchTimeJ2000Sec": 836162620.0,
+          "payloadType": "GROUND",
+          "visibilityConstraint": {
+            "payloadType": "GROUND",
+            "maxDetectRangeKm": 0.0,
+            "sunExclusionAngleDeg": 45.0,
+            "simpleConeHalfAngleDeg": null,
+            "halfConeAngleDeg": null,
+            "innerConeAngleDeg": null,
+            "outerConeAngleDeg": null
+          },
           "finalVisibleWindow": null,
-          "visibleWindows": []
+          "visibleArcCount": 0,
+          "visiblePointCount": 0,
+          "visibleDurationSec": 0.0,
+          "targets": [
+            {
+              "targetId": "TGT-001",
+              "targetName": "目标一",
+              "csvPath": "C:/service-data/trajectory/trajectory_A.csv",
+              "baseLaunchUTC": "2026/07/01 07:57:00.000",
+              "launchUTC": "2026/07/01 07:27:00.000",
+              "payloadType": "GROUND",
+              "launchTimeJ2000Sec": 836162620.0,
+              "finalVisibleWindow": null,
+              "visibleWindows": []
+            }
+          ],
+          "visibleSatellites": []
         }
-      ],
-      "visibleSatellites": []
+      ]
     }
   ]
 }

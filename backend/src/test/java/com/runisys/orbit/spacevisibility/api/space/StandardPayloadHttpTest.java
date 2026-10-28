@@ -65,22 +65,26 @@ class StandardPayloadHttpTest {
             payloads.addObject().put("payloadId","LEGACY").put("payloadName","LEGACY")
                     .put("payloadType","对空跟踪").put("sunExclusionAngleDeg",0);
         }
-        long points=-1;double duration=-1;
+        java.util.Map<String,JsonNode> summaries=new java.util.HashMap<>();
         for(int output:new int[]{0,1}) {
             request.put("trajectoryPointOutput",output);
             ResponseEntity<JsonNode> response=http.postForEntity("/api/orbit/visibility/search",request,JsonNode.class);
             assertEquals(200,response.getStatusCodeValue(),String.valueOf(response.getBody()));
-            JsonNode result=response.getBody();assertEquals("SPACE",result.path("payloadType").asText());
-            assertTrue(result.path("visibilityConstraint").path("halfConeAngleDeg").isNull());
+            assertEquals(2,response.getBody().size());
+            assertEquals(3,response.getBody().path("payloadResults").size());
+            for(JsonNode result:response.getBody().path("payloadResults")) {
             assertEquals(3,result.path("allResults").size());assertEquals(2,result.path("best").path("targets").size());
             JsonNode best=result.path("best");assertTrue(best.path("visibleArcCount").asInt()>0);
-            if(points<0){points=best.path("visiblePointCount").asLong();duration=best.path("visibleDurationSec").asDouble();}
-            else {assertEquals(points,best.path("visiblePointCount").asLong());assertEquals(duration,best.path("visibleDurationSec").asDouble());}
+            String groupType=result.path("payloadType").asText();
+            if(output==0)summaries.put(groupType,best);
+            else {assertEquals(summaries.get(groupType).path("visiblePointCount"),best.path("visiblePointCount"));
+                assertEquals(summaries.get(groupType).path("visibleDurationSec"),best.path("visibleDurationSec"));}
             assertEquals(2,best.path("visibleSatellites").size());
             for(JsonNode satellite:best.path("visibleSatellites")) {
-                assertEquals(3,satellite.path("payloadResults").size());
+                assertEquals(1,satellite.path("payloadResults").size());
                 for(JsonNode payload:satellite.path("payloadResults")) {
                     String type=payload.path("payloadType").asText();
+                    assertEquals(groupType,type);
                     if(type.equals("对空跟踪"))assertEquals(53,payload.path("visibilityConstraint").path("innerConeAngleDeg").asInt());
                     else for(String field:new String[]{"simpleConeHalfAngleDeg","halfConeAngleDeg","innerConeAngleDeg","outerConeAngleDeg"})
                         assertTrue(payload.path("visibilityConstraint").path(field).isNull());
@@ -91,6 +95,7 @@ class StandardPayloadHttpTest {
                         assertEquals(output==1,arc.path("trajectoryPoints").size()>0);
                     }
                 }
+            }
             }
         }
         // 新非法载荷仍由原计算入口返回400单error，不套辅助接口错误wrapper。

@@ -1,0 +1,47 @@
+{
+  "spaceOpenapiPathsUnchanged": [
+    "/api/v1/space/health",
+    "/api/v1/space/satellites",
+    "/api/v1/space/satellites/page",
+    "/api/v1/space/satellites/options",
+    "/api/v1/space/satellites/{satelliteId}/payload",
+    "/api/v1/space/satellites/{satelliteId}/payload-profiles",
+    "/api/v1/space/stations",
+    "/api/v1/space/defaults",
+    "/api/v1/space/targets/query",
+    "/api/v1/space/targets/belong-options",
+    "/api/v1/space/downlink/plan",
+    "/api/v1/space/downlink/validate-window",
+    "/api/v1/space/visibility/plan",
+    "/api/v1/space/visibility/tasks",
+    "/api/v1/space/visibility/tasks/{taskId}",
+    "/api/v1/space/visibility/tasks/{taskId}/result",
+    "/api/v1/space/visibility/task-results",
+    "/api/v1/space/visibility/task-results/{id}",
+    "/api/v1/space/visibility/task-results/{id}/selection",
+    "/api/v1/space/catalog/capabilities",
+    "/api/v1/space/catalog/imports",
+    "/api/v1/space/catalog/imports/template",
+    "/api/v1/space/catalog/imports/{batchId}",
+    "/api/v1/space/catalog/imports/{batchId}/rows",
+    "/api/v1/space/catalog/imports/{batchId}/errors.csv",
+    "/api/v1/space/catalog/imports/{batchId}/validate",
+    "/api/v1/space/catalog/imports/{batchId}/commit",
+    "/api/v1/space/catalog/imports/{batchId}/rollback",
+    "/api/v1/space/catalog/items/{catalogType}",
+    "/api/v1/space/catalog/items/{catalogType}/{catalogKey}",
+    "/api/v1/space/catalog/items/{catalogType}/{catalogKey}/restore",
+    "/api/v1/space/catalog/changes"
+  ],
+  "changedExistingSchemas": [
+    "LaunchSearchResult"
+  ],
+  "newSchema": "BallisticPayloadGroupResult",
+  "schemaReferencesValid": true,
+  "httpExampleSyntaxValid": true,
+  "sourceHashes": {
+    "test-data/a.json": "b6443fa8fd8c656c37f254a7ab55320a6808118d2fc3e529a250bbcbc60b8e5d",
+    "test-data/b.json": "01acdafb9dad3769d49107090995273b3e1238a993464cc617faa763e6d11a4f",
+    "frontend/pnpm-lock.yaml": "bf63ad64c42dd1ce18737b0b0c917e4fdd8cde2da005a9a55bae23a174bd7fc8"
+  }
+}

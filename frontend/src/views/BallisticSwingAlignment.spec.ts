@@ -12,7 +12,7 @@ import '../test/installElementPlus'
 describe('A06 Swing输入恢复', () => {
   afterEach(() => vi.unstubAllGlobals())
   function transport() {
-    const fetcher = vi.fn().mockImplementation((url: string) => Promise.resolve(new Response(JSON.stringify(url.includes('/search') ? { best: null, allResults: [] } : { taskName: 'default', targetCount: 0, files: [] }))))
+    const fetcher = vi.fn().mockImplementation((url: string) => Promise.resolve(new Response(JSON.stringify(url.includes('/search') ? { referenceUtc: 'UTC', payloadResults: [] } : { taskName: 'default', targetCount: 0, files: [] }))))
     vi.stubGlobal('fetch', fetcher)
     return fetcher
   }
@@ -201,7 +201,7 @@ describe('A06 Swing输入恢复', () => {
     expect(wrapper.findAll('fieldset.ballistic-native-form').every(field => field.attributes('disabled') !== undefined)).toBe(true)
     expect(wrapper.get('[data-test=add-manual-satellite]').attributes('disabled')).toBeDefined()
     expect(fetcher.mock.calls.filter(([url]) => url.endsWith('/search'))).toHaveLength(1)
-    finish(new Response('{"best":null,"allResults":[]}')); await flushPromises()
+    finish(new Response('{"referenceUtc":"UTC","payloadResults":[]}')); await flushPromises()
     expect(wrapper.get('[data-test=add-manual-satellite]').attributes('disabled')).toBeUndefined()
   })
 })
