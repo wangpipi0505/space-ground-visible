@@ -1,0 +1,196 @@
+{
+  "date": "2026-10-28",
+  "testedCommit": "29630fece12803035bb5f8eea4db119e8c942927",
+  "frontendUrl": "http://127.0.0.1:5173",
+  "backendPort": 8080,
+  "responseMocking": false,
+  "ground": {
+    "httpStatus": 200,
+    "reference": "frontend/public/samples/trajectory-0.1s-standard.csv",
+    "satellites": 2,
+    "payloads": 3,
+    "targets": 1,
+    "startOffsetSecond": 2880,
+    "stepSecond": 10,
+    "candidateCount": 3,
+    "pointOutput": 0,
+    "groups": [
+      {
+        "payloadType": "SPACE",
+        "candidates": 3,
+        "bestOffset": 2880,
+        "arcs": 2,
+        "points": 246,
+        "duration": 244
+      },
+      {
+        "payloadType": "GROUND",
+        "candidates": 3,
+        "bestOffset": 2880,
+        "arcs": 1,
+        "points": 719,
+        "duration": 718
+      }
+    ],
+    "downloadFilename": "弹道窗口原始响应.json",
+    "downloadSizeBytes": 38722,
+    "downloadEqualsHttpBytes": true,
+    "downloadSha256": "8402e6e2cbf44297414ed692fa462f6fb2ea935d6bef75a45f3f70295f238a35",
+    "aJsonSha256": "b6443fa8fd8c656c37f254a7ab55320a6808118d2fc3e529a250bbcbc60b8e5d",
+    "schemaComparison": {
+      "matches": true,
+      "objectPathsCompared": 28,
+      "valuePathsCompared": 210,
+      "fieldDifferences": [],
+      "typeDifferences": [],
+      "comparison": "逐对象路径字段集合及JSON值类型，数组长度/类型标签/计算数值随真实输入变化；null允许空结果"
+    },
+    "pageErrors": []
+  },
+  "space": {
+    "pageTaskStatus": "SUCCEEDED",
+    "pageTargetCount": 44,
+    "returnedTargetResults": 4,
+    "arcCount": 4,
+    "durationSeconds": 598,
+    "schemaComparison": {
+      "matches": true,
+      "objectPathsCompared": 9,
+      "fieldDifferences": [],
+      "typeDifferences": [],
+      "topFields": [
+        "results",
+        "skippedPairs",
+        "totalSkippedPairs",
+        "targetFilterBreakdown",
+        "ephemerisWarnings"
+      ]
+    },
+    "savedPayloadUnchanged": true,
+    "sourceCodeUnchanged": true,
+    "sameInputOldResponseComparison": {
+      "oldBaselineFile": ".local-probe-scenario1.json",
+      "oldBaselineSection": "sync",
+      "fullJsonEqual": true,
+      "resultTargets": 1,
+      "arcCount": 4,
+      "durationSeconds": 677.0,
+      "differences": []
+    },
+    "oldBaselineSha256": "378ce8cf949c68906a05efe9d7355bc5b57931371a3cf4ba5bb6f212c7804e78",
+    "pageErrors": []
+  },
+  "runtimeArtifacts": {
+    "ground-a-structure-comparison.json": {
+      "sha256": "bd2af0ed9b40c348d4ff34f1d29a81912c5827a36ca09c03cf381c187066f3d0",
+      "sizeBytes": 284
+    },
+    "ground-downloaded.json": {
+      "sha256": "8402e6e2cbf44297414ed692fa462f6fb2ea935d6bef75a45f3f70295f238a35",
+      "sizeBytes": 38722
+    },
+    "ground-ui-check.js": {
+      "sha256": "722cdca6ee06f309e14425daa11a722599c413fec4159652cb2d4a527555d00f",
+      "sizeBytes": 3041
+    },
+    "ground-ui-run.txt": {
+      "sha256": "9662d4efd5538447df4e453afa91afb30119ec42dbc5c166454ec9bdd525c327",
+      "sizeBytes": 5457
+    },
+    "ground-ui-summary.json": {
+      "sha256": "27be53f3c167651f79c46c41b6d34320559fc099e90d5836a92f771a18f3d045",
+      "sizeBytes": 3351
+    },
+    "space-after-select-snapshot.txt": {
+      "sha256": "f02e9b073d2ed39c6611ea1e2e3d994c7c6c51bf1e3e3c29c7ca74b0348b7fdf",
+      "sizeBytes": 14862
+    },
+    "space-after-select2-snapshot.txt": {
+      "sha256": "4f1799e73a61aad09bad2fd4b23164efb5feb66f411609b2f705bf9cdff8054e",
+      "sizeBytes": 27050
+    },
+    "space-config-ui.js": {
+      "sha256": "92569df149a51533e009bb578507d1dcfeb902d4b09775f5e0d37095edd9febb",
+      "sizeBytes": 763
+    },
+    "space-downlink-snapshot.txt": {
+      "sha256": "47f1c1bf58c201fc948a05774fb43b7636a6c67e697646b7f6e5487cdcf79f61",
+      "sizeBytes": 28533
+    },
+    "space-downlink-ui-result.json": {
+      "sha256": "7c0eb9d5b55d7c29c5870484cc1734fd9c6bada7560803af57ced29a4a30d77c",
+      "sizeBytes": 1899
+    },
+    "space-downlink-ui-run.txt": {
+      "sha256": "7069c9c0734b1cdab2eadd815a329c714bd0f2ae419edeee13bbd62d2d5e650c",
+      "sizeBytes": 1756
+    },
+    "space-downlink-ui.js": {
+      "sha256": "5f17795bc9d32e4376b93b43d8b143a2eabfcd43b2dce3a7ac9615458c5aa9c9",
+      "sizeBytes": 562
+    },
+    "space-initial-snapshot.txt": {
+      "sha256": "7d027e0b88e6d6f2857ce822517782ff1f67652fdfe9671bf01bbd18c4e6438e",
+      "sizeBytes": 55168
+    },
+    "space-plan-ui-result.json": {
+      "sha256": "9cd7b2a42179ef6fa37fd68285b9739be803b2032587cf3fbc0b229cce41a3ce",
+      "sizeBytes": 10540
+    },
+    "space-plan-ui-run.txt": {
+      "sha256": "b0698f9d9bdf88c16299482b6c024302624745099c82f119238bea863224acff",
+      "sizeBytes": 7592
+    },
+    "space-plan-ui.js": {
+      "sha256": "68414d906864052dd6e132b98b753950c8b9cc32a36a07f865cee063ea31656f",
+      "sizeBytes": 1323
+    },
+    "space-ready-snapshot.txt": {
+      "sha256": "23a3414e449c4a8fd7893bad221ff6ec50913b5efb757ace5d7eb3906d3d09b6",
+      "sizeBytes": 55219
+    },
+    "space-reference-recheck-comparison.json": {
+      "sha256": "6eb0686a3b2ca621a9849ef9fe2e8e5692c5c7b137a84b4d313a697bf4cb6aa4",
+      "sizeBytes": 207
+    },
+    "space-reference-recheck-request.json": {
+      "sha256": "1f9a95bca69ef28a87d9675cdc0c5ba56ec7dd109985c20f55409fdc2212be81",
+      "sizeBytes": 378
+    },
+    "space-reference-recheck-response.json": {
+      "sha256": "bcd117c9487acc0579cbc31085114016408984fd59ec980bfe4af992e3eaa7bb",
+      "sizeBytes": 3756
+    },
+    "space-satellite-snapshot.txt": {
+      "sha256": "f02e9b073d2ed39c6611ea1e2e3d994c7c6c51bf1e3e3c29c7ca74b0348b7fdf",
+      "sizeBytes": 14862
+    },
+    "space-schema-comparison.json": {
+      "sha256": "3c796a73a5b2de01656bc2bcaa26aa3b861d01a08afd0813146e033bdc9689a6",
+      "sizeBytes": 247
+    },
+    "space-target-ui-result.json": {
+      "sha256": "4c43070e98e0b22710531bc92776c0dac0641fe5d157989e377a9087f0d54b31",
+      "sizeBytes": 57652
+    },
+    "space-target-ui-run.txt": {
+      "sha256": "8da604b415d103e7424f7def51f6cc79cb5534ce451320956b7cdd684ff0599e",
+      "sizeBytes": 40798
+    },
+    "space-target-ui.js": {
+      "sha256": "893a6d5afd404578cb6b1055e080e9fd58918b7b99ba6bd61891438588ea1fdd",
+      "sizeBytes": 1116
+    }
+  },
+  "screenshots": {
+    "output/playwright/ground-actual-output-20261028.png": {
+      "sha256": "fe4ebd69753c3e7f224b1826e775fe435ac1bbe28fb6d99d6958d374a7169b0b",
+      "sizeBytes": 87978
+    },
+    "output/playwright/space-actual-output-20261028.png": {
+      "sha256": "0338d82cbd400ec0d9f33a8a6023d9010eff3926bef0a7929bf80e32c2d5740e",
+      "sizeBytes": 358029
+    }
+  },
+  "retainedLocally": "用户a/b、实际下载与空间完整结果、目录数据和截图均不进入Git；仅提交验收摘要及校验值。"
+}
