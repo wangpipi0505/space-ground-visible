@@ -37,7 +37,7 @@ describe('T22 单一草稿文件与计算状态', () => {
         Promise.resolve(
           url.includes('/preview')
             ? new Response('{"header":["原头"],"rows":[["原值"]],"page":1,"limit":50,"totalRows":2576,"metadata":{}}')
-            : new Response('{"referenceUtc":"2026-06-04 04:00:00.000","best":null,"allResults":[]}'),
+            : new Response('{"referenceUtc":"2026-06-04 04:00:00.000","payloadResults":[]}'),
         ),
       )
     vi.stubGlobal('fetch', fetchMock)
@@ -93,7 +93,7 @@ describe('T22 单一草稿文件与计算状态', () => {
         failCompute
           ? new Response('{"error":"原服务拒绝文件"}', { status: 400 })
           : new Response(
-              '{"referenceUtc":"UTC","best":null,"allResults":[],"payloadType":"SPACE","visibilityConstraint":{}}',
+              '{"referenceUtc":"UTC","payloadResults":[]}',
             ),
       )
     })

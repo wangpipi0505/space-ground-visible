@@ -166,11 +166,16 @@ export {}
  */
 
 /**
- * BallisticWindowResponse
- * @typedef {Object} BallisticWindowResponse
- * @property {string} referenceUtc
+ * 同一载荷类型的完整候选及独立最优，并列时保留服务端返回的首项。
+ * @typedef {Object} BallisticPayloadGroupResult
  * @property {string} payloadType
- * @property {VisibilityConstraintSummary} visibilityConstraint
  * @property {BallisticOffsetResult | null} best
  * @property {BallisticOffsetResult[]} allResults
+ */
+
+/**
+ * 地面/弹道窗口采用a.json结构；空间目标继续使用原空间响应类型。
+ * @typedef {Object} BallisticWindowResponse
+ * @property {string} referenceUtc
+ * @property {BallisticPayloadGroupResult[]} payloadResults
  */

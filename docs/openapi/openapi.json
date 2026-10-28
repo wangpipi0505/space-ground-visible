@@ -3075,10 +3075,10 @@
         "tags": [
           "弹道原计算"
         ],
-        "description": "真实活动HTTP合同。请求/响应完整字段见组件；以下example来自A01非生产隔离验收，动态ID/服务器路径已过期，不可直接复用。",
+        "description": "地面/弹道HTTP按载荷类型分组；example依据A01历史来源转换为新合同结构，仅作结构说明。x-a01-*保存旧来源字节校验，不代表本次实采响应；动态ID和路径不可直接复用。",
         "responses": {
           "200": {
-            "description": "原成功结构；普通可空引用保留null，仅明确NON_NULL/NON_EMPTY字段省略；手写窗口null保留。",
+            "description": "顶层referenceUtc/payloadResults，每组payloadType/best/allResults；内层原UTC、数值和null规则保持。example是旧A01来源转换的新结构示例。",
             "content": {
               "application/json": {
                 "schema": {
@@ -3086,192 +3086,187 @@
                 },
                 "example": {
                   "referenceUtc": "2026/07/01 07:57:00.000",
-                  "payloadType": "对地监视",
-                  "visibilityConstraint": {
-                    "payloadType": "对地监视",
-                    "maxDetectRangeKm": 0.0,
-                    "sunExclusionAngleDeg": 45.0,
-                    "simpleConeHalfAngleDeg": null,
-                    "halfConeAngleDeg": 57.5,
-                    "innerConeAngleDeg": null,
-                    "outerConeAngleDeg": null
-                  },
-                  "best": {
-                    "offsetSecond": 1200,
-                    "launchTimeUtc": "2026/07/01 08:17:00.000",
-                    "launchTimeJ2000Sec": 836165819.9999999,
-                    "payloadType": "对地监视",
-                    "visibilityConstraint": {
+                  "payloadResults": [
+                    {
                       "payloadType": "对地监视",
-                      "maxDetectRangeKm": 0.0,
-                      "sunExclusionAngleDeg": 45.0,
-                      "simpleConeHalfAngleDeg": null,
-                      "halfConeAngleDeg": 57.5,
-                      "innerConeAngleDeg": null,
-                      "outerConeAngleDeg": null
-                    },
-                    "finalVisibleWindow": null,
-                    "visibleArcCount": 0,
-                    "visiblePointCount": 0,
-                    "visibleDurationSec": 0.0,
-                    "targets": [
-                      {
-                        "targetId": "TGT-001",
-                        "targetName": "真实弹道首历元",
-                        "csvPath": "G:\\5-YG\\space-ground-visible\\verification\\runtime\\A01\\final-candidate\\server-fresh\\files\\uploads\\upload-6761020315806561503.csv",
-                        "baseLaunchUTC": "2026/07/01 07:57:00.000",
-                        "launchUTC": "2026/07/01 08:17:00.000",
-                        "payloadType": "对地监视",
+                      "best": {
+                        "offsetSecond": 1200,
+                        "launchTimeUtc": "2026/07/01 08:17:00.000",
                         "launchTimeJ2000Sec": 836165819.9999999,
-                        "finalVisibleWindow": null,
-                        "visibleWindows": []
-                      },
-                      {
-                        "targetId": "TGT-002",
-                        "targetName": "真实弹道独立发射历元",
-                        "csvPath": "G:\\5-YG\\space-ground-visible\\verification\\runtime\\A01\\final-candidate\\server-fresh\\files\\uploads\\upload-6761020315806561503.csv",
-                        "baseLaunchUTC": "2026/07/01 07:57:10.000",
-                        "launchUTC": "2026/07/01 08:17:10.000",
                         "payloadType": "对地监视",
-                        "launchTimeJ2000Sec": 836165830.0000001,
-                        "finalVisibleWindow": null,
-                        "visibleWindows": []
-                      }
-                    ],
-                    "visibleSatellites": []
-                  },
-                  "allResults": [
-                    {
-                      "offsetSecond": 1200,
-                      "launchTimeUtc": "2026/07/01 08:17:00.000",
-                      "launchTimeJ2000Sec": 836165819.9999999,
-                      "payloadType": "对地监视",
-                      "visibilityConstraint": {
-                        "payloadType": "对地监视",
-                        "maxDetectRangeKm": 0.0,
-                        "sunExclusionAngleDeg": 45.0,
-                        "simpleConeHalfAngleDeg": null,
-                        "halfConeAngleDeg": 57.5,
-                        "innerConeAngleDeg": null,
-                        "outerConeAngleDeg": null
-                      },
-                      "finalVisibleWindow": null,
-                      "visibleArcCount": 0,
-                      "visiblePointCount": 0,
-                      "visibleDurationSec": 0.0,
-                      "targets": [
-                        {
-                          "targetId": "TGT-001",
-                          "targetName": "真实弹道首历元",
-                          "csvPath": "G:\\5-YG\\space-ground-visible\\verification\\runtime\\A01\\final-candidate\\server-fresh\\files\\uploads\\upload-6761020315806561503.csv",
-                          "baseLaunchUTC": "2026/07/01 07:57:00.000",
-                          "launchUTC": "2026/07/01 08:17:00.000",
+                        "visibilityConstraint": {
                           "payloadType": "对地监视",
+                          "maxDetectRangeKm": 0.0,
+                          "sunExclusionAngleDeg": 45.0,
+                          "simpleConeHalfAngleDeg": null,
+                          "halfConeAngleDeg": 57.5,
+                          "innerConeAngleDeg": null,
+                          "outerConeAngleDeg": null
+                        },
+                        "finalVisibleWindow": null,
+                        "visibleArcCount": 0,
+                        "visiblePointCount": 0,
+                        "visibleDurationSec": 0.0,
+                        "targets": [
+                          {
+                            "targetId": "TGT-001",
+                            "targetName": "真实弹道首历元",
+                            "csvPath": "G:\\5-YG\\space-ground-visible\\verification\\runtime\\A01\\final-candidate\\server-fresh\\files\\uploads\\upload-6761020315806561503.csv",
+                            "baseLaunchUTC": "2026/07/01 07:57:00.000",
+                            "launchUTC": "2026/07/01 08:17:00.000",
+                            "payloadType": "对地监视",
+                            "launchTimeJ2000Sec": 836165819.9999999,
+                            "finalVisibleWindow": null,
+                            "visibleWindows": []
+                          },
+                          {
+                            "targetId": "TGT-002",
+                            "targetName": "真实弹道独立发射历元",
+                            "csvPath": "G:\\5-YG\\space-ground-visible\\verification\\runtime\\A01\\final-candidate\\server-fresh\\files\\uploads\\upload-6761020315806561503.csv",
+                            "baseLaunchUTC": "2026/07/01 07:57:10.000",
+                            "launchUTC": "2026/07/01 08:17:10.000",
+                            "payloadType": "对地监视",
+                            "launchTimeJ2000Sec": 836165830.0000001,
+                            "finalVisibleWindow": null,
+                            "visibleWindows": []
+                          }
+                        ],
+                        "visibleSatellites": []
+                      },
+                      "allResults": [
+                        {
+                          "offsetSecond": 1200,
+                          "launchTimeUtc": "2026/07/01 08:17:00.000",
                           "launchTimeJ2000Sec": 836165819.9999999,
+                          "payloadType": "对地监视",
+                          "visibilityConstraint": {
+                            "payloadType": "对地监视",
+                            "maxDetectRangeKm": 0.0,
+                            "sunExclusionAngleDeg": 45.0,
+                            "simpleConeHalfAngleDeg": null,
+                            "halfConeAngleDeg": 57.5,
+                            "innerConeAngleDeg": null,
+                            "outerConeAngleDeg": null
+                          },
                           "finalVisibleWindow": null,
-                          "visibleWindows": []
+                          "visibleArcCount": 0,
+                          "visiblePointCount": 0,
+                          "visibleDurationSec": 0.0,
+                          "targets": [
+                            {
+                              "targetId": "TGT-001",
+                              "targetName": "真实弹道首历元",
+                              "csvPath": "G:\\5-YG\\space-ground-visible\\verification\\runtime\\A01\\final-candidate\\server-fresh\\files\\uploads\\upload-6761020315806561503.csv",
+                              "baseLaunchUTC": "2026/07/01 07:57:00.000",
+                              "launchUTC": "2026/07/01 08:17:00.000",
+                              "payloadType": "对地监视",
+                              "launchTimeJ2000Sec": 836165819.9999999,
+                              "finalVisibleWindow": null,
+                              "visibleWindows": []
+                            },
+                            {
+                              "targetId": "TGT-002",
+                              "targetName": "真实弹道独立发射历元",
+                              "csvPath": "G:\\5-YG\\space-ground-visible\\verification\\runtime\\A01\\final-candidate\\server-fresh\\files\\uploads\\upload-6761020315806561503.csv",
+                              "baseLaunchUTC": "2026/07/01 07:57:10.000",
+                              "launchUTC": "2026/07/01 08:17:10.000",
+                              "payloadType": "对地监视",
+                              "launchTimeJ2000Sec": 836165830.0000001,
+                              "finalVisibleWindow": null,
+                              "visibleWindows": []
+                            }
+                          ],
+                          "visibleSatellites": []
                         },
                         {
-                          "targetId": "TGT-002",
-                          "targetName": "真实弹道独立发射历元",
-                          "csvPath": "G:\\5-YG\\space-ground-visible\\verification\\runtime\\A01\\final-candidate\\server-fresh\\files\\uploads\\upload-6761020315806561503.csv",
-                          "baseLaunchUTC": "2026/07/01 07:57:10.000",
-                          "launchUTC": "2026/07/01 08:17:10.000",
-                          "payloadType": "对地监视",
-                          "launchTimeJ2000Sec": 836165830.0000001,
-                          "finalVisibleWindow": null,
-                          "visibleWindows": []
-                        }
-                      ],
-                      "visibleSatellites": []
-                    },
-                    {
-                      "offsetSecond": 1210,
-                      "launchTimeUtc": "2026/07/01 08:17:10.000",
-                      "launchTimeJ2000Sec": 836165829.9999999,
-                      "payloadType": "对地监视",
-                      "visibilityConstraint": {
-                        "payloadType": "对地监视",
-                        "maxDetectRangeKm": 0.0,
-                        "sunExclusionAngleDeg": 45.0,
-                        "simpleConeHalfAngleDeg": null,
-                        "halfConeAngleDeg": 57.5,
-                        "innerConeAngleDeg": null,
-                        "outerConeAngleDeg": null
-                      },
-                      "finalVisibleWindow": null,
-                      "visibleArcCount": 0,
-                      "visiblePointCount": 0,
-                      "visibleDurationSec": 0.0,
-                      "targets": [
-                        {
-                          "targetId": "TGT-001",
-                          "targetName": "真实弹道首历元",
-                          "csvPath": "G:\\5-YG\\space-ground-visible\\verification\\runtime\\A01\\final-candidate\\server-fresh\\files\\uploads\\upload-6761020315806561503.csv",
-                          "baseLaunchUTC": "2026/07/01 07:57:00.000",
-                          "launchUTC": "2026/07/01 08:17:10.000",
-                          "payloadType": "对地监视",
+                          "offsetSecond": 1210,
+                          "launchTimeUtc": "2026/07/01 08:17:10.000",
                           "launchTimeJ2000Sec": 836165829.9999999,
+                          "payloadType": "对地监视",
+                          "visibilityConstraint": {
+                            "payloadType": "对地监视",
+                            "maxDetectRangeKm": 0.0,
+                            "sunExclusionAngleDeg": 45.0,
+                            "simpleConeHalfAngleDeg": null,
+                            "halfConeAngleDeg": 57.5,
+                            "innerConeAngleDeg": null,
+                            "outerConeAngleDeg": null
+                          },
                           "finalVisibleWindow": null,
-                          "visibleWindows": []
+                          "visibleArcCount": 0,
+                          "visiblePointCount": 0,
+                          "visibleDurationSec": 0.0,
+                          "targets": [
+                            {
+                              "targetId": "TGT-001",
+                              "targetName": "真实弹道首历元",
+                              "csvPath": "G:\\5-YG\\space-ground-visible\\verification\\runtime\\A01\\final-candidate\\server-fresh\\files\\uploads\\upload-6761020315806561503.csv",
+                              "baseLaunchUTC": "2026/07/01 07:57:00.000",
+                              "launchUTC": "2026/07/01 08:17:10.000",
+                              "payloadType": "对地监视",
+                              "launchTimeJ2000Sec": 836165829.9999999,
+                              "finalVisibleWindow": null,
+                              "visibleWindows": []
+                            },
+                            {
+                              "targetId": "TGT-002",
+                              "targetName": "真实弹道独立发射历元",
+                              "csvPath": "G:\\5-YG\\space-ground-visible\\verification\\runtime\\A01\\final-candidate\\server-fresh\\files\\uploads\\upload-6761020315806561503.csv",
+                              "baseLaunchUTC": "2026/07/01 07:57:10.000",
+                              "launchUTC": "2026/07/01 08:17:20.000",
+                              "payloadType": "对地监视",
+                              "launchTimeJ2000Sec": 836165840.0000001,
+                              "finalVisibleWindow": null,
+                              "visibleWindows": []
+                            }
+                          ],
+                          "visibleSatellites": []
                         },
                         {
-                          "targetId": "TGT-002",
-                          "targetName": "真实弹道独立发射历元",
-                          "csvPath": "G:\\5-YG\\space-ground-visible\\verification\\runtime\\A01\\final-candidate\\server-fresh\\files\\uploads\\upload-6761020315806561503.csv",
-                          "baseLaunchUTC": "2026/07/01 07:57:10.000",
-                          "launchUTC": "2026/07/01 08:17:20.000",
-                          "payloadType": "对地监视",
-                          "launchTimeJ2000Sec": 836165840.0000001,
-                          "finalVisibleWindow": null,
-                          "visibleWindows": []
-                        }
-                      ],
-                      "visibleSatellites": []
-                    },
-                    {
-                      "offsetSecond": 1220,
-                      "launchTimeUtc": "2026/07/01 08:17:20.000",
-                      "launchTimeJ2000Sec": 836165839.9999999,
-                      "payloadType": "对地监视",
-                      "visibilityConstraint": {
-                        "payloadType": "对地监视",
-                        "maxDetectRangeKm": 0.0,
-                        "sunExclusionAngleDeg": 45.0,
-                        "simpleConeHalfAngleDeg": null,
-                        "halfConeAngleDeg": 57.5,
-                        "innerConeAngleDeg": null,
-                        "outerConeAngleDeg": null
-                      },
-                      "finalVisibleWindow": null,
-                      "visibleArcCount": 0,
-                      "visiblePointCount": 0,
-                      "visibleDurationSec": 0.0,
-                      "targets": [
-                        {
-                          "targetId": "TGT-001",
-                          "targetName": "真实弹道首历元",
-                          "csvPath": "G:\\5-YG\\space-ground-visible\\verification\\runtime\\A01\\final-candidate\\server-fresh\\files\\uploads\\upload-6761020315806561503.csv",
-                          "baseLaunchUTC": "2026/07/01 07:57:00.000",
-                          "launchUTC": "2026/07/01 08:17:20.000",
-                          "payloadType": "对地监视",
+                          "offsetSecond": 1220,
+                          "launchTimeUtc": "2026/07/01 08:17:20.000",
                           "launchTimeJ2000Sec": 836165839.9999999,
-                          "finalVisibleWindow": null,
-                          "visibleWindows": []
-                        },
-                        {
-                          "targetId": "TGT-002",
-                          "targetName": "真实弹道独立发射历元",
-                          "csvPath": "G:\\5-YG\\space-ground-visible\\verification\\runtime\\A01\\final-candidate\\server-fresh\\files\\uploads\\upload-6761020315806561503.csv",
-                          "baseLaunchUTC": "2026/07/01 07:57:10.000",
-                          "launchUTC": "2026/07/01 08:17:30.000",
                           "payloadType": "对地监视",
-                          "launchTimeJ2000Sec": 836165850.0000001,
+                          "visibilityConstraint": {
+                            "payloadType": "对地监视",
+                            "maxDetectRangeKm": 0.0,
+                            "sunExclusionAngleDeg": 45.0,
+                            "simpleConeHalfAngleDeg": null,
+                            "halfConeAngleDeg": 57.5,
+                            "innerConeAngleDeg": null,
+                            "outerConeAngleDeg": null
+                          },
                           "finalVisibleWindow": null,
-                          "visibleWindows": []
+                          "visibleArcCount": 0,
+                          "visiblePointCount": 0,
+                          "visibleDurationSec": 0.0,
+                          "targets": [
+                            {
+                              "targetId": "TGT-001",
+                              "targetName": "真实弹道首历元",
+                              "csvPath": "G:\\5-YG\\space-ground-visible\\verification\\runtime\\A01\\final-candidate\\server-fresh\\files\\uploads\\upload-6761020315806561503.csv",
+                              "baseLaunchUTC": "2026/07/01 07:57:00.000",
+                              "launchUTC": "2026/07/01 08:17:20.000",
+                              "payloadType": "对地监视",
+                              "launchTimeJ2000Sec": 836165839.9999999,
+                              "finalVisibleWindow": null,
+                              "visibleWindows": []
+                            },
+                            {
+                              "targetId": "TGT-002",
+                              "targetName": "真实弹道独立发射历元",
+                              "csvPath": "G:\\5-YG\\space-ground-visible\\verification\\runtime\\A01\\final-candidate\\server-fresh\\files\\uploads\\upload-6761020315806561503.csv",
+                              "baseLaunchUTC": "2026/07/01 07:57:10.000",
+                              "launchUTC": "2026/07/01 08:17:30.000",
+                              "payloadType": "对地监视",
+                              "launchTimeJ2000Sec": 836165850.0000001,
+                              "finalVisibleWindow": null,
+                              "visibleWindows": []
+                            }
+                          ],
+                          "visibleSatellites": []
                         }
-                      ],
-                      "visibleSatellites": []
+                      ]
                     }
                   ]
                 }
@@ -9655,46 +9650,18 @@
             "type": "string",
             "description": "原字面UTC文本。"
           },
-          "payloadType": {
-            "type": "string",
-            "description": "载荷类别；标准SPACE/GROUND按去空白且忽略大小写归一；旧中文四类保持原分支。"
-          },
-          "visibilityConstraint": {
-            "$ref": "#/components/schemas/VisibilityConstraintSummary"
-          },
-          "best": {
-            "anyOf": [
-              {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/LaunchOffsetResult"
-                  }
-                ]
-              },
-              {
-                "type": "object",
-                "nullable": true,
-                "enum": [
-                  null
-                ]
-              }
-            ]
-          },
-          "allResults": {
+          "payloadResults": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/LaunchOffsetResult"
+              "$ref": "#/components/schemas/BallisticPayloadGroupResult"
             }
           }
         },
         "required": [
           "referenceUtc",
-          "payloadType",
-          "visibilityConstraint",
-          "best",
-          "allResults"
+          "payloadResults"
         ],
-        "description": "allResults按startOffsetSec+i*stepSizeSec输入顺序；best按累计double时长严格>更新，并列保留首次。逐载荷弧段时长相加不去交叠。"
+        "description": "Vue2地面/弹道HTTP按载荷类型分组；各组保留原窗口明细，空间目标接口不变。"
       },
       "SelectionSatellite": {
         "type": "object",
@@ -9872,6 +9839,45 @@
         "required": [
           "file"
         ]
+      },
+      "BallisticPayloadGroupResult": {
+        "type": "object",
+        "properties": {
+          "payloadType": {
+            "type": "string",
+            "description": "载荷类别；标准SPACE/GROUND按去空白且忽略大小写归一；旧中文四类保持原分支。"
+          },
+          "best": {
+            "anyOf": [
+              {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/LaunchOffsetResult"
+                  }
+                ]
+              },
+              {
+                "type": "object",
+                "nullable": true,
+                "enum": [
+                  null
+                ]
+              }
+            ]
+          },
+          "allResults": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LaunchOffsetResult"
+            }
+          }
+        },
+        "required": [
+          "payloadType",
+          "best",
+          "allResults"
+        ],
+        "description": "同一载荷类型的全部偏移与独立最优；按原累计时长严格大于更新，并列保留首项；已配置不可见类型保留全部零候选。"
       }
     }
   }

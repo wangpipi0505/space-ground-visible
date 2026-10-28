@@ -110,7 +110,7 @@ class BallisticSimulationHttpTest {
                 .put("epochUtc", request.path("launchTimeUtc").asText());
         ResponseEntity<JsonNode> windows = http.postForEntity("/api/orbit/visibility/search", window, JsonNode.class);
         assertEquals(200, windows.getStatusCodeValue());
-        assertEquals(1, windows.getBody().path("allResults").size());
+        assertEquals(1, windows.getBody().path("payloadResults").path(0).path("allResults").size());
     }
 
     @Test

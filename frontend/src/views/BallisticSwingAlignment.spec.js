@@ -18,7 +18,7 @@ describe('A06 Swing输入恢复', () => {
           new Response(
             JSON.stringify(
               url.includes('/search')
-                ? { best: null, allResults: [] }
+                ? { referenceUtc: 'UTC', payloadResults: [] }
                 : { taskName: 'default', targetCount: 0, files: [] },
             ),
           ),
@@ -375,7 +375,7 @@ describe('A06 Swing输入恢复', () => {
     ).toBe(true)
     expect(wrapper.get('[data-test=add-manual-satellite]').attributes('disabled')).toBeDefined()
     expect(fetcher.mock.calls.filter(([url]) => url.endsWith('/search'))).toHaveLength(1)
-    finish(new Response('{"best":null,"allResults":[]}'))
+    finish(new Response('{"payloadResults":[]}'))
     await flushPromises()
     expect(wrapper.get('[data-test=add-manual-satellite]').attributes('disabled')).toBeUndefined()
   })

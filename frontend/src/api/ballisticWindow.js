@@ -1,5 +1,5 @@
 import { ballisticComputeBaseUrl, checkBallisticResponse } from './ballisticHttp'
-/** 一次请求一次结果：既不改 best，也不重新采样/归并原层级与累计计数。 */
+/** 一次请求一次结果：直接保留各载荷组的best/allResults及原字节，展示与下载不重算窗口。 */
 export async function searchBallisticWindows(value) {
   const response = await fetch(`${ballisticComputeBaseUrl}/orbit/visibility/search`, {
     method: 'POST',

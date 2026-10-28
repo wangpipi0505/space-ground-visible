@@ -192,7 +192,7 @@ def main():
     for target in window['ballistics']:
         target['csvPath'] = reference['serverPath']
     legacy_result = data('POST', '/api/orbit/visibility/search', 'window-legacy', window)
-    # 比较真实旧合同；只有实际上传导致的服务端路径允许映射，数值与顺序全保留。
+    # 新HTTP合同按类型分组；本夹具只有一种类型，窗口和轨迹继续对照旧黄金。
     normalized = copy.deepcopy(legacy_result)
     golden = fixture('test-data/baseline/ballistic/visibility-http-ground/result.json')
     def normalize_path(value):
@@ -201,6 +201,20 @@ def main():
         if isinstance(value, list):
             return [normalize_path(item) for item in value]
         return value
+    assert set(normalized) == {'referenceUtc', 'payloadResults'}
+    assert len(normalized['payloadResults']) == 1
+    normalized = dict(normalized['payloadResults'][0], referenceUtc=normalized['referenceUtc'])
+    # 组/偏移/目标的类型与摘要属于本次重映射；卫星约束、全部时间/计数/点明细仍精确比较。
+    for value in (normalized, golden):
+        value.pop('payloadType', None)
+        value.pop('visibilityConstraint', None)
+        for offset in [value['best'], *value['allResults']]:
+            if offset is None:
+                continue
+            offset.pop('payloadType', None)
+            offset.pop('visibilityConstraint', None)
+            for target in offset['targets']:
+                target.pop('payloadType', None)
     assert normalize_path(normalized) == normalize_path(golden)
     preview_payload = dict(standard(), payloadId='DOC-SPACE', payloadName='中文标准示例')
     assert data('POST', '/api/v1/ballistic/payloads/preview', 'payload-preview', preview_payload) == preview_payload
@@ -231,7 +245,7 @@ def main():
             reused['satellites'] = [copy.deepcopy(window['satellites'][0])]
             reused['satellites'][0]['epochUtc'] = '2026/06/04 04:00:00.000'
             simulation_window = data('POST', '/api/orbit/visibility/search', 'simulation-reference-window', reused)
-            assert simulation_window['best']['visibleArcCount'] > 0
+            assert simulation_window['payloadResults'][0]['best']['visibleArcCount'] > 0
     retime = copy.deepcopy(next(case['request'] for case in cases if case['name'] == 'retime'))
     retime.pop('outputDir', None)
     # 重定时需要原模拟ECEF列名；不能拿窗口标准文件偷偷改解析器。
@@ -240,12 +254,12 @@ def main():
     reused['ballistics'][0].update(csvPath=retimed_reference['serverPath'], targetId='RETIMED-TGT')
     reused['satellites'][0]['epochUtc'] = retime['launchTimeUtc']
     retimed_window = data('POST', '/api/orbit/visibility/search', 'retime-reference-window', reused)
-    assert retimed_window['best']['visibleArcCount'] > 0
+    assert retimed_window['payloadResults'][0]['best']['visibleArcCount'] > 0
     data('GET', FILES + '/unknown-example/preview', 'unknown-file-404', expected=404)
     summary = dict(passed=True, baseUrl=args.base_url, events=events, csvComparisons=comparisons,
-                   legacyWindowGoldenExact=True, syncAsyncExact=True, cancelledResultStatus=409, cancelledRecordStatus='CANCELLED',
-                   simulationReuseArcs=simulation_window['best']['visibleArcCount'],
-                   retimeReuseArcs=retimed_window['best']['visibleArcCount'],
+                   legacyWindowNumericsExact=True, syncAsyncExact=True, cancelledResultStatus=409, cancelledRecordStatus='CANCELLED',
+                   simulationReuseArcs=simulation_window['payloadResults'][0]['best']['visibleArcCount'],
+                   retimeReuseArcs=retimed_window['payloadResults'][0]['best']['visibleArcCount'],
                    sourceFixtures='test-data/reference及baseline；未修改参考数值字节')
     (out / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print('PASS HTTP requests=', len(events), 'CSV golden comparisons=', len(comparisons))

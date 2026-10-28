@@ -34,6 +34,7 @@ import java.nio.file.Paths;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static com.runisys.orbit.spacevisibility.testsupport.BallisticResponseAssertions.withoutGroupingMetadata;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -109,8 +110,8 @@ class BallisticVisibilityWebTest {
         String source = request.path("ballistics").get(0).path("csvPath").asText();
         restoreFixturePath(normalized.path("best"), source);
         for (JsonNode result : normalized.path("allResults")) restoreFixturePath(result, source);
-        assertEquals(STRICT_JSON.readTree(Files.readAllBytes(Paths.get(
-                "../test-data/baseline/ballistic/visibility-http-ground/result.json"))), normalized);
+        assertEquals(withoutGroupingMetadata(STRICT_JSON.readTree(Files.readAllBytes(Paths.get(
+                "../test-data/baseline/ballistic/visibility-http-ground/result.json")))), withoutGroupingMetadata(normalized));
     }
 
     /** 仅将本案例目标的精确 csvPath 还原成已提交黄金的工作根占位；所有其它字符串和数字保持原样。 */
@@ -220,14 +221,16 @@ class BallisticVisibilityWebTest {
 
     /** 默认构建完整比较兼容 Java 入口；显式验证模式再附加独立冻结比对，不以缺少副本静默跳过测试。 */
     private void assertCompatible(JsonNode request, int status, JsonNode actual) throws Exception {
-        assertEquals(legacy(request, status), actual);
+        assertEquals(status == 200 ? withoutGroupingMetadata(legacy(request, status)) : legacy(request, status),
+                status == 200 ? withoutGroupingMetadata(actual) : actual);
         assertFrozenMatches(request, status, actual);
     }
 
     /** 开启时只读冻结副本必须存在，否则立即失败；正常干净检出不依赖未提交的冻结文件。 */
     private void assertFrozenMatches(JsonNode request, int status, JsonNode actual) throws Exception {
         if (Boolean.getBoolean("ballistic.frozenReference")) {
-            assertEquals(frozen(request, status), actual);
+            assertEquals(status == 200 ? withoutGroupingMetadata(frozen(request, status)) : frozen(request, status),
+                    status == 200 ? withoutGroupingMetadata(actual) : actual);
         }
     }
 
@@ -265,8 +268,11 @@ class BallisticVisibilityWebTest {
                 .contentType(MediaType.APPLICATION_JSON).content(mapper.writeValueAsBytes(request)))
                 .andExpect(request().asyncStarted()).andReturn();
         pending.getAsyncResult(60000);
-        return STRICT_JSON.readTree(mvc.perform(asyncDispatch(pending)).andExpect(status().is(statusCode))
+        JsonNode response = STRICT_JSON.readTree(mvc.perform(asyncDispatch(pending)).andExpect(status().is(statusCode))
                 .andReturn().getResponse().getContentAsByteArray());
+        return statusCode == 200
+                ? com.runisys.orbit.spacevisibility.testsupport.BallisticResponseAssertions.singlePayloadAsLegacy(response)
+                : response;
     }
 
     JsonNode legacy(JsonNode request, int status) throws Exception {

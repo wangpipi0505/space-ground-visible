@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBody;
 
-/** 窗口搜索 HTTP 边界：绑定请求、调用应用服务、输出既有 JSON；计算及文件下载由各自层负责。 */
+/** 地面/弹道窗口HTTP边界：绑定请求、调用原搜索并按载荷类型输出；计算及文件下载由各自层负责。 */
 @RestController
 @RequestMapping("/api/orbit")
 public class BallisticVisibilityController {
@@ -31,16 +31,18 @@ public class BallisticVisibilityController {
 
     /**
      * 明确声明流式泛型，使 MVC 使用流式处理器，避免将成功回调作为普通对象序列化。
-     * 成功直接输出领域结果；参数错误为 400，其余执行错误为 500，沿用单字段 error JSON。
+     * 成功输出referenceUtc/payloadResults，每组独立提供best及allResults；
+     * 参数错误为400，其余执行错误为500，沿用单字段error JSON。
      */
     @PostMapping(value = "/visibility/search", consumes = MediaType.APPLICATION_JSON_VALUE,
             produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<StreamingResponseBody> search(@RequestBody VisibilityRequest request) {
         try {
             OrbitCalculator.LaunchSearchResultV2 result = service.search(request);
+            BallisticVisibilityResponse response = new BallisticVisibilityResponse(result, request);
             StreamingResponseBody body = output -> {
                 OutputStreamWriter writer = new OutputStreamWriter(output, StandardCharsets.UTF_8);
-                result.writeJsonTo(writer, true);
+                response.writeJsonTo(writer);
                 writer.flush();
             };
             return ResponseEntity.ok().contentType(MediaType.APPLICATION_JSON).body(body);

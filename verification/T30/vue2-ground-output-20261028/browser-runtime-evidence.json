@@ -1,0 +1,174 @@
+{
+  "branch": "codex/vue2-js-node14",
+  "baseline": "1528239",
+  "frontendUrl": "http://127.0.0.1:5173",
+  "vue": "2.7.16",
+  "node": "14.21.3",
+  "actualResponseMocked": false,
+  "ground": {
+    "status": 200,
+    "groups": [
+      {
+        "payloadType": "SPACE",
+        "candidates": 3,
+        "bestOffset": 2880,
+        "arcs": 2,
+        "points": 246,
+        "duration": 244
+      },
+      {
+        "payloadType": "GROUND",
+        "candidates": 3,
+        "bestOffset": 2880,
+        "arcs": 1,
+        "points": 719,
+        "duration": 718
+      }
+    ],
+    "downloadFilename": "弹道窗口原始响应.json",
+    "downloadBytes": 38730,
+    "downloadEqualsHttpBytes": true,
+    "pageErrors": []
+  },
+  "aStructureComparison": {
+    "matches": true,
+    "objectPaths": 28,
+    "valuePaths": 210,
+    "fieldDifferences": [],
+    "typeDifferences": [],
+    "notes": "只比较层级、字段集合和非空JSON类型；候选数量、类型标签和计算数值随实际输入变化。"
+  },
+  "space": {
+    "httpStatus": 200,
+    "sameInputOldJsonEqual": true,
+    "topFields": [
+      "results",
+      "skippedPairs",
+      "totalSkippedPairs",
+      "targetFilterBreakdown",
+      "ephemerisWarnings"
+    ],
+    "resultTargets": 1,
+    "arcCount": 4,
+    "durationSeconds": 677.0,
+    "hasGroundPayloadResultsWrapper": false
+  },
+  "spaceSavedPayloadUnchanged": true,
+  "downloadSha256": "7e05bd729ca6b2826cc0302761cf6060e020b173debc5d5cf5a00913716b3837",
+  "oldSpaceBaselineSha256": "378ce8cf949c68906a05efe9d7355bc5b57931371a3cf4ba5bb6f212c7804e78",
+  "runtimeFiles": {
+    "browser-add-payload.txt": {
+      "sha256": "596d32488c5c1265650022a1db78b13991aa33c32359af2954caf92f340afd0e",
+      "sizeBytes": 285
+    },
+    "browser-editor.txt": {
+      "sha256": "1c94852cc241cfe1a24ecc3e71e76e9e9fd3bfde73dff201b5e52250bf1355ab",
+      "sizeBytes": 17705
+    },
+    "browser-ground-type.txt": {
+      "sha256": "90e128629335803fbbd9ea412fdaf51effe10d5f149c49d8ff88d0aba1acfc94",
+      "sizeBytes": 287
+    },
+    "browser-open-editor.txt": {
+      "sha256": "f6a5ed8054f78df13ecd1b74ff788a2ea626d3da126eaff863aaa137bde9f15f",
+      "sizeBytes": 280
+    },
+    "browser-payloads.txt": {
+      "sha256": "b53867fbe2a2564f8c46be16ca4e4b396e577ef96d22b0a2e99bb1e4bf4e8012",
+      "sizeBytes": 13278
+    },
+    "browser-sample.txt": {
+      "sha256": "2b97c6957d99acdfa08cd9bcc55cd9bc360ef74536faa13115070c4e3757c31b",
+      "sizeBytes": 276
+    },
+    "browser-start.txt": {
+      "sha256": "7cfde5d7e0437ba92fe27d6aca5e83cae23c7ef952a68c5447bd01cd97390226",
+      "sizeBytes": 347
+    },
+    "browser-tab.txt": {
+      "sha256": "5901bed2ccb1afb9a66e6565a6a0a7c793180490dc7cb64011d4e2552b64b9e7",
+      "sizeBytes": 276
+    },
+    "browser-type-click.txt": {
+      "sha256": "a657d76f7fad7720b5b9c23c054f4da198a4a4ad28174d777efc381c60feef66",
+      "sizeBytes": 280
+    },
+    "browser-type-options.txt": {
+      "sha256": "35ffbd6f2d956e3ad4df23cb0564024f7716cbd6671f8fba05518348dd516e31",
+      "sizeBytes": 18431
+    },
+    "ground-downloaded.json": {
+      "sha256": "7e05bd729ca6b2826cc0302761cf6060e020b173debc5d5cf5a00913716b3837",
+      "sizeBytes": 38730
+    },
+    "ground-ui-check.js": {
+      "sha256": "e04d8051795175c3c998fa8efdc15b8716b7c1adb667a7ef1e156f4f21673817",
+      "sizeBytes": 3195
+    },
+    "ground-ui-run-2.txt": {
+      "sha256": "07acad95b9edb5bd1fe61cf9bb4194bd828ab0ddf2356ca2377c097f6868f489",
+      "sizeBytes": 5457
+    },
+    "ground-ui-run.txt": {
+      "sha256": "8a3915082715b16b472c982b6c5eea3517a6919f16faa01e4b009b17e1465bd9",
+      "sizeBytes": 153
+    },
+    "ground-ui-summary.json": {
+      "sha256": "7ba840481fadf8bafe898e78ab166ef18446f16a5cb48256db96ed601cfca013",
+      "sizeBytes": 3074
+    },
+    "restart_after_tests.py": {
+      "sha256": "8fa027419f5bac74bf2072c8ec00a4fcc43fd79abdb4568bec2add9583ba0694",
+      "sizeBytes": 7365
+    },
+    "services.json": {
+      "sha256": "81e45fd946640f5f884793bbb51d944e281d64f0e26fadc00049865e90e7b859",
+      "sizeBytes": 720
+    },
+    "smoke-response.json": {
+      "sha256": "ec744d0548ca0301bd64b22e16b08fa72f01135efdde09b888b02895e0bdadb9",
+      "sizeBytes": 6700
+    },
+    "space-comparison.json": {
+      "sha256": "7d1b2d71e082705d007c11297f32ab44eda04d9670c97e69cc36dcce41c546c7",
+      "sizeBytes": 302
+    },
+    "space-request.json": {
+      "sha256": "16a196ff016a721cd85f7201ee675b1c52d8507746a25299177e15abd606db5f",
+      "sizeBytes": 361
+    },
+    "space-response.json": {
+      "sha256": "bcd117c9487acc0579cbc31085114016408984fd59ec980bfe4af992e3eaa7bb",
+      "sizeBytes": 3756
+    }
+  },
+  "screenshot": {
+    "path": "output/playwright/vue2-ground-new-output-20261028.png",
+    "sha256": "01ce78166f578a5b78050c28aebabe647a84106374a494b5ed9f971aa580128c"
+  },
+  "services": {
+    "oldBackendPid": 66224,
+    "backendPid": 58744,
+    "frontendPid": 23456,
+    "backendPort": 8080,
+    "frontendPort": 5173,
+    "preservedEnvironment": true,
+    "database": "space_target_visible",
+    "jarSha256": "4fa81563deea6566adff857bd027ececb81fbc9591f05a9b6bb2c6d8ef0bec76",
+    "healthChecks": {
+      "http://127.0.0.1:8080/api/v1/space/health": 200,
+      "http://127.0.0.1:8080/api/orbit/health": 200,
+      "http://127.0.0.1:5173/": 200,
+      "http://127.0.0.1:5173/api/orbit/health": 200
+    },
+    "branch": "codex/vue2-js-node14",
+    "vueVersion": "2.7.16",
+    "nodeVersion": "14.21.3",
+    "outputFormatVerified": true,
+    "payloadTypes": [
+      "对空跟踪",
+      "对地监视",
+      "对地跟踪"
+    ]
+  }
+}

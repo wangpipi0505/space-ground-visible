@@ -77,8 +77,10 @@ class BallisticVisibilityHttpTest {
         ByteArrayOutputStream expected = new ByteArrayOutputStream();
         ((StreamingResponseBody) new WindowEngineReference().search(
                 mapper.treeToValue(request, VisibilityRequest.class)).getBody()).writeTo(expected);
-        assertEquals(STRICT_JSON.readTree(expected.toByteArray()), STRICT_JSON.readTree(response.getBody()));
-        assertTrue(STRICT_JSON.readTree(response.getBody()).path("best").path("visibleArcCount").asInt() > 0);
+        JsonNode actual = com.runisys.orbit.spacevisibility.testsupport.BallisticResponseAssertions
+                .singlePayloadAsLegacy(STRICT_JSON.readTree(response.getBody()));
+        assertEquals(STRICT_JSON.readTree(expected.toByteArray()), actual);
+        assertTrue(actual.path("best").path("visibleArcCount").asInt() > 0);
         request.put("stepSizeSec", 0);
         ResponseEntity<JsonNode> error = http.postForEntity("/api/orbit/visibility/search",
                 new HttpEntity<>(mapper.writeValueAsBytes(request), headers), JsonNode.class);

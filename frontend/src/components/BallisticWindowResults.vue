@@ -3,15 +3,18 @@ export default { name: 'BallisticWindowResults' }
 </script>
 
 <script setup>
-/** 原格式器结果按偏移→卫星→载荷→目标→弧段呈现；只展示返回层级，不补不可见星。 */
+/** Vue2按载荷类型→偏移→卫星→载荷→目标→弧段展示；切组时清旧轨迹并定位本组最优。 */
 import { computed, ref, shallowRef, watch } from 'vue'
 import BallisticTrajectoryView from './BallisticTrajectoryView.vue'
 const props = defineProps({ result: { type: null, required: true }, pointOutput: { type: null, required: true } })
 const emit = defineEmits(['edit'])
+const selectedGroupIndex = ref(0)
 const selectedIndex = ref(0)
 const selectedArc = shallowRef()
+const selectedGroup = computed(() => props.result.payloadResults[selectedGroupIndex.value])
+const best = computed(() => selectedGroup.value?.best)
 const offsets = computed(() =>
-  props.result.allResults.length ? props.result.allResults : props.result.best ? [props.result.best] : [],
+  selectedGroup.value?.allResults.length ? selectedGroup.value.allResults : best.value ? [best.value] : [],
 )
 const selectedOffset = computed(() => offsets.value[selectedIndex.value])
 /** 将服务原有层级摊平成展示行，行内保留实际弧段引用以打开原轨迹。 */
@@ -34,8 +37,12 @@ const arcRows = computed(() => {
 })
 watch(
   () => props.result,
+  () => { selectedGroupIndex.value = 0 },
+)
+watch(
+  selectedGroup,
   () => {
-    const index = offsets.value.findIndex((offset) => offset.offsetSecond === props.result.best?.offsetSecond)
+    const index = offsets.value.findIndex((offset) => offset.offsetSecond === best.value?.offsetSecond)
     selectedIndex.value = index < 0 ? 0 : index
     selectedArc.value = undefined
   },
@@ -55,13 +62,14 @@ function showArc(arc, identity) {
 
 <template>
   <section class="ballistic-window-results" aria-label="真实窗口结果">
-    <div v-if="result.best" class="ballistic-result-metrics" data-test="best-summary">
-      <div><strong>{{ result.best.visibleArcCount }}</strong><span>可见弧段</span></div><div><strong>{{ result.best.visibleDurationSec }}<small> s</small></strong><span>累计可见时长</span></div><div><strong>{{ result.best.offsetSecond }}<small> s</small></strong><span>最优发射偏移</span></div>
+    <el-form v-if="result.payloadResults.length" label-position="top"><el-form-item label="载荷类型"><el-select v-model="selectedGroupIndex" data-test="payload-group-select"><el-option v-for="(group, index) in result.payloadResults" :key="group.payloadType" :value="index" :label="group.payloadType" /></el-select></el-form-item></el-form>
+    <div v-if="best" class="ballistic-result-metrics" data-test="best-summary">
+      <div><strong>{{ best.visibleArcCount }}</strong><span>可见弧段</span></div><div><strong>{{ best.visibleDurationSec }}<small> s</small></strong><span>累计可见时长</span></div><div><strong>{{ best.offsetSecond }}<small> s</small></strong><span>最优发射偏移</span></div>
     </div>
     <p class="ballistic-muted">参考 UTC {{ result.referenceUtc }}</p>
     <p v-if="!offsets.length">服务未返回候选偏移。</p>
     <template v-if="selectedOffset">
-      <el-form label-position="top"><el-form-item label="候选发射偏移"><el-select v-model="selectedIndex" data-test="offset-select"><el-option v-for="(offset, index) in offsets" :key="index" :value="index" :label="`${offset.offsetSecond} 秒 · ${offset.visibleArcCount} 弧 · ${offset.visibleDurationSec} 秒${offset.offsetSecond === result.best?.offsetSecond ? ' · 最优' : ''}`" /></el-select></el-form-item></el-form>
+      <el-form label-position="top"><el-form-item label="候选发射偏移"><el-select v-model="selectedIndex" data-test="offset-select"><el-option v-for="(offset, index) in offsets" :key="index" :value="index" :label="`${offset.offsetSecond} 秒 · ${offset.visibleArcCount} 弧 · ${offset.visibleDurationSec} 秒${offset.offsetSecond === best?.offsetSecond ? ' · 最优' : ''}`" /></el-select></el-form-item></el-form>
       <p class="ballistic-muted">{{ selectedOffset.visiblePointCount }} 个轨迹点 · 累计 {{ selectedOffset.visibleDurationSec }} 秒</p>
       <p v-if="selectedOffset.finalVisibleWindow" class="ballistic-window-range">{{ selectedOffset.finalVisibleWindow.startTime }}<br /><span>至 {{ selectedOffset.finalVisibleWindow.endTime }} UTC</span></p>
       <div class="ballistic-table-scroll" v-if="arcRows.length"><el-table :data="arcRows" border size="small" class="ballistic-arc-table" table-layout="auto">
