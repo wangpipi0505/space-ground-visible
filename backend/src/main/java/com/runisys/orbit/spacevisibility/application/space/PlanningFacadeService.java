@@ -271,7 +271,7 @@ public class PlanningFacadeService {
         if (targets.size() != targetIds.size()) {
             throw new IllegalArgumentException("存在未找到的空间目标");
         }
-        return new VisibilityCatalog(satellites, targets);
+        return new VisibilityCatalog(satellites, targets, Collections.<Long, PayloadConstraint>emptyMap());
     }
 
     /** 使用本次搜索固定的目录输入运行既有空间计算，各候选独立进行时段及传播校验。 */
@@ -284,10 +284,14 @@ public class PlanningFacadeService {
     public static final class VisibilityCatalog {
         private final List<SatelliteEntity> satellites;
         private final List<TargetEntity> targets;
+        /** 本次搜索明确提交的临时载荷。没有覆盖时使用目录 SPACE profile。 */
+        private final Map<Long, PayloadConstraint> payloadOverrides;
 
-        private VisibilityCatalog(List<SatelliteEntity> satellites, List<TargetEntity> targets) {
+        VisibilityCatalog(List<SatelliteEntity> satellites, List<TargetEntity> targets,
+                          Map<Long, PayloadConstraint> payloadOverrides) {
             this.satellites = satellites;
             this.targets = targets;
+            this.payloadOverrides = payloadOverrides;
         }
     }
 
@@ -380,7 +384,10 @@ public class PlanningFacadeService {
         for (SatelliteEntity satellite : satelliteEntities) {
             // 目标观测固定使用对空载荷。保存/回显 GROUND profile 时会更新 activePayloadType，
             // 但该展示状态绝不能改变目标观测的载荷口径，否则同一任务会因用户查看对地参数而改变结果。
-            PayloadConstraint payload = payloadConstraintFactory.parseProfile(satellite.getPayloadJson(), PayloadType.SPACE);
+            PayloadConstraint payload = catalog == null ? null : catalog.payloadOverrides.get(satellite.getId());
+            if (payload == null) {
+                payload = payloadConstraintFactory.parseProfile(satellite.getPayloadJson(), PayloadType.SPACE);
+            }
             observers.add(new VisibilityObserver(String.valueOf(satellite.getId()),
                     orbitStateProviderFactory.fromSatellite(satellite), payload));
         }

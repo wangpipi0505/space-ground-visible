@@ -4,6 +4,10 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.runisys.orbit.spacevisibility.application.space.SpaceWindowInputResolver.Observer;
+import com.runisys.orbit.spacevisibility.application.space.SpaceWindowInputResolver.Prepared;
+import com.runisys.orbit.spacevisibility.application.space.contract.SpacePlanningModels.EphemerisWarningResponse;
+import com.runisys.orbit.spacevisibility.application.space.contract.SpacePlanningModels.SkippedPairResponse;
 import com.runisys.orbit.spacevisibility.application.space.contract.SpacePlanningModels.VisibilityPlanRequest;
 import com.runisys.orbit.spacevisibility.application.space.contract.SpacePlanningModels.VisibilityPlanResponse;
 import com.runisys.orbit.spacevisibility.domain.space.visibility.VisibilityArc;
@@ -11,8 +15,12 @@ import com.runisys.orbit.spacevisibility.domain.space.visibility.VisibilityObser
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
+import java.util.stream.Collectors;
 
 /** 将单星观测结果映射为卫星、载荷、目标、弧段四层结构，弧段边界与时长直接来自空间规划。 */
 final class SpaceWindowSearchResult {
@@ -21,60 +29,95 @@ final class SpaceWindowSearchResult {
 
     private SpaceWindowSearchResult() { }
 
-    /** 每颗星只使用目录中保存的 SPACE 配置。响应为窗口摘要，保留空间规划的失败与星历时效信息。 */
-    static ObjectNode fromPlan(long offset, VisibilityPlanRequest request, VisibilityPlanResponse plan) {
-        ObjectNode candidate = JSON.objectNode().put("offsetSecond", offset).put("payloadType", "SPACE")
+    /** 按有效载荷类型拆分同一次规划的结果，各组保留该候选的零窗口状态及失败信息。 */
+    static ObjectNode fromPlan(long offset, VisibilityPlanRequest request, VisibilityPlanResponse plan,
+                               Prepared input, String type) {
+        ObjectNode candidate = JSON.objectNode().put("offsetSecond", offset).put("payloadType", type)
                 .put("startTime", request.getStartTime().toString()).put("endTime", request.getEndTime().toString());
-        Map<String, ObjectNode> satellites = new LinkedHashMap<>();
-        Map<String, Window> satelliteWindows = new LinkedHashMap<>();
+        Map<Integer, ObjectNode> satellites = new TreeMap<>();
+        Map<Integer, Window> satelliteWindows = new LinkedHashMap<>();
+        Map<String, ObjectNode> payloads = new LinkedHashMap<>();
+        Map<String, Window> payloadWindows = new LinkedHashMap<>();
+        Map<String, Integer> payloadSatelliteIndices = new LinkedHashMap<>();
         Window overall = new Window();
         int arcCount = 0;
         Duration duration = Duration.ZERO;
         for (VisibilityObservationResult result : plan.getResults()) {
-            String id = result.getObserverSatelliteIds().get(0);
-            String payloadId = id + "-SPACE";
-            ObjectNode satellite = satellites.computeIfAbsent(id, key -> {
-                ObjectNode node = JSON.objectNode().put("satelliteId", id)
-                        .put("satelliteName", result.getObserverSatelliteNames().get(0))
-                        .put("satelliteIndex", request.getObserverSatelliteIds().indexOf(Long.valueOf(id)) + 1);
-                node.putArray("payloadResults").addObject().put("payloadId", payloadId)
-                        .put("payloadName", PAYLOAD_NAME).put("payloadType", "SPACE").putArray("targets");
+            String key = result.getObserverSatelliteIds().get(0);
+            Observer observer = input == null ? new Observer(key, result.getObserverSatelliteNames().get(0),
+                    request.getObserverSatelliteIds().indexOf(Long.valueOf(key)) + 1, key + "-SPACE", PAYLOAD_NAME, "SPACE")
+                    : input.observers.get(key);
+            if (!type.equals(observer.payloadType)) continue;
+            satellites.computeIfAbsent(observer.index, unused -> {
+                ObjectNode node = JSON.objectNode().put("satelliteId", observer.id)
+                        .put("satelliteName", observer.name).put("satelliteIndex", observer.index);
+                node.putArray("payloadResults");
                 return node;
             });
-            ObjectNode payload = (ObjectNode) satellite.get("payloadResults").get(0);
-            ObjectNode target = ((ArrayNode) payload.get("targets")).addObject().put("targetId", result.getTargetId())
-                    .put("targetName", result.getTargetName()).put("payloadId", payloadId)
-                    .put("payloadName", PAYLOAD_NAME).put("payloadType", "SPACE");
+            ObjectNode payload = payloads.computeIfAbsent(key, unused -> {
+                ObjectNode node = identity(JSON.objectNode(), observer);
+                node.putArray("targets");
+                return node;
+            });
+            payloadSatelliteIndices.put(key, observer.index);
+            String targetId = input == null ? result.getTargetId() : input.targetIds.get(result.getTargetId());
+            ObjectNode target = identity(((ArrayNode) payload.get("targets")).addObject(), observer)
+                    .put("targetId", targetId).put("targetName", result.getTargetName());
             ArrayNode arcs = target.putArray("visibleArcs");
-            Window bounds = satelliteWindows.computeIfAbsent(id, key -> new Window());
+            Window bounds = satelliteWindows.computeIfAbsent(observer.index, unused -> new Window());
+            Window payloadBounds = payloadWindows.computeIfAbsent(key, unused -> new Window());
             for (VisibilityArc arc : result.getArcs()) {
                 Duration arcDuration = Duration.between(arc.getStartTime(), arc.getEndTime());
                 int arcIndex = arcs.size() + 1;
-                arcs.addObject().put("arcIndex", arcIndex).put("payloadId", payloadId)
-                        .put("payloadName", PAYLOAD_NAME).put("payloadType", "SPACE")
+                identity(arcs.addObject().put("arcIndex", arcIndex), observer)
                         .put("startTime", arc.getStartTime().toString()).put("endTime", arc.getEndTime().toString())
                         .put("durationSeconds", seconds(arcDuration));
                 bounds.include(arc);
+                payloadBounds.include(arc);
                 overall.include(arc);
                 arcCount++;
                 duration = duration.plus(arcDuration);
             }
         }
         ArrayNode visibleSatellites = candidate.putArray("visibleSatellites");
-        // 卫星层按输入顺序输出，重叠窗口的累计时长仍逐星逐目标相加。
-        for (Long observerId : request.getObserverSatelliteIds()) {
-            String id = observerId.toString();
-            ObjectNode satellite = satellites.get(id);
-            if (satellite != null) {
-                satellite.set("finalVisibleWindow", satelliteWindows.get(id).json());
-                ((ObjectNode) satellite.get("payloadResults").get(0)).set("finalVisibleWindow", satelliteWindows.get(id).json());
-                visibleSatellites.add(satellite);
+        // 卫星和载荷按输入顺序输出。重叠时长逐星逐载荷逐目标相加。
+        for (Long observerKey : request.getObserverSatelliteIds()) {
+            String key = observerKey.toString();
+            ObjectNode payload = payloads.get(key);
+            if (payload != null) {
+                payload.set("finalVisibleWindow", payloadWindows.get(key).json());
+                ((ArrayNode) satellites.get(payloadSatelliteIndices.get(key)).get("payloadResults")).add(payload);
             }
         }
+        satellites.forEach((index, satellite) -> {
+            satellite.set("finalVisibleWindow", satelliteWindows.get(index).json());
+            visibleSatellites.add(satellite);
+        });
         candidate.set("finalVisibleWindow", overall.json());
-        return candidate.put("visibleArcCount", arcCount).put("visibleDurationSec", seconds(duration))
-                .put("totalSkippedPairs", plan.getTotalSkippedPairs()).putPOJO("skippedPairs", plan.getSkippedPairs())
-                .putPOJO("ephemerisWarnings", plan.getEphemerisWarnings());
+        candidate.put("visibleArcCount", arcCount).put("visibleDurationSec", seconds(duration));
+        if (input == null) {
+            return candidate.put("totalSkippedPairs", plan.getTotalSkippedPairs()).putPOJO("skippedPairs", plan.getSkippedPairs())
+                    .putPOJO("ephemerisWarnings", plan.getEphemerisWarnings());
+        }
+        List<SkippedPairResponse> skipped = new ArrayList<>();
+        long totalSkipped = 0;
+        for (SkippedPairResponse pair : plan.getAllSkippedPairs()) {
+            Observer observer = input.observers.get(pair.getObserverSatelliteId());
+            if (!type.equals(observer.payloadType)) continue;
+            totalSkipped++;
+            if (skipped.size() < 500) {
+                skipped.add(new SkippedPairResponse(observer.id, observer.name, input.targetIds.get(pair.getTargetId()),
+                        pair.getTargetName(), pair.getStage(), pair.getReason()));
+            }
+        }
+        List<EphemerisWarningResponse> warnings = plan.getEphemerisWarnings().stream()
+                .map(warning -> new EphemerisWarningResponse(input.targetIds.get(warning.getTargetId()), warning.getTargetName(), warning.getReason()))
+                .collect(Collectors.toList());
+        return candidate.put("totalSkippedPairs", totalSkipped).putPOJO("skippedPairs", skipped).putPOJO("ephemerisWarnings", warnings);
+    }
+
+    private static ObjectNode identity(ObjectNode node, Observer observer) {
+        return node.put("payloadId", observer.payloadId).put("payloadName", observer.payloadName).put("payloadType", observer.payloadType);
     }
 
     /** 按 UTC 边界以纳秒精度计时，避免浮点累加导致等长候选被错误地重新排序。 */

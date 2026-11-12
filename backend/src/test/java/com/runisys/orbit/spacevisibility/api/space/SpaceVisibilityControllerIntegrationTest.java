@@ -734,6 +734,91 @@ class SpaceVisibilityControllerIntegrationTest {
                 .andExpect(status().isBadRequest());
     }
 
+    /** 内联和目录混用时仍计算同一段原空间可见弧，响应对外保留提交的卫星、载荷和目标身份。 */
+    @Test
+    void searchesInlineSpaceOrbitAndCatalogTargetWithStandardPayload() throws Exception {
+        prepareVisibleCatalogPair();
+        mockMvc.perform(post("/api/v1/space/visibility/search").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"satellites\":[{\"satelliteId\":\"inline-sat\",\"name\":\"手工观测星\","
+                                + "\"orbit\":{" + inlineOrbit(satelliteMapper.selectById(1L)) + "},"
+                                + "\"payloads\":[{\"payloadId\":\"P1\",\"payloadName\":\"试验载荷\",\"minDistanceKm\":0,"
+                                + "\"maxDistanceKm\":3000,\"angleRateDegPerSec\":1,\"sunAvoidHalfAngleDeg\":0}]}],"
+                                + "\"targets\":[{\"catalogId\":2}],\"startTime\":\"2000-01-01T12:00:00Z\","
+                                + "\"endTime\":\"2000-01-01T12:00:05Z\",\"coarseStepSec\":1}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.payloadResults[0].payloadType").value("SPACE"))
+                .andExpect(jsonPath("$.payloadResults[0].best.visibleDurationSec").value(5.0))
+                .andExpect(jsonPath("$.payloadResults[0].best.visibleSatellites[0].satelliteId").value("inline-sat"))
+                .andExpect(jsonPath("$.payloadResults[0].best.visibleSatellites[0].payloadResults[0].payloadId").value("P1"))
+                .andExpect(jsonPath("$.payloadResults[0].best.visibleSatellites[0].payloadResults[0].targets[0].targetId").value("2"));
+    }
+
+    @Test
+    void rejectsMixingLegacyIdArraysWithNewSpaceOrbitEntries() throws Exception {
+        mockMvc.perform(post("/api/v1/space/visibility/search").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"observerSatelliteIds\":[1],\"targetIds\":[2],\"satellites\":[{\"catalogId\":1}],"
+                                + "\"targets\":[{\"catalogId\":2}],\"startTime\":\"2000-01-01T12:00:00Z\","
+                                + "\"endTime\":\"2000-01-01T12:00:05Z\"}"))
+                .andExpect(status().isBadRequest());
+    }
+
+    /** 同一目录卫星的两份临时载荷按类型各自保留候选，内联目标沿原六根数模型计算。 */
+    @Test
+    void searchesCatalogObserverAndInlineTargetWithSeparatePayloadGroups() throws Exception {
+        prepareVisibleCatalogPair();
+        SatelliteEntity orbit = new SatelliteEntity();
+        org.springframework.beans.BeanUtils.copyProperties(targetMapper.selectById(2L), orbit);
+        mockMvc.perform(post("/api/v1/space/visibility/search").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"satellites\":[{\"catalogId\":1,\"payloads\":[{\"minDistanceKm\":0,\"maxDistanceKm\":3000,"
+                                + "\"angleRateDegPerSec\":1,\"sunAvoidHalfAngleDeg\":0},{\"payloadType\":\"GROUND\",\"minDistanceKm\":0,"
+                                + "\"maxDistanceKm\":3000,\"angleRateDegPerSec\":1,\"sunAvoidHalfAngleDeg\":0}]}],"
+                                + "\"targets\":[{\"targetId\":\"manual-target\",\"name\":\"手工目标\",\"orbit\":{" + inlineOrbit(orbit) + "}}],"
+                                + "\"startTime\":\"2000-01-01T12:00:00Z\",\"endTime\":\"2000-01-01T12:00:05Z\",\"coarseStepSec\":1}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.payloadResults.length()").value(2))
+                .andExpect(jsonPath("$.payloadResults[0].payloadType").value("SPACE"))
+                .andExpect(jsonPath("$.payloadResults[0].best.visibleDurationSec").value(5.0))
+                .andExpect(jsonPath("$.payloadResults[0].best.visibleSatellites[0].payloadResults[0].targets[0].targetId").value("manual-target"))
+                .andExpect(jsonPath("$.payloadResults[1].payloadType").value("GROUND"))
+                .andExpect(jsonPath("$.payloadResults[1].allResults.length()").value(1));
+    }
+
+    @Test
+    void acceptsAlpha5TleAndUsesItsEpochForSpaceWindowWarnings() throws Exception {
+        mockMvc.perform(post("/api/v1/space/visibility/search").contentType(MediaType.APPLICATION_JSON)
+                        .content(tleSpaceRequest("5")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.payloadResults[0].payloadType").value("SPACE"))
+                .andExpect(jsonPath("$.payloadResults[0].best.ephemerisWarnings.length()").value(0))
+                .andExpect(jsonPath("$.payloadResults[0].best.totalSkippedPairs").value(0));
+    }
+
+    @Test
+    void rejectsBadTleChecksumAsAnInputError() throws Exception {
+        mockMvc.perform(post("/api/v1/space/visibility/search").contentType(MediaType.APPLICATION_JSON)
+                        .content(tleSpaceRequest("4")))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("INVALID_ARGUMENT"));
+    }
+
+    private static String tleSpaceRequest(String firstChecksum) {
+        String orbit = "{\"modelType\":\"TLE_SGP4\",\"line1\":\"1 A0001U 26067CY  26222.88571527  .00004719  00000-0  21676-3 0  999"
+                + firstChecksum + "\",\"line2\":\"2 A0001  97.4613 180.8071 0008233 161.3775 198.7764 15.20848640 20017\"}";
+        // 第二个合成对象使用不同平近点角及相应校验位，避免重合轨道产生零视线向量。
+        String targetOrbit = orbit.replace("198.7764 15.20848640 20017", "208.7764 15.20848640 20019");
+        return "{\"satellites\":[{\"satelliteId\":\"tle-sat\",\"orbit\":" + orbit
+                + "}],\"targets\":[{\"targetId\":\"tle-target\",\"orbit\":" + targetOrbit
+                + "}],\"startTime\":\"2026-08-11T00:00:00Z\",\"endTime\":\"2026-08-11T00:00:05Z\"}";
+    }
+
+    /** 用合成目录星的原始参数构造手工输入，便于精确比较相同数值模型。 */
+    private static String inlineOrbit(SatelliteEntity row) {
+        return "\"modelType\":\"KEPLER_6\",\"semiMajorAxisM\":" + row.getSemiMajorAxis()
+                + ",\"eccentricity\":" + row.getEccentricity() + ",\"inclinationDeg\":" + row.getInclination()
+                + ",\"raanDeg\":" + row.getRaan() + ",\"argumentOfPerigeeDeg\":" + row.getArgumentOfPerigee()
+                + ",\"meanAnomalyDeg\":" + row.getMeanAnomaly() + ",\"epochUtc\":\"" + row.getEpochTime().toInstant(java.time.ZoneOffset.UTC) + "\"";
+    }
+
     /** 验证自定义光照组合必须同时明确观测星和目标允许的状态。 */
     @Test
     void rejectsCustomIlluminationConstraintWithoutBothStateSelections() throws Exception {

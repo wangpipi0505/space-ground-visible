@@ -24,21 +24,21 @@ public final class TleOrbitStateProvider implements OrbitStateProvider {
     private final String firstOrbit;
     private final String secondOrbit;
 
-    /** 仅当目录编号段（下标 2~6）含字母（alpha-5/十六进制扩展编号）时遮蔽为 00000；纯数字原样返回。 */
+    /** 将目录编号段的字母遮蔽为 0，保留数字对校验位的贡献及原传播参数。 */
     static String maskCatalog(String line) {
         if (line == null || line.length() < 7) {
             return line;
         }
         String catalog = line.substring(2, 7);
         boolean numeric = catalog.chars().allMatch(Character::isDigit);
-        return numeric ? line : line.substring(0, 2) + "00000" + line.substring(7);
+        return numeric ? line : line.substring(0, 2) + catalog.replaceAll("[^0-9]", "0") + line.substring(7);
     }
 
     /** 校验两行根数并准备线程隔离的 Orekit 传播器。 */
     public TleOrbitStateProvider(String firstOrbit, String secondOrbit) {
         // 目录编号扩展表示兼容（Space-Track/CelesTrak 扩展）：编号 ≥100000 时第 3~7 列为
         // alpha-5（A0000=100000…）或十六进制表示，含字母。Orekit 按整数解析该列会失败，
-        // 因此校验与建 TLE 前仅把编号段遮蔽为 00000——SGP4 轨道元素与编号无关，传播结果不变。
+        // 校验与构建前只遮蔽编号中的非数字字符；SGP4 轨道元素与编号无关，传播结果不变。
         this.firstOrbit = maskCatalog(firstOrbit);
         this.secondOrbit = maskCatalog(secondOrbit);
         if (!TLE.isFormatOK(this.firstOrbit, this.secondOrbit)) {
@@ -53,6 +53,11 @@ public final class TleOrbitStateProvider implements OrbitStateProvider {
                 return TLEPropagator.selectExtrapolator(tle);
             }
         };
+    }
+
+    /** 供应用层星历时效提示使用的 UTC 历元，传播仍使用 Orekit 内部的原始精度。 */
+    public Instant epochUtc() {
+        return tle.getDate().toDate(utc).toInstant();
     }
 
     @Override

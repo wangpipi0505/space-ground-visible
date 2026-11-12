@@ -4,13 +4,19 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.runisys.orbit.spacevisibility.application.space.PlanningFacadeService;
+import com.runisys.orbit.spacevisibility.application.space.SpaceWindowInputResolver;
 import com.runisys.orbit.spacevisibility.application.space.contract.SpacePlanningModels.VisibilityPlanRequest;
+import com.runisys.orbit.spacevisibility.application.space.contract.SpacePlanningModels.VisibilityPlanResponse;
+import com.runisys.orbit.spacevisibility.application.space.contract.SpaceWindowInput;
 import java.math.BigDecimal;
 import java.time.DateTimeException;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -25,23 +31,27 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/v1/space/visibility")
 public class SpaceWindowSearchController {
-    private static final int MAX_CANDIDATES = 101;
+    private static final int MAX_CANDIDATES = 361;
     private static final long MAX_SAFE_INTEGER = 9_007_199_254_740_991L;
     private final PlanningFacadeService planningFacadeService;
+    private final SpaceWindowInputResolver inputResolver;
 
-    public SpaceWindowSearchController(PlanningFacadeService planningFacadeService) {
+    public SpaceWindowSearchController(PlanningFacadeService planningFacadeService, SpaceWindowInputResolver inputResolver) {
         this.planningFacadeService = planningFacadeService;
+        this.inputResolver = inputResolver;
     }
 
     /**
      * 用同一份目录配置逐个计算平移后的 UTC 区间。累计时长取单星对各目标弧段之和，并列时保留首个候选。
-     * @param request 观测星与目标目录主键、基准 UTC 区间、偏移搜索和粗精选步长
-     * @return 以基准开始时刻为 referenceUtc 的 SPACE 分组，含全部候选及最优候选
+     * @param request 观测星与目标的目录或内联轨道、基准 UTC 区间、偏移搜索和粗精选步长
+     * @return 以基准开始时刻为 referenceUtc 的载荷分组，含全部候选及各组最优候选
      */
     @PostMapping("/search")
     public ObjectNode search(@RequestBody Request request) {
-        List<Long> observerIds = requiredIds(request.observerSatelliteIds, "观测卫星");
-        List<Long> targetIds = requiredIds(request.targetIds, "空间目标");
+        boolean hasOrbitEntries = request.satellites != null || request.targets != null;
+        if (hasOrbitEntries && (request.observerSatelliteIds != null || request.targetIds != null)) {
+            throw new IllegalArgumentException("satellites/targets 与旧目录 ID 数组不能同时提交");
+        }
         if (request.startTime == null || request.endTime == null || !request.endTime.isAfter(request.startTime)) {
             throw new IllegalArgumentException("请填写有效的 UTC 观测起止时间");
         }
@@ -59,12 +69,20 @@ public class SpaceWindowSearchController {
         shifted(request.startTime, first);
         shifted(request.endTime, last);
 
-        PlanningFacadeService.VisibilityCatalog catalog = planningFacadeService.snapshotVisibilityCatalog(
-                observerIds, targetIds);
+        SpaceWindowInputResolver.Prepared input = hasOrbitEntries
+                ? inputResolver.resolve(request.satellites, request.targets) : null;
+        List<Long> observerIds = input == null ? requiredIds(request.observerSatelliteIds, "观测卫星") : input.observerKeys;
+        List<Long> targetIds = input == null ? requiredIds(request.targetIds, "空间目标") : input.targetKeys;
+        PlanningFacadeService.VisibilityCatalog catalog = input == null
+                ? planningFacadeService.snapshotVisibilityCatalog(observerIds, targetIds) : input.catalog;
         ObjectNode response = JsonNodeFactory.instance.objectNode().put("referenceUtc", request.startTime.toString());
-        ObjectNode group = response.putArray("payloadResults").addObject().put("payloadType", "SPACE");
-        ArrayNode candidates = group.putArray("allResults");
-        ObjectNode best = null;
+        ArrayNode results = response.putArray("payloadResults");
+        Map<String, ObjectNode> groups = new LinkedHashMap<>();
+        for (String type : input == null ? Collections.singleton("SPACE") : input.payloadTypes) {
+            ObjectNode group = results.addObject().put("payloadType", type);
+            group.putArray("allResults");
+            groups.put(type, group);
+        }
         for (int index = 0; index < count; index++) {
             long offset = first + step * index;
             VisibilityPlanRequest plan = new VisibilityPlanRequest();
@@ -74,15 +92,17 @@ public class SpaceWindowSearchController {
             plan.setEndTime(shifted(request.endTime, offset));
             plan.setCoarseStepSec(request.coarseStepSec);
             plan.setFineStepSec(request.fineStepSec);
-            ObjectNode candidate = SpaceWindowSearchResult.fromPlan(offset, plan,
-                    planningFacadeService.planVisibility(plan, catalog));
-            candidates.add(candidate);
-            if (best == null || candidate.get("visibleDurationSec").decimalValue()
-                    .compareTo(best.get("visibleDurationSec").decimalValue()) > 0) {
-                best = candidate;
+            VisibilityPlanResponse planned = planningFacadeService.planVisibility(plan, catalog);
+            for (Map.Entry<String, ObjectNode> entry : groups.entrySet()) {
+                ObjectNode candidate = SpaceWindowSearchResult.fromPlan(offset, plan, planned, input, entry.getKey());
+                ObjectNode group = entry.getValue();
+                ((ArrayNode) group.get("allResults")).add(candidate);
+                if (!group.has("best") || candidate.get("visibleDurationSec").decimalValue()
+                        .compareTo(group.get("best").get("visibleDurationSec").decimalValue()) > 0) {
+                    group.set("best", candidate);
+                }
             }
         }
-        group.set("best", best);
         return response;
     }
 
@@ -137,10 +157,12 @@ public class SpaceWindowSearchController {
         }
     }
 
-    /** 空间目标从目录读取轨道和对空载荷。JSON 时间采用 ISO UTC，偏移和采样步长单位为秒。 */
+    /** JSON 时间采用 ISO UTC，偏移和采样步长单位为秒。目录 ID 数组为兼容输入。 */
     public static final class Request {
         public List<BigDecimal> observerSatelliteIds;
         public List<BigDecimal> targetIds;
+        public List<SpaceWindowInput.Observer> satellites;
+        public List<SpaceWindowInput.Target> targets;
         public Instant startTime;
         public Instant endTime;
         public BigDecimal startOffsetSec = BigDecimal.ZERO;
