@@ -3,7 +3,7 @@
   "info": {
     "title": "空间与弹道目标可见性完整HTTP合同",
     "version": "A02-ba5821a",
-    "description": "当前正式扫描35活动操作：24空间+6原弹道+5辅助。Java8/Spring Boot2.7.18/Orekit12.0。A01实际HTTP与源码交叉核验；无统一包装、无新增身份认证。"
+    "description": "Vue2 分支含36活动操作：25空间+6原弹道+5辅助。Java8/Spring Boot2.7.18/Orekit12.0。A01实际HTTP与源码交叉核验；无统一包装、无新增身份认证。"
   },
   "servers": [
     {
@@ -12,6 +12,44 @@
     }
   ],
   "paths": {
+    "/api/v1/space/visibility/search": {
+      "post": {
+        "operationId": "searchSpaceVisibilityWindows",
+        "summary": "独立空间目标可见窗口搜索",
+        "tags": [
+          "空间"
+        ],
+        "description": "读取目录中的观测星、目标和已保存 SPACE 载荷。按整秒偏移平移完整 UTC 观测区间，按累计弧段时长选优。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpaceWindowSearchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "载荷分组及候选窗口摘要",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpaceWindowSearchResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "非法目录 ID、观测区间或搜索参数"
+          },
+          "500": {
+            "description": "服务处理失败"
+          }
+        }
+      }
+    },
     "/api/v1/space/health": {
       "get": {
         "operationId": "operation01",
@@ -4078,6 +4116,389 @@
   },
   "components": {
     "schemas": {
+      "SpaceWindowSearchRequest": {
+        "type": "object",
+        "required": [
+          "observerSatelliteIds",
+          "targetIds",
+          "startTime",
+          "endTime"
+        ],
+        "properties": {
+          "observerSatelliteIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "targetIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "startTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "startOffsetSec": {
+            "type": "integer",
+            "format": "int64",
+            "default": 0
+          },
+          "stepSizeSec": {
+            "type": "integer",
+            "format": "int64",
+            "default": 10,
+            "minimum": 1
+          },
+          "numCalculations": {
+            "type": "integer",
+            "format": "int64",
+            "default": 1,
+            "minimum": 1,
+            "maximum": 101
+          },
+          "coarseStepSec": {
+            "type": "number",
+            "format": "double",
+            "default": 60,
+            "minimum": 0.001
+          },
+          "fineStepSec": {
+            "type": "number",
+            "format": "double",
+            "default": 1,
+            "minimum": 0.001
+          }
+        }
+      },
+      "SpaceWindowSearchResponse": {
+        "type": "object",
+        "required": [
+          "referenceUtc",
+          "payloadResults"
+        ],
+        "properties": {
+          "referenceUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "payloadResults": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "payloadType",
+                "best",
+                "allResults"
+              ],
+              "properties": {
+                "payloadType": {
+                  "type": "string",
+                  "enum": [
+                    "SPACE"
+                  ]
+                },
+                "best": {
+                  "$ref": "#/components/schemas/SpaceWindowSearchCandidate"
+                },
+                "allResults": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SpaceWindowSearchCandidate"
+                  },
+                  "minItems": 1,
+                  "maxItems": 101
+                }
+              }
+            },
+            "minItems": 1,
+            "maxItems": 1
+          }
+        }
+      },
+      "SpaceWindowSearchCandidate": {
+        "type": "object",
+        "required": [
+          "offsetSecond",
+          "payloadType",
+          "startTime",
+          "endTime",
+          "visibleArcCount",
+          "visibleDurationSec",
+          "finalVisibleWindow",
+          "visibleSatellites",
+          "totalSkippedPairs",
+          "skippedPairs",
+          "ephemerisWarnings"
+        ],
+        "properties": {
+          "offsetSecond": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "payloadType": {
+            "type": "string",
+            "enum": [
+              "SPACE"
+            ]
+          },
+          "startTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "visibleArcCount": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "visibleDurationSec": {
+            "type": "number",
+            "format": "double",
+            "minimum": 0
+          },
+          "finalVisibleWindow": {
+            "type": "object",
+            "required": [
+              "startTime",
+              "endTime",
+              "durationSeconds"
+            ],
+            "properties": {
+              "startTime": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "endTime": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "durationSeconds": {
+                "type": "number",
+                "format": "double",
+                "minimum": 0
+              }
+            },
+            "nullable": true
+          },
+          "visibleSatellites": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "satelliteId",
+                "satelliteName",
+                "satelliteIndex",
+                "finalVisibleWindow",
+                "payloadResults"
+              ],
+              "properties": {
+                "satelliteId": {
+                  "type": "string"
+                },
+                "satelliteName": {
+                  "type": "string"
+                },
+                "satelliteIndex": {
+                  "type": "integer",
+                  "format": "int64",
+                  "minimum": 1
+                },
+                "finalVisibleWindow": {
+                  "type": "object",
+                  "required": [
+                    "startTime",
+                    "endTime",
+                    "durationSeconds"
+                  ],
+                  "properties": {
+                    "startTime": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "endTime": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "durationSeconds": {
+                      "type": "number",
+                      "format": "double",
+                      "minimum": 0
+                    }
+                  },
+                  "nullable": true
+                },
+                "payloadResults": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "payloadId",
+                      "payloadName",
+                      "payloadType",
+                      "finalVisibleWindow",
+                      "targets"
+                    ],
+                    "properties": {
+                      "payloadId": {
+                        "type": "string"
+                      },
+                      "payloadName": {
+                        "type": "string"
+                      },
+                      "payloadType": {
+                        "type": "string",
+                        "enum": [
+                          "SPACE"
+                        ]
+                      },
+                      "finalVisibleWindow": {
+                        "type": "object",
+                        "required": [
+                          "startTime",
+                          "endTime",
+                          "durationSeconds"
+                        ],
+                        "properties": {
+                          "startTime": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "endTime": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "durationSeconds": {
+                            "type": "number",
+                            "format": "double",
+                            "minimum": 0
+                          }
+                        },
+                        "nullable": true
+                      },
+                      "targets": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "targetId",
+                            "targetName",
+                            "payloadId",
+                            "payloadName",
+                            "payloadType",
+                            "visibleArcs"
+                          ],
+                          "properties": {
+                            "targetId": {
+                              "type": "string"
+                            },
+                            "targetName": {
+                              "type": "string"
+                            },
+                            "payloadId": {
+                              "type": "string"
+                            },
+                            "payloadName": {
+                              "type": "string"
+                            },
+                            "payloadType": {
+                              "type": "string",
+                              "enum": [
+                                "SPACE"
+                              ]
+                            },
+                            "visibleArcs": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "required": [
+                                  "arcIndex",
+                                  "payloadId",
+                                  "payloadName",
+                                  "payloadType",
+                                  "startTime",
+                                  "endTime",
+                                  "durationSeconds"
+                                ],
+                                "properties": {
+                                  "arcIndex": {
+                                    "type": "integer",
+                                    "format": "int64",
+                                    "minimum": 1
+                                  },
+                                  "payloadId": {
+                                    "type": "string"
+                                  },
+                                  "payloadName": {
+                                    "type": "string"
+                                  },
+                                  "payloadType": {
+                                    "type": "string",
+                                    "enum": [
+                                      "SPACE"
+                                    ]
+                                  },
+                                  "startTime": {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  "endTime": {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  },
+                                  "durationSeconds": {
+                                    "type": "number",
+                                    "format": "double",
+                                    "minimum": 0
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "totalSkippedPairs": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "skippedPairs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SkippedPairResponse"
+            }
+          },
+          "ephemerisWarnings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EphemerisWarningResponse"
+            }
+          }
+        }
+      },
       "SpacePayloadConfigurationRequest": {
         "type": "object",
         "properties": {

@@ -256,6 +256,42 @@ public class PlanningFacadeService {
     }
 
     /**
+     * 一次独立窗口搜索内复用同一批目录轨道及载荷配置，目录编辑不会在候选之间切换输入。
+     * 观测星和目标必须显式指定，避免把空选择扩展为全库计算。
+     */
+    public VisibilityCatalog snapshotVisibilityCatalog(List<Long> observerIds, List<Long> targetIds) {
+        if (observerIds.isEmpty() || targetIds.isEmpty()) {
+            throw new IllegalArgumentException("须显式指定观测卫星和空间目标");
+        }
+        List<SatelliteEntity> satellites = referenceDataService.findSatellites(observerIds);
+        if (satellites.size() != observerIds.size()) {
+            throw new IllegalArgumentException("存在未找到的观测卫星");
+        }
+        List<TargetEntity> targets = referenceDataService.findTargetsByIds(targetIds);
+        if (targets.size() != targetIds.size()) {
+            throw new IllegalArgumentException("存在未找到的空间目标");
+        }
+        return new VisibilityCatalog(satellites, targets);
+    }
+
+    /** 使用本次搜索固定的目录输入运行既有空间计算，各候选独立进行时段及传播校验。 */
+    public SpacePlanningModels.VisibilityPlanResponse planVisibility(SpacePlanningModels.VisibilityPlanRequest request,
+                                                                     VisibilityCatalog catalog) {
+        return planVisibility(request, null, null, catalog);
+    }
+
+    /** 目录实体只读保留在一次搜索请求内，控制器通过同一批 ID 生成各候选请求。 */
+    public static final class VisibilityCatalog {
+        private final List<SatelliteEntity> satellites;
+        private final List<TargetEntity> targets;
+
+        private VisibilityCatalog(List<SatelliteEntity> satellites, List<TargetEntity> targets) {
+            this.satellites = satellites;
+            this.targets = targets;
+        }
+    }
+
+    /**
      * 提交一次异步可见性规划任务，复用同步规划的参数校验与目标筛选逻辑。
      * 提交记录与终态结果由任务结果持久化服务落库，持久化失败不影响任务本身。
      *
@@ -285,6 +321,13 @@ public class PlanningFacadeService {
     private SpacePlanningModels.VisibilityPlanResponse planVisibility(SpacePlanningModels.VisibilityPlanRequest request,
                                                                  java.util.function.BiConsumer<Long, Long> progressCallback,
                                                                  java.util.function.Supplier<Boolean> cancellationCheck) {
+        return planVisibility(request, progressCallback, cancellationCheck, null);
+    }
+
+    private SpacePlanningModels.VisibilityPlanResponse planVisibility(SpacePlanningModels.VisibilityPlanRequest request,
+                                                                 java.util.function.BiConsumer<Long, Long> progressCallback,
+                                                                 java.util.function.Supplier<Boolean> cancellationCheck,
+                                                                 VisibilityCatalog catalog) {
         long startedNanos = System.nanoTime();
         validateTimeRange(request.getStartTime(), request.getEndTime(), request.getCoarseStepSec(), request.getFineStepSec());
         if (request.getObserverSatelliteIds() == null || request.getObserverSatelliteIds().isEmpty()) {
@@ -293,15 +336,20 @@ public class PlanningFacadeService {
         if (new HashSet<Long>(request.getObserverSatelliteIds()).size() != request.getObserverSatelliteIds().size()) {
             throw new IllegalArgumentException("观测卫星不能重复选择");
         }
-        List<SatelliteEntity> satelliteEntities = referenceDataService.findSatellites(request.getObserverSatelliteIds());
+        List<SatelliteEntity> satelliteEntities = catalog == null
+                ? referenceDataService.findSatellites(request.getObserverSatelliteIds()) : catalog.satellites;
         if (satelliteEntities.size() != request.getObserverSatelliteIds().size()) {
             throw new IllegalArgumentException("存在未找到的观测卫星");
         }
-        validateExplicitTargetIdsExist(request.getTargetIds());
+        if (catalog == null) {
+            validateExplicitTargetIdsExist(request.getTargetIds());
+        }
         long effectiveMaxApproximationDays = resolveMaxApproximationDays(request.getMaxApproximationDays());
         boolean usesTargetSelectionSnapshot = request.getTargetIds() != null && !request.getTargetIds().isEmpty();
         List<TargetEntity> targetEntities;
-        if (usesTargetSelectionSnapshot) {
+        if (catalog != null) {
+            targetEntities = catalog.targets;
+        } else if (usesTargetSelectionSnapshot) {
             // 页面已完成筛选时，ID 列表是唯一输入；绝不能再次叠加旧筛选字段。
             targetEntities = referenceDataService.findTargetsByIds(request.getTargetIds());
         } else {

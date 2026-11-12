@@ -645,12 +645,7 @@ class SpaceVisibilityControllerIntegrationTest {
 
     @Test
     void returnsReadableNamesAndSingleObservationTypeForVisibilityResults() throws Exception {
-        SatelliteEntity satellite = satelliteMapper.selectById(1L);
-        satellite.setPayloadJson("{\"payloadType\":\"SPACE\",\"distance\":[0,3000000],\"distanceUnit\":\"M\",\"angleRate\":1,\"sunAvoidHalfAngle\":0}");
-        satelliteMapper.updateById(satellite);
-        com.runisys.orbit.spacevisibility.infrastructure.space.persistence.entity.TargetEntity target = targetMapper.selectById(2L);
-        target.setMeanAnomaly(BigDecimal.ONE);
-        targetMapper.updateById(target);
+        prepareVisibleCatalogPair();
 
         mockMvc.perform(post("/api/v1/space/visibility/plan")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -662,6 +657,81 @@ class SpaceVisibilityControllerIntegrationTest {
                 .andExpect(jsonPath("$.results[0].observationTypeName").value("单星观测"))
                 .andExpect(jsonPath("$.results[0].arcs[0].startTime").value("2000-01-01T12:00:00.000Z"))
                 .andExpect(jsonPath("$.results[0].arcs[0].endTime").value("2000-01-01T12:00:05.000Z"));
+    }
+
+    /** 复用 H2 中的合成轨道和 SPACE 载荷，创建整个 5 秒区间可见的测试对。 */
+    private void prepareVisibleCatalogPair() {
+        SatelliteEntity satellite = satelliteMapper.selectById(1L);
+        satellite.setPayloadJson("{\"payloadType\":\"SPACE\",\"distance\":[0,3000000],\"distanceUnit\":\"M\",\"angleRate\":1,\"sunAvoidHalfAngle\":0}");
+        satelliteMapper.updateById(satellite);
+        com.runisys.orbit.spacevisibility.infrastructure.space.persistence.entity.TargetEntity target = targetMapper.selectById(2L);
+        target.setMeanAnomaly(BigDecimal.ONE);
+        targetMapper.updateById(target);
+    }
+
+    @Test
+    void searchesOneSpaceWindowByDefaultWithoutStationInput() throws Exception {
+        prepareVisibleCatalogPair();
+        mockMvc.perform(post("/api/v1/space/visibility/search")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"observerSatelliteIds\":[1],\"targetIds\":[2],\"startTime\":\"2000-01-01T12:00:00Z\","
+                                + "\"endTime\":\"2000-01-01T12:00:05Z\",\"coarseStepSec\":1}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.referenceUtc").value("2000-01-01T12:00:00Z"))
+                .andExpect(jsonPath("$.payloadResults[0].payloadType").value("SPACE"))
+                .andExpect(jsonPath("$.payloadResults[0].allResults.length()").value(1))
+                .andExpect(jsonPath("$.payloadResults[0].best.offsetSecond").value(0))
+                .andExpect(jsonPath("$.payloadResults[0].best.visibleArcCount").value(1))
+                .andExpect(jsonPath("$.payloadResults[0].best.visibleDurationSec").value(5.0))
+                .andExpect(jsonPath("$.payloadResults[0].best.visibleSatellites[0].payloadResults[0].targets[0].visibleArcs[0].arcIndex").value(1))
+                .andExpect(jsonPath("$.payloadResults[0].best.visibleSatellites[0].payloadResults[0].targets[0].visibleArcs[0].durationSeconds").value(5.0));
+    }
+
+    @Test
+    void shiftsBothSpaceWindowBoundariesAndKeepsFirstEqualBest() throws Exception {
+        prepareVisibleCatalogPair();
+        mockMvc.perform(post("/api/v1/space/visibility/search")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"observerSatelliteIds\":[1],\"targetIds\":[2],\"startTime\":\"2000-01-01T12:00:00Z\","
+                                + "\"endTime\":\"2000-01-01T12:00:05Z\",\"coarseStepSec\":1,"
+                                + "\"startOffsetSec\":-2,\"stepSizeSec\":2,\"numCalculations\":3}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.payloadResults[0].allResults.length()").value(3))
+                .andExpect(jsonPath("$.payloadResults[0].allResults[2].offsetSecond").value(2))
+                .andExpect(jsonPath("$.payloadResults[0].allResults[2].startTime").value("2000-01-01T12:00:02Z"))
+                .andExpect(jsonPath("$.payloadResults[0].allResults[2].endTime").value("2000-01-01T12:00:07Z"))
+                .andExpect(jsonPath("$.payloadResults[0].allResults[2].finalVisibleWindow.endTime").value("2000-01-01T12:00:07Z"))
+                .andExpect(jsonPath("$.payloadResults[0].best.offsetSecond").value(-2));
+    }
+
+    @Test
+    void rejectsSpaceWindowSearchWithoutExplicitTargets() throws Exception {
+        mockMvc.perform(post("/api/v1/space/visibility/search")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"observerSatelliteIds\":[1],\"targetIds\":[],\"startTime\":\"2000-01-01T12:00:00Z\","
+                                + "\"endTime\":\"2000-01-01T12:00:05Z\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error").value("请至少选择一个空间目标"));
+    }
+
+    @Test
+    void rejectsFractionalCatalogIdsBeforeCalculatingSpaceWindows() throws Exception {
+        prepareVisibleCatalogPair();
+        mockMvc.perform(post("/api/v1/space/visibility/search")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"observerSatelliteIds\":[1.9],\"targetIds\":[2],\"startTime\":\"2000-01-01T12:00:00Z\","
+                                + "\"endTime\":\"2000-01-01T12:00:05Z\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error").value("观测卫星 ID 须为不重复的正整数"));
+    }
+
+    @Test
+    void rejectsMalformedSpaceWindowUtcAsInputError() throws Exception {
+        mockMvc.perform(post("/api/v1/space/visibility/search")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"observerSatelliteIds\":[1],\"targetIds\":[2],\"startTime\":\"invalid\","
+                                + "\"endTime\":\"2000-01-01T12:00:05Z\"}"))
+                .andExpect(status().isBadRequest());
     }
 
     /** 验证自定义光照组合必须同时明确观测星和目标允许的状态。 */

@@ -15,13 +15,14 @@ vi.mock('./api/client', () => ({
 import App from './App.vue'
 import { getApi, postApi } from './api/client'
 describe('App', () => {
-  it('A06 弹道仅两个一级入口且拟合下三子页保留空间入口', async () => {
+  it('空间窗口与弹道窗口同级，保留规划工作台及拟合子页', async () => {
     const wrapper = mount(App, { global: { plugins: [ElementUI] } })
     await flushPromises()
     expect(wrapper.findAll('.workspace-tabs > .el-tabs__header [role=tab]').map((tab) => tab.text())).toEqual([
       '规划工作台',
       '任务结果记录',
-      '可视窗口计算',
+      '空间目标可见窗口计算',
+      '弹道目标可见窗口计算',
       '目标弹道拟合',
     ])
     await wrapper.get('#tab-ballistic-fit').trigger('click')

@@ -10,6 +10,7 @@ import BallisticPayloadConfigurationView from './views/BallisticPayloadConfigura
 import BallisticFitView from './views/BallisticFitView.vue'
 import BallisticSimulationView from './views/BallisticSimulationView.vue'
 import BallisticRetimeView from './views/BallisticRetimeView.vue'
+import SpaceWindowSearchView from './views/SpaceWindowSearchView.vue'
 import DownlinkPlanningStep from './components/DownlinkPlanningStep.vue'
 import ObservationConstraintPanel from './components/ObservationConstraintPanel.vue'
 import SatelliteStationLinkPanel from './components/SatelliteStationLinkPanel.vue'
@@ -240,7 +241,10 @@ onMounted(() => {
       <el-tab-pane label="任务结果记录" name="records" lazy>
         <TaskResultRecordsPanel :format-time="formatTime" />
       </el-tab-pane>
-      <el-tab-pane label="可视窗口计算" name="ballistic-payloads" lazy>
+      <el-tab-pane label="空间目标可见窗口计算" name="space-window-search" lazy>
+        <SpaceWindowSearchView />
+      </el-tab-pane>
+      <el-tab-pane label="弹道目标可见窗口计算" name="ballistic-payloads" lazy>
         <BallisticPayloadConfigurationView :satellites="payloadSatelliteOptions" :generated-results="generatedBallisticResults" />
       </el-tab-pane>
       <el-tab-pane label="目标弹道拟合" name="ballistic-fit" lazy>

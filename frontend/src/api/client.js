@@ -24,6 +24,15 @@ export async function postApi(path, payload) {
     body: JSON.stringify(payload),
   })
 }
+
+/** 独立空间窗口展示解析后的 JSON，下载保留同一次成功响应的原始 UTF-8 字节。 */
+export async function searchSpaceWindows(payload) {
+  return requestApi('/visibility/search', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  }, true)
+}
 /**
  * 向空间目标服务发起 JSON PUT 请求，用于更新卫星等长期基础配置。
  *
@@ -50,8 +59,12 @@ export async function deleteApi(path) {
 /**
  * 执行实际 HTTP 调用；非成功响应转换为包含状态码和业务错误信息的 ApiRequestError。
  */
-async function requestApi(path, options) {
+async function requestApi(path, options, preserveBytes = false) {
   const response = await fetch(`${apiBaseUrl}${path}`, options)
+  if (preserveBytes && response.ok) {
+    const rawBytes = await response.arrayBuffer()
+    return { response: JSON.parse(new TextDecoder('utf-8').decode(rawBytes)), rawBytes }
+  }
   const responseText = await response.text()
   const body = responseText ? parseResponse(responseText) : null
   if (!response.ok) {

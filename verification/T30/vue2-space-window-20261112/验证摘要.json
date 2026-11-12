@@ -1,0 +1,130 @@
+{
+  "baseline": "868d5ef",
+  "branch": "codex/vue2-js-node14",
+  "endpoint": "POST /api/v1/space/visibility/search",
+  "backend": {
+    "testCount": 359,
+    "passed": 358,
+    "skipped": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipReason": "Windows 符号链接创建权限",
+    "packageExit": 0
+  },
+  "frontend": {
+    "files": 29,
+    "testCount": 146,
+    "testExit": 0,
+    "buildExit": 0,
+    "vue": "2.7.16",
+    "node": "14.21.3"
+  },
+  "existingOpenApiOperationsAndSchemasEqual": true,
+  "httpComparison": {
+    "status": 200,
+    "syntheticDemo": true,
+    "responseGroups": [
+      "SPACE"
+    ],
+    "bestOffsetSec": 60,
+    "candidates": [
+      {
+        "offsetSec": -60,
+        "arcCount": 2,
+        "durationSec": 9834,
+        "arcsMatchExistingPlan": true
+      },
+      {
+        "offsetSec": 0,
+        "arcCount": 2,
+        "durationSec": 9894,
+        "arcsMatchExistingPlan": true
+      },
+      {
+        "offsetSec": 60,
+        "arcCount": 2,
+        "durationSec": 9954,
+        "arcsMatchExistingPlan": true
+      }
+    ],
+    "emptyWindowVerified": true,
+    "fractionalIdStatus": 400
+  },
+  "browser": {
+    "browser": "Chrome",
+    "productionBuild": true,
+    "defaultCount": 1,
+    "offsets": [
+      -60,
+      0,
+      60
+    ],
+    "bestOffsetSec": 60,
+    "bestArcCount": 2,
+    "bestDurationSec": 9954,
+    "checkedCandidateRange": "观测区间 2026-07-01T09:59:00Z 至 2026-07-01T15:59:00Z",
+    "parameterChangeNotice": true,
+    "arcIndexesStartAtOne": true,
+    "downloadBytes": 5304,
+    "downloadEqualsHttpBytes": true,
+    "pageErrors": []
+  },
+  "evidenceFiles": {
+    "verification/runtime/vue2-space-window-20261112/backend-red.log": {
+      "bytes": 22690,
+      "sha256": "c43e0693f98eeead54555b3e9a5bf71a73b31a1cf71a5441c5a6cb07d268d46b"
+    },
+    "verification/runtime/vue2-space-window-20261112/frontend-red.log": {
+      "bytes": 2091,
+      "sha256": "9de064194a8acf0704eeedf1426bb994ca6066118e076ad24351eab24f237699"
+    },
+    "verification/runtime/vue2-space-window-20261112/input-red.log": {
+      "bytes": 43155,
+      "sha256": "90b881c6d188cbb48903752dfd2803d836fcc6efd9a296551d83ab03f59f1596"
+    },
+    "verification/runtime/vue2-space-window-20261112/arc-index-red.log": {
+      "bytes": 23460,
+      "sha256": "d7689042e902ddef5bf23a14b5433084549a2bfce7fed2e147c4967ef3d0ac2d"
+    },
+    "verification/runtime/vue2-space-window-20261112/backend-release.log": {
+      "bytes": 259503,
+      "sha256": "3e0d9a10e3db93b1fda5f833523e3656316f20518fa83a15b91dc1ba97b5bae6"
+    },
+    "verification/runtime/vue2-space-window-20261112/backend-verified.log": {
+      "bytes": 257228,
+      "sha256": "462f3da8a4b274acd94eb1ee3009cd4182d0b82ae80236f42a60f8841ac6f97d"
+    },
+    "verification/runtime/vue2-space-window-20261112/frontend-final-tests.log": {
+      "bytes": 9210,
+      "sha256": "bc903ceb4469418bb4972f8edc358ddc576612d878a5e276dc5fc434d357689e"
+    },
+    "verification/runtime/vue2-space-window-20261112/frontend-final-build.log": {
+      "bytes": 922,
+      "sha256": "64d9b1615707840bb3e9755b249a2d14e22e954b822575ce29eb62daced52e4a"
+    },
+    "verification/runtime/vue2-space-window-20261112/browser-verified.log": {
+      "bytes": 5474,
+      "sha256": "2ae17a5f456f2b46971e12f50f9a6cb0e557477d0edfdaa29e8a887a0c2dc4f2"
+    },
+    "verification/runtime/vue2-space-window-20261112/space-window-downloaded.json": {
+      "bytes": 5304,
+      "sha256": "7edb3239ad12896d1bc2981c2fbdf6223999a4b00978610651806923da41555f"
+    },
+    "verification/runtime/vue2-space-window-20261112/http-comparison.json": {
+      "bytes": 579,
+      "sha256": "519a5b5b8bb5d954406e2e24cc7dc77413b1af7be5f0cf7df8d33f513227b1f1"
+    },
+    "backend/target/space-target-visible-1.0.0-SNAPSHOT.jar": {
+      "bytes": 72231187,
+      "sha256": "e016c5e00a12de0ec7dca17731f2bb351f5bdf8abf2dd4ae1b3352f8247139a9"
+    },
+    "output/playwright/vue2-space-window-20261112.png": {
+      "bytes": 73677,
+      "sha256": "3576b2d3b401e96bb92a28b63211c806dcef8a195b78eb548559645833c7d485"
+    },
+    "frontend/dist/assets/index-c10a1a16.js": {
+      "bytes": 1087902,
+      "sha256": "e1c5ee6e9927cfd809264d438456b2570fc48eaf10ef1a16d01ce44b9542dadb"
+    }
+  }
+}
