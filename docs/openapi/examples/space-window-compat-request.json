@@ -1,0 +1,52 @@
+{
+  "satellites": [
+    {
+      "satelliteId": "SAT-A",
+      "name": "Observer A",
+      "semiMajorAxisM": 7078137,
+      "eccentricity": 0,
+      "inclinationDeg": 50,
+      "raanDeg": 30,
+      "argumentOfPerigeeDeg": 0,
+      "meanAnomalyDeg": 0,
+      "epochUtc": "2026/07/01 10:00:00.000",
+      "payloads": [
+        {
+          "payloadId": "P-1",
+          "payloadName": "Space sensor",
+          "payloadType": "SPACE",
+          "minDistanceKm": 100,
+          "maxDistanceKm": 8000,
+          "azimuthMinDeg": 10,
+          "azimuthMaxDeg": 350,
+          "elevationMinDeg": -80,
+          "elevationMaxDeg": 80,
+          "angleRateDegPerSec": 0.5,
+          "sunAvoidHalfAngleDeg": 15,
+          "startupAngleRateDegPerSec": 0.07
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "targetId": "OBJ-1",
+      "targetName": "Space object 1",
+      "orbit": {
+        "semiMajorAxisM": 7278137,
+        "eccentricity": 0,
+        "inclinationDeg": 50,
+        "raanDeg": 30,
+        "argumentOfPerigeeDeg": 0,
+        "meanAnomalyDeg": 30,
+        "epochUtc": "2026/07/01 10:00:00.000",
+        "modelType": "KEPLER_6"
+      }
+    }
+  ],
+  "startTime": "2026/07/01 10:00:00.000",
+  "endTime": "2026/07/01 16:00:00.000",
+  "startOffsetSec": 0,
+  "stepSizeSec": 10,
+  "numCalculations": 1
+}

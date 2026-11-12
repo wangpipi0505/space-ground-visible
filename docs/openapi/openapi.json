@@ -3,7 +3,7 @@
   "info": {
     "title": "空间与弹道目标可见性完整HTTP合同",
     "version": "A02-ba5821a",
-    "description": "Vue2 分支含36活动操作：25空间+6原弹道+5辅助。Java8/Spring Boot2.7.18/Orekit12.0。A01实际HTTP与源码交叉核验；无统一包装、无新增身份认证。"
+    "description": "Vue2 分支含37活动操作：26空间+6原弹道+5辅助。Java8/Spring Boot2.7.18/Orekit12.0。A01实际HTTP与源码交叉核验；无统一包装、无新增身份认证。"
   },
   "servers": [
     {
@@ -46,6 +46,73 @@
           },
           "500": {
             "description": "服务处理失败"
+          }
+        }
+      }
+    },
+    "/api/v1/space/visibility/search/compat": {
+      "post": {
+        "operationId": "searchSpaceVisibilityWindowsBallisticCompatible",
+        "summary": "按弹道客户端契约计算空间目标可见窗口",
+        "tags": [
+          "空间"
+        ],
+        "description": "观测卫星平铺六根数和标准载荷沿用弹道请求。以 targets[].orbit 代替轨迹文件，startTime/endTime 指定基准观测区间。采用原空间可见计算，输出与弹道结果同形，UTC 为 yyyy/MM/dd HH:mm:ss.SSS。仅当所有卫星均有内嵌标准载荷时，允许保留无效的顶层旧载荷字段。弹道专用传播、轨迹采样和轨迹点选项不用于空间计算。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpaceWindowCompatibilityRequest"
+              },
+              "examples": {
+                "sample": {
+                  "externalValue": "./examples/space-window-compat-request.json"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "referenceUtc 为基准观测开始时刻。发射时间和文件路径为空字符串，发射 J2000 秒为 null，轨迹点数为 0、轨迹点数组为空。按原空间累计可见时长独立选出各载荷组最优偏移。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LaunchSearchResult"
+                },
+                "examples": {
+                  "sample": {
+                    "externalValue": "./examples/space-window-compat-response.json"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求 JSON、UTC、轨道、载荷或搜索参数无效。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LegacyError"
+                },
+                "examples": {
+                  "sample": {
+                    "externalValue": "./examples/space-window-compat-error.json"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务处理失败。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LegacyError"
+                }
+              }
+            }
           }
         }
       }
@@ -4116,6 +4183,230 @@
   },
   "components": {
     "schemas": {
+      "SpaceWindowCompatibilityRequest": {
+        "type": "object",
+        "required": [
+          "satellites",
+          "targets",
+          "startTime",
+          "endTime"
+        ],
+        "properties": {
+          "satellites": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SpaceWindowCompatibilitySatellite"
+            },
+            "minItems": 1
+          },
+          "targets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SpaceWindowCompatibilityTarget"
+            },
+            "minItems": 1
+          },
+          "startTime": {
+            "$ref": "#/components/schemas/SpaceWindowCompatibilityUtc"
+          },
+          "endTime": {
+            "$ref": "#/components/schemas/SpaceWindowCompatibilityUtc"
+          },
+          "startOffsetSec": {
+            "type": "integer",
+            "format": "int64",
+            "default": -500,
+            "description": "整秒偏移，同时平移观测区间起止。"
+          },
+          "stepSizeSec": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "default": 10
+          },
+          "numCalculations": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "maximum": 361,
+            "default": 101
+          },
+          "coarseStepSec": {
+            "type": "number",
+            "format": "double",
+            "minimum": 0.001,
+            "default": 60,
+            "description": "空间粗选步长（秒），须不小于精选步长。"
+          },
+          "fineStepSec": {
+            "type": "number",
+            "format": "double",
+            "minimum": 0.001,
+            "default": 1,
+            "description": "空间精选步长（秒）。"
+          }
+        }
+      },
+      "SpaceWindowCompatibilitySatellite": {
+        "type": "object",
+        "properties": {
+          "satelliteId": {
+            "type": "string",
+            "description": "卫星身份；空间下传为 Long 数字，观测及弹道为字符串。",
+            "x-source": "backend/src/main/java/com/runisys/orbit/spacevisibility/api/ballistic/VisibilityRequest.java:163",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "description": "目录或平台名称，空值沿原序列化规则处理。",
+            "x-source": "backend/src/main/java/com/runisys/orbit/spacevisibility/api/ballistic/VisibilityRequest.java:164",
+            "nullable": true
+          },
+          "semiMajorAxisM": {
+            "type": "number",
+            "format": "double",
+            "description": "轨道半长轴 m。",
+            "x-source": "backend/src/main/java/com/runisys/orbit/spacevisibility/api/ballistic/VisibilityRequest.java:165",
+            "default": 7530612.0
+          },
+          "eccentricity": {
+            "type": "number",
+            "format": "double",
+            "description": "偏心率，无量纲。",
+            "x-source": "backend/src/main/java/com/runisys/orbit/spacevisibility/api/ballistic/VisibilityRequest.java:166",
+            "default": 0.00085
+          },
+          "inclinationDeg": {
+            "type": "number",
+            "format": "double",
+            "description": "轨道倾角 °。",
+            "x-source": "backend/src/main/java/com/runisys/orbit/spacevisibility/api/ballistic/VisibilityRequest.java:167",
+            "default": 64.8
+          },
+          "raanDeg": {
+            "type": "number",
+            "format": "double",
+            "description": "升交点赤经 °。",
+            "x-source": "backend/src/main/java/com/runisys/orbit/spacevisibility/api/ballistic/VisibilityRequest.java:168",
+            "default": 120.0
+          },
+          "argumentOfPerigeeDeg": {
+            "type": "number",
+            "format": "double",
+            "description": "近地点幅角 °。",
+            "x-source": "backend/src/main/java/com/runisys/orbit/spacevisibility/api/ballistic/VisibilityRequest.java:169",
+            "default": 270.0
+          },
+          "meanAnomalyDeg": {
+            "type": "number",
+            "format": "double",
+            "description": "平近点角 °；显式单星缺省0。",
+            "x-source": "backend/src/main/java/com/runisys/orbit/spacevisibility/api/ballistic/VisibilityRequest.java:170",
+            "default": 0
+          },
+          "epochUtc": {
+            "type": "string",
+            "description": "支持弹道字面 UTC 或 ISO UTC，缺省为 2026/07/01 10:00:00。",
+            "x-source": "backend/src/main/java/com/runisys/orbit/spacevisibility/api/ballistic/VisibilityRequest.java:171",
+            "nullable": true
+          },
+          "payloads": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StandardPayloadRequest"
+            },
+            "nullable": true,
+            "description": "标准 SPACE/GROUND 载荷。省略、null 或空数组时使用空间标准对空默认值。"
+          }
+        },
+        "x-source": "backend/src/main/java/com/runisys/orbit/spacevisibility/api/ballistic/VisibilityRequest.java"
+      },
+      "SpaceWindowCompatibilityTarget": {
+        "type": "object",
+        "required": [
+          "orbit"
+        ],
+        "properties": {
+          "targetId": {
+            "type": "string",
+            "nullable": true,
+            "description": "缺省为 TGT-序号，须在请求内唯一。"
+          },
+          "targetName": {
+            "type": "string",
+            "nullable": true,
+            "description": "缺省取 targetId。"
+          },
+          "orbit": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SpaceWindowCompatibilityKeplerOrbit"
+              },
+              {
+                "$ref": "#/components/schemas/SpaceWindowTleOrbit"
+              }
+            ]
+          }
+        }
+      },
+      "SpaceWindowCompatibilityKeplerOrbit": {
+        "type": "object",
+        "required": [
+          "modelType",
+          "semiMajorAxisM",
+          "eccentricity",
+          "inclinationDeg",
+          "raanDeg",
+          "argumentOfPerigeeDeg",
+          "meanAnomalyDeg",
+          "epochUtc"
+        ],
+        "properties": {
+          "modelType": {
+            "type": "string",
+            "enum": [
+              "KEPLER_6"
+            ]
+          },
+          "semiMajorAxisM": {
+            "type": "number",
+            "format": "double",
+            "minimum": 0,
+            "exclusiveMinimum": true
+          },
+          "eccentricity": {
+            "type": "number",
+            "format": "double",
+            "minimum": 0,
+            "maximum": 1,
+            "exclusiveMaximum": true
+          },
+          "inclinationDeg": {
+            "type": "number",
+            "format": "double"
+          },
+          "raanDeg": {
+            "type": "number",
+            "format": "double"
+          },
+          "argumentOfPerigeeDeg": {
+            "type": "number",
+            "format": "double"
+          },
+          "meanAnomalyDeg": {
+            "type": "number",
+            "format": "double"
+          },
+          "epochUtc": {
+            "$ref": "#/components/schemas/SpaceWindowCompatibilityUtc"
+          }
+        }
+      },
+      "SpaceWindowCompatibilityUtc": {
+        "type": "string",
+        "description": "字面 UTC 日期，支持斜杠或连字符、可选小数秒，也可使用以 Z 结尾的 ISO UTC。",
+        "example": "2026/07/01 10:00:00.000"
+      },
       "SpaceWindowSearchRequest": {
         "type": "object",
         "required": [

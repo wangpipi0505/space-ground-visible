@@ -41,6 +41,8 @@ POST /api/orbit/visibility/search
 Content-Type: application/json
 ```
 
+Vue2 中已接入本节请求和响应的客户端，可通过[空间目标可见窗口兼容接口](接口文档.md#空间目标可见窗口兼容接口vue2)复用标准卫星、载荷和窗口结果模型。迁移时替换目标轨道与基准观测时段。
+
 请求示例：
 
 ```json

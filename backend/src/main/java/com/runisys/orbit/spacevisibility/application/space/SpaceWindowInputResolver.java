@@ -177,6 +177,11 @@ public final class SpaceWindowInputResolver {
         if (payloadFactory.readProfiles(source.getPayloadJson()).getDefinition(PayloadType.SPACE) != null) {
             return payloadFactory.parseProfile(source.getPayloadJson(), PayloadType.SPACE);
         }
+        return defaultSpacePayload();
+    }
+
+    /** 无目录对空配置时的标准默认约束。兼容入口用同一个配置回显约束摘要。 */
+    public static PayloadConstraint defaultSpacePayload() {
         // 与页面共用编辑器的对空默认参数一致，公里按标准入口转米。
         return StandardPayloads.create(PayloadType.SPACE, 1_000_000.0, 4_000_000.0,
                 90.0, 270.0, -4.0, 60.0, 0.3, 90.0, 0.07);

@@ -7,6 +7,7 @@ import com.runisys.orbit.spacevisibility.infrastructure.space.persistence.mapper
 import com.runisys.orbit.spacevisibility.infrastructure.space.persistence.mapper.StationMapper;
 import com.runisys.orbit.spacevisibility.infrastructure.space.persistence.mapper.TargetMapper;
 import com.runisys.orbit.spacevisibility.infrastructure.space.persistence.mapper.VisibilityTaskResultMapper;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.runisys.orbit.spacevisibility.application.space.OrbitStateProviderFactory;
@@ -21,6 +22,9 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.math.BigDecimal;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.time.Instant;
 import java.time.LocalDateTime;
 
@@ -751,6 +755,101 @@ class SpaceVisibilityControllerIntegrationTest {
                 .andExpect(jsonPath("$.payloadResults[0].best.visibleSatellites[0].satelliteId").value("inline-sat"))
                 .andExpect(jsonPath("$.payloadResults[0].best.visibleSatellites[0].payloadResults[0].payloadId").value("P1"))
                 .andExpect(jsonPath("$.payloadResults[0].best.visibleSatellites[0].payloadResults[0].targets[0].targetId").value("2"));
+    }
+
+    /** 兼容入口沿用弹道平铺卫星，复用原空间的弧段数值，时间和目标摘要遵守弹道结果结构。 */
+    @Test
+    void searchesSpaceWindowsWithBallisticWireFormat() throws Exception {
+        prepareVisibleCatalogPair();
+        ObjectMapper json = new ObjectMapper();
+        SatelliteEntity targetRow = new SatelliteEntity();
+        org.springframework.beans.BeanUtils.copyProperties(targetMapper.selectById(2L), targetRow);
+        ObjectNode observerOrbit = (ObjectNode) json.readTree("{" + inlineOrbit(satelliteMapper.selectById(1L)) + "}");
+        ObjectNode targetOrbit = (ObjectNode) json.readTree("{" + inlineOrbit(targetRow) + "}");
+        ObjectNode request = json.createObjectNode().put("startTime", "2000/01/01 12:00:00")
+                .put("endTime", "2000-01-01 12:00:05.000").put("startOffsetSec", 0).put("numCalculations", 2);
+        ObjectNode observer = request.putArray("satellites").addObject().put("satelliteId", "SAT-A");
+        observer.setAll(observerOrbit);
+        observer.put("epochUtc", "2000/01/01 12:00:00.000").remove("modelType");
+        observer.putArray("payloads").addObject().put("payloadId", "P1").put("payloadType", "SPACE")
+                .put("minDistanceKm", 0).put("maxDistanceKm", 3000)
+                .put("angleRateDegPerSec", 1).put("sunAvoidHalfAngleDeg", 0);
+        request.putArray("targets").addObject().put("targetId", "OBJ").put("targetName", "合成目标")
+                .set("orbit", targetOrbit);
+        String wire = mockMvc.perform(post("/api/v1/space/visibility/search/compat")
+                        .contentType(MediaType.APPLICATION_JSON).content(request.toString()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.referenceUtc").value("2000/01/01 12:00:00.000"))
+                .andExpect(jsonPath("$.payloadResults[0].allResults[1].offsetSecond").value(10))
+                .andExpect(jsonPath("$.payloadResults[0].best.visibleDurationSec").value(5.0))
+                .andExpect(jsonPath("$.payloadResults[0].best.launchTimeUtc").value(""))
+                .andExpect(jsonPath("$.payloadResults[0].best.visiblePointCount").value(0))
+                .andExpect(jsonPath("$.payloadResults[0].best.visibilityConstraint.maxDetectRangeKm").value(3000.0))
+                .andExpect(jsonPath("$.payloadResults[0].best.finalVisibleWindow.startTime").value("2000/01/01 12:00:00.000"))
+                .andExpect(jsonPath("$.payloadResults[0].best.finalVisibleWindow.endJ2000Sec").value(5.0))
+                .andExpect(jsonPath("$.payloadResults[0].best.targets[0].targetName").value("合成目标"))
+                .andExpect(jsonPath("$.payloadResults[0].best.targets[0].visibleWindows[0].satelliteId").value("SAT-A"))
+                .andExpect(jsonPath("$.payloadResults[0].best.visibleSatellites[0].payloadResults[0]"
+                        + ".targets[0].visibleArcs[0].trajectoryPoints").isEmpty())
+                .andReturn().getResponse().getContentAsString();
+        ObjectNode current = request.deepCopy().put("startTime", "2000-01-01T12:00:00Z")
+                .put("endTime", "2000-01-01T12:00:05Z");
+        ObjectNode currentObserver = (ObjectNode) current.at("/satellites/0");
+        observerOrbit.fieldNames().forEachRemaining(currentObserver::remove);
+        currentObserver.set("orbit", observerOrbit);
+        ((ObjectNode) current.at("/targets/0")).put("name", "合成目标").remove("targetName");
+        String nativeWire = mockMvc.perform(post("/api/v1/space/visibility/search")
+                        .contentType(MediaType.APPLICATION_JSON).content(current.toString()))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        for (int index = 0; index < 2; index++) {
+            String pointer = "/payloadResults/0/allResults/" + index;
+            assertThat(json.readTree(wire).at(pointer + "/visibleArcCount"))
+                    .isEqualTo(json.readTree(nativeWire).at(pointer + "/visibleArcCount"));
+            assertThat(json.readTree(wire).at(pointer + "/visibleDurationSec"))
+                    .isEqualTo(json.readTree(nativeWire).at(pointer + "/visibleDurationSec"));
+        }
+    }
+
+    /** 输入校验及消息绑定错误均采用弹道单字段错误体，原空间入口继续返回 code。 */
+    @Test
+    void returnsBallisticErrorShapeForInvalidCompatRequests() throws Exception {
+        for (String body : new String[]{"{\"startTime\":\"bad\"}", "{"}) {
+            String result = mockMvc.perform(post("/api/v1/space/visibility/search/compat")
+                            .contentType(MediaType.APPLICATION_JSON).content(body))
+                    .andExpect(status().isBadRequest()).andReturn().getResponse().getContentAsString();
+            assertThat(new ObjectMapper().readTree(result).size()).isEqualTo(1);
+            assertThat(new ObjectMapper().readTree(result).path("error").asText()).isNotEmpty();
+        }
+    }
+
+    /** 固化对接文档的实际 JSON，验证同一输入下所有层级及字段值均可重现。 */
+    @Test
+    void reproducesPublishedSpaceCompatibilityExample() throws Exception {
+        ObjectMapper json = new ObjectMapper();
+        Path examples = Paths.get("..", "docs", "openapi", "examples");
+        Path request = examples.resolve("space-window-compat-request.json");
+        byte[] response = mockMvc.perform(post("/api/v1/space/visibility/search/compat")
+                        .contentType(MediaType.APPLICATION_JSON).content(Files.readAllBytes(request)))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsByteArray();
+        JsonNode example = json.readTree(examples.resolve("space-window-compat-response.json").toFile());
+        assertThat(json.readTree(response)).isEqualTo(example);
+
+        ObjectNode noWindow = (ObjectNode) json.readTree(request.toFile());
+        ObjectNode payload = (ObjectNode) noWindow.at("/satellites/0/payloads/0");
+        payload.put("minDistanceKm", 0).put("maxDistanceKm", 1);
+        mockMvc.perform(post("/api/v1/space/visibility/search/compat")
+                        .contentType(MediaType.APPLICATION_JSON).content(noWindow.toString()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.payloadResults[0].best.visibleArcCount").value(0))
+                .andExpect(jsonPath("$.payloadResults[0].best.visibleSatellites").isEmpty())
+                .andExpect(jsonPath("$.payloadResults[0].best.targets[0].visibleWindows").isEmpty())
+                .andExpect(jsonPath("$.payloadResults[0].best.visibilityConstraint.maxDetectRangeKm").value(1.0));
+
+        payload.put("payloadType", "对空跟踪");
+        byte[] error = mockMvc.perform(post("/api/v1/space/visibility/search/compat")
+                        .contentType(MediaType.APPLICATION_JSON).content(noWindow.toString()))
+                .andExpect(status().isBadRequest()).andReturn().getResponse().getContentAsByteArray();
+        assertThat(json.readTree(error)).isEqualTo(json.readTree(examples.resolve("space-window-compat-error.json").toFile()));
     }
 
     @Test
