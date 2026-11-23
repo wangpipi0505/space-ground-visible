@@ -33,7 +33,7 @@ public class TrajectoryEngineReference {
         } catch (IllegalArgumentException ex) {
             return ResponseEntity.badRequest().body(new ErrorResponse(TargetTrajectoryFitter.describeFailure(ex)));
         } catch (Exception ex) {
-            return ResponseEntity.internalServerError().body(new ErrorResponse(TargetTrajectoryFitter.describeFailure(ex)));
+            return ResponseEntity.status(500).body(new ErrorResponse(TargetTrajectoryFitter.describeFailure(ex)));
         }
     }
 
@@ -47,7 +47,7 @@ public class TrajectoryEngineReference {
         } catch (IllegalArgumentException ex) {
             return ResponseEntity.badRequest().body(new ErrorResponse(TargetTrajectoryFitter.describeFailure(ex)));
         } catch (Exception ex) {
-            return ResponseEntity.internalServerError().body(new ErrorResponse(TargetTrajectoryFitter.describeFailure(ex)));
+            return ResponseEntity.status(500).body(new ErrorResponse(TargetTrajectoryFitter.describeFailure(ex)));
         }
     }
 
@@ -61,7 +61,7 @@ public class TrajectoryEngineReference {
         } catch (IllegalArgumentException ex) {
             return ResponseEntity.badRequest().body(new ErrorResponse(TargetTrajectoryFitter.describeFailure(ex)));
         } catch (Exception ex) {
-            return ResponseEntity.internalServerError().body(new ErrorResponse(TargetTrajectoryFitter.describeFailure(ex)));
+            return ResponseEntity.status(500).body(new ErrorResponse(TargetTrajectoryFitter.describeFailure(ex)));
         }
     }
 

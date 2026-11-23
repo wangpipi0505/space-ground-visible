@@ -5,6 +5,7 @@ import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.autoconfigure.flyway.FlywayMigrationStrategy;
 import org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory;
 import org.springframework.boot.web.server.WebServerFactoryCustomizer;
 import org.springframework.context.annotation.Bean;
@@ -19,6 +20,18 @@ public class SpaceTargetVisibleApplication {
 
     public static void main(String[] args) {
         SpringApplication.run(SpaceTargetVisibleApplication.class, args);
+    }
+
+    /**
+     * 使用 Boot 的迁移扩展点保留现有 Flyway 7.15 迁移脚本及历史校验。
+     * Boot 2.2.5 的默认初始化器引用旧版 migrate() 的 int 返回签名，
+     * 此处由当前 Flyway API 执行迁移，避免二进制方法签名不兼容导致启动失败。
+     */
+    @Bean
+    public FlywayMigrationStrategy flywayMigrationStrategy() {
+        return flyway -> {
+            flyway.migrate();
+        };
     }
 
     /**

@@ -12,8 +12,10 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.web.client.TestRestTemplate;
 import org.springframework.http.ResponseEntity;
-import org.springframework.test.context.DynamicPropertyRegistry;
-import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.boot.test.util.TestPropertyValues;
+import org.springframework.context.ApplicationContextInitializer;
+import org.springframework.context.ConfigurableApplicationContext;
+import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.net.URL;
@@ -32,6 +34,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
         properties = "space.visibility.runtime.tomcat-protocol=org.apache.coyote.http11.Http11Nio2Protocol")
 @AutoConfigureMockMvc
+@ContextConfiguration(initializers = BallisticSimulationHttpTest.StorageProperties.class)
 class BallisticSimulationHttpTest {
     @TempDir
     static Path root;
@@ -55,9 +58,13 @@ class BallisticSimulationHttpTest {
         assertEquals("服务处理失败", binding.path("error").asText());
     }
 
-    @DynamicPropertySource
-    static void properties(DynamicPropertyRegistry registry) {
-        registry.add("ballistic.files.root", () -> root.toString());
+    /** 在 Spring 5.2.4 的上下文创建阶段注入 JUnit 临时目录，保证 HTTP 测试写入独立位置。 */
+    public static class StorageProperties implements ApplicationContextInitializer<ConfigurableApplicationContext> {
+        @Override
+        public void initialize(ConfigurableApplicationContext context) {
+            TestPropertyValues.of(
+                    "ballistic.files.root=" + root).applyTo(context);
+        }
     }
 
     @Test

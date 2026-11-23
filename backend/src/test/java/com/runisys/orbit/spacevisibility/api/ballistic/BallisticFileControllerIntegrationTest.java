@@ -8,8 +8,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.mock.web.MockMultipartFile;
-import org.springframework.test.context.DynamicPropertyRegistry;
-import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.boot.test.util.TestPropertyValues;
+import org.springframework.context.ApplicationContextInitializer;
+import org.springframework.context.ConfigurableApplicationContext;
+import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.nio.charset.StandardCharsets;
@@ -23,6 +25,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 /** T13 文件辅助协议：使用独立临时目录及真实字节，避免接触生产运行文件。 */
 @SpringBootTest
 @AutoConfigureMockMvc
+@ContextConfiguration(initializers = BallisticFileControllerIntegrationTest.StorageProperties.class)
 class BallisticFileControllerIntegrationTest {
 
     @TempDir
@@ -37,10 +40,14 @@ class BallisticFileControllerIntegrationTest {
     @Autowired
     private com.runisys.orbit.spacevisibility.application.ballistic.BallisticTrajectoryService parser;
 
-    @DynamicPropertySource
-    static void storageProperties(DynamicPropertyRegistry registry) {
-        registry.add("ballistic.files.root", () -> root.toString());
-        registry.add("ballistic.files.max-bytes", () -> "2097152");
+    /** 在 Spring 5.2.4 的上下文创建阶段注入 JUnit 临时目录，保证 HTTP 测试写入独立位置。 */
+    public static class StorageProperties implements ApplicationContextInitializer<ConfigurableApplicationContext> {
+        @Override
+        public void initialize(ConfigurableApplicationContext context) {
+            TestPropertyValues.of(
+                    "ballistic.files.max-bytes=2097152",
+                    "ballistic.files.root=" + root).applyTo(context);
+        }
     }
 
     @Test

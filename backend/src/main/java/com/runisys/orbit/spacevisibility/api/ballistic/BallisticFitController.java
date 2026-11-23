@@ -50,7 +50,7 @@ public class BallisticFitController {
         } catch (IllegalArgumentException ex) {
             return ResponseEntity.badRequest().body(new BallisticErrorResponse(TargetTrajectoryFitter.describeFailure(ex)));
         } catch (Exception ex) {
-            return ResponseEntity.internalServerError().body(new BallisticErrorResponse(TargetTrajectoryFitter.describeFailure(ex)));
+            return ResponseEntity.status(500).body(new BallisticErrorResponse(TargetTrajectoryFitter.describeFailure(ex)));
         }
     }
 }

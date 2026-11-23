@@ -77,7 +77,7 @@ public class WindowEngineReference {
             return ResponseEntity.badRequest()
                     .body("{\"error\":\"" + jsonEscape(ex.getMessage()) + "\"}");
         } catch (Exception ex) {
-            return ResponseEntity.internalServerError()
+            return ResponseEntity.status(500)
                     .body("{\"error\":\"" + jsonEscape(ex.getMessage()) + "\"}");
         }
     }

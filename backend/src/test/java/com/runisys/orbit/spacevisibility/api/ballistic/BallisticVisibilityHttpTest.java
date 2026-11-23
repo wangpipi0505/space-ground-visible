@@ -16,8 +16,10 @@ import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.test.context.DynamicPropertyRegistry;
-import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.boot.test.util.TestPropertyValues;
+import org.springframework.context.ApplicationContextInitializer;
+import org.springframework.context.ConfigurableApplicationContext;
+import org.springframework.test.context.ContextConfiguration;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBody;
@@ -32,6 +34,7 @@ import static org.junit.jupiter.api.Assertions.*;
 /** 真实随机端口 Tomcat 验证 multipart→serverPath→窗口流式响应，不用 MockMvc 替代网络传输。 */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
         properties = "space.visibility.runtime.tomcat-protocol=org.apache.coyote.http11.Http11Nio2Protocol")
+@ContextConfiguration(initializers = BallisticVisibilityHttpTest.StorageProperties.class)
 class BallisticVisibilityHttpTest {
     /** 响应中的九位小数用十进制精确解析，禁止 double 舍入吞掉末位差异。 */
     private static final ObjectMapper STRICT_JSON = new ObjectMapper()
@@ -44,9 +47,13 @@ class BallisticVisibilityHttpTest {
     @Autowired
     ObjectMapper mapper;
 
-    @DynamicPropertySource
-    static void properties(DynamicPropertyRegistry registry) {
-        registry.add("ballistic.files.root", () -> root.toString());
+    /** 在 Spring 5.2.4 的上下文创建阶段注入 JUnit 临时目录，保证 HTTP 测试写入独立位置。 */
+    public static class StorageProperties implements ApplicationContextInitializer<ConfigurableApplicationContext> {
+        @Override
+        public void initialize(ConfigurableApplicationContext context) {
+            TestPropertyValues.of(
+                    "ballistic.files.root=" + root).applyTo(context);
+        }
     }
 
     @Test

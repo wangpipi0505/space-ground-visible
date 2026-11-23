@@ -85,8 +85,11 @@ class SatelliteMapperIntegrationTest {
     @Test
     void persistsAllSpaceTrackSourceValuesForBothSatelliteTypes() {
         SatelliteEntity satellite = createSatellite("SATELLITE", 100245L);
+        // 依赖回退后仍须保留导入的显式 AUTO 主键；另一目标不填 ID，验证数据库生成及回填。
+        satellite.setId(100245L);
         setSpaceTrackSourceValues(satellite);
         satelliteMapper.insert(satellite);
+        assertThat(satellite.getId()).isEqualTo(100245L);
 
         TargetEntity target = createTarget("TARGET", 100246L);
         setSpaceTrackSourceValues(target);

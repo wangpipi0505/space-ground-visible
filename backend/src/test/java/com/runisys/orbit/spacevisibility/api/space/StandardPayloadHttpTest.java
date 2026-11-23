@@ -10,8 +10,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.client.TestRestTemplate;
 import org.springframework.http.ResponseEntity;
-import org.springframework.test.context.DynamicPropertyRegistry;
-import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.boot.test.util.TestPropertyValues;
+import org.springframework.context.ApplicationContextInitializer;
+import org.springframework.context.ConfigurableApplicationContext;
+import org.springframework.test.context.ContextConfiguration;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -20,12 +22,18 @@ import static org.junit.jupiter.api.Assertions.*;
 /** 真实随机端口Tomcat：标准/旧混合、双目标双星多载荷、点开关与完整预览原值。 */
 @SpringBootTest(webEnvironment=SpringBootTest.WebEnvironment.RANDOM_PORT,
         properties="space.visibility.runtime.tomcat-protocol=org.apache.coyote.http11.Http11Nio2Protocol")
+@ContextConfiguration(initializers = StandardPayloadHttpTest.StorageProperties.class)
 class StandardPayloadHttpTest {
     @TempDir static Path root;
     @Autowired TestRestTemplate http;
     @Autowired ObjectMapper mapper;
-    @DynamicPropertySource static void properties(DynamicPropertyRegistry registry) {
-        registry.add("ballistic.files.root",()->root.toString());
+    /** 在 Spring 5.2.4 的上下文创建阶段注入 JUnit 临时目录，保证 HTTP 测试写入独立位置。 */
+    public static class StorageProperties implements ApplicationContextInitializer<ConfigurableApplicationContext> {
+        @Override
+        public void initialize(ConfigurableApplicationContext context) {
+            TestPropertyValues.of(
+                    "ballistic.files.root=" + root).applyTo(context);
+        }
     }
     private ObjectNode standard(String id,String type) {
         ObjectNode p=mapper.createObjectNode();p.put("payloadId",id).put("payloadName",id).put("payloadType",type);

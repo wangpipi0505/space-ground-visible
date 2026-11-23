@@ -10,8 +10,10 @@ import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.test.context.DynamicPropertyRegistry;
-import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.boot.test.util.TestPropertyValues;
+import org.springframework.context.ApplicationContextInitializer;
+import org.springframework.context.ConfigurableApplicationContext;
+import org.springframework.test.context.ContextConfiguration;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 
@@ -22,6 +24,7 @@ import static org.junit.jupiter.api.Assertions.*;
 /** 真实嵌入式 Tomcat 在 Controller 选择前拒绝 multipart，MockMvc 不能替代此边界检查。 */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
         properties = {"ballistic.files.max-bytes=16", "space.visibility.runtime.tomcat-protocol=org.apache.coyote.http11.Http11Nio2Protocol"})
+@ContextConfiguration(initializers = BallisticMultipartHttpTest.StorageProperties.class)
 class BallisticMultipartHttpTest {
     @TempDir
     static Path root;
@@ -29,9 +32,13 @@ class BallisticMultipartHttpTest {
     @Autowired
     private TestRestTemplate http;
 
-    @DynamicPropertySource
-    static void storageProperties(DynamicPropertyRegistry registry) {
-        registry.add("ballistic.files.root", () -> root.toString());
+    /** 在 Spring 5.2.4 的上下文创建阶段注入 JUnit 临时目录，保证 HTTP 测试写入独立位置。 */
+    public static class StorageProperties implements ApplicationContextInitializer<ConfigurableApplicationContext> {
+        @Override
+        public void initialize(ConfigurableApplicationContext context) {
+            TestPropertyValues.of(
+                    "ballistic.files.root=" + root).applyTo(context);
+        }
     }
 
     @Test
