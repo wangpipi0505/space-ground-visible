@@ -1,6 +1,7 @@
 <script setup>
-import { computed, reactive, ref } from 'vue'
+import { computed, onBeforeUnmount, reactive, ref, shallowRef, watch } from 'vue'
 import { saveBallisticBlob } from '../api/ballisticHttp'
+import { exportTargetPhaseNotes, validateTargetPhaseNotes } from '../api/targetPhaseNotes'
 import { isValidLiteralUtc } from '../utils/ballisticWindow'
 
 const props = defineProps({
@@ -34,14 +35,24 @@ const baseIso = computed(() => {
   return Number.isFinite(millis) ? new Date(millis).toISOString() : ''
 })
 
+/** 先检查原始十进制秒数，避免 Number 将毫秒以外的有效位舍入。指数和末尾零不影响有效精度。 */
+function toWholeMilliseconds(raw) {
+  if (!raw) return NaN
+  const [mantissa, exponent = '0'] = raw.toLowerCase().split('e')
+  const digits = mantissa.replace(/[-.]/g, '')
+  const fractionLength = mantissa.split('.')[1]?.length || 0
+  // 毫秒以下仅允许零，包括以指数形式输入的秒数。
+  const subMillisecondDigits = fractionLength - Number(exponent) - 3
+  if (subMillisecondDigits > 0 && /[1-9]/.test(digits.slice(-subMillisecondDigits))) return NaN
+  const millis = Math.round(Number(raw) * 1000)
+  return Number.isSafeInteger(millis) ? millis : NaN
+}
+
 /** 相对秒数是唯一输入数据。换算到 UTC 时保持毫秒精度，修改发射基准后自动更新回显。 */
 const dates = computed(() => {
   const start = Date.parse(baseIso.value)
   return Object.fromEntries(timeFields.value.map(({ key }) => {
-    const raw = relativeSeconds[key]
-    const seconds = Number(raw)
-    const offsetMs = Math.round(seconds * 1000)
-    if (!raw || !Number.isSafeInteger(offsetMs) || seconds !== offsetMs / 1000) return [key, '']
+    const offsetMs = toWholeMilliseconds(relativeSeconds[key])
     const date = new Date(start + offsetMs)
     const year = date.getUTCFullYear()
     return [key, year >= 100 && year <= 9999 ? date.toISOString() : '']
@@ -61,6 +72,7 @@ function setPhaseUtc(key, value) {
 /** 校验只用于阶段注记下载。海拔允许零和负值，且起止边界可以紧邻。 */
 const report = computed(() => {
   if (!targetType.value) return {}
+  if (!props.targetId.trim()) return { error: '请填写目标 ID。' }
   if (!baseIso.value) return { error: '请填写有效的基准发射 UTC 以换算阶段时刻。' }
   const fields = timeFields.value
   const seconds = {}
@@ -80,18 +92,15 @@ const report = computed(() => {
   }
   const altitude = Number(minimumAltitudeM.value)
   if (!minimumAltitudeM.value || !Number.isFinite(altitude)) return { error: '请填写有效的最低海拔高度（米）。' }
-  return {
-    data: {
-      schemaVersion: 1,
-      targetId: props.targetId,
-      targetName: props.targetName,
-      targetType: targetType.value,
-      baseLaunchUtc: baseIso.value,
-      ...seconds,
-      minimumAltitudeM: altitude,
-      phaseUtc,
-    },
+  const input = {
+    targetId: props.targetId,
+    targetName: props.targetName,
+    targetType: targetType.value,
+    baseLaunchUtc: baseIso.value,
+    ...seconds,
+    minimumAltitudeM: altitude,
   }
+  return { input, data: { schemaVersion: 1, ...input, phaseUtc } }
 })
 
 /** 注记 JSON 来自页面表单快照，只包含人工录入的数据及其 UTC 表示。 */
@@ -99,6 +108,43 @@ function downloadNotes() {
   if (report.value.data) {
     const json = JSON.stringify(report.value.data, null, 2) + '\n'
     saveBallisticBlob(new Blob([json], { type: 'application/json;charset=utf-8' }), '目标阶段注记.json')
+  }
+}
+
+const pendingRequest = shallowRef(null)
+const serviceError = ref('')
+const validatedNotes = shallowRef(null)
+
+/** 每张卡片控制自己的请求。切换生成记录会销毁组件，普通编辑则使之前的服务端结果过期。 */
+function invalidateServiceResult() {
+  pendingRequest.value?.abort()
+  pendingRequest.value = null
+  validatedNotes.value = null
+  serviceError.value = ''
+}
+watch(report, invalidateServiceResult)
+onBeforeUnmount(invalidateServiceResult)
+
+async function submitNotes(action) {
+  const snapshot = report.value
+  if (!snapshot.input || pendingRequest.value) return
+  const request = new AbortController()
+  pendingRequest.value = request
+  serviceError.value = ''
+  try {
+    const download = action === 'export'
+    const response = download
+      ? await exportTargetPhaseNotes(snapshot.input, request.signal)
+      : await validateTargetPhaseNotes(snapshot.input, request.signal)
+    if (request.signal.aborted || report.value !== snapshot) return
+    if (download) saveBallisticBlob(response, '目标阶段注记.json')
+    else validatedNotes.value = response
+  } catch (error) {
+    if (!request.signal.aborted && report.value === snapshot) {
+      serviceError.value = error.message || '阶段注记服务请求失败。'
+    }
+  } finally {
+    if (pendingRequest.value === request) pendingRequest.value = null
   }
 }
 </script>
@@ -146,7 +192,17 @@ function downloadNotes() {
         </el-form-item>
       </el-form>
       <p v-if="report.error" class="ballistic-muted" role="status">{{ report.error }}</p>
-      <el-button :disabled="!report.data" data-test="download-phase-notes" @click="downloadNotes">下载阶段注记 JSON</el-button>
+      <div class="ballistic-actions">
+        <el-button :disabled="!report.data" data-test="download-phase-notes" @click="downloadNotes">下载阶段注记 JSON</el-button>
+        <el-button :disabled="!report.data || !!pendingRequest" data-test="validate-phase-notes" @click="submitNotes('validate')">服务端校验</el-button>
+        <el-button :disabled="!report.data || !!pendingRequest" data-test="export-phase-notes" @click="submitNotes('export')">服务端下载 JSON</el-button>
+      </div>
+      <p v-if="pendingRequest" class="ballistic-muted" role="status">正在请求阶段注记服务…</p>
+      <p v-if="serviceError" class="ballistic-error" role="alert" data-test="phase-service-error">{{ serviceError }}</p>
+      <details v-if="validatedNotes" open>
+        <summary>服务端校验结果</summary>
+        <pre data-test="validated-phase-notes">{{ JSON.stringify(validatedNotes, null, 2) }}</pre>
+      </details>
     </template>
   </details>
 </template>
