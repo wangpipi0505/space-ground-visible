@@ -13,6 +13,7 @@ import { searchBallisticWindows } from '../api/ballisticWindow'
 import { saveBallisticBlob } from '../api/ballisticHttp'
 import { isRemoteBallisticSource, validateWindowRequest } from '../utils/ballisticWindow'
 import BallisticWindowResults from './BallisticWindowResults.vue'
+import TargetPhaseNotes from './TargetPhaseNotes.vue'
 const props = defineProps({ satellites: { type: Array, required: true }, generatedResults: { type: Array } })
 const emit = defineEmits(['busy', 'editPayloads'])
 const searchSection = ref()
@@ -62,6 +63,7 @@ function addTarget() {
     preview: undefined,
     epochUtc: undefined,
     generatedId: undefined,
+    phaseNotesRevision: 0,
   })
 }
 addTarget()
@@ -76,12 +78,15 @@ function clearSource(target) {
 }
 /** 服务生成来源只允许显式选择父级真实201引用；清旧文件/预览，时间沿CSV历元避免自动重定时。 */
 async function selectGenerated(target, id) {
+  const previousId = target.generatedId
   clearSource(target)
   const selected = props.generatedResults?.find((item) => item.reference.fileId === id)
   if (!selected) {
     target.error = '生成结果选择已失效，请重新登记或选择'
     return
   }
+  // 选择不同生成记录时会自动登记新目标身份，旧注记不可随之转给新目标。
+  if (previousId !== id) target.phaseNotesRevision += 1
   target.generatedId = id
   target.file = selected.reference
   target.targetId = selected.targetId
@@ -162,8 +167,14 @@ async function loadPreview(target, page) {
         page === 1 &&
         ['YYYY', 'MM', 'dd', 'HH', 'mm', 'ss.SSS'].every((key, index) => preview.header[index] === key)
       ) {
-        const row = preview.rows[0]
-        if (row) target.epochUtc = `${row[0]}/${row[1]}/${row[2]} ${row[3]}:${row[4]}:${row[5]}`
+        const cells = preview.rows[0]?.slice(0, 6).map((cell) => String(cell).trim())
+        // Excel 常规数字单元格可能省略前导零，预览保留原值，换算基准统一补齐。
+        if (cells?.length === 6 && /^\d{4}$/.test(cells[0]) &&
+            cells.slice(1, 5).every((cell) => /^\d{1,2}$/.test(cell)) && /^\d{1,2}(\.\d{1,3})?$/.test(cells[5])) {
+          const [year, month, day, hour, minute] = cells.slice(0, 5).map((cell) => cell.padStart(2, '0'))
+          const [second, fraction = ''] = cells[5].split('.')
+          target.epochUtc = `${year}/${month}/${day} ${hour}:${minute}:${second.padStart(2, '0')}.${fraction.padEnd(3, '0')}`
+        }
       }
     }
   } catch (error) {
@@ -281,6 +292,13 @@ function downloadJson() {
           <p v-if="target.remoteReference" class="ballistic-muted">已导入：{{ target.remoteReference }}</p>
           <div class="ballistic-actions"><el-button v-if="target.file" :disabled="target.downloadBusy" @click="downloadOriginal(target)">{{ target.downloadBusy ? '正在下载…' : '下载原始文件' }}</el-button><el-button @click="targets.splice(targets.indexOf(target), 1)">删除目标</el-button></div>
           <details><summary>目标时间与来源详情</summary><el-form label-position="top" class="ballistic-field-grid"><el-form-item label="目标 ID"><el-input v-model="target.targetId" /></el-form-item><el-form-item label="基准发射 UTC"><el-input v-model="target.baseLaunchUTC" data-test="target-base-utc" placeholder="留空沿文件历元" /></el-form-item></el-form><p class="ballistic-muted">目标时间优先于默认时间；均留空时采用文件历元。输入按 UTC 字面值处理。</p><p v-if="target.mode === 'remote'">支持 HTTP/HTTPS 直链与 minio://host[:port]/bucket/object[?secure=true]；私有文件可用预签名 HTTPS 地址。</p><pre v-if="target.file">{{ JSON.stringify(target.file, null, 2) }}</pre><pre v-if="target.preview">{{ JSON.stringify(target.preview.metadata, null, 2) }}</pre></details>
+          <TargetPhaseNotes
+            :key="target.phaseNotesRevision"
+            :input-prefix="'phase-notes-' + target.identity"
+            :target-id="target.targetId"
+            :target-name="target.targetName"
+            :base-utc="target.baseLaunchUTC.trim() || defaultBaseLaunchUTC.trim() || target.epochUtc || ''"
+          />
         </fieldset>
         <p v-if="target.busy" role="status">正在上传或读取文件…</p>
         <p v-if="target.error" class="ballistic-error" role="alert">{{ target.targetName }}：{{ target.error }}</p>

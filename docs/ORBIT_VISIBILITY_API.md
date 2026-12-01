@@ -176,6 +176,25 @@ Vue2 中已接入本节请求和响应的客户端，可通过[空间目标可�
 
 历史 `对地监视/对空监视/对地跟踪/对空跟踪` 输入仍按分类兼容，仅读取 `payloadType/maxDetectRangeKm/sunExclusionAngleDeg`，它们不是GROUND/SPACE的别名。历史分支的内嵌载荷仍使用57.5°/65°对地圆锥或59～79°/53～150°对空环锥；每个平台的payloads为空时单独回退顶层历史配置。`sensorFovDeg`仍按(0,180]校验；HTTP的分类配置不会因此变成Java `legacySimpleCone` 调用。新标准输入应完整提供本表必填字段。
 
+### Vue2 目标阶段注记下载
+
+在每个目标卡片展开“目标阶段注记”，选择目标类型并填写助推时长、再入开始和最低海拔高度（米）。高超类型还需填写滑翔开始和结束。相对秒数以该目标的基准发射 UTC 为零点，最多保留三位小数，也可以通过 UTC 日期时间选择器换算。换算基准按目标指定时刻、多目标默认时刻、可识别的文件首点时刻依次取值。轨迹从飞行中途开始时，填写目标的实际发射 UTC。网络地址没有文件预览时，可显式提供基准发射 UTC。
+
+注记在当前页面录入，通过该卡片的“下载阶段注记 JSON”保存。切换已生成记录后，需重新录入该卡片的注记。注记导出可独立于计算使用，其字段如下。
+
+| 字段 | 含义 |
+| --- | --- |
+| `schemaVersion` | 注记文件格式版本，当前为 `1`。 |
+| `targetId`、`targetName` | 目标卡片当前标识和名称。 |
+| `targetType` | `BALLISTIC` 表示弹道，`HYPERSONIC` 表示高超。 |
+| `baseLaunchUtc` | 换算基准，ISO 8601 UTC，保留毫秒。 |
+| `boostDurationSec`、`reentryStartSec` | 相对发射时刻的秒数。 |
+| `glideStartSec`、`glideEndSec` | 滑翔起止相对秒数，仅高超类型提供。再入开始可晚于滑翔结束。 |
+| `minimumAltitudeM` | 人工录入的最低海拔高度，单位米。 |
+| `phaseUtc` | 上述时间对应的毫秒精度 UTC，键为 `boostEndUtc`、`reentryStartUtc`，以及高超类型的 `glideStartUtc`、`glideEndUtc`。 |
+
+“下载原始响应 JSON”仍使用 HTTP 原始响应。上述注记字段属于单独下载的页面文件。
+
 ## 三、弹道文件格式
 
 目标弹道文件使用固定的时间分列格式。CSV 支持空格、Tab 或逗号分隔；Excel 使用第一张工作表，列顺序与 CSV 完全一致。

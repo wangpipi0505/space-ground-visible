@@ -1,7 +1,7 @@
 import { flushPromises, mount } from '../test/vueTestUtils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import BallisticWindowControls from './BallisticWindowControls.vue'
-import { setElementSelect } from '../test/elementTestHelpers'
+import { setElementInput, setElementSelect } from '../test/elementTestHelpers'
 import { applyReferenceOrbit } from '../utils/ballisticWindow'
 import { createDefaultPayload } from '../utils/standardPayload'
 import '../test/installElementUI'
@@ -21,6 +21,99 @@ describe('T22 单一草稿文件与计算状态', () => {
     expect(wrapper.get('.ballistic-compute-bar').text()).toContain('1 颗卫星 · 1 个载荷 · 1 个目标')
     await wrapper.get('[data-test=open-payload-settings]').trigger('click')
     expect(wrapper.emitted('editPayloads')).toEqual([[]])
+  })
+  it('阶段注记按目标独立，UTC跨日双向换算与下载一致，窗口请求仍使用原字段', async () => {
+    const fetchMock = vi.fn((url) => Promise.resolve(
+      url.includes('/preview')
+        ? new Response(JSON.stringify({
+            header: ['YYYY', 'MM', 'dd', 'HH', 'mm', 'ss.SSS'],
+            rows: [['2026', '7', '1', '7', '57', '0.25']], totalRows: 1, page: 1, limit: 50, metadata: {},
+          }))
+        : new Response('{"referenceUtc":"UTC","payloadResults":[]}'),
+    ))
+    vi.stubGlobal('fetch', fetchMock)
+    const createUrl = vi.fn(() => 'blob:phase-notes')
+    vi.stubGlobal('URL', class extends URL {
+      static createObjectURL = createUrl
+      static revokeObjectURL() {}
+    })
+    const anchorClick = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
+    try {
+      const wrapper = mount(BallisticWindowControls, { props: { satellites } })
+      await setElementInput(wrapper, '[data-test=default-base-utc]', '2026/12/01 23:59:59.750')
+      const notes = wrapper.get('[data-test=target-phase-notes]')
+      await setElementSelect(notes, '[data-test=phase-target-type]', 'HYPERSONIC')
+      await setElementInput(notes, '[data-test=boostDurationSec]', '0.5')
+      expect(notes.get('input[data-test=boostDurationSec-utc]').element.value).toBe('2026-12-02T00:00:00.250')
+      await setElementInput(notes, '[data-test=glideStartSec-utc]', '2026-12-02T00:00:01.125')
+      expect(notes.get('input[data-test=glideStartSec]').element.value).toBe('1.375')
+      await setElementInput(notes, '[data-test=glideEndSec]', '2')
+      await setElementInput(notes, '[data-test=reentryStartSec]', '3')
+      await setElementInput(notes, '[data-test=minimumAltitudeM]', '0')
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+      try {
+        await notes.get('[data-test=download-phase-notes]').trigger('click')
+        vi.advanceTimersByTime(1000)
+      } finally {
+        vi.useRealTimers()
+      }
+      const [blob] = createUrl.mock.calls[0]
+      expect(JSON.parse(await blob.text())).toEqual({
+        schemaVersion: 1,
+        targetId: 'TGT-1',
+        targetName: '目标1',
+        targetType: 'HYPERSONIC',
+        baseLaunchUtc: '2026-12-01T23:59:59.750Z',
+        boostDurationSec: 0.5,
+        glideStartSec: 1.375,
+        glideEndSec: 2,
+        reentryStartSec: 3,
+        minimumAltitudeM: 0,
+        phaseUtc: {
+          boostEndUtc: '2026-12-02T00:00:00.250Z',
+          glideStartUtc: '2026-12-02T00:00:01.125Z',
+          glideEndUtc: '2026-12-02T00:00:01.750Z',
+          reentryStartUtc: '2026-12-02T00:00:02.750Z',
+        },
+      })
+      await setElementInput(notes, '[data-test=reentryStartSec]', '1.5')
+      expect(notes.get('[data-test=download-phase-notes]').element.disabled).toBe(true)
+      expect(notes.text()).toContain('再入开始不得早于滑翔结束')
+      await setElementSelect(notes, '[data-test=phase-target-type]', 'BALLISTIC')
+      expect(notes.find('[data-test=glideStartSec]').exists()).toBe(false)
+      await setElementInput(wrapper, '[data-test=target-base-utc]', '2026-12-01 23:59:58')
+      expect(notes.get('input[data-test=boostDurationSec-utc]').element.value).toBe('2026-12-01T23:59:58.500')
+
+      await setElementSelect(wrapper, '[data-test=window-source]', 'remote')
+      await wrapper.get('.ballistic-target input[placeholder="https://host/path/trajectory.csv"]').setValue('https://example.invalid/record.csv')
+      await wrapper.get('.ballistic-target .remote-import').trigger('click')
+      await wrapper.findAll('button').find((button) => button.text() === '新增目标').trigger('click')
+      const second = wrapper.get('[data-target-id=TGT-2]')
+      expect(second.find('[data-test=boostDurationSec]').exists()).toBe(false)
+      await second.findAll('button').find((button) => button.text() === '删除目标').trigger('click')
+      await wrapper.get('[data-test=compute-window]').trigger('click')
+      await flushPromises()
+      const [, fetchOptions] = fetchMock.mock.calls[0]
+      expect(JSON.parse(fetchOptions.body).ballistics).toEqual([{
+        targetId: 'TGT-1', targetName: '目标1', csvPath: 'https://example.invalid/record.csv',
+        baseLaunchUTC: '2026-12-01 23:59:58',
+      }])
+      await wrapper.setProps({ generatedResults: [{
+        targetId: 'SIM-2',
+        targetName: '生成记录2',
+        reference: { fileId: 'generated-2', originalName: '记录.csv', serverPath: '/record.csv', sizeBytes: 10 },
+      }] })
+      await setElementSelect(wrapper, '[data-test=window-source]', 'generated')
+      await setElementSelect(wrapper, '[data-test=generated-result-select]', 'generated-2')
+      expect(wrapper.find('[data-target-id=SIM-2] [data-test=boostDurationSec]').exists()).toBe(false)
+      await setElementInput(wrapper, '[data-test=default-base-utc]', '')
+      const generated = wrapper.get('[data-target-id=SIM-2] [data-test=target-phase-notes]')
+      await setElementSelect(generated, '[data-test=phase-target-type]', 'BALLISTIC')
+      await setElementInput(generated, '[data-test=boostDurationSec]', '1')
+      expect(generated.get('[data-test=boostDurationSec-utc]').element.value).toBe('2026-07-01T07:57:01.250')
+    } finally {
+      anchorClick.mockRestore()
+    }
   })
   it('T24 显式选择真实登记结果、Windows精确来源、UTC沿文件，注销后禁止旧成功回退', async () => {
     const reference = {
