@@ -68,4 +68,22 @@ describe('弹道双星多载荷配置生产视图', () => {
     await setElementSelect(wrapper, '[data-test=current-payload-satellite]', 'MANUAL-2')
     expect(wrapper.findAll('[data-payload-id]').map((p) => p.attributes('data-payload-id'))).toEqual(ids)
   })
+  it('载荷支持选择精跟或监视引导相机角色并随窗口搜索请求提交', async () => {
+    const fetcher = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ referenceUtc: 'UTC', payloadResults: [], phasePayloadResults: null })),
+    )
+    vi.stubGlobal('fetch', fetcher)
+    const wrapper = mount(BallisticPayloadConfigurationView, { props: { satellites: [] } })
+    await flushPromises()
+    await setElementSelect(wrapper, '[data-test=payload-camera-role]', 'FINE_TRACKING')
+    expect(wrapper.find('[data-payload-id] summary').text()).toContain('精跟')
+    await setElementSelect(wrapper, '[data-test=window-source]', 'remote')
+    await wrapper.get('input[placeholder="https://host/path/trajectory.csv"]').setValue('https://host/path/trajectory.csv')
+    await wrapper.findAll('button').find((b) => b.text() === '导入网络地址').trigger('click')
+    await wrapper.get('[data-test=compute-window]').trigger('click')
+    await flushPromises()
+    const sent = JSON.parse(String(fetcher.mock.calls[0][1].body))
+    expect(sent.satellites[0].payloads[0].cameraRole).toBe('FINE_TRACKING')
+    expect(sent.satellites[1].payloads[0].cameraRole).toBe('SURVEILLANCE_GUIDANCE')
+  })
 })

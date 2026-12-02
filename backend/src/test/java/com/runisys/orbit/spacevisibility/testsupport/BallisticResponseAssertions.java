@@ -9,7 +9,8 @@ public final class BallisticResponseAssertions {
     private BallisticResponseAssertions() { }
 
     public static JsonNode singlePayloadAsLegacy(JsonNode response) {
-        assertEquals(2, response.size());
+        assertEquals(3, response.size());
+        assertTrue(response.get("phasePayloadResults").isNull());
         assertEquals(1, response.path("payloadResults").size());
         ObjectNode legacy = ((ObjectNode) response.path("payloadResults").get(0)).deepCopy();
         assertEquals(3, legacy.size());

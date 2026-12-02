@@ -158,6 +158,7 @@ function addPayload(satellite) {
   satellite.payloads.push({
     payloadId: `${satellite.satelliteId}-P${payloadSequence}`,
     payloadName: `载荷${payloadSequence}`,
+    cameraRole: 'SURVEILLANCE_GUIDANCE',
     ...createDefaultPayload(),
   })
 }
@@ -176,6 +177,12 @@ function selectPayloadType(payload, payloadType) {
 /** 名称独立于载荷十字段，改名后旧预览作废；ID稳定且只读。 */
 function updatePayloadName(payload, name) {
   payload.payloadName = name
+}
+/** 相机细分角色（精跟 / 监视引导）独立于共享十字段，供阶段与最低海拔高度窗口判定使用。 */
+function updatePayloadCameraRole(payload, role) {
+  if (role === 'SURVEILLANCE_GUIDANCE' || role === 'FINE_TRACKING') {
+    payload.cameraRole = role
+  }
 }
 /** 手工身份与目录主键分开，新增不伪称目录已提供根数，供无目录或独立部署使用。 */
 function addManualSatellite() {
@@ -235,10 +242,12 @@ function updateOrbitNumber(satellite, field, value) {
     <el-card v-for="satellite in selectedSatellites" v-show="satellite.satelliteId === currentSatelliteId" :key="satellite.satelliteId" :data-payload-satellite-id="satellite.satelliteId" shadow="never" class="planning-card">
       <template #header><div class="compact-card-header"><span class="ballistic-muted">{{ satellite.payloads.length }} 个载荷</span><el-button :disabled="computing" :data-test="`add-ballistic-payload-${satellite.satelliteId}`" @click="addPayload(satellite)">新增载荷</el-button></div></template>
       <el-empty v-if="satellite.payloads.length === 0" :image-size="42" description="暂无载荷，可点击新增载荷" />
-      <details v-for="payload in satellite.payloads" :key="payload.payloadId" :data-payload-id="payload.payloadId" class="ballistic-payload-item"><summary><strong>{{ payload.payloadName }} · {{ payload.payloadType }}</strong><span class="ballistic-payload-summary">距离 {{ payload.minDistanceKm }}–{{ payload.maxDistanceKm }} km · 方位 {{ payload.azimuthMinDeg }}–{{ payload.azimuthMaxDeg }}° · 俯仰 {{ payload.elevationMinDeg }}–{{ payload.elevationMaxDeg }}°</span><span class="ballistic-muted">展开编辑</span><span v-if="validateStandardPayload(payload).length" class="ballistic-invalid-indicator"> · {{ validateStandardPayload(payload).length }} 项待修正</span></summary>
+      <details v-for="payload in satellite.payloads" :key="payload.payloadId" :data-payload-id="payload.payloadId" class="ballistic-payload-item"><summary><strong>{{ payload.payloadName }} · {{ payload.payloadType }} · {{ payload.cameraRole === 'FINE_TRACKING' ? '精跟' : '监视引导' }}</strong><span class="ballistic-payload-summary">距离 {{ payload.minDistanceKm }}–{{ payload.maxDistanceKm }} km · 方位 {{ payload.azimuthMinDeg }}–{{ payload.azimuthMaxDeg }}° · 俯仰 {{ payload.elevationMinDeg }}–{{ payload.elevationMaxDeg }}°</span><span class="ballistic-muted">展开编辑</span><span v-if="validateStandardPayload(payload).length" class="ballistic-invalid-indicator"> · {{ validateStandardPayload(payload).length }} 项待修正</span></summary>
         <div class="payload-identity">
-
-          <el-form label-position="top"><el-form-item label="载荷名称"><el-input :value="payload.payloadName" :disabled="computing" @input="updatePayloadName(payload, $event)" /></el-form-item></el-form>
+          <el-form label-position="top" class="ballistic-field-grid">
+            <el-form-item label="载荷名称"><el-input :value="payload.payloadName" :disabled="computing" @input="updatePayloadName(payload, $event)" /></el-form-item>
+            <el-form-item label="相机角色" data-field="cameraRole"><el-select :value="payload.cameraRole || 'SURVEILLANCE_GUIDANCE'" :disabled="computing" data-test="payload-camera-role" @input="updatePayloadCameraRole(payload, $event)"><el-option label="监视引导" value="SURVEILLANCE_GUIDANCE" /><el-option label="精密跟踪（精跟）" value="FINE_TRACKING" /></el-select></el-form-item>
+          </el-form>
         </div>
         <StandardPayloadEditor compact :model-value="payload" :disabled="computing"
           @update:modelValue="updatePayload(payload, $event)" @selectType="selectPayloadType(payload, $event)" />

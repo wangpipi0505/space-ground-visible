@@ -42,8 +42,16 @@ const options = reactive({
   trajectoryPointOutput: 1,
   orbitModel: 'J2_NUMERICAL',
 })
+/**
+ * 提交后参数是否又发生变化（用于提示“当前仍显示上次计算结果”）。
+ * 除请求快照本身不同外，还要把“启用了阶段参数但当前填写非法”视为已修改：此时请求里不会带阶段字段，
+ * 与上一次未启用阶段参数的提交在字节上相同，但用户已明确改变了意图，必须提示且不允许带着错误重新计算。
+ */
 const changedSinceSubmission = computed(
-  () => submitted.value && JSON.stringify(currentRequest()) !== JSON.stringify(submitted.value),
+  () =>
+    submitted.value &&
+    (JSON.stringify(currentRequest()) !== JSON.stringify(submitted.value) ||
+      targets.value.some((target) => target.phaseState?.active && target.phaseState.error)),
 )
 /** 单调递增身份：删除/上传失败不复用旧目标，避免并发响应绑定其他目标。 */
 function addTarget() {
@@ -64,6 +72,7 @@ function addTarget() {
     epochUtc: undefined,
     generatedId: undefined,
     phaseNotesRevision: 0,
+    phaseState: { active: false, error: '', value: null },
   })
 }
 addTarget()
@@ -206,7 +215,7 @@ async function downloadOriginal(target) {
     target.downloadBusy = false
   }
 }
-/** 原DTO白名单：源引用、独立目标UTC、同一卫星载荷草稿；不发送浏览器路径/文件对象。 */
+/** 原DTO白名单：源引用、独立目标UTC、可选阶段与最低海拔参数、同一卫星载荷草稿；不发送浏览器路径/文件对象。 */
 function currentRequest() {
   return {
     ...options,
@@ -217,6 +226,7 @@ function currentRequest() {
           ? props.generatedResults?.find((item) => item.reference.fileId === target.generatedId)
           : undefined
       const utc = target.baseLaunchUTC.trim() || defaultBaseLaunchUTC.value.trim()
+      const phaseFields = target.phaseState?.active && target.phaseState.value ? target.phaseState.value : {}
       return {
         targetId: target.targetId,
         targetName: target.targetName,
@@ -227,6 +237,7 @@ function currentRequest() {
             ? generated?.reference.serverPath || ''
             : target.file?.serverPath || '',
         ...(utc ? { baseLaunchUTC: utc } : {}),
+        ...phaseFields,
       }
     }),
   }
@@ -237,10 +248,16 @@ async function calculate() {
   result.value = undefined
   submitted.value = undefined
   const request = currentRequest()
+  const phaseErrors = targets.value.flatMap((target) =>
+    target.phaseState?.active && target.phaseState.error
+      ? [`目标${target.targetName}：${target.phaseState.error}`]
+      : [],
+  )
   // Windows服务路径可能与本机路径同形；本页上传和父级已登记结果都只信任真实HTTP返回的精确引用。
   errors.value = validateWindowRequest(
     request,
     new Set(targets.value.flatMap((target) => (target.file ? [target.file.serverPath] : []))),
+    phaseErrors,
   )
   if (errors.value.length) {
     await nextTick()
@@ -298,6 +315,7 @@ function downloadJson() {
             :target-id="target.targetId"
             :target-name="target.targetName"
             :base-utc="target.baseLaunchUTC.trim() || defaultBaseLaunchUTC.trim() || target.epochUtc || ''"
+            @change="target.phaseState = $event"
           />
         </fieldset>
         <p v-if="target.busy" role="status">正在上传或读取文件…</p>

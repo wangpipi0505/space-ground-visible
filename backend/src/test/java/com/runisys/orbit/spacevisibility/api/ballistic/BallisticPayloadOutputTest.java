@@ -26,7 +26,8 @@ class BallisticPayloadOutputTest {
         LaunchSearchResultV2 original = new LaunchSearchResultV2(Arrays.asList(first, second), second, "参考UTC");
         String before = original.toJson();
         JsonNode output = output(original, request());
-        assertEquals(2, output.size(), "顶层只包含referenceUtc和payloadResults");
+        assertEquals(3, output.size(), "顶层包含referenceUtc、payloadResults与未启用阶段的null phasePayloadResults");
+        assertTrue(output.get("phasePayloadResults").isNull());
         assertFalse(output.has("best"));
         JsonNode groups = output.path("payloadResults");
         assertEquals(3, groups.size(), "已配置但不可见的类型也必须输出");

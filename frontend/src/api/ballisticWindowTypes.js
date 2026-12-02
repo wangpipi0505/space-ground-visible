@@ -23,11 +23,18 @@ export {}
 
 /**
  * csvPath 仅来自成功上传引用或受支持远程地址；目标身份在增删后不复用。
+ * 选择目标类型后附带相对发射时刻的阶段秒数与最低海拔高度（米）。
  * @typedef {Object} BallisticTargetInput
  * @property {string} targetId
  * @property {string} targetName
  * @property {string} csvPath
  * @property {string} [baseLaunchUTC]
+ * @property {'BALLISTIC' | 'HYPERSONIC'} [targetType]
+ * @property {number} [boostDurationSec]
+ * @property {number} [glideStartSec]
+ * @property {number} [glideEndSec]
+ * @property {number} [reentryStartSec]
+ * @property {number} [minimumAltitudeM]
  */
 
 /**
@@ -75,6 +82,13 @@ export {}
  * @property {string} absoluteTimeUtc
  * @property {number} relativeTimeSec
  * @property {string} sourceTrajectoryUtc
+ * @property {FLIGHT_PHASE | null} [flightPhase]
+ *   仅阶段约束结果带该字段：该点所属飞行阶段编码；目标未配置阶段参数时为 null。原始结果没有该字段。
+ */
+
+/**
+ * 后端飞行阶段编码，与 FLIGHT_PHASE_LABELS 的键一致。
+ * @typedef {'BOOST' | 'MIDCOURSE' | 'PRE_GLIDE' | 'GLIDE' | 'POST_GLIDE' | 'REENTRY'} FLIGHT_PHASE
  */
 
 /**
@@ -87,6 +101,10 @@ export {}
  * @property {string} payloadType
  * @property {number} pointCount
  * @property {BallisticTrajectoryPoint[]} trajectoryPoints
+ * @property {'SURVEILLANCE_GUIDANCE' | 'FINE_TRACKING' | null} [cameraRole]
+ *   仅阶段约束结果带该字段：实际参与阶段判定的相机角色；目标未配置阶段参数时仍给出解析出的角色。
+ * @property {FLIGHT_PHASE[]} [flightPhases]
+ *   仅阶段约束结果带该字段：弧段内按采样出现顺序去重的飞行阶段；目标未配置阶段参数时为空数组。
  */
 
 /**
@@ -98,6 +116,7 @@ export {}
  * @property {string} payloadName
  * @property {string} payloadType
  * @property {BallisticVisibleArc[]} visibleArcs
+ * @property {'SURVEILLANCE_GUIDANCE' | 'FINE_TRACKING' | null} [cameraRole] 仅阶段约束结果带该字段
  */
 
 /**
@@ -109,6 +128,7 @@ export {}
  * @property {VisibilityConstraintSummary} visibilityConstraint
  * @property {BallisticTimeWindow | null} finalVisibleWindow
  * @property {BallisticTargetArcs[]} targets
+ * @property {'SURVEILLANCE_GUIDANCE' | 'FINE_TRACKING' | null} [cameraRole] 仅阶段约束结果带该字段
  */
 
 /**
@@ -133,6 +153,8 @@ export {}
  * @property {string} payloadName
  * @property {string} payloadType
  * @property {number} pointCount
+ * @property {'SURVEILLANCE_GUIDANCE' | 'FINE_TRACKING' | null} [cameraRole] 仅阶段约束结果带该字段
+ * @property {FLIGHT_PHASE[]} [flightPhases] 仅阶段约束结果带该字段
  */
 
 /**
@@ -144,6 +166,10 @@ export {}
  * @property {string} baseLaunchUTC
  * @property {string} launchUTC
  * @property {string} payloadType
+ * @property {'BALLISTIC' | 'HYPERSONIC' | null} [targetType]
+ *   仅阶段约束结果带该字段：该目标的类型；目标未配置阶段参数时为 null。
+ * @property {number | null} [minimumAltitudeM]
+ *   仅阶段约束结果带该字段：该目标的最低海拔高度门槛（米）；目标未配置阶段参数时为 null。
  * @property {number} launchTimeJ2000Sec
  * @property {BallisticTimeWindow | null} finalVisibleWindow
  * @property {BallisticWindowSummary[]} visibleWindows
@@ -174,8 +200,13 @@ export {}
  */
 
 /**
- * 地面/弹道窗口采用a.json结构；空间目标继续使用原空间响应类型。
+ * 地面/弹道窗口采用a.json结构，并列返回可选的阶段与海拔约束结果；空间目标继续使用原空间响应类型。
  * @typedef {Object} BallisticWindowResponse
  * @property {string} referenceUtc
  * @property {BallisticPayloadGroupResult[]} payloadResults
+ *   原始几何/载荷可见窗口，不含任何阶段元数据字段，含义与引入阶段参数前一致。
+ * @property {BallisticPayloadGroupResult[] | null} phasePayloadResults
+ *   后端恒返回该字段：任一目标配置了目标类型等阶段参数时为按载荷类型分组的同构结果，各组独立重算 best/allResults，
+ *   并附带 targetType、minimumAltitudeM、cameraRole、flightPhases、逐点 flightPhase 等元数据；
+ *   未配置时为 null。多目标请求中未配置阶段参数的目标在其中的弧段与原始结果相同，只是上述元数据为 null。
  */

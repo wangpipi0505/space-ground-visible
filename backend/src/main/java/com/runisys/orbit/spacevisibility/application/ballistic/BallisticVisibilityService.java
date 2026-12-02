@@ -64,9 +64,14 @@ public class BallisticVisibilityService {
                     request.toSensorVisibilityConfig(),
                     null, loader);
         } else {
-            // 2. 兼容旧单目标输入：解析弹道文件，支持CSV和Excel
+            // 2. 兼容旧单目标输入：先校验空路径，再校验可选阶段参数与解析弹道文件（支持CSV和Excel）
+            String singlePath = request.getBallisticCsvPath();
+            if (singlePath == null || singlePath.trim().isEmpty()) {
+                throw new IllegalArgumentException("弹道文件位置不能为空。");
+            }
+            OrbitCalculator.TargetPhaseConfig singlePhaseConfig = request.toSingleTargetPhaseConfig();
             OrbitCalculator.ParsedBallisticCsv parsedBallistic =
-                    loader.load(request.getBallisticCsvPath());
+                    loader.load(singlePath);
             List<OrbitCalculator.BallisticPoint> ballisticPoints = parsedBallistic.points;
 
             // 3. 确定基准发射时间
@@ -92,6 +97,7 @@ public class BallisticVisibilityService {
                     parsedBallistic.referenceEpochSec,
                     request.getTrajectoryPointOutput(),
                     request.toSensorVisibilityConfig(),
+                    singlePhaseConfig,
                     null);
         }
 

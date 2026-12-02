@@ -227,6 +227,187 @@ public final class OrbitCalculator {
     }
 
     /**
+     * 载荷相机功能细分角色，用于目标飞行阶段可见性判定。
+     * 标准载荷未显式传入时默认按 {@link #SURVEILLANCE_GUIDANCE}（监视引导）兼容；
+     * 历史中文四类按 对地跟踪=精跟、对地监视=监视引导、对空跟踪=精跟、对空监视=监视引导 映射；
+     * 历史别名“对地引导”在 {@link PayloadType#fromText} 中归入对地跟踪，但按业务口径“引导”属监视引导类，
+     * 因此在 {@link SensorVisibilityConfig#forPayload(String, double, double)} 入口显式改记为监视引导。
+     * 对空载荷的精跟/监视引导在全部飞行阶段的允许规则相同，角色取值不影响对空结果。
+     */
+    public enum CameraRole {
+        SURVEILLANCE_GUIDANCE("监视引导"),
+        FINE_TRACKING("精密跟踪");
+
+        private final String displayName;
+
+        CameraRole(String displayName) {
+            this.displayName = displayName;
+        }
+
+        public String displayName() {
+            return displayName;
+        }
+
+        /**
+         * 解析可选的相机角色输入。空白或 {@code null} 返回 {@code null}，由具体载荷类型决定默认角色；
+         * 非空文本须为 {@code SURVEILLANCE_GUIDANCE} 或 {@code FINE_TRACKING}（忽略首尾空白与大小写）。
+         */
+        public static CameraRole fromText(String text) {
+            if (text == null || text.trim().isEmpty()) {
+                return null;
+            }
+            String normalized = text.trim().toUpperCase(Locale.ROOT);
+            if ("SURVEILLANCE_GUIDANCE".equals(normalized)) {
+                return SURVEILLANCE_GUIDANCE;
+            }
+            if ("FINE_TRACKING".equals(normalized)) {
+                return FINE_TRACKING;
+            }
+            throw new IllegalArgumentException("不支持的相机角色：" + text
+                    + "。支持：SURVEILLANCE_GUIDANCE、FINE_TRACKING。");
+        }
+    }
+
+    /** 目标飞行剖面分类：弹道目标或高超声速滑翔目标。 */
+    public enum TargetCategory {
+        BALLISTIC("弹道"),
+        HYPERSONIC("高超");
+
+        private final String displayName;
+
+        TargetCategory(String displayName) {
+            this.displayName = displayName;
+        }
+
+        public String displayName() {
+            return displayName;
+        }
+
+        public static TargetCategory fromText(String text) {
+            if (text == null || text.trim().isEmpty()) {
+                return null;
+            }
+            String normalized = text.trim();
+            if ("BALLISTIC".equals(normalized)) {
+                return BALLISTIC;
+            }
+            if ("HYPERSONIC".equals(normalized)) {
+                return HYPERSONIC;
+            }
+            throw new IllegalArgumentException("目标类型须为 BALLISTIC 或 HYPERSONIC。");
+        }
+    }
+
+    /** 目标相对发射时刻的飞行阶段标识。 */
+    public enum FlightPhase {
+        BOOST("助推段"),
+        MIDCOURSE("关机后自由段"),
+        PRE_GLIDE("滑翔前过渡段"),
+        GLIDE("滑翔段"),
+        POST_GLIDE("滑翔后间隔段"),
+        REENTRY("再入段");
+
+        private final String displayName;
+
+        FlightPhase(String displayName) {
+            this.displayName = displayName;
+        }
+
+        public String displayName() {
+            return displayName;
+        }
+    }
+
+    /**
+     * 单个目标的飞行阶段时刻（相对该目标发射时刻的秒数）与最低海拔高度（米）约束配置。
+     *
+     * <p>校验规则：
+     * <ul>
+     *   <li>{@code boostDurationSec >= 0}、{@code reentryStartSec >= 0}，均为有限实数；</li>
+     *   <li>{@code minimumAltitudeM} 为有限实数（单位米，允许零、负数和小数）；</li>
+     *   <li>弹道目标（{@code BALLISTIC}）不接受滑翔段参数，且须满足 {@code boostDurationSec <= reentryStartSec}；</li>
+     *   <li>高超目标（{@code HYPERSONIC}）须提供滑翔起止秒数，且满足
+     *       {@code boostDurationSec <= glideStartSec < glideEndSec <= reentryStartSec}。</li>
+     * </ul>
+     * </p>
+     */
+    public static final class TargetPhaseConfig {
+        public final TargetCategory targetType;
+        public final double boostDurationSec;
+        public final Double glideStartSec;
+        public final Double glideEndSec;
+        public final double reentryStartSec;
+        public final double minimumAltitudeM;
+
+        public TargetPhaseConfig(TargetCategory targetType,
+                                 Double boostDurationSec,
+                                 Double glideStartSec,
+                                 Double glideEndSec,
+                                 Double reentryStartSec,
+                                 Double minimumAltitudeM) {
+            this(targetType, boostDurationSec, glideStartSec, glideEndSec, reentryStartSec, minimumAltitudeM, "");
+        }
+
+        public TargetPhaseConfig(TargetCategory targetType,
+                                 Double boostDurationSec,
+                                 Double glideStartSec,
+                                 Double glideEndSec,
+                                 Double reentryStartSec,
+                                 Double minimumAltitudeM,
+                                 String prefix) {
+            String p = prefix == null ? "" : prefix;
+            if (targetType == null) {
+                throw new IllegalArgumentException(p + "目标类型须为 BALLISTIC 或 HYPERSONIC。");
+            }
+            if (boostDurationSec == null || !Double.isFinite(boostDurationSec.doubleValue())
+                    || boostDurationSec.doubleValue() < 0.0) {
+                throw new IllegalArgumentException(p + "助推时长（boostDurationSec）须为非负有限秒数。");
+            }
+            if (reentryStartSec == null || !Double.isFinite(reentryStartSec.doubleValue())
+                    || reentryStartSec.doubleValue() < 0.0) {
+                throw new IllegalArgumentException(p + "再入开始时刻（reentryStartSec）须为非负有限秒数。");
+            }
+            if (minimumAltitudeM == null || !Double.isFinite(minimumAltitudeM.doubleValue())) {
+                throw new IllegalArgumentException(p + "最低海拔高度（minimumAltitudeM）须为有限数值（米）。");
+            }
+            if (targetType == TargetCategory.BALLISTIC) {
+                if (glideStartSec != null || glideEndSec != null) {
+                    throw new IllegalArgumentException(p + "弹道目标不支持滑翔段起止时刻参数。");
+                }
+                if (reentryStartSec.doubleValue() < boostDurationSec.doubleValue()) {
+                    throw new IllegalArgumentException(p + "再入开始不得早于助推结束。");
+                }
+                this.glideStartSec = null;
+                this.glideEndSec = null;
+            } else {
+                if (glideStartSec == null || !Double.isFinite(glideStartSec.doubleValue())
+                        || glideStartSec.doubleValue() < 0.0) {
+                    throw new IllegalArgumentException(p + "滑翔开始时刻（glideStartSec）须为非负有限秒数。");
+                }
+                if (glideEndSec == null || !Double.isFinite(glideEndSec.doubleValue())
+                        || glideEndSec.doubleValue() < 0.0) {
+                    throw new IllegalArgumentException(p + "滑翔结束时刻（glideEndSec）须为非负有限秒数。");
+                }
+                if (glideStartSec.doubleValue() < boostDurationSec.doubleValue()) {
+                    throw new IllegalArgumentException(p + "滑翔开始不得早于助推结束。");
+                }
+                if (glideEndSec.doubleValue() <= glideStartSec.doubleValue()) {
+                    throw new IllegalArgumentException(p + "滑翔结束须晚于滑翔开始。");
+                }
+                if (reentryStartSec.doubleValue() < glideEndSec.doubleValue()) {
+                    throw new IllegalArgumentException(p + "再入开始不得早于滑翔结束。");
+                }
+                this.glideStartSec = glideStartSec;
+                this.glideEndSec = glideEndSec;
+            }
+            this.targetType = targetType;
+            this.boostDurationSec = boostDurationSec.doubleValue();
+            this.reentryStartSec = reentryStartSec.doubleValue();
+            this.minimumAltitudeM = minimumAltitudeM.doubleValue();
+        }
+    }
+
+    /**
      * 传感器可见性配置。只持有单个 payloadType（非载荷列表），即"一台载荷一份配置"。
      * 旧版入口只传一份 config，全任务共用；多载荷场景下由 OrbitElements.payloads
      * 为每台载荷各持一份本配置（见 SatellitePayloadConfig），搜索循环按载荷逐份取用。
@@ -235,14 +416,22 @@ public final class OrbitCalculator {
         public PayloadType payloadType = PayloadType.GROUND_SURVEILLANCE;
         /** 显式标准约束；null保留所有原圆锥路径。不得用旧枚举假装SPACE/GROUND。 */
         public PayloadConstraint standardConstraint;
+        /** 可选相机细分角色（精跟 / 监视引导）；null 时按载荷类型规则解析默认角色。 */
+        public CameraRole cameraRole;
 
         /** 标准不可变约束桥接；仅映射旧摘要真实存在的距离和太阳字段。 */
         public static SensorVisibilityConfig standard(PayloadConstraint constraint) {
+            return standard(constraint, null);
+        }
+
+        /** 标准不可变约束桥接（附显式相机角色）；cameraRole 为 null 时阶段判定按监视引导兼容。 */
+        public static SensorVisibilityConfig standard(PayloadConstraint constraint, CameraRole cameraRole) {
             if (constraint == null || constraint.isLegacyGroundCone()) {
                 throw new IllegalArgumentException("需要标准载荷约束");
             }
             SensorVisibilityConfig config = new SensorVisibilityConfig();
             config.standardConstraint = constraint;
+            config.cameraRole = cameraRole;
             config.maxDetectRangeM = constraint.getMaxDetectRangeM();
             config.sunExclusionAngleDeg = constraint.getSunAvoidHalfAngleDeg();
             return config;
@@ -261,10 +450,22 @@ public final class OrbitCalculator {
             return config;
         }
 
+        /**
+         * 由历史中文载荷文本创建配置，并换算公里距离与太阳回避角。
+         * 文本别名“对地引导”虽沿用对地跟踪的圆锥几何口径（见 {@link PayloadType#fromText}），
+         * 但阶段判定按“引导=监视引导”处理，这里显式写入角色；其他历史文本由类型默认映射决定角色。
+         *
+         * @param payloadTypeText 历史中文载荷分类或其别名；空白按对地监视
+         * @param maxDetectRangeKm 最远探测距离（公里），不大于 0 表示不限制
+         * @param sunExclusionAngleDeg 太阳回避角（度）
+         */
         public static SensorVisibilityConfig forPayload(String payloadTypeText,
                                                         double maxDetectRangeKm,
                                                         double sunExclusionAngleDeg) {
             SensorVisibilityConfig config = forPayload(PayloadType.fromText(payloadTypeText));
+            if (payloadTypeText != null && "对地引导".equals(payloadTypeText.trim())) {
+                config.cameraRole = CameraRole.SURVEILLANCE_GUIDANCE;
+            }
             config.maxDetectRangeM = maxDetectRangeKm > 0.0 ? maxDetectRangeKm * 1000.0 : Double.NaN;
             config.sunExclusionAngleDeg = sunExclusionAngleDeg;
             return config;
@@ -641,14 +842,22 @@ public final class OrbitCalculator {
         public double heightM;
         public double absoluteTimeSec;
         public double relativeTimeSec;
+        /** 阶段约束结果中记录该点所属飞行阶段编码；原结果保持 null。 */
+        public String flightPhase;
 
         public VisibleTrajectoryPoint(double longitudeDeg, double latitudeDeg, double heightM,
                                        double absoluteTimeSec, double relativeTimeSec) {
+            this(longitudeDeg, latitudeDeg, heightM, absoluteTimeSec, relativeTimeSec, null);
+        }
+
+        public VisibleTrajectoryPoint(double longitudeDeg, double latitudeDeg, double heightM,
+                                       double absoluteTimeSec, double relativeTimeSec, String flightPhase) {
             this.longitudeDeg = longitudeDeg;
             this.latitudeDeg = latitudeDeg;
             this.heightM = heightM;
             this.absoluteTimeSec = absoluteTimeSec;
             this.relativeTimeSec = relativeTimeSec;
+            this.flightPhase = flightPhase;
         }
     }
 
@@ -669,6 +878,10 @@ public final class OrbitCalculator {
         public String baseLaunchUTC;
         public String launchUTC;
         public String payloadType;
+        /** 阶段约束结果中记录该载荷实际参与阶段判定的相机角色编码；原结果保持 null。 */
+        public String cameraRole;
+        /** 阶段约束结果中按采样出现顺序列出本弧段覆盖的飞行阶段编码。 */
+        public final List<String> flightPhases = new ArrayList<String>();
         public VisibilityConstraintSummary visibilityConstraint;
         public double launchTimeJ2000Sec;
         public double sourceReferenceEpochSec = Double.NaN;
@@ -685,6 +898,8 @@ public final class OrbitCalculator {
         public String baseLaunchUtc;
         public String targetId;
         public String targetName;
+        /** 可选的目标飞行阶段与最低海拔高度约束配置；为 null 时不启用阶段过滤。 */
+        public TargetPhaseConfig phaseConfig;
 
         public BallisticTargetInput() {
         }
@@ -693,10 +908,19 @@ public final class OrbitCalculator {
                                     String baseLaunchUtc,
                                     String targetId,
                                     String targetName) {
+            this(csvPath, baseLaunchUtc, targetId, targetName, null);
+        }
+
+        public BallisticTargetInput(String csvPath,
+                                    String baseLaunchUtc,
+                                    String targetId,
+                                    String targetName,
+                                    TargetPhaseConfig phaseConfig) {
             this.csvPath = csvPath;
             this.baseLaunchUtc = baseLaunchUtc;
             this.targetId = targetId;
             this.targetName = targetName;
+            this.phaseConfig = phaseConfig;
         }
     }
 
@@ -728,6 +952,8 @@ public final class OrbitCalculator {
         public String startUtc;
         public String endUtc;
         public String payloadType;
+        public String cameraRole;
+        public final List<String> flightPhases = new ArrayList<String>();
         public double durationSeconds;
         public int pointCount;
 
@@ -740,6 +966,8 @@ public final class OrbitCalculator {
             summary.payloadId = arc.payloadId;
             summary.payloadName = arc.payloadName;
             summary.payloadType = arc.payloadType;
+            summary.cameraRole = arc.cameraRole;
+            summary.flightPhases.addAll(arc.flightPhases);
             summary.pointCount = arcPointCount(arc);
             if (summary.pointCount > 0) {
                 double start = arcStartJ2000Sec(arc);
@@ -761,10 +989,16 @@ public final class OrbitCalculator {
         public String baseLaunchUTC;
         public String launchUTC;
         public String payloadType;
+        public String targetType;
+        public Double minimumAltitudeM;
         public double launchTimeJ2000Sec;
         public final List<VisibleWindowSummary> visibleWindows = new ArrayList<VisibleWindowSummary>();
 
         static TargetVisibilitySummary fromCalc(LaunchOffsetCalcResult calc) {
+            return fromCalc(calc, null);
+        }
+
+        static TargetVisibilitySummary fromCalc(LaunchOffsetCalcResult calc, TargetPhaseConfig phaseConfig) {
             TargetVisibilitySummary target = new TargetVisibilitySummary();
             target.targetId = calc.targetId;
             target.targetName = calc.targetName;
@@ -773,6 +1007,10 @@ public final class OrbitCalculator {
             target.launchUTC = calc.launchTimeUtc;
             target.payloadType = calc.payloadType;
             target.launchTimeJ2000Sec = calc.launchTimeJ2000Sec;
+            if (phaseConfig != null) {
+                target.targetType = phaseConfig.targetType.name();
+                target.minimumAltitudeM = Double.valueOf(phaseConfig.minimumAltitudeM);
+            }
             for (SatelliteVisibilityResult arc : calc.visibleSatellites) {
                 if (sameText(target.targetId, arc.targetId) && hasVisiblePoints(arc)) {
                     target.visibleWindows.add(VisibleWindowSummary.fromArc(arc));
@@ -829,6 +1067,10 @@ public final class OrbitCalculator {
             return BallisticResultWriter.toJson(this);
         }
 
+        public String toPhaseJson() {
+            return BallisticResultWriter.toPhaseJson(this);
+        }
+
         public TimeWindowSummary finalVisibleWindow() {
             return BallisticArcSupport.finalVisibleWindow(visibleSatellites);
         }
@@ -845,12 +1087,18 @@ public final class OrbitCalculator {
      * V2 完整搜索结果。
      * allResults 长度 = numCalculations，每个元素对应一次偏移量计算；
      * best按逐星逐载荷的连续可见时长totalObservableDurationSec()选取，相同时保留首个偏移。
+     * 当请求包含目标阶段与最低海拔高度参数时，phaseAllResults 与 phaseBest 并列保存阶段约束结果，
+     * 不改变原有 allResults 和 best 的含义。
      */
     public static final class LaunchSearchResultV2 {
         public final List<LaunchOffsetCalcResult> allResults;
         public final LaunchOffsetCalcResult best;
         public final String referenceUtc;
         public final VisibilityConstraintSummary visibilityConstraint;
+        /** 阶段与最低海拔高度约束下的全部偏移结果；未配置阶段参数时为 null。 */
+        public final List<LaunchOffsetCalcResult> phaseAllResults;
+        /** 阶段与最低海拔高度约束下的最优偏移结果；未配置阶段参数或无候选时为 null。 */
+        public final LaunchOffsetCalcResult phaseBest;
 
         public LaunchSearchResultV2(List<LaunchOffsetCalcResult> allResults,
                                      LaunchOffsetCalcResult best,
@@ -862,10 +1110,21 @@ public final class OrbitCalculator {
                                      LaunchOffsetCalcResult best,
                                      String referenceUtc,
                                      VisibilityConstraintSummary visibilityConstraint) {
+            this(allResults, best, referenceUtc, visibilityConstraint, null, null);
+        }
+
+        public LaunchSearchResultV2(List<LaunchOffsetCalcResult> allResults,
+                                     LaunchOffsetCalcResult best,
+                                     String referenceUtc,
+                                     VisibilityConstraintSummary visibilityConstraint,
+                                     List<LaunchOffsetCalcResult> phaseAllResults,
+                                     LaunchOffsetCalcResult phaseBest) {
             this.allResults = allResults;
             this.best = best;
             this.referenceUtc = referenceUtc;
             this.visibilityConstraint = visibilityConstraint;
+            this.phaseAllResults = phaseAllResults;
+            this.phaseBest = phaseBest;
         }
 
         public String toJson() {
@@ -1025,9 +1284,24 @@ public final class OrbitCalculator {
             List<BallisticPoint> ballisticPoints, double sensorFovDeg, OrbitModel orbitModel,
             double targetSampleStepSec, double sourceReferenceEpochSec, int trajectoryPointOutput,
             SensorVisibilityConfig sensorConfig, ProgressCallback progressCallback) {
+        return searchLaunchOffsetsV2(baseLaunchJ2000Sec, startOffsetSec, stepSizeSec, numCalculations,
+                satellites, ballisticPoints, sensorFovDeg, orbitModel, targetSampleStepSec,
+                sourceReferenceEpochSec, trajectoryPointOutput, sensorConfig, null, progressCallback);
+    }
+
+    /**
+     * 单目标 V2 搜索重载：当提供 {@code targetPhaseConfig} 时，在保持原有全结果不变的同时，
+     * 独立计算并返回阶段与最低海拔高度约束结果（{@code phaseAllResults} / {@code phaseBest}）。
+     */
+    public static LaunchSearchResultV2 searchLaunchOffsetsV2(double baseLaunchJ2000Sec, long startOffsetSec,
+            long stepSizeSec, long numCalculations, List<OrbitElements> satellites,
+            List<BallisticPoint> ballisticPoints, double sensorFovDeg, OrbitModel orbitModel,
+            double targetSampleStepSec, double sourceReferenceEpochSec, int trajectoryPointOutput,
+            SensorVisibilityConfig sensorConfig, TargetPhaseConfig targetPhaseConfig,
+            ProgressCallback progressCallback) {
         return BallisticLaunchSearch.searchSingle(baseLaunchJ2000Sec, startOffsetSec, stepSizeSec, numCalculations,
                 satellites, ballisticPoints, sensorFovDeg, orbitModel, targetSampleStepSec,
-                sourceReferenceEpochSec, trajectoryPointOutput, sensorConfig, progressCallback);
+                sourceReferenceEpochSec, trajectoryPointOutput, sensorConfig, targetPhaseConfig, progressCallback);
     }
 
     /**

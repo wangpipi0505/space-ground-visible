@@ -17,4 +17,7 @@ export async function previewBallisticPayload(payload) {
  * 继承字段：StandardPayloadRequest。
  * @property {string} payloadId
  * @property {string} payloadName
+ * @property {'SURVEILLANCE_GUIDANCE' | 'FINE_TRACKING'} [cameraRole]
+ *   可选相机细分角色（监视引导/精跟），只参与弹道目标飞行阶段的可见性判定，不改变载荷十字段的几何约束；
+ *   缺省时后端按监视引导兼容。空间目标载荷没有该字段。
  */

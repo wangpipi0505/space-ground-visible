@@ -63,6 +63,27 @@ public final class VisibilityRequest implements com.runisys.orbit.spacevisibilit
     /** 卫星列表，为空时使用内置2星LEO星座 */
     private List<SatelliteDef> satellites = new ArrayList<>();
 
+    /** 顶层单目标兼容：可选相机角色（FINE_TRACKING / SURVEILLANCE_GUIDANCE）。 */
+    private String cameraRole;
+
+    /** 顶层单目标兼容：目标类型（BALLISTIC / HYPERSONIC）；留空表示不启用阶段与海拔过滤。 */
+    private String targetType;
+
+    /** 顶层单目标兼容：助推时长（相对发射时刻秒数，非负）。 */
+    private Double boostDurationSec;
+
+    /** 顶层单目标兼容：滑翔开始时刻（相对发射时刻秒数，仅高超目标必填）。 */
+    private Double glideStartSec;
+
+    /** 顶层单目标兼容：滑翔结束时刻（相对发射时刻秒数，仅高超目标必填）。 */
+    private Double glideEndSec;
+
+    /** 顶层单目标兼容：再入开始时刻（相对发射时刻秒数，非负）。 */
+    private Double reentryStartSec;
+
+    /** 顶层单目标兼容：最低海拔高度门槛（米，恰好等于门槛时满足高度条件）。 */
+    private Double minimumAltitudeM;
+
     // ========== getter/setter ==========
 
     public String getBallisticCsvPath() { return ballisticCsvPath; }
@@ -107,12 +128,34 @@ public final class VisibilityRequest implements com.runisys.orbit.spacevisibilit
     public List<SatelliteDef> getSatellites() { return satellites; }
     public void setSatellites(List<SatelliteDef> v) { this.satellites = v; }
 
+    public String getCameraRole() { return cameraRole; }
+    public void setCameraRole(String v) { this.cameraRole = v; }
+
+    public String getTargetType() { return targetType; }
+    public void setTargetType(String v) { this.targetType = v; }
+
+    public Double getBoostDurationSec() { return boostDurationSec; }
+    public void setBoostDurationSec(Double v) { this.boostDurationSec = v; }
+
+    public Double getGlideStartSec() { return glideStartSec; }
+    public void setGlideStartSec(Double v) { this.glideStartSec = v; }
+
+    public Double getGlideEndSec() { return glideEndSec; }
+    public void setGlideEndSec(Double v) { this.glideEndSec = v; }
+
+    public Double getReentryStartSec() { return reentryStartSec; }
+    public void setReentryStartSec(Double v) { this.reentryStartSec = v; }
+
+    public Double getMinimumAltitudeM() { return minimumAltitudeM; }
+    public void setMinimumAltitudeM(Double v) { this.minimumAltitudeM = v; }
+
     // ========== 内部类 ==========
 
     /**
      * 单目标文件定义：csvPath为服务端上传路径或原远程地址，不是浏览器本机路径。
      * 发射UTC别名依次取非空baseLaunchUTC、baseLaunchUtc、baselaunchUTC；均缺省时使用文件参考历元。
      * targetId/targetName为字符串身份和名称，不按名称合并不同目标。
+     * 可选提供目标类型（BALLISTIC/HYPERSONIC）、各阶段相对发射秒数与最低海拔高度（米）。
      */
     public static final class BallisticDef {
         private String csvPath;
@@ -121,6 +164,12 @@ public final class VisibilityRequest implements com.runisys.orbit.spacevisibilit
         private String baselaunchUTC;
         private String targetId;
         private String targetName;
+        private String targetType;
+        private Double boostDurationSec;
+        private Double glideStartSec;
+        private Double glideEndSec;
+        private Double reentryStartSec;
+        private Double minimumAltitudeM;
 
         public String getCsvPath() { return csvPath; }
         public void setCsvPath(String v) { this.csvPath = v; }
@@ -140,17 +189,49 @@ public final class VisibilityRequest implements com.runisys.orbit.spacevisibilit
         public String getTargetName() { return targetName; }
         public void setTargetName(String v) { this.targetName = v; }
 
+        public String getTargetType() { return targetType; }
+        public void setTargetType(String v) { this.targetType = v; }
+
+        public Double getBoostDurationSec() { return boostDurationSec; }
+        public void setBoostDurationSec(Double v) { this.boostDurationSec = v; }
+
+        public Double getGlideStartSec() { return glideStartSec; }
+        public void setGlideStartSec(Double v) { this.glideStartSec = v; }
+
+        public Double getGlideEndSec() { return glideEndSec; }
+        public void setGlideEndSec(Double v) { this.glideEndSec = v; }
+
+        public Double getReentryStartSec() { return reentryStartSec; }
+        public void setReentryStartSec(Double v) { this.reentryStartSec = v; }
+
+        public Double getMinimumAltitudeM() { return minimumAltitudeM; }
+        public void setMinimumAltitudeM(Double v) { this.minimumAltitudeM = v; }
+
+        boolean hasPhaseInput() {
+            return hasAnyPhaseField(targetType, boostDurationSec, glideStartSec, glideEndSec,
+                    reentryStartSec, minimumAltitudeM);
+        }
+
         OrbitCalculator.BallisticTargetInput toInput(int index) {
             String baseUtc = baseLaunchUTC != null && !baseLaunchUTC.trim().isEmpty()
                     ? baseLaunchUTC
                     : (baseLaunchUtc != null && !baseLaunchUtc.trim().isEmpty()
                     ? baseLaunchUtc
                     : baselaunchUTC);
+            String label = (targetName != null && !targetName.trim().isEmpty())
+                    ? "目标" + targetName.trim() + "："
+                    : ((targetId != null && !targetId.trim().isEmpty())
+                    ? "目标" + targetId.trim() + "："
+                    : "ballistics[" + index + "]：");
+            OrbitCalculator.TargetPhaseConfig phaseConfig = buildPhaseConfig(
+                    targetType, boostDurationSec, glideStartSec, glideEndSec,
+                    reentryStartSec, minimumAltitudeM, label);
             return new OrbitCalculator.BallisticTargetInput(
                     csvPath,
                     baseUtc,
                     targetId,
-                    targetName);
+                    targetName,
+                    phaseConfig);
         }
     }
 
@@ -286,6 +367,11 @@ public final class VisibilityRequest implements com.runisys.orbit.spacevisibilit
         public Double getStartupAngleRateDegPerSec() { return startupAngleRateDegPerSec; }
         public void setStartupAngleRateDegPerSec(Double value) { startupAngleRateDegPerSec = value; }
 
+        /** 可选相机细分角色（FINE_TRACKING 精跟 / SURVEILLANCE_GUIDANCE 监视引导）；缺省按监视引导兼容。 */
+        private String cameraRole;
+        public String getCameraRole() { return cameraRole; }
+        public void setCameraRole(String value) { cameraRole = value; }
+
         public String getPayloadId() { return payloadId; }
         public void setPayloadId(String v) { this.payloadId = v; }
 
@@ -309,9 +395,17 @@ public final class VisibilityRequest implements com.runisys.orbit.spacevisibilit
             payload.payloadName = payloadName == null || payloadName.trim().isEmpty()
                     ? payloadIdOrDefault(payload.payloadId, payloadType)
                     : payloadName.trim();
-            payload.sensorConfig = isStandard()
-                    ? OrbitCalculator.SensorVisibilityConfig.standard(toStandardConstraint())
-                    : OrbitCalculator.SensorVisibilityConfig.forPayload(payloadType, maxDetectRangeKm, sunExclusionAngleDeg);
+            OrbitCalculator.CameraRole resolvedRole = OrbitCalculator.CameraRole.fromText(cameraRole);
+            if (isStandard()) {
+                payload.sensorConfig = OrbitCalculator.SensorVisibilityConfig.standard(
+                        toStandardConstraint(), resolvedRole);
+            } else {
+                payload.sensorConfig = OrbitCalculator.SensorVisibilityConfig.forPayload(
+                        payloadType, maxDetectRangeKm, sunExclusionAngleDeg);
+                if (resolvedRole != null) {
+                    payload.sensorConfig.cameraRole = resolvedRole;
+                }
+            }
             return payload;
         }
 
@@ -334,10 +428,14 @@ public final class VisibilityRequest implements com.runisys.orbit.spacevisibilit
         /** 完整标准配置预览；保留0/-1原标记与null，不泄露内部MAX_VALUE或旧圆锥缺省。 */
         public Map<String, Object> standardConfiguration() {
             PayloadConstraint constraint = toStandardConstraint();
+            OrbitCalculator.CameraRole role = OrbitCalculator.CameraRole.fromText(cameraRole);
             Map<String, Object> result = new LinkedHashMap<String, Object>();
             result.put("payloadId", payloadId);
             result.put("payloadName", payloadName);
             result.put("payloadType", constraint.getPayloadType().name());
+            if (role != null) {
+                result.put("cameraRole", role.name());
+            }
             result.put("minDistanceKm", minDistanceKm);
             result.put("maxDistanceKm", maxDistanceKm);
             result.put("azimuthMinDeg", azimuthMinDeg);
@@ -368,8 +466,18 @@ public final class VisibilityRequest implements com.runisys.orbit.spacevisibilit
         return list;
     }
 
-    /** 按原优先级解析发射时间别名，保留输入路径及目标首次出现顺序。 */
+    /**
+     * 按原优先级解析发射时间别名，保留输入路径及目标首次出现顺序。
+     * 多目标请求的阶段与最低海拔高度参数只认 {@code ballistics[i]} 内的字段；此时若顶层仍带有单目标兼容的
+     * 阶段字段，说明调用方把参数填错了位置，直接以 400 拒绝，避免被静默忽略后得到“未启用阶段约束”的结果。
+     */
     public List<OrbitCalculator.BallisticTargetInput> toBallisticInputs() {
+        if (!ballistics.isEmpty()
+                && hasAnyPhaseField(targetType, boostDurationSec, glideStartSec, glideEndSec,
+                reentryStartSec, minimumAltitudeM)) {
+            throw new IllegalArgumentException(
+                    "多目标请求的阶段与最低海拔高度参数须填写在各 ballistics[i] 内，不支持顶层阶段字段。");
+        }
         List<OrbitCalculator.BallisticTargetInput> list = new ArrayList<>();
         for (int i = 0; i < ballistics.size(); i++) {
             list.add(ballistics.get(i).toInput(i));
@@ -387,9 +495,75 @@ public final class VisibilityRequest implements com.runisys.orbit.spacevisibilit
 
     /** 转换原载荷物理口径：距离为公里、角度为度，限制规则由原算法处理。 */
     public OrbitCalculator.SensorVisibilityConfig toSensorVisibilityConfig() {
-        return OrbitCalculator.SensorVisibilityConfig.forPayload(
+        OrbitCalculator.SensorVisibilityConfig config = OrbitCalculator.SensorVisibilityConfig.forPayload(
                 payloadType,
                 maxDetectRangeKm,
                 sunExclusionAngleDeg);
+        OrbitCalculator.CameraRole role = OrbitCalculator.CameraRole.fromText(cameraRole);
+        if (role != null) {
+            config.cameraRole = role;
+        }
+        return config;
+    }
+
+    /** 转换单目标兼容入口的可选阶段与最低海拔高度约束配置；未提供时返回 null。 */
+    @Override
+    public OrbitCalculator.TargetPhaseConfig toSingleTargetPhaseConfig() {
+        return buildPhaseConfig(targetType, boostDurationSec, glideStartSec, glideEndSec,
+                reentryStartSec, minimumAltitudeM, "");
+    }
+
+    /** 请求是否包含至少一个目标的阶段与高度约束输入。 */
+    public boolean hasPhaseConfiguration() {
+        if (ballistics != null && !ballistics.isEmpty()) {
+            for (BallisticDef def : ballistics) {
+                if (def != null && def.hasPhaseInput()) {
+                    return true;
+                }
+            }
+            return false;
+        }
+        return hasAnyPhaseField(targetType, boostDurationSec, glideStartSec, glideEndSec,
+                reentryStartSec, minimumAltitudeM);
+    }
+
+    private static boolean hasAnyPhaseField(String targetType, Double boostDurationSec, Double glideStartSec,
+                                            Double glideEndSec, Double reentryStartSec, Double minimumAltitudeM) {
+        return (targetType != null && !targetType.trim().isEmpty())
+                || boostDurationSec != null
+                || glideStartSec != null
+                || glideEndSec != null
+                || reentryStartSec != null
+                || minimumAltitudeM != null;
+    }
+
+    private static OrbitCalculator.TargetPhaseConfig buildPhaseConfig(String targetType,
+                                                                      Double boostDurationSec,
+                                                                      Double glideStartSec,
+                                                                      Double glideEndSec,
+                                                                      Double reentryStartSec,
+                                                                      Double minimumAltitudeM,
+                                                                      String prefix) {
+        if (!hasAnyPhaseField(targetType, boostDurationSec, glideStartSec, glideEndSec,
+                reentryStartSec, minimumAltitudeM)) {
+            return null;
+        }
+        if (targetType == null || targetType.trim().isEmpty()) {
+            throw new IllegalArgumentException(prefix + "填写阶段参数时必须指定目标类型（BALLISTIC 或 HYPERSONIC）。");
+        }
+        OrbitCalculator.TargetCategory category;
+        try {
+            category = OrbitCalculator.TargetCategory.fromText(targetType);
+        } catch (IllegalArgumentException ex) {
+            throw new IllegalArgumentException(prefix + ex.getMessage());
+        }
+        return new OrbitCalculator.TargetPhaseConfig(
+                category,
+                boostDurationSec,
+                glideStartSec,
+                glideEndSec,
+                reentryStartSec,
+                minimumAltitudeM,
+                prefix);
     }
 }

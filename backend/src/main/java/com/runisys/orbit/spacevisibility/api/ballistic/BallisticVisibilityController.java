@@ -31,7 +31,8 @@ public class BallisticVisibilityController {
 
     /**
      * 明确声明流式泛型，使 MVC 使用流式处理器，避免将成功回调作为普通对象序列化。
-     * 成功输出referenceUtc/payloadResults，每组独立提供best及allResults；
+     * 成功输出 referenceUtc、payloadResults（原几何/载荷可见结果）与 phasePayloadResults
+     * （阶段与最低海拔高度约束结果，未配置阶段参数时为 null），每组独立提供 best 及 allResults；
      * 参数错误为400，其余执行错误为500，沿用单字段error JSON。
      */
     @PostMapping(value = "/visibility/search", consumes = MediaType.APPLICATION_JSON_VALUE,

@@ -37,4 +37,8 @@ public interface BallisticVisibilityInput {
     OrbitCalculator.OrbitModel toOrbitModel();
     /** 转换顶层载荷兼容字段。 */
     OrbitCalculator.SensorVisibilityConfig toSensorVisibilityConfig();
+    /** 转换单目标兼容入口的可选阶段与最低海拔高度约束配置；未提供时返回 null。 */
+    default OrbitCalculator.TargetPhaseConfig toSingleTargetPhaseConfig() {
+        return null;
+    }
 }

@@ -1,0 +1,361 @@
+{
+  "date": "2026-12-02",
+  "branch": "codex/vue2-js-node14",
+  "base_commit_before_feature": "e69f05b",
+  "toolchain": {
+    "java": "1.8.0_472 (Temurin)",
+    "maven": "3.9.16",
+    "node": "14.21.3",
+    "pnpm": "7.33.7",
+    "vite": "4.5.14",
+    "vitest": "0.34.6"
+  },
+  "backend": {
+    "before_review_fixes": {
+      "tests": 399,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "classes": 85
+    },
+    "final_full": {
+      "tests": 413,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "classes": 86
+    },
+    "skipped_test": "BallisticFileStorageTest 符号链接权限前提（本机无创建符号链接权限），与以往台账一致",
+    "phase_tests": {
+      "TargetPhaseVisibilityHttpAndDomainTest": 11,
+      "TargetPhaseVisibilityTest": 7,
+      "added_this_session": 14
+    },
+    "jar_sha256": "03993a0fa6f48a49b2743aa87502b41cf758854af2dfd43d038ff838de1f4e97"
+  },
+  "frontend": {
+    "before_review_fixes": {
+      "files_passed": 31,
+      "files_total": 31,
+      "tests_passed": 156,
+      "tests_total": 156
+    },
+    "final_full": {
+      "files_passed": 32,
+      "files_total": 32,
+      "tests_passed": 168,
+      "tests_total": 168
+    },
+    "test_files": 32,
+    "added_this_session": 12,
+    "build": {
+      "modules_transformed": 344,
+      "main_js_kb": "1,095.91",
+      "chunk_size_warning_kept": true
+    }
+  },
+  "http_scenarios_final_build": {
+    "s1_ballistic": {
+      "http_status": 200,
+      "response_bytes": 213526273,
+      "response_sha256": "1ad9fa1f35c70443fddf32ea916e3663f72e8e588415563347e39180bc08dc35",
+      "independent_check_problems": 0,
+      "offsets": 361,
+      "raw_visible_points": 462684,
+      "phase_arcs": 957,
+      "phase_points": 232670,
+      "phase_disabled": false,
+      "groups": {
+        "SPACE": {
+          "best_offset": 2870,
+          "best_arc_count": 6,
+          "best_duration": 314.0
+        },
+        "GROUND": {
+          "best_offset": 2700,
+          "best_arc_count": 6,
+          "best_duration": 1672.0
+        }
+      }
+    },
+    "s2_hypersonic": {
+      "http_status": 200,
+      "response_bytes": 210299189,
+      "response_sha256": "788197671a5a99f70f45d02701886d79a457eaa717dd3f203ab1f493061a95eb",
+      "independent_check_problems": 0,
+      "offsets": 361,
+      "raw_visible_points": 462684,
+      "phase_arcs": 1742,
+      "phase_points": 221680,
+      "phase_disabled": false,
+      "groups": {
+        "SPACE": {
+          "best_offset": 2870,
+          "best_arc_count": 6,
+          "best_duration": 314.0
+        },
+        "GROUND": {
+          "best_offset": 2700,
+          "best_arc_count": 12,
+          "best_duration": 1512.0
+        }
+      }
+    },
+    "s3_multi": {
+      "http_status": 200,
+      "response_bytes": 421448500,
+      "response_sha256": "efd9fc0682540fbd7794c8d604d9d3091fc36db75b18b79f696bb20bed519e3a",
+      "independent_check_problems": 0,
+      "offsets": 361,
+      "raw_visible_points": 925368,
+      "phase_arcs": 2699,
+      "phase_points": 454350,
+      "phase_disabled": false,
+      "groups": {
+        "SPACE": {
+          "best_offset": 2870,
+          "best_arc_count": 12,
+          "best_duration": 628.0
+        },
+        "GROUND": {
+          "best_offset": 2700,
+          "best_arc_count": 18,
+          "best_duration": 3184.0
+        }
+      }
+    },
+    "s4_none": {
+      "http_status": 200,
+      "response_bytes": 136661545,
+      "response_sha256": "d150edaeedde2bb8b1b14a6d52c26da5a929891624c4555525660a5305908561",
+      "independent_check_problems": 0,
+      "offsets": 0,
+      "raw_visible_points": 0,
+      "phase_arcs": 0,
+      "phase_points": 0,
+      "phase_disabled": true,
+      "groups": {}
+    }
+  },
+  "independent_check_totals": {
+    "offsets": 1083,
+    "raw_visible_points": 1850736,
+    "phase_arcs": 5398,
+    "phase_points": 908700
+  },
+  "byte_compare_vs_baseline_head_instance": {
+    "baseline_url": "http://127.0.0.1:8090",
+    "cases": [
+      {
+        "name": "s4_none",
+        "baseline_bytes": 136661518,
+        "baseline_sha256": "bb95716d5a1cb63be050f622cfce53b12bf613eb42e5d60638ea4481bb074203",
+        "new_bytes": 136661545,
+        "new_sha256": "d150edaeedde2bb8b1b14a6d52c26da5a929891624c4555525660a5305908561",
+        "identical_except_null_field": true,
+        "payloadResults_json_equal": true,
+        "ok": true
+      },
+      {
+        "name": "s1_ballistic",
+        "baseline_bytes": 136661518,
+        "baseline_sha256": "bb95716d5a1cb63be050f622cfce53b12bf613eb42e5d60638ea4481bb074203",
+        "new_bytes": 213526273,
+        "new_sha256": "1ad9fa1f35c70443fddf32ea916e3663f72e8e588415563347e39180bc08dc35",
+        "payloadResults_bytes_identical_to_baseline": true,
+        "new_payloadResults_prefix_sha256": "ca8c9272333c3edea08abf35f84ae93bcc2844b330cea4f457a6bb1cc3034f02",
+        "baseline_prefix_sha256": "ca8c9272333c3edea08abf35f84ae93bcc2844b330cea4f457a6bb1cc3034f02",
+        "payloadResults_json_equal": true,
+        "ok": true
+      },
+      {
+        "name": "s2_hypersonic",
+        "baseline_bytes": 136661518,
+        "baseline_sha256": "bb95716d5a1cb63be050f622cfce53b12bf613eb42e5d60638ea4481bb074203",
+        "new_bytes": 210299189,
+        "new_sha256": "788197671a5a99f70f45d02701886d79a457eaa717dd3f203ab1f493061a95eb",
+        "payloadResults_bytes_identical_to_baseline": true,
+        "new_payloadResults_prefix_sha256": "ca8c9272333c3edea08abf35f84ae93bcc2844b330cea4f457a6bb1cc3034f02",
+        "baseline_prefix_sha256": "ca8c9272333c3edea08abf35f84ae93bcc2844b330cea4f457a6bb1cc3034f02",
+        "payloadResults_json_equal": true,
+        "ok": true
+      },
+      {
+        "name": "s3_multi",
+        "baseline_bytes": 272110125,
+        "baseline_sha256": "d946f59288faead5409929de9571361f031dca3882cebde9c51409d71f8228ec",
+        "new_bytes": 421448500,
+        "new_sha256": "efd9fc0682540fbd7794c8d604d9d3091fc36db75b18b79f696bb20bed519e3a",
+        "payloadResults_bytes_identical_to_baseline": true,
+        "new_payloadResults_prefix_sha256": "fbd8a53b863ad4ab37f8d345ab9067f286f860280386effad5e365a1d7ee1d66",
+        "baseline_prefix_sha256": "fbd8a53b863ad4ab37f8d345ab9067f286f860280386effad5e365a1d7ee1d66",
+        "payloadResults_json_equal": true,
+        "ok": true
+      }
+    ],
+    "ok": true
+  },
+  "top_level_phase_fields_with_ballistics": {
+    "before_fix_http": 200,
+    "before_fix_phasePayloadResults": null,
+    "after_fix_http": 400,
+    "after_fix_error": "{\"error\":\"多目标请求的阶段与最低海拔高度参数须填写在各 ballistics[i] 内，不支持顶层阶段字段。\"}",
+    "single_target_legacy_path_with_top_level_fields_http": 200
+  },
+  "browser": {
+    "browser": "ZCode 内置浏览器（Chromium），视口 1440×1000",
+    "page": "http://127.0.0.1:4173/ 生产静态页（vite preview，/api 代理到 8080）",
+    "uploads": {
+      "sample": "trajectory-0.1s-standard.csv",
+      "rows": 8560,
+      "bytes": 1507045,
+      "epoch": "2026/07/01 07:57:00.000"
+    },
+    "search_requests": 4,
+    "validation_block_requests_sent": 0,
+    "downloads_vs_direct_replay": {
+      "cases": [
+        {
+          "scenario": "ballistic",
+          "request_bytes": 2477,
+          "request_sha256": "c319012a401cac8faa7eeade9e99f1802ace64a2ecbe1f1690aa767a3f49dd6f",
+          "direct_replay_bytes": 4906962,
+          "direct_replay_sha256": "906f2175bfe4a8e414de1899985f031a9fd31d20cf5559b0ad4c1147ea8e15eb",
+          "browser_download_bytes": 4906962,
+          "browser_download_sha256": "906f2175bfe4a8e414de1899985f031a9fd31d20cf5559b0ad4c1147ea8e15eb",
+          "identical": true
+        },
+        {
+          "scenario": "hypersonic",
+          "request_bytes": 2516,
+          "request_sha256": "5c013d66024a555723a19c9a62e8270f0fe62eefdff1f055c6616ef9978a93b4",
+          "direct_replay_bytes": 4769539,
+          "direct_replay_sha256": "2b0f1a7ca5745c0ce1b6a18c2bf1b7b84dc9f67a27c3419d1ff89679eea30169",
+          "browser_download_bytes": 4769539,
+          "browser_download_sha256": "2b0f1a7ca5745c0ce1b6a18c2bf1b7b84dc9f67a27c3419d1ff89679eea30169",
+          "identical": true
+        },
+        {
+          "scenario": "none",
+          "request_bytes": 2382,
+          "request_sha256": "30fcad4a2cedc0735d190e9bc2f9c1373ee0cd451415b68a4e65641978e8ee7b",
+          "direct_replay_bytes": 3135960,
+          "direct_replay_sha256": "af322b1fc1e784629076122b84810468191f7dd5cf66ab316b9be6218798d70c",
+          "browser_download_bytes": 3135960,
+          "browser_download_sha256": "af322b1fc1e784629076122b84810468191f7dd5cf66ab316b9be6218798d70c",
+          "identical": true
+        }
+      ],
+      "all_identical": true
+    },
+    "independent_check": {
+      "ballistic": "5 偏移 / 8532 原始点 / 21 阶段弧段 / 4315 阶段点，0 问题",
+      "hypersonic": "5 偏移 / 8532 原始点 / 36 阶段弧段 / 3930 阶段点，0 问题",
+      "none": "phasePayloadResults=null，0 问题"
+    },
+    "screenshots": {
+      "01-phase-required-error-style.png": {
+        "sha256": "ca077a7c154d7a1b23545fa2e03ead9dea981e8ec3a51075d483e5a907125444",
+        "bytes": 247511
+      },
+      "02-phase-ground-group.png": {
+        "sha256": "718b45f41a39cfbdd42b572a9eb5930a1b373287118cb13929ce2a46783cd900",
+        "bytes": 322629
+      },
+      "03-phase-trajectory-view.png": {
+        "sha256": "3a7fd4fe2262ccada5dfb180eae488cb1a7ad4932aca26c071c0c166ab864924",
+        "bytes": 272034
+      },
+      "04-phase-hypersonic-ground.png": {
+        "sha256": "b4ec96317b1f42c4b0fc9831b015def6d205f70f1f2f8b50a25fee0d51ce817f",
+        "bytes": 376427
+      },
+      "05-final-hypersonic-phase-view.png": {
+        "sha256": "66770b1c1f5480b0ecbcca7f114f00bce16d96535a4aea51c1bd96d78498f5bf",
+        "bytes": 377430
+      }
+    }
+  },
+  "openapi": {
+    "response_conformance": {
+      "schema": "LaunchSearchResult",
+      "files": [
+        {
+          "file": "direct-replay.ballistic.response.json",
+          "keys_checked": 96665,
+          "problems": [],
+          "problem_count": 0
+        },
+        {
+          "file": "direct-replay.hypersonic.response.json",
+          "keys_checked": 94005,
+          "problems": [],
+          "problem_count": 0
+        },
+        {
+          "file": "direct-replay.none.response.json",
+          "keys_checked": 60880,
+          "problems": [],
+          "problem_count": 0
+        }
+      ]
+    },
+    "diff_vs_head": {
+      "paths_equal": true,
+      "other_components_equal": true,
+      "changed_schemas": [
+        "BallisticDef",
+        "BallisticTargetSummary",
+        "LaunchSearchResult",
+        "PayloadDef",
+        "PayloadTargetResult",
+        "SatellitePayloadResult",
+        "StandardPayloadRequest",
+        "StandardPayloadResponse",
+        "VisibilityRequest",
+        "VisibleArc",
+        "VisibleTrajectoryPoint",
+        "VisibleWindowSummary"
+      ],
+      "refs_resolve": true
+    }
+  },
+  "logs": {
+    "01-backend-test-baseline-before-fix.log": {
+      "sha256": "1cb085c94e59a7d4670252e7a899cf29192cea830293a8886707d5e05a229bd6",
+      "bytes": 265545
+    },
+    "02-frontend-test-baseline-before-fix.log": {
+      "sha256": "3c97c25cdc4b5a25b4ccf5c6b89a3647e1245653201f67a7541a08d2e744b051",
+      "bytes": 12351
+    },
+    "03-backend-targeted-phase-tests.log": {
+      "sha256": "6e301ba71d4c938793383acc2f421616fa6a7e99b9a7e7626d43b376c9a39ef2",
+      "bytes": 18071
+    },
+    "04-backend-test-final.log": {
+      "sha256": "3ee57a51f6d64d76287f4369d483b6f6e95853444d42e1d530ec7379a30288eb",
+      "bytes": 266821
+    },
+    "05-backend-package-final.log": {
+      "sha256": "13d509830910dcfd813278f04aa57a37a7ede56baf43b20e296003195e57d1e6",
+      "bytes": 1769
+    },
+    "06-frontend-targeted-phase-tests.log": {
+      "sha256": "be8c5cafaa9cffa6862d0e4fc3505f9893df48feaee66d921c018c1a692fb07f",
+      "bytes": 2121
+    },
+    "07-frontend-test-final.log": {
+      "sha256": "63e4c9db0af533e294fd190c75b8400a8f79c2c35acc4db702c6f86c1fb2a467",
+      "bytes": 12467
+    },
+    "08-frontend-build-final.log": {
+      "sha256": "c4529ebd5766ec3042327265f7f74d3d1a4e0dae4365088a424edc39c2235bda",
+      "bytes": 1552
+    },
+    "09-baseline-head-package.log": {
+      "sha256": "1196c6beb8f492c8effa1c31c2e8431910573324e3f5663057d659426d0be21d",
+      "bytes": 3132
+    }
+  }
+}

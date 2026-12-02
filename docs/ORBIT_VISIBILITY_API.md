@@ -139,6 +139,19 @@ Vue2 中已接入本节请求和响应的客户端，可通过[空间目标可�
 | `baselaunchUTC` | string | 否 | 同 `baseLaunchUTC`，用于兼容历史命名。 |
 | `targetId` | string | 否 | 目标 ID，默认 `TGT-{序号}`。 |
 | `targetName` | string | 否 | 目标名称，默认同 `targetId`。 |
+| `targetType` | string | 否 | 目标类型：`BALLISTIC`（弹道）或 `HYPERSONIC`（高超）；留空时不启用该目标的阶段与海拔过滤。 |
+| `boostDurationSec` | number | 条件必填 | 助推时长，相对该目标发射时刻的非负秒数；提供 `targetType` 时必填。 |
+| `glideStartSec` | number | 条件必填 | 滑翔开始相对发射秒数；仅 `HYPERSONIC` 必填，`BALLISTIC` 须省略。 |
+| `glideEndSec` | number | 条件必填 | 滑翔结束相对发射秒数；仅 `HYPERSONIC` 必填且须严格晚于 `glideStartSec`。 |
+| `reentryStartSec` | number | 条件必填 | 再入开始相对发射秒数；提供 `targetType` 时必填，弹道须 `>= boostDurationSec`，高超须 `>= glideEndSec`（滑翔结束与再入开始之间允许留有间隔）。 |
+| `minimumAltitudeM` | number | 条件必填 | 最低海拔高度门槛（米）；提供 `targetType` 时必填，按 WGS84 海拔在全飞行过程直接比较，恰好等于门槛时满足高度条件。 |
+
+阶段与海拔字段的填写规则：
+
+- 六个字段全部缺省表示该目标不启用阶段约束。只要出现任意一个，`targetType` 就必须为 `BALLISTIC` 或 `HYPERSONIC`，且 `boostDurationSec`、`reentryStartSec`、`minimumAltitudeM` 必填；高超目标另须给出滑翔起止。`minimumAltitudeM` 允许零与负值。
+- 这些字段只认 `ballistics[i]` 内的位置。省略 `ballistics` 的旧单目标请求（使用顶层 `ballisticCsvPath`）可以把同名六个字段放在顶层，含义相同；`ballistics` 非空时若顶层仍带有任一阶段字段，返回 HTTP 400，提示字段须填写在各 `ballistics[i]` 内，不会静默忽略。
+- 校验失败一律为 HTTP 400 与单字段 `{"error"}`，多目标错误文案以“目标名称：”开头。校验先于弹道文件解析执行。
+- 多目标请求中只要有一个目标配置了阶段参数，`phasePayloadResults` 即返回；未配置阶段的目标在其中不做任何阶段或海拔过滤，弧段与 `payloadResults` 中该目标的弧段逐点相同，仅 `targetType`、`minimumAltitudeM` 为 `null`、逐点 `flightPhase` 为 `null`、`flightPhases` 为空数组。
 
 `satellites[]` 字段：
 
@@ -171,6 +184,7 @@ Vue2 中已接入本节请求和响应的客户端，可通过[空间目标可�
 | `angleRateDegPerSec` | number | 是 | 跟踪角速度°/s；SPACE的0或-1不限，GROUND的0是真零上限且不接受-1。 |
 | `sunAvoidHalfAngleDeg` | number | 是 | 太阳回避半角°，有限且0～180；0关闭，等于边界允许。 |
 | `startupAngleRateDegPerSec` | number/null | 否 | 启动角速度元数据°/s；null/-1禁用，其他有限非负值只回显，不参与窗口判定。 |
+| `cameraRole` | string/null | 否 | 相机细分角色：`SURVEILLANCE_GUIDANCE`（监视引导）或 `FINE_TRACKING`（精跟），忽略首尾空白与大小写；未传时标准载荷默认按 `SURVEILLANCE_GUIDANCE` 兼容，旧中文四类按 对地跟踪=精跟、对地监视=监视引导、对空跟踪=精跟、对空监视=监视引导 映射，历史别名“对地引导”按监视引导处理。角色只在启用阶段约束时参与判定，不改变载荷十字段的几何约束；对空载荷两类角色的阶段规则相同。非法取值返回 HTTP 400。 |
 
 平台标识、六根数及历元仍属于 `satellites[]`。标准载荷按LVLH方位/俯仰范围、距离、角速度、太阳回避及地球遮挡组合判定，不使用历史圆锥角代替方位/俯仰参数。完整配置可通过 `POST /api/v1/ballistic/payloads/preview` 校验回显。
 
@@ -178,7 +192,9 @@ Vue2 中已接入本节请求和响应的客户端，可通过[空间目标可�
 
 ### Vue2 目标阶段注记下载
 
-在每个目标卡片展开“目标阶段注记”，选择目标类型并填写助推时长、再入开始和最低海拔高度（米）。高超类型还需填写滑翔开始和结束。相对秒数以该目标的基准发射 UTC 为零点，最多保留三位小数，也可以通过 UTC 日期时间选择器换算。换算基准按目标指定时刻、多目标默认时刻、可识别的文件首点时刻依次取值。轨迹从飞行中途开始时，填写目标的实际发射 UTC。网络地址没有文件预览时，可显式提供基准发射 UTC。
+目标卡片中的表单名为“目标阶段与高度参数”，同一份输入现在有两路用途：一是随“计算可见窗口”提交到 `ballistics[i]`，用于上文 `phasePayloadResults` 的阶段与最低海拔约束；二是用于下文的阶段注记校验与下载。留空目标类型时请求不携带任何阶段字段。填写非法（顺序、精度或必填项）时卡片内以警示样式提示原因并阻止计算；缺少目标 ID 或基准发射 UTC 只影响注记导出，不阻断窗口计算。计算完成后结果区默认显示“阶段约束窗口”，可切换“原始可见窗口”对比，两者来自同一次响应，切换不重新请求。
+
+在每个目标卡片展开“目标阶段与高度参数”，选择目标类型并填写助推时长、再入开始和最低海拔高度（米）。高超类型还需填写滑翔开始和结束。相对秒数以该目标的基准发射 UTC 为零点，最多保留三位小数，也可以通过 UTC 日期时间选择器换算。换算基准按目标指定时刻、多目标默认时刻、可识别的文件首点时刻依次取值。轨迹从飞行中途开始时，填写目标的实际发射 UTC。网络地址没有文件预览时，可显式提供基准发射 UTC。
 
 注记在当前目标卡片内录入。“服务端校验”可预览规范化后的 JSON，“服务端下载 JSON”从后端取回附件，“下载阶段注记 JSON”可在本地保存。切换已生成记录后，需重新录入该卡片的注记。注记文件包含以下字段。
 
@@ -296,7 +312,34 @@ parseBallisticCsvWithReference(Reader reader)
 | 字段 | 说明 |
 | --- | --- |
 | `referenceUtc` | 第一个目标弹道文件首行 UTC，只表示输入文件参考时间。 |
-| `payloadResults` | 按载荷类型分组的结果数组，顺序为请求中类型首次出现的顺序。 |
+| `payloadResults` | 原有窗口结果：按载荷类型分组的结果数组，顺序为请求中类型首次出现的顺序；窗口、累计时长和 `best` 保留既有几何/载荷可见含义。 |
+| `phasePayloadResults` | 阶段与最低海拔高度约束结果：与 `payloadResults` 同构并列返回，每组独立重算 `best`、`allResults` 与累计时长，弧段附带 `cameraRole`、`flightPhases`；请求未配置目标阶段参数时为 `null`。 |
+
+阶段与海拔约束规则（仅作用于 `phasePayloadResults`）：
+
+- 全飞行过程要求采样点 WGS84 海拔 `heightM >= minimumAltitudeM`（恰好等于门槛时满足条件）。
+- 弹道目标（`BALLISTIC`）：助推段 `[0, boostDurationSec]` 允许对地精跟与对地监视引导；关机后自由段 `(boostDurationSec, reentryStartSec)` 允许对地监视引导、对空精跟与对空监视（对地精跟不可见）；再入段 `[reentryStartSec, +∞)` 仅允许对地精跟与对地监视引导（对空载荷不可见）。
+- 高超目标（`HYPERSONIC`）：助推段 `[0, boostDurationSec]`、滑翔段 `[glideStartSec, glideEndSec]` 与再入段 `[reentryStartSec, +∞)` 允许对地精跟与对地监视引导；其余时间（滑翔前过渡段及滑翔结束至再入开始的间隔段）仅允许对空精跟与对空监视。
+
+阶段结果的补充说明：
+
+- 采样点可见条件是“原几何/载荷约束可见 **且** 当前飞行阶段允许该大类与角色的相机观测 **且** 采样点海拔不低于门槛”，三者同时满足才记入阶段弧段；阶段切换或海拔跌破门槛都会结束当前阶段弧段。
+- 阶段弧段与原弧段套用同一稳定弧段规则：至少 2 个采样点且连续时长不小于 0.001 秒。阶段切分后任一侧只剩 1 个采样点的碎片不作为窗口输出，默认 1 秒采样下短于 1 秒的阶段片段不会出现。
+- 阶段以采样点相对该目标发射时刻的秒数 `relativeTimeSec` 划分，边界容差 1e-9 秒；`boostDurationSec` 为 0 时不划分助推段。海拔取采样点 WGS84 椭球高，不使用地形高程。
+- `payloadResults` 不含任何阶段元数据，其字节与未提供阶段参数时完全相同；`best` 仍按原累计时长在原始结果中独立选取，与 `phasePayloadResults` 中各组独立选取的 `best` 可以是不同偏移。
+
+`phasePayloadResults[]` 在 `payloadResults[]` 同构字段之外增加的字段（`payloadResults` 中不存在这些字段）：
+
+| 位置 | 字段 | 说明 |
+| --- | --- | --- |
+| `targets[]` | `targetType` | 该目标类型 `BALLISTIC` / `HYPERSONIC`；未配置阶段的目标为 `null`。 |
+| `targets[]` | `minimumAltitudeM` | 该目标的最低海拔高度门槛（米）；未配置阶段的目标为 `null`。 |
+| `targets[].visibleWindows[]`、`visibleArcs[]` | `cameraRole` | 实际参与阶段判定的相机角色；标准载荷未显式传入时为 `SURVEILLANCE_GUIDANCE`。 |
+| `targets[].visibleWindows[]`、`visibleArcs[]` | `flightPhases` | 弧段内按采样出现顺序去重的飞行阶段编码数组：`BOOST` 助推段、`MIDCOURSE` 关机后自由段、`PRE_GLIDE` 滑翔前过渡段、`GLIDE` 滑翔段、`POST_GLIDE` 滑翔后间隔段、`REENTRY` 再入段；未配置阶段的目标为空数组。 |
+| `visibleArcs[].trajectoryPoints[]` | `flightPhase` | 该采样点所属阶段编码，取值同上；未配置阶段的目标为 `null`。仅在 `trajectoryPointOutput=1` 时输出点明细。 |
+| `visibleSatellites[].payloadResults[]`、其 `targets[]` | `cameraRole` | 该载荷在本偏移下解析出的相机角色。 |
+
+`trajectoryPointOutput=0` 时阶段弧段不输出 `trajectoryPoints` 明细，但 `cameraRole`、`flightPhases`、`pointCount`、`durationSeconds` 与目标摘要中的阶段字段仍完整输出。
 
 每个`payloadResults[]`分组：
 

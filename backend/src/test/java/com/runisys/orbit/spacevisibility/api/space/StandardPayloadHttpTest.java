@@ -78,7 +78,8 @@ class StandardPayloadHttpTest {
             request.put("trajectoryPointOutput",output);
             ResponseEntity<JsonNode> response=http.postForEntity("/api/orbit/visibility/search",request,JsonNode.class);
             assertEquals(200,response.getStatusCodeValue(),String.valueOf(response.getBody()));
-            assertEquals(2,response.getBody().size());
+            assertEquals(3,response.getBody().size());
+            assertTrue(response.getBody().get("phasePayloadResults").isNull());
             assertEquals(3,response.getBody().path("payloadResults").size());
             for(JsonNode result:response.getBody().path("payloadResults")) {
             assertEquals(3,result.path("allResults").size());assertEquals(2,result.path("best").path("targets").size());

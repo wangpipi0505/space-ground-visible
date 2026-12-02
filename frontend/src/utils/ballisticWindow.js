@@ -1,4 +1,116 @@
 import { validateStandardPayload } from './standardPayload'
+
+/**
+ * 弹道相机功能角色编码与界面展示名称映射。键必须与后端 OrbitCalculator.CameraRole 枚举名逐字一致，
+ * 阶段约束结果中的 cameraRole 字段即按这些编码返回。
+ */
+export const CAMERA_ROLE_LABELS = {
+  SURVEILLANCE_GUIDANCE: '监视引导',
+  FINE_TRACKING: '精跟',
+}
+
+/**
+ * 飞行阶段编码与界面中文名称映射。键必须与后端 OrbitCalculator.FlightPhase 枚举名逐字一致；
+ * 弹道目标使用 BOOST/MIDCOURSE/REENTRY，高超目标使用 BOOST/PRE_GLIDE/GLIDE/POST_GLIDE/REENTRY。
+ */
+export const FLIGHT_PHASE_LABELS = {
+  BOOST: '助推段',
+  MIDCOURSE: '关机后自由段',
+  PRE_GLIDE: '滑翔前过渡段',
+  GLIDE: '滑翔段',
+  POST_GLIDE: '滑翔后间隔段',
+  REENTRY: '再入段',
+}
+
+/**
+ * 将后端返回的相机角色与载荷大类格式化为可读标签。
+ * @param {string} [cameraRole] 阶段结果中的相机角色编码；原始结果没有该字段，传空时返回空串
+ * @param {string} [payloadType] 弹道载荷大类编码 GROUND（对地）或 SPACE（对空）
+ * @returns {string} 对地载荷为“对地监视引导/对地精跟”，对空载荷按业务叫法为“对空监视/对空精跟”；
+ *   未知大类只返回角色名；未知角色编码原样回显，不猜测含义
+ */
+export function formatCameraRoleLabel(cameraRole, payloadType = '') {
+  if (!cameraRole) return ''
+  const roleText = CAMERA_ROLE_LABELS[cameraRole] || cameraRole
+  if (payloadType === 'GROUND') return `对地${roleText}`
+  if (payloadType === 'SPACE') return cameraRole === 'SURVEILLANCE_GUIDANCE' ? '对空监视' : `对空${roleText}`
+  return roleText
+}
+
+/**
+ * 将弧段覆盖的飞行阶段编码数组格式化为中文摘要。
+ * @param {string[]} [flightPhases] 弧段按采样出现顺序去重后的阶段编码；原始结果没有该字段
+ * @returns {string} 形如“助推段 → 关机后自由段 → 再入段”；空数组或非数组返回空串，未知编码原样回显
+ */
+export function formatFlightPhasesLabel(flightPhases) {
+  if (!Array.isArray(flightPhases) || !flightPhases.length) return ''
+  return flightPhases.map((phase) => FLIGHT_PHASE_LABELS[phase] || phase).join(' → ')
+}
+
+/**
+ * 提交前校验 ballistics[i] 的目标阶段与最低海拔高度字段，规则与后端 TargetPhaseConfig 一致：
+ * - 六个字段全部缺省视为不启用阶段约束，返回空数组；只要出现任一字段，targetType 就必须是 BALLISTIC 或 HYPERSONIC；
+ * - 秒数（boostDurationSec/glideStartSec/glideEndSec/reentryStartSec，单位秒）须为非负有限数；
+ *   minimumAltitudeM（单位米）须为有限数，允许零与负值；
+ * - 弹道目标不得携带滑翔字段，且再入开始不早于助推结束（允许相等）；
+ * - 高超目标必须给出滑翔起止，且满足 助推结束 <= 滑翔开始 < 滑翔结束 <= 再入开始。
+ * 目标类型非法时只返回这一条错误：类型决定其余字段如何解释，继续校验没有意义。
+ * @param {object} target 单个目标的请求字段
+ * @returns {string[]} 中文错误文案列表，不含目标名前缀
+ */
+export function validateTargetPhaseInput(target) {
+  const hasAny =
+    Boolean(target.targetType) ||
+    target.boostDurationSec !== undefined ||
+    target.glideStartSec !== undefined ||
+    target.glideEndSec !== undefined ||
+    target.reentryStartSec !== undefined ||
+    target.minimumAltitudeM !== undefined
+  if (!hasAny) return []
+  const errors = []
+  if (target.targetType !== 'BALLISTIC' && target.targetType !== 'HYPERSONIC') {
+    errors.push('目标类型必须为弹道或高超')
+    return errors
+  }
+  const finiteNonNeg = (n) => typeof n === 'number' && Number.isFinite(n) && n >= 0
+  if (!finiteNonNeg(target.boostDurationSec)) errors.push('助推时长必须为非负有限秒数')
+  if (!finiteNonNeg(target.reentryStartSec)) errors.push('再入开始时刻必须为非负有限秒数')
+  if (typeof target.minimumAltitudeM !== 'number' || !Number.isFinite(target.minimumAltitudeM))
+    errors.push('最低海拔高度必须为有限数值（米）')
+  if (target.targetType === 'HYPERSONIC') {
+    if (!finiteNonNeg(target.glideStartSec)) errors.push('滑翔开始时刻必须为非负有限秒数')
+    if (!finiteNonNeg(target.glideEndSec)) errors.push('滑翔结束时刻必须为非负有限秒数')
+    if (
+      finiteNonNeg(target.boostDurationSec) &&
+      finiteNonNeg(target.glideStartSec) &&
+      target.glideStartSec < target.boostDurationSec
+    )
+      errors.push('滑翔开始不得早于助推结束')
+    if (
+      finiteNonNeg(target.glideStartSec) &&
+      finiteNonNeg(target.glideEndSec) &&
+      target.glideEndSec <= target.glideStartSec
+    )
+      errors.push('滑翔结束须晚于滑翔开始')
+    if (
+      finiteNonNeg(target.glideEndSec) &&
+      finiteNonNeg(target.reentryStartSec) &&
+      target.reentryStartSec < target.glideEndSec
+    )
+      errors.push('再入开始不得早于滑翔结束')
+  } else {
+    if (target.glideStartSec !== undefined || target.glideEndSec !== undefined)
+      errors.push('弹道目标不支持滑翔段参数')
+    if (
+      finiteNonNeg(target.boostDurationSec) &&
+      finiteNonNeg(target.reentryStartSec) &&
+      target.reentryStartSec < target.boostDurationSec
+    )
+      errors.push('再入开始不得早于助推结束')
+  }
+  return errors
+}
+
 /** 目录只有身份，不静默填入根数；用户必须编辑或显式采用已标注非生产的原基准。 */
 export function emptySatelliteOrbit() {
   return {
@@ -43,8 +155,8 @@ export function isValidLiteralUtc(value) {
     date.getUTCSeconds() === second
   )
 }
-/** 提交边界沿T20：有限根数与近地点、原正步长/正次数、long安全整数、标准载荷定位。 */
-export function validateWindowRequest(value, uploadedServerPaths = new Set()) {
+/** 提交边界沿T20：有限根数与近地点、原正步长/正次数、long安全整数、标准载荷及可选阶段参数定位。 */
+export function validateWindowRequest(value, uploadedServerPaths = new Set(), targetDraftErrors = []) {
   const errors = []
   for (const [label, number] of [
     ['偏移起点', value.startOffsetSec],
@@ -74,6 +186,11 @@ export function validateWindowRequest(value, uploadedServerPaths = new Set()) {
       errors.push(`目标${target.targetName}：不能使用浏览器本机路径，请上传或导入网络地址`)
     if (!isValidLiteralUtc(target.baseLaunchUTC || ''))
       errors.push(`目标${target.targetName}：基准发射UTC格式或日期无效`)
+    for (const phaseErr of validateTargetPhaseInput(target))
+      errors.push(`目标${target.targetName}：${phaseErr}`)
+  }
+  for (const draftError of targetDraftErrors) {
+    if (draftError && !errors.includes(draftError)) errors.push(draftError)
   }
   if (!value.satellites.length) errors.push('请至少配置一颗卫星')
   for (const satellite of value.satellites) {
@@ -96,12 +213,21 @@ export function validateWindowRequest(value, uploadedServerPaths = new Set()) {
       errors.push(`卫星${satellite.name}：近地点半径不能落入地球内部`)
     if (!isValidLiteralUtc(satellite.epochUtc)) errors.push(`卫星${satellite.name}：历元UTC格式或日期无效`)
     if (!satellite.payloads.length) errors.push(`卫星${satellite.name}：至少配置一个标准载荷，禁止旧载荷回退`)
-    for (const payload of satellite.payloads)
+    for (const payload of satellite.payloads) {
       errors.push(
         ...validateStandardPayload(payload).map(
           (error) => `卫星${satellite.name}/载荷${payload.payloadName}：${error}`,
         ),
       )
+      if (
+        payload.cameraRole != null &&
+        payload.cameraRole !== '' &&
+        payload.cameraRole !== 'SURVEILLANCE_GUIDANCE' &&
+        payload.cameraRole !== 'FINE_TRACKING'
+      ) {
+        errors.push(`卫星${satellite.name}/载荷${payload.payloadName}：相机角色必须为监视引导或精跟`)
+      }
+    }
   }
   return errors
 }

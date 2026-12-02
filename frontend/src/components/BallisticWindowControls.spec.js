@@ -22,7 +22,7 @@ describe('T22 单一草稿文件与计算状态', () => {
     await wrapper.get('[data-test=open-payload-settings]').trigger('click')
     expect(wrapper.emitted('editPayloads')).toEqual([[]])
   })
-  it('阶段注记按目标独立，UTC跨日双向换算与下载一致，窗口请求仍使用原字段', async () => {
+  it('阶段参数按目标独立，UTC跨日双向换算与下载一致，选择类型时随窗口请求提交且清空后恢复原字段', async () => {
     const fetchMock = vi.fn((url) => Promise.resolve(
       url.includes('/preview')
         ? new Response(JSON.stringify({
@@ -95,7 +95,31 @@ describe('T22 单一草稿文件与计算状态', () => {
       await flushPromises()
       const [, fetchOptions] = fetchMock.mock.calls[0]
       expect(JSON.parse(fetchOptions.body).ballistics).toEqual([{
-        targetId: 'TGT-1', targetName: '目标1', csvPath: 'https://example.invalid/record.csv',
+        targetId: 'TGT-1',
+        targetName: '目标1',
+        csvPath: 'https://example.invalid/record.csv',
+        baseLaunchUTC: '2026-12-01 23:59:58',
+        targetType: 'BALLISTIC',
+        boostDurationSec: 0.5,
+        reentryStartSec: 1.5,
+        minimumAltitudeM: 0,
+      }])
+      // 非法阶段顺序应阻止发送计算请求；清空目标类型后恢复原无阶段字段请求
+      await setElementInput(notes, '[data-test=reentryStartSec]', '0.2')
+      // 提交成功后再把阶段参数改非法：请求体虽回到与未启用阶段时相同，仍须提示结果已过期并保留上次结果
+      expect(wrapper.text()).toContain('参数已修改，当前仍显示上次计算结果')
+      expect(wrapper.find('[data-test=window-success]').exists()).toBe(true)
+      await wrapper.get('[data-test=compute-window]').trigger('click')
+      await flushPromises()
+      expect(fetchMock).toHaveBeenCalledTimes(1)
+      expect(wrapper.text()).toContain('再入开始不得早于助推结束')
+      await setElementSelect(notes, '[data-test=phase-target-type]', '')
+      await wrapper.get('[data-test=compute-window]').trigger('click')
+      await flushPromises()
+      expect(JSON.parse(fetchMock.mock.calls[1][1].body).ballistics).toEqual([{
+        targetId: 'TGT-1',
+        targetName: '目标1',
+        csvPath: 'https://example.invalid/record.csv',
         baseLaunchUTC: '2026-12-01 23:59:58',
       }])
       await wrapper.setProps({ generatedResults: [{

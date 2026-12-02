@@ -154,6 +154,70 @@ describe('T22 原结果层级与真实点展示', () => {
     await flushPromises()
     expect(wrapper.get('[data-test=best-summary]').text()).toContain('10')
     expect(wrapper.get('[data-test=offset-select]').text()).toContain('10 秒')
+    expect(wrapper.find('[data-test=result-mode-switch]').exists()).toBe(false)
   })
 
+  it('返回phasePayloadResults时默认展示阶段约束窗口及角色阶段标签，并可切换原始可见窗口对比', async () => {
+    const rawOffset = offset(10)
+    const phaseOffset = offset(30)
+    phaseOffset.payloadType = 'GROUND'
+    phaseOffset.visibleDurationSec = 12
+    const phaseArc = phaseOffset.visibleSatellites[0].payloadResults[0].targets[0].visibleArcs[0]
+    phaseArc.payloadType = 'GROUND'
+    phaseArc.cameraRole = 'FINE_TRACKING'
+    phaseArc.flightPhases = ['BOOST', 'REENTRY']
+    const result = {
+      referenceUtc: 'UTC',
+      payloadResults: [{ payloadType: 'GROUND', best: rawOffset, allResults: [rawOffset, offset(30, false)] }],
+      phasePayloadResults: [{ payloadType: 'GROUND', best: phaseOffset, allResults: [offset(10, false), phaseOffset] }],
+    }
+    const wrapper = mount(BallisticWindowResults, { props: { result, pointOutput: 1 } })
+    await flushPromises()
+    expect(wrapper.find('[data-test=result-mode-switch]').exists()).toBe(true)
+    expect(wrapper.get('[data-test=best-summary]').text()).toContain('30')
+    expect(wrapper.get('[data-test=best-summary]').text()).toContain('12')
+    expect(wrapper.text()).toContain('对地精跟')
+    expect(wrapper.text()).toContain('助推段 → 再入段')
+
+    await wrapper.findAll('[data-test=show-trajectory]')[0].trigger('click')
+    expect(wrapper.find('[data-test=trajectory-view]').exists()).toBe(true)
+
+    wrapper.findComponent('[data-test=result-mode-switch]').vm.$emit('input', 'raw')
+    await flushPromises()
+    expect(wrapper.find('[data-test=trajectory-view]').exists()).toBe(false)
+    expect(wrapper.get('[data-test=best-summary]').text()).toContain('10')
+    expect(wrapper.get('[data-test=best-summary]').text()).toContain('4')
+  })
+
+  it('阶段约束下该载荷类型全程不可见时给出阶段专属空态，并可切回原始窗口对比', async () => {
+    const rawOffset = offset(10)
+    const result = {
+      referenceUtc: 'UTC',
+      payloadResults: [{ payloadType: 'GROUND', best: rawOffset, allResults: [rawOffset] }],
+      phasePayloadResults: [{ payloadType: 'GROUND', best: null, allResults: [offset(10, false)] }],
+    }
+    const wrapper = mount(BallisticWindowResults, { props: { result, pointOutput: 1 } })
+    await flushPromises()
+    expect(wrapper.find('[data-test=best-summary]').exists()).toBe(false)
+    expect(wrapper.get('[data-test=window-empty]').text()).toContain('可切换查看“原始可见窗口”对比')
+    wrapper.findComponent('[data-test=result-mode-switch]').vm.$emit('input', 'raw')
+    await flushPromises()
+    expect(wrapper.find('[data-test=window-empty]').exists()).toBe(false)
+    expect(wrapper.get('[data-test=best-summary]').text()).toContain('10')
+  })
+
+  it('空间目标结果忽略阶段字段：不显示切换控件并始终使用原结果', async () => {
+    // 空间候选带有跳过组合与星历提示字段，弹道夹具没有；这里按空间合同补齐
+    const spaceOffset = (n, arcs) => ({ ...offset(n, arcs), skippedPairs: [], totalSkippedPairs: 0, ephemerisWarnings: [] })
+    const rawOffset = spaceOffset(10, true)
+    const result = {
+      referenceUtc: 'UTC',
+      payloadResults: [{ payloadType: 'SPACE', best: rawOffset, allResults: [rawOffset] }],
+      phasePayloadResults: [{ payloadType: 'SPACE', best: spaceOffset(30, false), allResults: [spaceOffset(30, false)] }],
+    }
+    const wrapper = mount(BallisticWindowResults, { props: { result, pointOutput: 0, space: true } })
+    await flushPromises()
+    expect(wrapper.find('[data-test=result-mode-switch]').exists()).toBe(false)
+    expect(wrapper.get('[data-test=best-summary]').text()).toContain('10')
+  })
 })

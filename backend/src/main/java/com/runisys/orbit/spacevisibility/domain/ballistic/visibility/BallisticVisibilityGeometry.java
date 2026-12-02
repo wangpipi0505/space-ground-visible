@@ -150,6 +150,7 @@ final class BallisticVisibilityGeometry {
                 : sensorConfig;
         SensorVisibilityConfig normalized = new SensorVisibilityConfig();
         normalized.standardConstraint = source.standardConstraint;
+        normalized.cameraRole = source.cameraRole;
         normalized.payloadType = source.payloadType == null ? PayloadType.GROUND_SURVEILLANCE : source.payloadType;
         normalized.maxDetectRangeM = isPositiveFinite(source.maxDetectRangeM) ? source.maxDetectRangeM : Double.NaN;
         normalized.sunExclusionAngleDeg = isNonNegativeFinite(source.sunExclusionAngleDeg)

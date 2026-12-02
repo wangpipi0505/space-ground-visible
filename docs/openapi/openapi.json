@@ -7569,6 +7569,48 @@
             "x-source": "backend/src/main/java/com/runisys/orbit/spacevisibility/api/ballistic/VisibilityRequest.java:64",
             "nullable": true,
             "default": []
+          },
+          "cameraRole": {
+            "type": "string",
+            "enum": ["SURVEILLANCE_GUIDANCE", "FINE_TRACKING"],
+            "description": "顶层旧单载荷兼容：可选相机细分角色（SURVEILLANCE_GUIDANCE 监视引导 / FINE_TRACKING 精跟，忽略首尾空白与大小写）；只在启用阶段约束时参与判定，缺省按监视引导。satellites[].payloads 非空时以各载荷自带的角色为准。",
+            "nullable": true
+          },
+          "targetType": {
+            "type": "string",
+            "enum": ["BALLISTIC", "HYPERSONIC"],
+            "description": "顶层单目标兼容（仅在省略 ballistics、使用 ballisticCsvPath 时有效）：目标类型（BALLISTIC 弹道 / HYPERSONIC 高超）；留空表示不启用阶段与最低海拔过滤。ballistics 非空时携带任一顶层阶段字段返回 HTTP 400，阶段字段须写在 ballistics[i] 内。",
+            "nullable": true
+          },
+          "boostDurationSec": {
+            "type": "number",
+            "format": "double",
+            "description": "顶层单目标兼容：助推时长（相对发射时刻的非负秒数）；提供 targetType 时必填，为 0 时不划分助推段。",
+            "nullable": true
+          },
+          "glideStartSec": {
+            "type": "number",
+            "format": "double",
+            "description": "顶层单目标兼容：滑翔开始相对秒数（仅 HYPERSONIC 必填且 >= boostDurationSec；BALLISTIC 须省略）。",
+            "nullable": true
+          },
+          "glideEndSec": {
+            "type": "number",
+            "format": "double",
+            "description": "顶层单目标兼容：滑翔结束相对秒数（仅 HYPERSONIC 必填且严格晚于 glideStartSec）。",
+            "nullable": true
+          },
+          "reentryStartSec": {
+            "type": "number",
+            "format": "double",
+            "description": "顶层单目标兼容：再入开始相对秒数；提供 targetType 时必填，弹道须 >= boostDurationSec，高超须 >= glideEndSec（允许留有间隔）。",
+            "nullable": true
+          },
+          "minimumAltitudeM": {
+            "type": "number",
+            "format": "double",
+            "description": "顶层单目标兼容：最低海拔高度门槛（米，WGS84 椭球高，全飞行阶段对所有载荷生效，恰好等于门槛时满足；允许零与负值）；提供 targetType 时必填。",
+            "nullable": true
           }
         },
         "x-source": "backend/src/main/java/com/runisys/orbit/spacevisibility/api/ballistic/VisibilityRequest.java"
@@ -7609,6 +7651,42 @@
             "type": "string",
             "description": "目标显示名称。",
             "x-source": "backend/src/main/java/com/runisys/orbit/spacevisibility/api/ballistic/VisibilityRequest.java:123",
+            "nullable": true
+          },
+          "targetType": {
+            "type": "string",
+            "enum": ["BALLISTIC", "HYPERSONIC"],
+            "description": "可选目标类型：BALLISTIC（弹道）或 HYPERSONIC（高超）；留空时不启用该目标阶段与最低海拔约束。",
+            "nullable": true
+          },
+          "boostDurationSec": {
+            "type": "number",
+            "format": "double",
+            "description": "助推时长（相对该目标发射时刻的非负秒数）。",
+            "nullable": true
+          },
+          "glideStartSec": {
+            "type": "number",
+            "format": "double",
+            "description": "滑翔开始相对秒数（仅 HYPERSONIC 必填，BALLISTIC 须省略）。",
+            "nullable": true
+          },
+          "glideEndSec": {
+            "type": "number",
+            "format": "double",
+            "description": "滑翔结束相对秒数（仅 HYPERSONIC 必填，须晚于 glideStartSec）。",
+            "nullable": true
+          },
+          "reentryStartSec": {
+            "type": "number",
+            "format": "double",
+            "description": "再入开始相对秒数（弹道须 >= boostDurationSec，高超须 >= glideEndSec）。",
+            "nullable": true
+          },
+          "minimumAltitudeM": {
+            "type": "number",
+            "format": "double",
+            "description": "最低海拔高度门槛（米，全飞行过程生效，恰好等于门槛时满足条件）。",
             "nullable": true
           }
         },
@@ -7790,6 +7868,11 @@
             "format": "double",
             "description": "启动角速度 °/s；null/-1禁用，其它非负有限；只作元数据，不参与窗口判定。 源注释：启动角速度元数据（度/秒）；null/-1禁用，0/正值仅回显不参与判定。",
             "x-source": "backend/src/main/java/com/runisys/orbit/spacevisibility/api/ballistic/VisibilityRequest.java:285",
+            "nullable": true
+          },
+          "cameraRole": {
+            "type": "string",
+            "description": "可选相机细分角色：SURVEILLANCE_GUIDANCE（监视引导）或 FINE_TRACKING（精跟），忽略首尾空白与大小写；缺省按监视引导兼容，非法取值返回 HTTP 400。只在启用阶段约束时参与判定，不改变载荷十字段的几何约束。",
             "nullable": true
           }
         },
@@ -10108,6 +10191,11 @@
             "description": "启动角速度 °/s；null/-1禁用，其它非负有限；只作元数据，不参与窗口判定。 源注释：启动角速度元数据（度/秒）；null/-1禁用，0/正值仅回显不参与判定。",
             "x-source": "backend/src/main/java/com/runisys/orbit/spacevisibility/api/ballistic/VisibilityRequest.java:285",
             "nullable": true
+          },
+          "cameraRole": {
+            "type": "string",
+            "description": "可选相机细分角色：SURVEILLANCE_GUIDANCE（监视引导）或 FINE_TRACKING（精跟），忽略首尾空白与大小写；缺省按监视引导兼容，非法取值返回 HTTP 400。只在启用阶段约束时参与判定，不改变载荷十字段的几何约束。",
+            "nullable": true
           }
         },
         "x-source": "backend/src/main/java/com/runisys/orbit/spacevisibility/api/ballistic/VisibilityRequest.java",
@@ -10210,6 +10298,11 @@
             "format": "double",
             "description": "启动角速度 °/s；null/-1禁用，其它非负有限；只作元数据，不参与窗口判定。 源注释：启动角速度元数据（度/秒）；null/-1禁用，0/正值仅回显不参与判定。",
             "x-source": "backend/src/main/java/com/runisys/orbit/spacevisibility/api/ballistic/VisibilityRequest.java:285",
+            "nullable": true
+          },
+          "cameraRole": {
+            "type": "string",
+            "description": "可选相机细分角色：SURVEILLANCE_GUIDANCE（监视引导）或 FINE_TRACKING（精跟），忽略首尾空白与大小写；缺省按监视引导兼容，非法取值返回 HTTP 400。只在启用阶段约束时参与判定，不改变载荷十字段的几何约束。",
             "nullable": true
           }
         },
@@ -10386,6 +10479,16 @@
             "type": "integer",
             "format": "int64",
             "description": "原整数计数或索引，数组顺序不变。"
+          },
+          "cameraRole": {
+            "type": "string",
+            "nullable": true,
+            "description": "仅 phasePayloadResults 输出：实际参与阶段判定的相机角色 SURVEILLANCE_GUIDANCE / FINE_TRACKING；payloadResults 中不存在该字段。"
+          },
+          "flightPhases": {
+            "type": "array",
+            "items": { "type": "string", "enum": ["BOOST", "MIDCOURSE", "PRE_GLIDE", "GLIDE", "POST_GLIDE", "REENTRY"] },
+            "description": "仅 phasePayloadResults 输出：窗口内按采样出现顺序去重的飞行阶段编码（助推段/关机后自由段/滑翔前过渡段/滑翔段/滑翔后间隔段/再入段）；目标未配置阶段参数时为空数组。"
           }
         },
         "required": [
@@ -10444,6 +10547,12 @@
           "sourceTrajectoryUtc": {
             "type": "string",
             "description": "输入原文件对应点字面UTC毫秒文本。"
+          },
+          "flightPhase": {
+            "type": "string",
+            "nullable": true,
+            "enum": ["BOOST", "MIDCOURSE", "PRE_GLIDE", "GLIDE", "POST_GLIDE", "REENTRY", null],
+            "description": "仅 phasePayloadResults 输出：该采样点所属飞行阶段编码，按相对发射秒数划分；目标未配置阶段参数时为 null。payloadResults 中不存在该字段。"
           }
         },
         "required": [
@@ -10512,6 +10621,16 @@
             "items": {
               "$ref": "#/components/schemas/VisibleTrajectoryPoint"
             }
+          },
+          "cameraRole": {
+            "type": "string",
+            "nullable": true,
+            "description": "仅 phasePayloadResults 输出：实际参与阶段判定的相机角色 SURVEILLANCE_GUIDANCE / FINE_TRACKING；payloadResults 中不存在该字段。"
+          },
+          "flightPhases": {
+            "type": "array",
+            "items": { "type": "string", "enum": ["BOOST", "MIDCOURSE", "PRE_GLIDE", "GLIDE", "POST_GLIDE", "REENTRY"] },
+            "description": "仅 phasePayloadResults 输出：弧段内按采样出现顺序去重的飞行阶段编码；目标未配置阶段参数时为空数组。"
           }
         },
         "required": [
@@ -10556,6 +10675,11 @@
             "items": {
               "$ref": "#/components/schemas/VisibleArc"
             }
+          },
+          "cameraRole": {
+            "type": "string",
+            "nullable": true,
+            "description": "仅 phasePayloadResults 输出：该载荷在本偏移下解析出的相机角色 SURVEILLANCE_GUIDANCE / FINE_TRACKING；payloadResults 中不存在该字段。"
           }
         },
         "required": [
@@ -10608,6 +10732,11 @@
             "items": {
               "$ref": "#/components/schemas/PayloadTargetResult"
             }
+          },
+          "cameraRole": {
+            "type": "string",
+            "nullable": true,
+            "description": "仅 phasePayloadResults 输出：该载荷在本偏移下解析出的相机角色 SURVEILLANCE_GUIDANCE / FINE_TRACKING；payloadResults 中不存在该字段。"
           }
         },
         "required": [
@@ -10700,6 +10829,18 @@
             "format": "double",
             "nullable": true,
             "description": "原UTC日历J2000秒。"
+          },
+          "targetType": {
+            "type": "string",
+            "nullable": true,
+            "enum": ["BALLISTIC", "HYPERSONIC", null],
+            "description": "仅 phasePayloadResults 输出：该目标的类型；目标未配置阶段参数时为 null。payloadResults 中不存在该字段。"
+          },
+          "minimumAltitudeM": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "description": "仅 phasePayloadResults 输出：该目标的最低海拔高度门槛（米，WGS84 椭球高，全飞行阶段生效，恰好等于门槛时满足）；目标未配置阶段参数时为 null。"
           },
           "finalVisibleWindow": {
             "anyOf": [
@@ -10833,6 +10974,14 @@
           },
           "payloadResults": {
             "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BallisticPayloadGroupResult"
+            }
+          },
+          "phasePayloadResults": {
+            "type": "array",
+            "nullable": true,
+            "description": "按目标飞行阶段、相机角色及最低海拔高度约束过滤后的同构分组结果；仅弹道窗口接口 /api/orbit/visibility/search 输出（空间兼容接口不输出该字段）。请求内任一目标配置了 targetType 等阶段参数时返回，未配置时为 null；各组 best/allResults 独立选取，弧段与目标摘要附带 targetType、minimumAltitudeM、cameraRole、flightPhases、逐点 flightPhase 等 payloadResults 中不存在的字段。",
             "items": {
               "$ref": "#/components/schemas/BallisticPayloadGroupResult"
             }

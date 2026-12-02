@@ -22,6 +22,19 @@ final class BallisticResultWriter {
     }
 
     static String toJson(LaunchOffsetCalcResult result) {
+        return toJson(result, false);
+    }
+
+    /**
+     * 序列化阶段与海拔约束下的单次偏移结果。
+     * 结构与 {@link #toJson(LaunchOffsetCalcResult)} 同构，并在目标摘要、载荷、弧段与轨迹点中补充目标类型、
+     * 最低海拔门槛、相机角色与所属飞行阶段元数据；原有 {@code toJson} 输出保持逐字节不变。
+     */
+    static String toPhaseJson(LaunchOffsetCalcResult result) {
+        return toJson(result, true);
+    }
+
+    private static String toJson(LaunchOffsetCalcResult result, boolean includePhaseMetadata) {
         StringBuilder sb = new StringBuilder();
         sb.append("  {\n");
         sb.append("    \"offsetSecond\": ").append(result.offsetSecond).append(",\n");
@@ -41,7 +54,7 @@ final class BallisticResultWriter {
         List<TargetVisibilitySummary> outputTargets = outputTargets(result);
         for (int ti = 0; ti < outputTargets.size(); ti++) {
             if (ti > 0) sb.append(",\n");
-            appendTargetJson(sb, outputTargets.get(ti), "      ");
+            appendTargetJson(sb, outputTargets.get(ti), "      ", includePhaseMetadata);
         }
         sb.append("\n    ],\n");
         sb.append("    \"visibleSatellites\": [\n");
@@ -58,10 +71,10 @@ final class BallisticResultWriter {
             appendTimeWindowJson(sb, BallisticArcSupport.finalVisibleWindow(group));
             sb.append(",\n");
             sb.append("        \"payloadResults\": [\n");
-            List<List<SatelliteVisibilityResult>> payloadGroups = satellitePayloadArcGroups(group);
+            List<List<SatelliteVisibilityResult>> payloadGroups = satellitePayloadArcGroups(group, includePhaseMetadata);
             for (int pi = 0; pi < payloadGroups.size(); pi++) {
                 if (pi > 0) sb.append(",\n");
-                appendSatellitePayloadJson(sb, payloadGroups.get(pi), "          ");
+                appendSatellitePayloadJson(sb, payloadGroups.get(pi), "          ", includePhaseMetadata);
             }
             sb.append("\n        ]\n");
             sb.append("      }");
@@ -104,9 +117,10 @@ final class BallisticResultWriter {
     }
 
     private static List<List<SatelliteVisibilityResult>> satellitePayloadArcGroups(
-            List<SatelliteVisibilityResult> arcs) {
+            List<SatelliteVisibilityResult> arcs, boolean includePhaseMetadata) {
         return groupArcs(arcs, arc -> nullToEmpty(arc.payloadId) + "\u0001"
-                + nullToEmpty(arc.payloadName) + "\u0001" + nullToEmpty(arc.payloadType));
+                + nullToEmpty(arc.payloadName) + "\u0001" + nullToEmpty(arc.payloadType)
+                + (includePhaseMetadata ? "\u0001" + nullToEmpty(arc.cameraRole) : ""));
     }
 
     /** 字符串与HTTP/文件输出共用同一序列化主体，避免两份字段逻辑发生漂移。 */
@@ -226,7 +240,8 @@ final class BallisticResultWriter {
         sb.append("}");
     }
 
-    private static void appendTargetJson(StringBuilder sb, TargetVisibilitySummary target, String indent) {
+    private static void appendTargetJson(StringBuilder sb, TargetVisibilitySummary target, String indent,
+            boolean includePhaseMetadata) {
         sb.append(indent).append("{\n");
         sb.append(indent).append("  \"targetId\": \"").append(jsonEscape(target.targetId)).append("\",\n");
         sb.append(indent).append("  \"targetName\": \"").append(jsonEscape(target.targetName)).append("\",\n");
@@ -234,6 +249,13 @@ final class BallisticResultWriter {
         sb.append(indent).append("  \"baseLaunchUTC\": \"").append(jsonEscape(target.baseLaunchUTC)).append("\",\n");
         sb.append(indent).append("  \"launchUTC\": \"").append(jsonEscape(target.launchUTC)).append("\",\n");
         sb.append(indent).append("  \"payloadType\": \"").append(jsonEscape(target.payloadType)).append("\",\n");
+        if (includePhaseMetadata) {
+            sb.append(indent).append("  \"targetType\": ")
+                    .append(formatNullableString(target.targetType)).append(",\n");
+            sb.append(indent).append("  \"minimumAltitudeM\": ")
+                    .append(target.minimumAltitudeM == null ? "null" : formatJsonNumber(target.minimumAltitudeM.doubleValue()))
+                    .append(",\n");
+        }
         sb.append(indent).append("  \"launchTimeJ2000Sec\": ").append(formatJsonNumber(target.launchTimeJ2000Sec)).append(",\n");
         sb.append(indent).append("  \"finalVisibleWindow\": ");
         appendTimeWindowJson(sb, finalVisibleWindowFromWindows(target.visibleWindows));
@@ -241,13 +263,14 @@ final class BallisticResultWriter {
         sb.append(indent).append("  \"visibleWindows\": [\n");
         for (int i = 0; i < target.visibleWindows.size(); i++) {
             if (i > 0) sb.append(",\n");
-            appendWindowSummaryJson(sb, target.visibleWindows.get(i), indent + "    ");
+            appendWindowSummaryJson(sb, target.visibleWindows.get(i), indent + "    ", includePhaseMetadata);
         }
         sb.append("\n").append(indent).append("  ]\n");
         sb.append(indent).append("}");
     }
 
-    private static void appendWindowSummaryJson(StringBuilder sb, VisibleWindowSummary window, String indent) {
+    private static void appendWindowSummaryJson(StringBuilder sb, VisibleWindowSummary window, String indent,
+            boolean includePhaseMetadata) {
         sb.append(indent).append("{");
         sb.append("\"satelliteId\": \"").append(jsonEscape(window.satelliteId)).append("\", ");
         sb.append("\"satelliteName\": \"").append(jsonEscape(window.satelliteName)).append("\", ");
@@ -256,6 +279,12 @@ final class BallisticResultWriter {
         sb.append("\"payloadId\": \"").append(jsonEscape(window.payloadId)).append("\", ");
         sb.append("\"payloadName\": \"").append(jsonEscape(window.payloadName)).append("\", ");
         sb.append("\"payloadType\": \"").append(jsonEscape(window.payloadType)).append("\", ");
+        if (includePhaseMetadata) {
+            sb.append("\"cameraRole\": ").append(formatNullableString(window.cameraRole)).append(", ");
+            sb.append("\"flightPhases\": ");
+            appendStringArrayJson(sb, window.flightPhases);
+            sb.append(", ");
+        }
         sb.append("\"startTime\": \"").append(jsonEscape(window.startUtc)).append("\", ");
         sb.append("\"endTime\": \"").append(jsonEscape(window.endUtc)).append("\", ");
         sb.append("\"startJ2000Sec\": ").append(formatJsonNumber(window.startJ2000Sec)).append(", ");
@@ -267,12 +296,16 @@ final class BallisticResultWriter {
 
     /** 按载荷输出同一卫星平台下的全部目标可见弧段。 */
     private static void appendSatellitePayloadJson(StringBuilder sb, List<SatelliteVisibilityResult> arcs,
-            String indent) {
+            String indent, boolean includePhaseMetadata) {
         SatelliteVisibilityResult first = arcs.get(0);
         sb.append(indent).append("{\n");
         sb.append(indent).append("  \"payloadId\": \"").append(jsonEscape(first.payloadId)).append("\",\n");
         sb.append(indent).append("  \"payloadName\": \"").append(jsonEscape(first.payloadName)).append("\",\n");
         sb.append(indent).append("  \"payloadType\": \"").append(jsonEscape(first.payloadType)).append("\",\n");
+        if (includePhaseMetadata) {
+            sb.append(indent).append("  \"cameraRole\": ")
+                    .append(formatNullableString(first.cameraRole)).append(",\n");
+        }
         sb.append(indent).append("  \"visibilityConstraint\": ");
         appendVisibilityConstraintJson(sb, first.visibilityConstraint);
         sb.append(",\n");
@@ -283,7 +316,7 @@ final class BallisticResultWriter {
         List<List<SatelliteVisibilityResult>> targetGroups = groupArcsByTarget(arcs);
         for (int ti = 0; ti < targetGroups.size(); ti++) {
             if (ti > 0) sb.append(",\n");
-            appendSatelliteTargetJson(sb, targetGroups.get(ti), indent + "    ");
+            appendSatelliteTargetJson(sb, targetGroups.get(ti), indent + "    ", includePhaseMetadata);
         }
         sb.append("\n").append(indent).append("  ]\n");
         sb.append(indent).append("}");
@@ -294,7 +327,7 @@ final class BallisticResultWriter {
     }
 
     private static void appendSatelliteTargetJson(StringBuilder sb, List<SatelliteVisibilityResult> arcs,
-            String indent) {
+            String indent, boolean includePhaseMetadata) {
         SatelliteVisibilityResult first = arcs.get(0);
         sb.append(indent).append("{\n");
         sb.append(indent).append("  \"targetId\": \"").append(jsonEscape(first.targetId)).append("\",\n");
@@ -302,22 +335,34 @@ final class BallisticResultWriter {
         sb.append(indent).append("  \"payloadId\": \"").append(jsonEscape(first.payloadId)).append("\",\n");
         sb.append(indent).append("  \"payloadName\": \"").append(jsonEscape(first.payloadName)).append("\",\n");
         sb.append(indent).append("  \"payloadType\": \"").append(jsonEscape(first.payloadType)).append("\",\n");
+        if (includePhaseMetadata) {
+            sb.append(indent).append("  \"cameraRole\": ")
+                    .append(formatNullableString(first.cameraRole)).append(",\n");
+        }
         sb.append(indent).append("  \"visibleArcs\": [\n");
         for (int ai = 0; ai < arcs.size(); ai++) {
             if (ai > 0) sb.append(",\n");
-            appendVisibleArcJson(sb, arcs.get(ai), indent + "    ");
+            appendVisibleArcJson(sb, arcs.get(ai), indent + "    ", includePhaseMetadata);
         }
         sb.append("\n").append(indent).append("  ]\n");
         sb.append(indent).append("}");
     }
 
-    private static void appendVisibleArcJson(StringBuilder sb, SatelliteVisibilityResult arc, String indent) {
+    private static void appendVisibleArcJson(StringBuilder sb, SatelliteVisibilityResult arc, String indent,
+            boolean includePhaseMetadata) {
         VisibleWindowSummary summary = VisibleWindowSummary.fromArc(arc);
         sb.append(indent).append("{\n");
         sb.append(indent).append("  \"arcIndex\": ").append(arc.arcIndex).append(",\n");
         sb.append(indent).append("  \"payloadId\": \"").append(jsonEscape(arc.payloadId)).append("\",\n");
         sb.append(indent).append("  \"payloadName\": \"").append(jsonEscape(arc.payloadName)).append("\",\n");
         sb.append(indent).append("  \"payloadType\": \"").append(jsonEscape(arc.payloadType)).append("\",\n");
+        if (includePhaseMetadata) {
+            sb.append(indent).append("  \"cameraRole\": ")
+                    .append(formatNullableString(arc.cameraRole)).append(",\n");
+            sb.append(indent).append("  \"flightPhases\": ");
+            appendStringArrayJson(sb, arc.flightPhases);
+            sb.append(",\n");
+        }
         sb.append(indent).append("  \"startTime\": \"").append(jsonEscape(summary.startUtc)).append("\",\n");
         sb.append(indent).append("  \"endTime\": \"").append(jsonEscape(summary.endUtc)).append("\",\n");
         sb.append(indent).append("  \"startJ2000Sec\": ").append(formatJsonNumber(summary.startJ2000Sec)).append(",\n");
@@ -327,14 +372,14 @@ final class BallisticResultWriter {
         sb.append(indent).append("  \"trajectoryPoints\": [\n");
         for (int pi = 0; pi < arc.trajectoryPoints.size(); pi++) {
             if (pi > 0) sb.append(",\n");
-            appendTrajectoryPointJson(sb, arc.trajectoryPoints.get(pi), arc, indent + "    ");
+            appendTrajectoryPointJson(sb, arc.trajectoryPoints.get(pi), arc, indent + "    ", includePhaseMetadata);
         }
         sb.append("\n").append(indent).append("  ]\n");
         sb.append(indent).append("}");
     }
 
     private static void appendTrajectoryPointJson(StringBuilder sb, VisibleTrajectoryPoint point,
-            SatelliteVisibilityResult arc, String indent) {
+            SatelliteVisibilityResult arc, String indent, boolean includePhaseMetadata) {
         sb.append(indent).append("{");
         sb.append("\"longitudeDeg\": ").append(formatJsonNumber(point.longitudeDeg)).append(", ");
         sb.append("\"latitudeDeg\": ").append(formatJsonNumber(point.latitudeDeg)).append(", ");
@@ -342,10 +387,28 @@ final class BallisticResultWriter {
         sb.append("\"absoluteTimeJ2000Sec\": ").append(formatJsonNumber(point.absoluteTimeSec)).append(", ");
         sb.append("\"absoluteTimeUtc\": \"").append(j2000ToUtcMillis(point.absoluteTimeSec)).append("\", ");
         sb.append("\"relativeTimeSec\": ").append(formatJsonNumber(point.relativeTimeSec)).append(", ");
+        if (includePhaseMetadata) {
+            sb.append("\"flightPhase\": ").append(formatNullableString(point.flightPhase)).append(", ");
+        }
         sb.append("\"sourceTrajectoryUtc\": \"")
                 .append(j2000ToUtcMillis(sourceReferenceFor(arc) + point.relativeTimeSec))
                 .append("\"");
         sb.append("}");
+    }
+
+    private static String formatNullableString(String value) {
+        return value == null ? "null" : "\"" + jsonEscape(value) + "\"";
+    }
+
+    private static void appendStringArrayJson(StringBuilder sb, List<String> values) {
+        sb.append("[");
+        if (values != null) {
+            for (int i = 0; i < values.size(); i++) {
+                if (i > 0) sb.append(", ");
+                sb.append("\"").append(jsonEscape(values.get(i))).append("\"");
+            }
+        }
+        sb.append("]");
     }
 
     private static String jsonEscape(String s) {
