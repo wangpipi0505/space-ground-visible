@@ -1,0 +1,394 @@
+{
+  "delivery": "output/deliverables/20261202-141047",
+  "deliveryFiles": {
+    "dist.zip": {
+      "bytes": 1021471,
+      "sha256": "17000c75093190fabf00c3d7f2052519732de62e49dc2cdb3cfb2a139e61fc0b"
+    },
+    "SHA256SUMS.txt": {
+      "bytes": 183,
+      "sha256": "16991b122d7fb859697e352b1938752733c30ca1c972ab44d0e47c45855eec21",
+      "lineEnding": "LF（可用 sha256sum -c 直接校验，已实测通过）"
+    },
+    "space-ground-visible-vue2-source-dist.zip": {
+      "bytes": 132210698,
+      "sha256": "0376a6af3e42257c8b86677a39461642a744c5878a652447d25abcbe13d38737"
+    }
+  },
+  "packageDirectory": "space-ground-visible-vue2-source-dist",
+  "template": "output/deliverables/20261123-175537",
+  "runtimeDirectory": "verification/runtime/vue2-delivery-20261202/20261202-141047",
+  "toolchain": {
+    "java": "1.8.0_472",
+    "maven": "3.9.16",
+    "node": "14.21.3",
+    "pnpm": "7.33.7",
+    "vite": "4.5.14"
+  },
+  "sourceCommit": "51265c1c938afdf851a5939b1d7086ec6f64aef1",
+  "businessCommit": "87a545219893cabcebba8ac086933525f2ce485f",
+  "sourceFilesVerified": 578,
+  "requestedVersions": {
+    "springBoot": "2.2.5.RELEASE",
+    "mybatisPlus": "3.3.1",
+    "minio": "8.2.2",
+    "poi": "4.1.2"
+  },
+  "requiredRepositoryArtifacts": [
+    "org/springframework/boot/spring-boot-starter-parent/2.2.5.RELEASE/spring-boot-starter-parent-2.2.5.RELEASE.pom",
+    "org/springframework/boot/spring-boot-starter-web/2.2.5.RELEASE/spring-boot-starter-web-2.2.5.RELEASE.jar",
+    "com/baomidou/mybatis-plus-boot-starter/3.3.1/mybatis-plus-boot-starter-3.3.1.jar",
+    "com/baomidou/mybatis-plus-core/3.3.1/mybatis-plus-core-3.3.1.jar",
+    "io/minio/minio/8.2.2/minio-8.2.2.jar",
+    "org/apache/poi/poi/4.1.2/poi-4.1.2.jar",
+    "org/apache/poi/poi-ooxml/4.1.2/poi-ooxml-4.1.2.jar"
+  ],
+  "repositoryFileCount": 1790,
+  "repositoryReusedFromTemplateByteIdentical": 1790,
+  "runtimeLibrariesMatchTestedJar": true,
+  "templateDependenciesByteIdentical": 7866,
+  "frontendStaticFilesByteIdentical": 8,
+  "frontendStaticReference": "prepare 阶段在工作区用 Node14/pnpm7 新构建，包内构建、解压重建与 dist.zip 均须与之一致",
+  "morningAcceptedDistComparison": {
+    "identicalToWorkspaceReference": false,
+    "morningJavaScript": [
+      "index-3991487c.js"
+    ],
+    "referenceJavaScript": [
+      "index-f24ad8db.js"
+    ],
+    "differingFiles": [
+      "assets/index-3991487c.js",
+      "assets/index-f24ad8db.js",
+      "index.html"
+    ]
+  },
+  "applicationClassesByteIdentical": 333,
+  "zipEntries": 10243,
+  "archives": [
+    {
+      "kind": "dist",
+      "path": "G:\\5-YG\\space-ground-visible\\output\\deliverables\\20261202-141047\\dist.zip",
+      "bytes": 1021471,
+      "sha256": "17000c75093190fabf00c3d7f2052519732de62e49dc2cdb3cfb2a139e61fc0b"
+    },
+    {
+      "kind": "complete",
+      "path": "G:\\5-YG\\space-ground-visible\\output\\deliverables\\20261202-141047\\space-ground-visible-vue2-source-dist.zip",
+      "bytes": 132210698,
+      "sha256": "0376a6af3e42257c8b86677a39461642a744c5878a652447d25abcbe13d38737"
+    }
+  ],
+  "originalArchivesUnchanged": true,
+  "topLevelEntries": [
+    "backend",
+    "dist.zip",
+    "docs",
+    "frontend",
+    "源码包说明.md"
+  ],
+  "entriesAddedSinceTemplate": [
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/api/ballistic/TargetPhaseNotesController.java",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/application/ballistic/TargetPhaseNotesService.java",
+    "backend/src/main/java/com/runisys/orbit/spacevisibility/domain/ballistic/visibility/TargetPhaseVisibility.java",
+    "frontend/dist/assets/index-f24ad8db.js",
+    "frontend/src/api/targetPhaseNotes.js",
+    "frontend/src/components/TargetPhaseNotes.vue"
+  ],
+  "entriesRemovedSinceTemplate": [
+    "frontend/dist/assets/index-fdb9e9c2.js"
+  ],
+  "openapiOperations": 39,
+  "extractedFrontendBuildExit": 0,
+  "extractedBackendOfflineBuildExit": 0,
+  "compiledBackendTestsIncluded": false,
+  "actualRuntimeLibraries": [
+    "HikariCP-3.4.2.jar",
+    "SparseBitSet-1.2.jar",
+    "checker-qual-3.5.0.jar",
+    "classmate-1.5.1.jar",
+    "commons-codec-1.13.jar",
+    "commons-collections4-4.4.jar",
+    "commons-compress-1.19.jar",
+    "commons-math3-3.6.1.jar",
+    "curvesapi-1.06.jar",
+    "error_prone_annotations-2.3.4.jar",
+    "failureaccess-1.0.1.jar",
+    "flyway-core-7.15.0.jar",
+    "guava-30.0-jre.jar",
+    "h2-1.4.200.jar",
+    "hibernate-validator-6.0.18.Final.jar",
+    "hipparchus-core-3.0.jar",
+    "hipparchus-filtering-3.0.jar",
+    "hipparchus-fitting-3.0.jar",
+    "hipparchus-geometry-3.0.jar",
+    "hipparchus-ode-3.0.jar",
+    "hipparchus-optim-3.0.jar",
+    "hipparchus-stat-3.0.jar",
+    "j2objc-annotations-1.3.jar",
+    "jackson-annotations-2.10.2.jar",
+    "jackson-core-2.10.2.jar",
+    "jackson-databind-2.10.2.jar",
+    "jackson-datatype-jdk8-2.10.2.jar",
+    "jackson-datatype-jsr310-2.10.2.jar",
+    "jackson-module-parameter-names-2.10.2.jar",
+    "jakarta.annotation-api-1.3.5.jar",
+    "jakarta.validation-api-2.0.2.jar",
+    "jboss-logging-3.4.1.Final.jar",
+    "jsqlparser-3.1.jar",
+    "jsr305-3.0.2.jar",
+    "jul-to-slf4j-1.7.30.jar",
+    "lib",
+    "listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar",
+    "log4j-api-2.12.1.jar",
+    "log4j-to-slf4j-2.12.1.jar",
+    "logback-classic-1.2.3.jar",
+    "logback-core-1.2.3.jar",
+    "minio-8.2.2.jar",
+    "mybatis-3.5.3.jar",
+    "mybatis-plus-3.3.1.jar",
+    "mybatis-plus-annotation-3.3.1.jar",
+    "mybatis-plus-boot-starter-3.3.1.jar",
+    "mybatis-plus-core-3.3.1.jar",
+    "mybatis-plus-extension-3.3.1.jar",
+    "mybatis-spring-2.0.3.jar",
+    "mysql-connector-j-8.0.33.jar",
+    "okhttp-3.14.7.jar",
+    "okio-1.17.2.jar",
+    "orekit-12.0.jar",
+    "poi-4.1.2.jar",
+    "poi-ooxml-4.1.2.jar",
+    "poi-ooxml-schemas-4.1.2.jar",
+    "protobuf-java-3.21.9.jar",
+    "simple-xml-safe-2.7.1.jar",
+    "slf4j-api-1.7.30.jar",
+    "snakeyaml-1.25.jar",
+    "spring-aop-5.2.4.RELEASE.jar",
+    "spring-beans-5.2.4.RELEASE.jar",
+    "spring-boot-2.2.5.RELEASE.jar",
+    "spring-boot-autoconfigure-2.2.5.RELEASE.jar",
+    "spring-boot-starter-2.2.5.RELEASE.jar",
+    "spring-boot-starter-jdbc-2.2.5.RELEASE.jar",
+    "spring-boot-starter-json-2.2.5.RELEASE.jar",
+    "spring-boot-starter-logging-2.2.5.RELEASE.jar",
+    "spring-boot-starter-tomcat-2.2.5.RELEASE.jar",
+    "spring-boot-starter-validation-2.2.5.RELEASE.jar",
+    "spring-boot-starter-web-2.2.5.RELEASE.jar",
+    "spring-context-5.2.4.RELEASE.jar",
+    "spring-core-5.2.4.RELEASE.jar",
+    "spring-expression-5.2.4.RELEASE.jar",
+    "spring-jcl-5.2.4.RELEASE.jar",
+    "spring-jdbc-5.2.4.RELEASE.jar",
+    "spring-tx-5.2.4.RELEASE.jar",
+    "spring-web-5.2.4.RELEASE.jar",
+    "spring-webmvc-5.2.4.RELEASE.jar",
+    "tomcat-embed-core-9.0.83.jar",
+    "tomcat-embed-el-9.0.83.jar",
+    "tomcat-embed-websocket-9.0.83.jar",
+    "xmlbeans-3.1.0.jar"
+  ],
+  "commands": {
+    "20261202-141047-extracted-backend-build-command.json": 0,
+    "20261202-141047-extracted-frontend-build-command.json": 0,
+    "portable-frontend-build-command.json": 0,
+    "workspace-frontend-build-command.json": 0
+  },
+  "jarSha256": "f84498bd0d6b5bc76057822e0f4f2e5ef8040fda59095fa2883b1814e438cf3a",
+  "sourceManifestSha256": "6f27dff3cd6a280c806b4b0e1b6ea26b55f988beccb19c7dbb861f9e4649b926",
+  "compatibilityVisibleArcs": 2,
+  "compatibilityVisibleSeconds": 9894,
+  "extractedStaticFrontendAndApiSmoked": true,
+  "compatibilityResponseMatchesPackagedExample": true,
+  "phaseConstraintSmoke": {
+    "candidateGroundBest": {
+      "offset": 2500,
+      "arcs": 3,
+      "seconds": 842.0
+    },
+    "candidateSpaceBest": {
+      "offset": 2900,
+      "arcs": 3,
+      "seconds": 230.0
+    },
+    "groundFineTrackingArcPhases": [
+      [
+        "BOOST"
+      ],
+      [
+        "REENTRY"
+      ]
+    ],
+    "acceptedServiceComparison": {
+      "identicalStructure": true,
+      "comparedNumbers": 81620,
+      "lastDigitDifferences": 38,
+      "maxRelativeDifference": 6.240633891115553e-13,
+      "numericTolerance": "max(2e-9, 1e-12×幅值, 8 ulp)；新启动的解压包服务与已长时间运行的验收服务处于不同 JIT 阶段",
+      "rawBytesIdentical": false,
+      "comparedBytes": 4907226
+    }
+  },
+  "phaseNotesValidateAndErrorMatchExamples": true,
+  "javascript": "assets/index-f24ad8db.js",
+  "browserVerification": {
+    "browser": "ZCode 内置浏览器（Chromium），视口 1440×1000",
+    "services": "vite preview 提供独立 dist.zip 解压的静态页 127.0.0.1:4186，/api 代理到解压包离线构建 JAR 的 127.0.0.1:8186",
+    "javascript": "assets/index-f24ad8db.js",
+    "displayed": {
+      "phaseGround": {
+        "activeMode": "阶段约束窗口",
+        "bestSummary": "2 可见弧段 131 s 累计可见时长 2500 s 最优发射偏移",
+        "group": "GROUND",
+        "requests": 1,
+        "rows": [
+          "SAT-A 载荷3（对地精跟） · 弧 1 目标1 · 助推段 2026/07/01 08:39:52.000 2026/07/01 08:40:40.000 48 s 49 点 轨迹",
+          "SAT-A 载荷3（对地精跟） · 弧 2 目标1 · 再入段 2026/07/01 08:50:20.000 2026/07/01 08:51:43.000 83 s 84 点 轨迹"
+        ]
+      },
+      "rawGround": {
+        "activeMode": "原始可见窗口",
+        "bestSummary": "1 可见弧段 855.900000215 s 累计可见时长 2500 s 最优发射偏移",
+        "group": "GROUND",
+        "requests": 1,
+        "rows": [
+          "SAT-A 载荷3 · 弧 1 目标1 2026/07/01 08:38:40.000 2026/07/01 08:52:55.900 855.900000215 s 857 点 轨迹"
+        ]
+      },
+      "rawSpace": {
+        "activeMode": "原始可见窗口",
+        "bestSummary": "2 可见弧段 238 s 累计可见时长 2900 s 最优发射偏移",
+        "group": "SPACE",
+        "requests": 1,
+        "rows": [
+          "SAT-A 载荷1 · 弧 1 目标1 2026/07/01 08:45:37.000 2026/07/01 08:48:57.000 200 s 201 点 轨迹",
+          "SAT-B 载荷2 · 弧 1 目标1 2026/07/01 08:54:52.000 2026/07/01 08:55:30.000 38 s 39 点 轨迹"
+        ]
+      },
+      "phaseSpaceAgain": {
+        "activeMode": "阶段约束窗口",
+        "bestSummary": "2 可见弧段 134 s 累计可见时长 2900 s 最优发射偏移",
+        "group": "SPACE",
+        "requests": 1,
+        "rows": [
+          "SAT-A 载荷1（对空监视） · 弧 1 目标1 · 关机后自由段 2026/07/01 08:47:21.000 2026/07/01 08:48:57.000 96 s 97 点 轨迹",
+          "SAT-B 载荷2（对空监视） · 弧 1 目标1 · 关机后自由段 2026/07/01 08:54:52.000 2026/07/01 08:55:30.000 38 s 39 点 轨迹"
+        ]
+      },
+      "phaseGroundAgain": {
+        "activeMode": "阶段约束窗口",
+        "bestSummary": "2 可见弧段 131 s 累计可见时长 2500 s 最优发射偏移",
+        "group": "GROUND",
+        "requests": 1,
+        "rows": [
+          "SAT-A 载荷3（对地精跟） · 弧 1 目标1 · 助推段 2026/07/01 08:39:52.000 2026/07/01 08:40:40.000 48 s 49 点 轨迹",
+          "SAT-A 载荷3（对地精跟） · 弧 2 目标1 · 再入段 2026/07/01 08:50:20.000 2026/07/01 08:51:43.000 83 s 84 点 轨迹"
+        ]
+      }
+    },
+    "downloadEqualsReceivedResponse": true,
+    "secondDownloadEqualsReplayBytes": true,
+    "coldVsWarm": {
+      "coldBytes": 2005073,
+      "coldSha256": "c526ecd69e91060e416afbe0e8201e7d69012f4fcd9cf9665751fe7b67e96536",
+      "warmBytes": 2005073,
+      "warmSha256": "536b85d572755130587ef47a56d1ff6d2ed61f34200b64204c689c408ed349e9",
+      "warmDownloadEqualsReplayBytes": true,
+      "comparedNumbers": 33551,
+      "lastDigitDifferences": 35,
+      "maxRelativeDifference": 6.240633891115553e-13
+    },
+    "independentRuleCheck": {
+      "problems": [],
+      "stat": {
+        "phase_arcs": 14,
+        "phase_points": 760,
+        "raw_points": 4400,
+        "groups": {
+          "SPACE": {
+            "best_offset": 2900,
+            "best_arc_count": 2,
+            "best_duration": 134.0
+          },
+          "GROUND": {
+            "best_offset": 2500,
+            "best_arc_count": 2,
+            "best_duration": 131.0
+          }
+        },
+        "offsets": 5
+      }
+    },
+    "screenshot": {
+      "path": "verification/runtime/vue2-delivery-20261202/20261202-141047/browser/delivered-package-phase-view.png",
+      "sha256": "b0f18b7bb3792852cd9ac98603813279ea9f70f19fb6c771df7e0bd29f373ac7"
+    },
+    "note": "首次计算用指针点击；之后的“计算”与“下载”指针点击超时，改用在页面内触发按钮的 click 事件完成"
+  },
+  "scripts": {
+    "prepare.py": "bdd827216b14acedf981a48bc0243fb68678bd7de27c6635f5873985a7ee4ce9",
+    "finish.py": "40917dc8bd291802df35013301397d7c68c10ef3ddfc2ddcea5045c51983ed26",
+    "smoke.py": "f9de2d7e4e32094eeb880e12e9e90d25e2fbb1096743e0364455155a878605ff",
+    "serve.py": "e0f56b5254745e0a1ac41663c1ff19ba1ebcba64c207695dda0926b80219a13a",
+    "browser_replay.py": "26542cee4f85bdc6cbf156cb28085c03ea0d9e938ab10258a2e0211e8276bd58",
+    "browser_compare.py": "b55020aadf6ae65fee2f6bd96d795f8e71a2a1cc014c8dc60b28956dd3c2b086"
+  },
+  "logs": {
+    "backend.log": {
+      "bytes": 9225,
+      "sha256": "6ff6ab1e56c10f33eabf880af0a7575807ce696178d4a8115d30fa7f435bfa40"
+    },
+    "frontend.log": {
+      "bytes": 78,
+      "sha256": "65437620a9e3745f35dec11f70587241e958d3640e5e1f183d58e79420d05ca8"
+    },
+    "portable-frontend-build-stderr.log": {
+      "bytes": 333,
+      "sha256": "769ca5ce68f677b545fc7cc701049b1a70c2588034a567d77385b9931102d03d"
+    },
+    "portable-frontend-build-stdout.log": {
+      "bytes": 643,
+      "sha256": "1c2276614b1bd5fbfec3be6ad4b8d810f0485cd29e36a1a771b0362b486fcdb1"
+    },
+    "workspace-frontend-build-stderr.log": {
+      "bytes": 333,
+      "sha256": "769ca5ce68f677b545fc7cc701049b1a70c2588034a567d77385b9931102d03d"
+    },
+    "workspace-frontend-build-stdout.log": {
+      "bytes": 837,
+      "sha256": "f15665778c2581f29b82442e046f3953a337c142b9c6392bbd862fab4dcc4241"
+    },
+    "20261202-141047-extracted-backend-build-stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "20261202-141047-extracted-backend-build-stdout.txt": {
+      "bytes": 2576,
+      "sha256": "83995bb28f361b4382d65e84c3fcbb8291cdc04b1ec34e130bcf8faa5e5d0dd4"
+    },
+    "20261202-141047-extracted-frontend-build-stderr.txt": {
+      "bytes": 333,
+      "sha256": "769ca5ce68f677b545fc7cc701049b1a70c2588034a567d77385b9931102d03d"
+    },
+    "20261202-141047-extracted-frontend-build-stdout.txt": {
+      "bytes": 650,
+      "sha256": "d29263c9bc8a7d038e7ccdc4094d8ea97b34adf041fd285fe5d4a0eb0aaf5fa9"
+    },
+    "20261202-141047-extracted-backend-build-command.json": {
+      "bytes": 594,
+      "sha256": "8eb32db305363daab39492ed828ff60a3248dc065c583106b8e76f208f2da65e"
+    },
+    "20261202-141047-extracted-frontend-build-command.json": {
+      "bytes": 591,
+      "sha256": "8ce10844a4ab8736edfbd5ca8d1b85bf685f58ad08dbd64dafbd2e8fd53e1830"
+    },
+    "portable-frontend-build-command.json": {
+      "bytes": 584,
+      "sha256": "8e1c799578a224295d7f026105656418a74f3358c128c1619cf2b9fe3c80d064"
+    },
+    "workspace-frontend-build-command.json": {
+      "bytes": 685,
+      "sha256": "9f74bb53677a0be5af42ea88ea466231c5a865af307fb531502c8c03e53f75c7"
+    }
+  },
+  "orekitDataFilesByteIdenticalToTemplate": 349
+}
