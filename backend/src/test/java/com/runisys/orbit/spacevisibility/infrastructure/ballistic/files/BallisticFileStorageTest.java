@@ -66,6 +66,18 @@ class BallisticFileStorageTest {
     }
 
     @Test
+    void 异常退出遗留的元数据临时文件在启动和周期清理时删除() throws Exception {
+        BallisticFileConfiguration config = configuration(60000);
+        Path crashed = Files.write(config.metadata.resolve("pending-crash.tmp"), new byte[]{1});
+        BallisticFileStorage storage = new BallisticFileStorage(config, new ObjectMapper());
+        assertFalse(Files.exists(crashed), "启动时必须回收上次异常退出遗留的 pending 临时文件");
+        Path leftover = Files.write(config.metadata.resolve("pending-leftover.tmp"), new byte[]{1});
+        storage.cleanupExpired();
+        assertFalse(Files.exists(leftover), "周期清理必须回收本次运行中删除失败遗留的 pending 临时文件");
+        assertCount(config.metadata, 0);
+    }
+
+    @Test
     void 过期清理保护全部活动租约关闭后才删除并注销ID() throws Exception {
         BallisticFileConfiguration config = configuration(1);
         BallisticFileStorage storage = new BallisticFileStorage(config, new ObjectMapper());

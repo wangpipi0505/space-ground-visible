@@ -1,0 +1,17 @@
+验证时间：2026-12-15
+工具链：Java 1.8.0_472 (Temurin)，Maven 3.9.16
+工作目录：G:\5-YG\space-ground-visible
+
+定向测试
+命令：mvn -f backend/pom.xml -Dtest=BallisticFileStorageTest test
+结果：[WARNING] Tests run: 9, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 1.641 s - in com.runisys.orbit.spacevisibility.infrastructure.ballistic.files.BallisticFileStorageTest
+结果：[INFO] BUILD SUCCESS
+结果：[INFO] Total time:  11.903 s
+
+后端全量回归
+命令：mvn -f backend/pom.xml test
+结果：[WARNING] Tests run: 414, Failures: 0, Errors: 0, Skipped: 1
+结果：[INFO] BUILD SUCCESS
+结果：[INFO] Total time:  01:19 min
+
+说明：1 项跳过为既有的 Windows 符号链接权限用例；原始日志为本目录内名称以 .log 结尾的同次运行输出。

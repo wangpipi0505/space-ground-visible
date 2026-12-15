@@ -55,6 +55,8 @@ public class BallisticFileStorage {
                 }
             }
         }
+        // 进程被强制终止或删除临时文件瞬时失败时，遗留的 pending 文件不参与登记读取，启动即回收。
+        cleanupPendingMetadata();
     }
 
     /**
@@ -265,7 +267,29 @@ public class BallisticFileStorage {
             LOGGER.warn("临时解析目录清理失败：{}", ex.getMessage());
         }
         cleanupUnregisteredUploads(cutoff);
+        cleanupPendingMetadata();
         cleanupResultWorkspaces(cutoff);
+    }
+
+    /**
+     * 回收异常退出遗留的 pending-*.tmp 元数据临时文件。
+     * save 与周期清理都在本实例锁内执行，且部署约定单进程独占目录，因此扫描到的临时文件必然无人正在写入；
+     * 删除失败只记录并等待下一轮重试，不能让残留文件长期累积。启动时也会执行一次。
+     */
+    private void cleanupPendingMetadata() {
+        int removed = 0;
+        try (DirectoryStream<Path> files = Files.newDirectoryStream(config.metadata, "pending-*.tmp")) {
+            for (Path file : files) {
+                if (Files.deleteIfExists(file)) {
+                    removed++;
+                }
+            }
+        } catch (IOException | RuntimeException ex) {
+            LOGGER.warn("待替换元数据临时文件清理失败：{}", ex.getMessage());
+        }
+        if (removed > 0) {
+            LOGGER.warn("已回收异常退出遗留的待替换元数据临时文件 {} 个", removed);
+        }
     }
 
     /** 仅凭元数据所有权标记回收独占目录；前缀不是所有权凭证，显式目录即使叫 fit-* 也不会被扫描。 */
