@@ -23,6 +23,7 @@ doc = read(DOC)
 space = read(os.path.join(RUNTIME, "space-probe.out"))
 ground = read(os.path.join(RUNTIME, "ground-probe.out"))
 downlink = read(os.path.join(RUNTIME, "downlink-probe.out"))
+sun = read(os.path.join(RUNTIME, "sun-compare.out"))
 cross = read(os.path.join(RUNTIME, "crosscheck.out"), encoding="utf-8", errors="replace")
 
 problems = []
@@ -117,6 +118,10 @@ evidence = [
     ("2 2026-01-01T18:29:15Z 2026-01-01T18:45:51Z 996.0 5.0491 7.4600 UMBRA UMBRA", downlink),
     ("3 2026-01-01T20:23:11Z 2026-01-01T20:34:34Z 683.0 5.0033 17.7730 UMBRA UMBRA", downlink),
     ("4 2026-01-01T22:21:13Z 2026-01-01T22:23:18Z 125.0 5.0001 8.2257 UMBRA UMBRA", downlink),
+    # 太阳模型对比探针
+    ("2026-03-01 0.000595 1.038e-05", sun),
+    ("2026-09-23 0.011353 1.982e-04", sun),
+    ("SUMMARY samples=14 minDeg=0.000595 maxDeg=0.011353 minRad=1.038e-05 maxRad=1.982e-04", sun),
 ]
 def squeeze(text):
     """忽略空白宽度与换行符差异，只比较非空白片段。"""
