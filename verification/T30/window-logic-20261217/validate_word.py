@@ -109,15 +109,15 @@ def main():
         if not condition:
             raise AssertionError(name)
 
-    check("文档标题 1 个、一级标题 6 个、二级标题 27 个",
+    check("文档标题 1 个、一级标题 6 个、二级标题 26 个（已删原 2.8 节）",
           sum(p.style.name == "Title" for p in doc.paragraphs) == 1
           and sum(p.style.name == "Heading 1" for p in doc.paragraphs) == 6
-          and sum(p.style.name == "Heading 2" for p in doc.paragraphs) == 27)
-    check("表格 19 张、题注 25 条（图 6 + 表 19）、OLE 对象 6 个、原生 OMML 公式 128 个",
+          and sum(p.style.name == "Heading 2" for p in doc.paragraphs) == 26)
+    check("表格 19 张、题注 25 条（图 6 + 表 19）、OLE 对象 6 个、原生 OMML 公式 126 个",
           len(doc.tables) == 19
           and sum(p.style.name == "题注文本" for p in doc.paragraphs) == 25
           and sum(len(p._element.xpath(".//w:object")) for p in doc.paragraphs) == 6
-          and len(list(doc.element.body.iter(qn("m:oMath")))) == 128)
+          and len(list(doc.element.body.iter(qn("m:oMath")))) == 126)
 
     normal = doc.styles["Normal"]
     ind = normal.element.find(qn("w:pPr")).find(qn("w:ind"))
@@ -153,7 +153,7 @@ def main():
     check("19 张表逐单元格普通文字与原稿一致（单元格内 OMML 公式单独计数）",
           tables == actual_tables)
 
-    # 当前 Markdown 的公式覆盖：10 个 $$ 显示块被拆成 36 行公式块，另有 92 处行内公式。
+    # 当前 Markdown 的公式覆盖：10 个 $$ 显示块被拆成 36 行公式块，另有 90 处行内公式。
     md_text = "\n".join(lines)
     display_blocks = re.findall(r"(?m)^\$\$\n(.*?)\n\$\$$", md_text, re.S)
     rest_text = re.sub(r"(?ms)^\$\$\n.*?\n\$\$$", "", md_text)

@@ -407,6 +407,10 @@ def add_table(doc: Document, rows, table_number: int) -> None:
     cap.paragraph_format.keep_with_next = True
     cap.paragraph_format.space_before = Pt(8)
     cap.paragraph_format.space_after = Pt(3)
+    if table_number == 19:
+        # 第 19 张表紧接章标题；略收紧章题/表题的段前后距，整表同页。
+        cap.paragraph_format.space_before = Pt(3)
+        cap.paragraph_format.space_after = Pt(1)
 
     header, body = rows[0], rows[1:]
     cols = len(header)
@@ -461,6 +465,8 @@ def add_table(doc: Document, rows, table_number: int) -> None:
             p.paragraph_format.first_line_indent = Pt(0)
             p.paragraph_format.space_before = Pt(0)
             p.paragraph_format.space_after = Pt(0)
+            if table_number == 19:
+                p.paragraph_format.line_spacing = 0.95
             # 小表尽量整表同页，避免只剩一行跨页；第 14、19 张本身跨页，交给表头重复。
             if table_number not in (14, 19) and r_idx < len(body):
                 p.paragraph_format.keep_with_next = True
@@ -560,8 +566,8 @@ def main():
             heading = doc.add_paragraph(line[3:].strip(), style="Heading 1")
             # 第 6 章只有一张大表，略收紧章前距和表注前后距，使表尾不单独落一页。
             if line.startswith("## 6 "):
-                heading.paragraph_format.space_before = Pt(10)
-                heading.paragraph_format.space_after = Pt(6)
+                heading.paragraph_format.space_before = Pt(6)
+                heading.paragraph_format.space_after = Pt(2)
             i += 1
             continue
         if line.startswith("### "):
@@ -619,6 +625,9 @@ def main():
         p = doc.add_paragraph(style="Normal")
         # 【公式定义】【实算中间量】等标签与紧随其后的公式/数据块同页。
         if line.startswith("【") and line.rstrip().endswith("】"):
+            p.paragraph_format.keep_with_next = True
+        # 算例的“输入。”标签与紧随其后的第一条参数项同页，避免标签单独留在页尾。
+        if line.startswith("**输入。**"):
             p.paragraph_format.keep_with_next = True
         add_inline_runs(p, line)
         i += 1

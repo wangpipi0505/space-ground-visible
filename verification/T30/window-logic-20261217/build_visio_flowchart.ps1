@@ -337,7 +337,7 @@ try {
     $yesLast = New-TransparentText -Page $p2 -Cx ($spineX + 0.24) -Cy 2.68 -Width 0.30 -Height 0.19 -Text '是' -FontSize 9.5 -TextColor $pass -Bold 1 -Align 1
 
     $footText = @'
-注 1：本图仅列标准载荷（GROUND / SPACE）的五项几何与载荷条件；历史圆锥载荷见正文 2.8 节。
+注 1：本图仅列标准载荷（GROUND / SPACE）的五项几何与载荷条件。
 注 2：空间目标任务在五项通过后，还须通过任务级“观测星—目标光照组合约束”（缺省 ANY 不限）；该过滤属于任务规划层。
 注 3：地面站传统路径只判站点仰角与卫星光照，不套用本图；挂接对地载荷时才复用上述判定。
 '@
@@ -412,7 +412,7 @@ try {
     $phaseNote3 = New-TransparentText -Page $p3 -Cx 9.00 -Cy 3.10 -Width 3.96 -Height 0.44 -Text "若有阶段配置：并行判阶段 / 海拔 / 角色`n载荷是否允许按「目标类型 × 阶段」查表（图 5）" -FontSize 9.4 -TextColor 'RGB(91,33,182)' -Align 1
     $usageNote3 = New-Box -Page $p3 -Cx 9.00 -Cy 2.16 -Width 3.95 -Height 1.18 -Text "对空载荷并非只用于空间目标：`n姿态窗口允许朝下且其他条件均满足时，`n也可观测地面目标。`n此时不必经过任务级光照组合过滤。" -Fill 'RGB(248,250,252)' -Line $grid -TextColor $muted -FontSize 10.3 -Rounding 0.09 -Bold 0 -LineWeight 0.85
 
-    $foot3 = New-TransparentText -Page $p3 -Cx 5.845 -Cy 0.56 -Width 11.1 -Height 0.46 -Text '注：标准对空 / 对地载荷共用单时刻公式，本页为对空载荷的默认约束与适用路径；历史配置见 2.8 节。' -FontSize 9.7 -TextColor $muted -Align 1
+    $foot3 = New-TransparentText -Page $p3 -Cx 5.845 -Cy 0.56 -Width 11.1 -Height 0.46 -Text '注：标准对空 / 对地载荷共用单时刻公式，本页为对空载荷的默认约束与适用路径。' -FontSize 9.7 -TextColor $muted -Align 1
 
     # =====================================================================
     # 图 4：标准对地载荷（GROUND）的观测流程
@@ -472,7 +472,7 @@ try {
     $phaseNote4 = New-TransparentText -Page $p4 -Cx 9.00 -Cy 3.10 -Width 3.96 -Height 0.44 -Text "若有阶段配置：并行判阶段 / 海拔 / 角色`n载荷是否允许按「目标类型 × 阶段」查表（图 5）" -FontSize 9.4 -TextColor 'RGB(91,33,182)' -Align 1
     $stationNote4 = New-Box -Page $p4 -Cx 9.00 -Cy 2.20 -Width 3.95 -Height 1.12 -Text "地面站链路（可选路径）`n在站点仰角、卫星光照要求之外，`n复用本页五项标准载荷判定。`n生产下传主线固定不启用这条路径。" -Fill $stationFill -Line $stationLine -TextColor $stationDark -FontSize 10.4 -Rounding 0.09 -Bold 0 -LineWeight 0.85
 
-    $foot4 = New-TransparentText -Page $p4 -Cx 5.845 -Cy 0.56 -Width 11.1 -Height 0.46 -Text '注：标准对空 / 对地载荷共用单时刻公式，本页为对地载荷的默认约束与适用路径；历史配置见 2.8 节。' -FontSize 9.7 -TextColor $muted -Align 1
+    $foot4 = New-TransparentText -Page $p4 -Cx 5.845 -Cy 0.56 -Width 11.1 -Height 0.46 -Text '注：标准对空 / 对地载荷共用单时刻公式，本页为对地载荷的默认约束与适用路径。' -FontSize 9.7 -TextColor $muted -Align 1
 
     # =====================================================================
     # 图 5：地面站下传窗口（站点仰角 + 光照，可选对地载荷）
@@ -593,7 +593,7 @@ try {
     }
 
     $matrixNote6 = New-TransparentText -Page $p6 -Cx 8.46 -Cy 2.49 -Width 5.12 -Height 1.30 -Text "角色：显式指定优先；标准载荷未指定时按监视引导。对空两种角色同权。`n口径：阶段、相机允许、海拔门槛三者取合取；海拔门槛全阶段生效。`n边界：阶段按固定顺序判定，发射前相对时间 < −1×10⁻⁹ s 不允许。`n前提：声明阶段参数才过滤；多目标任一目标声明时，`n其余目标也输出阶段结果（不过滤）。" -FontSize 9.25 -TextColor $muted -Align 0
-    $foot6 = New-TransparentText -Page $p6 -Cx 5.845 -Cy 0.56 -Width 11.05 -Height 0.46 -Text '注：阶段允许矩阵是业务规则，对标准载荷与历史兼容载荷的目标观测均按同一规则筛选；空间目标观测与地面站传统下传没有这一阶段过滤。' -FontSize 9.35 -TextColor $muted -Align 1
+    $foot6 = New-TransparentText -Page $p6 -Cx 5.845 -Cy 0.56 -Width 11.05 -Height 0.46 -Text '注：阶段允许矩阵是业务规则，对所有目标观测均按同一规则筛选；空间目标观测与地面站传统下传没有这一阶段过滤。' -FontSize 9.35 -TextColor $muted -Align 1
 
     # 图5（阶段约束）位于正文4.5节，图6（地面站）位于5.5节；按正文出现顺序调整 Visio 页序。
     $p5.Index = 6
