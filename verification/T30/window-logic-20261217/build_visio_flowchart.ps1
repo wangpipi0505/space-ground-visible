@@ -341,11 +341,171 @@ try {
     Set-Cell $foot2 'LeftMargin' '0.20 in'
     Set-Cell $foot2 'RightMargin' '0.20 in'
 
-    # 保存原生 Visio 文档，先确认退出状态，再分别以 Visio 导出两页 PNG。
+    # =====================================================================
+    # 图 3：标准对空载荷（SPACE）的观测流程
+    # =====================================================================
+    $p3 = $doc.Pages.Add()
+    Initialize-Page -Page $p3 -Name '图3 对空载荷观测流程'
+
+    $title3 = New-TransparentText -Page $p3 -Cx 4.75 -Cy 7.94 -Width 8.7 -Height 0.36 -Text '标准对空载荷观测流程（SPACE）' -FontSize 24 -TextColor $ink -Bold 1
+    $sub3 = New-TransparentText -Page $p3 -Cx 4.98 -Cy 7.59 -Width 9.1 -Height 0.26 -Text '与标准对地载荷共用单时刻五条件判定；差异集中在默认约束和取值语义。' -FontSize 10.5 -TextColor $muted
+    $deco3 = $p3.DrawLine(8.72, 7.88, 11.25, 7.88)
+    Set-Cell $deco3 'LineColor' $spaceLine
+    Set-Cell $deco3 'LineWeight' '2.2 pt'
+    Set-Cell $deco3 'BeginArrow' '0'
+    Set-Cell $deco3 'EndArrow' '0'
+
+    $panelLeft3 = New-Box -Page $p3 -Cx 3.46 -Cy 4.22 -Width 6.08 -Height 6.28 -Fill $spaceFill -Line $spaceLine -Rounding 0.16 -LineWeight 1.1
+    $panelRight3 = New-Box -Page $p3 -Cx 9.00 -Cy 4.22 -Width 4.52 -Height 6.28 -Fill 'RGB(248,250,252)' -Line $grid -Rounding 0.16 -LineWeight 1.0
+    $headL3 = New-TransparentText -Page $p3 -Cx 3.45 -Cy 7.02 -Width 5.72 -Height 0.30 -Text 'A. 单时刻判定（与对地共用公式和顺序）' -FontSize 14.2 -TextColor $spaceDark -Bold 1 -Align 0
+
+    $airRows = @(
+        "① 视线有效且未被地球遮挡`n按目标类型采用空间 / 弹道遮挡口径",
+        "② 探测距离：1000 km ≤ d ≤ 4000 km（默认）`n恰好等于边界也通过；最远距离 0 表示不限",
+        "③ 太阳回避：α ≥ 90°（默认）`n观测星处于地球本影时，本项豁免",
+        "④ 姿态窗口（LVLH，默认窗口）`n俯仰 −4°～60°；方位 90°～270°",
+        "⑤ 跟踪角速度：ω ≤ 0.3°/s（默认）`n配置值 0 或 −1 表示不限；启动角速度不参与判定"
+    )
+    $airYs = @(6.42, 5.66, 4.90, 4.14, 3.38)
+    $leftCenters3 = @(3.42)
+    for ($i = 0; $i -lt $airRows.Count; $i++) {
+        $rowBox = New-Box -Page $p3 -Cx 3.42 -Cy $airYs[$i] -Width 5.64 -Height 0.60 -Text $airRows[$i] -Fill $white -Line $spaceLine -TextColor $ink -FontSize 11.8 -Rounding 0.08 -Bold 0 -LineWeight 0.95
+        if ($i -lt $airRows.Count - 1) {
+            New-Arrow -Page $p3 -X1 3.42 -Y1 ($airYs[$i] - 0.30) -X2 3.42 -Y2 ($airYs[$i + 1] + 0.30) -Color $space -Weight 1.25 | Out-Null
+        }
+    }
+    $airPass = New-Box -Page $p3 -Cx 3.42 -Cy 2.58 -Width 4.70 -Height 0.44 -Text '五项全过 → 单时刻几何 / 载荷可见' -Fill $passFill -Line $passLine -TextColor $pass -FontSize 12.4 -Rounding 0.12 -Bold 1 -LineWeight 1.2
+    New-Arrow -Page $p3 -X1 3.42 -Y1 3.08 -X2 3.42 -Y2 2.80 -Color $pass -Weight 1.25 | Out-Null
+    $airFootnoteBox = New-TransparentText -Page $p3 -Cx 3.42 -Cy 1.68 -Width 5.50 -Height 0.68 -Text "任务级光照组合过滤不属于上述五项判定。`n对空间目标任务，它在五项通过之后另行检查（见右侧分支）。" -FontSize 10.2 -TextColor $muted -Align 0
+
+    $headR3 = New-TransparentText -Page $p3 -Cx 9.00 -Cy 7.02 -Width 4.18 -Height 0.30 -Text 'B. 后续流程按目标类型选择' -FontSize 14.2 -TextColor $ink -Bold 1 -Align 0
+    $introR3 = New-TransparentText -Page $p3 -Cx 9.00 -Cy 6.63 -Width 4.10 -Height 0.46 -Text "对空 / 对地是载荷方向，不是目标类型。`n后续由输入的目标类型决定。" -FontSize 10.2 -TextColor $muted -Align 0
+
+    # 空间目标支路。
+    New-Box -Page $p3 -Cx 9.00 -Cy 6.08 -Width 3.80 -Height 0.32 -Text '观测空间目标' -Fill $space -Line $space -TextColor $white -FontSize 14.0 -Rounding 0.10 -Bold 1 | Out-Null
+    $miniCenters3 = @(7.70, 9.00, 10.30)
+    $miniSpaceTexts = @('轨道外推', '状态扫描', '归一 / 选优')
+    $miniWidth = 1.16
+    for ($i = 0; $i -lt 3; $i++) {
+        New-Box -Page $p3 -Cx $miniCenters3[$i] -Cy 5.54 -Width $miniWidth -Height 0.46 -Text $miniSpaceTexts[$i] -Fill $white -Line $spaceLine -TextColor $spaceDark -FontSize 11.2 -Rounding 0.07 -Bold 0 -LineWeight 0.9 | Out-Null
+        if ($i -lt 2) {
+            New-Arrow -Page $p3 -X1 ($miniCenters3[$i] + $miniWidth / 2.0) -Y1 5.54 -X2 ($miniCenters3[$i + 1] - $miniWidth / 2.0) -Y2 5.54 -Color $space -Weight 1.1 | Out-Null
+        }
+    }
+    $taskFilterBox = New-Box -Page $p3 -Cx 9.00 -Cy 4.94 -Width 4.05 -Height 0.44 -Text "空间目标：再叠加任务级光照组合过滤`nANY（缺省）表示不限，其余模式按允许状态过滤" -Fill 'RGB(245,240,255)' -Line 'RGB(167,139,250)' -TextColor 'RGB(91,33,182)' -FontSize 9.7 -Rounding 0.08 -Bold 0 -LineWeight 0.95
+    Set-Cell $taskFilterBox 'LinePattern' '2'
+
+    # 地面目标支路（使用对空载荷时仍走该目标类型分支）。
+    New-Box -Page $p3 -Cx 9.00 -Cy 4.17 -Width 3.80 -Height 0.32 -Text '观测地面目标' -Fill $ground -Line $ground -TextColor $white -FontSize 14.0 -Rounding 0.10 -Bold 1 | Out-Null
+    $miniGroundTexts = @('轨迹插值', '逐点判定', '稳定 / 选优')
+    for ($i = 0; $i -lt 3; $i++) {
+        New-Box -Page $p3 -Cx $miniCenters3[$i] -Cy 3.63 -Width $miniWidth -Height 0.46 -Text $miniGroundTexts[$i] -Fill $white -Line $groundLine -TextColor $groundDark -FontSize 11.2 -Rounding 0.07 -Bold 0 -LineWeight 0.9 | Out-Null
+        if ($i -lt 2) {
+            New-Arrow -Page $p3 -X1 ($miniCenters3[$i] + $miniWidth / 2.0) -Y1 3.63 -X2 ($miniCenters3[$i + 1] - $miniWidth / 2.0) -Y2 3.63 -Color $ground -Weight 1.1 | Out-Null
+        }
+    }
+    $usageNote3 = New-Box -Page $p3 -Cx 9.00 -Cy 2.16 -Width 3.95 -Height 1.18 -Text "对空载荷并非只用于空间目标：`n姿态窗口允许朝下且其他条件均满足时，`n也可观测地面目标。`n此时不必经过任务级光照组合过滤。" -Fill 'RGB(248,250,252)' -Line $grid -TextColor $muted -FontSize 10.3 -Rounding 0.09 -Bold 0 -LineWeight 0.85
+
+    $foot3 = New-TransparentText -Page $p3 -Cx 5.845 -Cy 0.56 -Width 11.1 -Height 0.46 -Text '注：标准对空 / 对地载荷共用单时刻公式，本页为对空载荷的默认约束与适用路径；历史配置见 2.8 节。' -FontSize 9.7 -TextColor $muted -Align 1
+
+    # =====================================================================
+    # 图 4：标准对地载荷（GROUND）的观测流程
+    # =====================================================================
+    $p4 = $doc.Pages.Add()
+    Initialize-Page -Page $p4 -Name '图4 对地载荷观测流程'
+
+    $title4 = New-TransparentText -Page $p4 -Cx 4.85 -Cy 7.94 -Width 8.9 -Height 0.36 -Text '标准对地载荷观测流程（GROUND）' -FontSize 24 -TextColor $ink -Bold 1
+    $sub4 = New-TransparentText -Page $p4 -Cx 5.00 -Cy 7.59 -Width 9.3 -Height 0.26 -Text '与标准对空载荷共用单时刻五条件判定；差异集中在默认约束、取值语义及可选地面站路径。' -FontSize 10.5 -TextColor $muted
+    $deco4 = $p4.DrawLine(8.78, 7.88, 11.25, 7.88)
+    Set-Cell $deco4 'LineColor' $groundLine
+    Set-Cell $deco4 'LineWeight' '2.2 pt'
+    Set-Cell $deco4 'BeginArrow' '0'
+    Set-Cell $deco4 'EndArrow' '0'
+
+    $panelLeft4 = New-Box -Page $p4 -Cx 3.46 -Cy 4.22 -Width 6.08 -Height 6.28 -Fill 'RGB(255,250,240)' -Line $groundLine -Rounding 0.16 -LineWeight 1.1
+    $panelRight4 = New-Box -Page $p4 -Cx 9.00 -Cy 4.22 -Width 4.52 -Height 6.28 -Fill 'RGB(248,250,252)' -Line $grid -Rounding 0.16 -LineWeight 1.0
+    $headL4 = New-TransparentText -Page $p4 -Cx 3.45 -Cy 7.02 -Width 5.72 -Height 0.30 -Text 'A. 单时刻判定（与对空共用公式和顺序）' -FontSize 14.2 -TextColor $groundDark -Bold 1 -Align 0
+
+    $groundRows = @(
+        "① 视线有效且未被地球遮挡`n按目标类型采用空间 / 弹道遮挡口径",
+        "② 探测距离：1000 km ≤ d ≤ 4000 km（默认）`n恰好等于边界也通过；最远距离 0 表示不限",
+        "③ 太阳回避：α ≥ 45°（默认）`n始终执行，不因观测星进入地球本影而豁免",
+        "④ 姿态窗口（LVLH，默认窗口）`n俯仰 −91°～0°；方位不限",
+        "⑤ 跟踪角速度：ω ≤ 1°/s（默认）`n配置 0 表示零速率（真的零）；−1 不允许；启动角速度不参与"
+    )
+    for ($i = 0; $i -lt $groundRows.Count; $i++) {
+        New-Box -Page $p4 -Cx 3.42 -Cy $airYs[$i] -Width 5.64 -Height 0.60 -Text $groundRows[$i] -Fill $white -Line $groundLine -TextColor $ink -FontSize 11.8 -Rounding 0.08 -Bold 0 -LineWeight 0.95 | Out-Null
+        if ($i -lt $groundRows.Count - 1) {
+            New-Arrow -Page $p4 -X1 3.42 -Y1 ($airYs[$i] - 0.30) -X2 3.42 -Y2 ($airYs[$i + 1] + 0.30) -Color $ground -Weight 1.25 | Out-Null
+        }
+    }
+    $groundPass = New-Box -Page $p4 -Cx 3.42 -Cy 2.58 -Width 4.70 -Height 0.44 -Text '五项全过 → 单时刻几何 / 载荷可见' -Fill $passFill -Line $passLine -TextColor $pass -FontSize 12.4 -Rounding 0.12 -Bold 1 -LineWeight 1.2
+    New-Arrow -Page $p4 -X1 3.42 -Y1 3.08 -X2 3.42 -Y2 2.80 -Color $pass -Weight 1.25 | Out-Null
+    $groundFootnoteBox = New-TransparentText -Page $p4 -Cx 3.42 -Cy 1.68 -Width 5.50 -Height 0.68 -Text "地面站链路挂接对地载荷时复用上述五项判定，`n但传统主线下传不启用它，只使用站点仰角与卫星光照。" -FontSize 10.2 -TextColor $muted -Align 0
+
+    $headR4 = New-TransparentText -Page $p4 -Cx 9.00 -Cy 7.02 -Width 4.18 -Height 0.30 -Text 'B. 后续流程按目标类型选择' -FontSize 14.2 -TextColor $ink -Bold 1 -Align 0
+    $introR4 = New-TransparentText -Page $p4 -Cx 9.00 -Cy 6.63 -Width 4.10 -Height 0.46 -Text "对空 / 对地是载荷方向，不是目标类型。`n后续由输入的目标类型决定。" -FontSize 10.2 -TextColor $muted -Align 0
+
+    New-Box -Page $p4 -Cx 9.00 -Cy 6.08 -Width 3.80 -Height 0.32 -Text '观测空间目标' -Fill $space -Line $space -TextColor $white -FontSize 14.0 -Rounding 0.10 -Bold 1 | Out-Null
+    for ($i = 0; $i -lt 3; $i++) {
+        New-Box -Page $p4 -Cx $miniCenters3[$i] -Cy 5.54 -Width $miniWidth -Height 0.46 -Text $miniSpaceTexts[$i] -Fill $white -Line $spaceLine -TextColor $spaceDark -FontSize 11.2 -Rounding 0.07 -Bold 0 -LineWeight 0.9 | Out-Null
+        if ($i -lt 2) {
+            New-Arrow -Page $p4 -X1 ($miniCenters3[$i] + $miniWidth / 2.0) -Y1 5.54 -X2 ($miniCenters3[$i + 1] - $miniWidth / 2.0) -Y2 5.54 -Color $space -Weight 1.1 | Out-Null
+        }
+    }
+    $taskFilterBox4 = New-Box -Page $p4 -Cx 9.00 -Cy 4.94 -Width 4.05 -Height 0.44 -Text "若用于观测空间目标：还要满足任务级光照组合过滤`nANY（缺省）表示不限，其余模式按允许状态过滤" -Fill 'RGB(245,240,255)' -Line 'RGB(167,139,250)' -TextColor 'RGB(91,33,182)' -FontSize 9.7 -Rounding 0.08 -Bold 0 -LineWeight 0.95
+    Set-Cell $taskFilterBox4 'LinePattern' '2'
+
+    New-Box -Page $p4 -Cx 9.00 -Cy 4.17 -Width 3.80 -Height 0.32 -Text '观测地面目标' -Fill $ground -Line $ground -TextColor $white -FontSize 14.0 -Rounding 0.10 -Bold 1 | Out-Null
+    for ($i = 0; $i -lt 3; $i++) {
+        New-Box -Page $p4 -Cx $miniCenters3[$i] -Cy 3.63 -Width $miniWidth -Height 0.46 -Text $miniGroundTexts[$i] -Fill $white -Line $groundLine -TextColor $groundDark -FontSize 11.2 -Rounding 0.07 -Bold 0 -LineWeight 0.9 | Out-Null
+        if ($i -lt 2) {
+            New-Arrow -Page $p4 -X1 ($miniCenters3[$i] + $miniWidth / 2.0) -Y1 3.63 -X2 ($miniCenters3[$i + 1] - $miniWidth / 2.0) -Y2 3.63 -Color $ground -Weight 1.1 | Out-Null
+        }
+    }
+    $stationNote4 = New-Box -Page $p4 -Cx 9.00 -Cy 2.20 -Width 3.95 -Height 1.12 -Text "地面站链路（可选路径）`n在站点仰角、卫星光照要求之外，`n复用本页五项标准载荷判定。`n生产下传主线固定不启用这条路径。" -Fill $stationFill -Line $stationLine -TextColor $stationDark -FontSize 10.4 -Rounding 0.09 -Bold 0 -LineWeight 0.85
+
+    $foot4 = New-TransparentText -Page $p4 -Cx 5.845 -Cy 0.56 -Width 11.1 -Height 0.46 -Text '注：标准对空 / 对地载荷共用单时刻公式，本页为对地载荷的默认约束与适用路径；历史配置见 2.8 节。' -FontSize 9.7 -TextColor $muted -Align 1
+
+    # =====================================================================
+    # 图 5：地面站下传窗口（站点仰角 + 光照，可选对地载荷）
+    # =====================================================================
+    $p5 = $doc.Pages.Add()
+    Initialize-Page -Page $p5 -Name '图5 地面站下传窗口流程'
+
+    $title5 = New-TransparentText -Page $p5 -Cx 4.35 -Cy 7.94 -Width 8.2 -Height 0.36 -Text '地面站下传窗口算法流程' -FontSize 24 -TextColor $ink -Bold 1
+    $sub5 = New-TransparentText -Page $p5 -Cx 5.25 -Cy 7.59 -Width 10.2 -Height 0.26 -Text '生产主线用“站点仰角 + 卫星光照”；挂接对地载荷时才追加标准五项判定。' -FontSize 10.5 -TextColor $muted
+    $deco5 = $p5.DrawLine(8.32, 7.88, 11.25, 7.88)
+    Set-Cell $deco5 'LineColor' $stationLine
+    Set-Cell $deco5 'LineWeight' '2.2 pt'
+    Set-Cell $deco5 'BeginArrow' '0'
+    Set-Cell $deco5 'EndArrow' '0'
+
+    $start5 = New-Box -Page $p5 -Cx 5.845 -Cy 7.10 -Width 10.45 -Height 0.38 -Text '输入：卫星轨道 · 站址经纬高 · 时段与步长 · 仰角范围 · 光照要求 · 前 / 后保护 · 允许断链' -Fill $startFill -Line $startLine -TextColor $ink -FontSize 11.4 -Rounding 0.14 -Bold 0 -LineWeight 1.0
+    New-Arrow -Page $p5 -X1 5.845 -Y1 6.91 -X2 5.845 -Y2 6.72 -Color $muted | Out-Null
+
+    $stage1 = New-Box -Page $p5 -Cx 5.845 -Cy 6.38 -Width 10.55 -Height 0.66 -Text "① 站点几何与观测角（逐采样时刻）`n站址 WGS84 → ECEF；卫星 TEME → ECEF（GMST）；E = atan2(up, √(east² + north²))`n保存的最小观测角为正时折半；最高仰角 ≤ 0 表示不限上限" -Fill $stationFill -Line $stationLine -TextColor $ink -FontSize 10.9 -Rounding 0.08 -Bold 0 -LineWeight 1.0
+    New-Arrow -Page $p5 -X1 5.845 -Y1 6.05 -X2 5.845 -Y2 5.94 -Color $station -Weight 1.25 | Out-Null
+    $stage2 = New-Box -Page $p5 -Cx 5.845 -Cy 5.59 -Width 10.55 -Height 0.68 -Text "② 单时刻可见性（状态为布尔值）`n站点仰角 E ∈ [Emin, Emax]；卫星光照满足 ANY / SUNLIT / SHADOW`n若挂接对地载荷：再通过标准五项判定（图 2）；否则只判仰角与光照" -Fill $white -Line $stationLine -TextColor $ink -FontSize 10.9 -Rounding 0.08 -Bold 0 -LineWeight 1.0
+    New-Arrow -Page $p5 -X1 5.845 -Y1 5.25 -X2 5.845 -Y2 5.14 -Color $station -Weight 1.25 | Out-Null
+    $stage3 = New-Box -Page $p5 -Cx 5.845 -Cy 4.82 -Width 10.55 -Height 0.62 -Text "③ 时间扫描：粗选 30 s → 自适应探针（最小关注事件 30 s）→ 精选 1 s`n布尔状态扫描；起点为首个可见采样点，原始终点为末个可见采样点" -Fill $stationFill -Line $stationLine -TextColor $ink -FontSize 10.9 -Rounding 0.08 -Bold 0 -LineWeight 1.0
+    New-Arrow -Page $p5 -X1 5.845 -Y1 4.51 -X2 5.845 -Y2 4.30 -Color $station -Weight 1.25 | Out-Null
+    $stage4 = New-Box -Page $p5 -Cx 5.845 -Cy 3.84 -Width 10.55 -Height 0.92 -Text "④ 窗口整理（固定顺序，顺序影响结果）`n1 状态型前保护（仅非 ANY 且前保护 > 0） → 2 排序并按允许断链归并`n→ 3 扣前 / 后保护（ANY 扣前；统一减后） → 4 瞬时段过滤（非 ANY 且前保护 > 0，<30 s 丢弃）" -Fill $white -Line $stationLine -TextColor $ink -FontSize 10.9 -Rounding 0.08 -Bold 0 -LineWeight 1.0
+    New-Arrow -Page $p5 -X1 5.845 -Y1 3.38 -X2 5.845 -Y2 3.10 -Color $station -Weight 1.25 | Out-Null
+    $stage5 = New-Box -Page $p5 -Cx 5.845 -Cy 2.86 -Width 10.55 -Height 0.48 -Text '⑤ 多链路覆盖归并：仅合并重叠或首尾相接窗口（间隔 1 ms 也不合并）' -Fill $stationFill -Line $stationLine -TextColor $ink -FontSize 10.9 -Rounding 0.08 -Bold 0 -LineWeight 1.0
+    New-Arrow -Page $p5 -X1 5.845 -Y1 2.62 -X2 5.845 -Y2 2.26 -Color $station -Weight 1.25 | Out-Null
+    $stage6 = New-Box -Page $p5 -Cx 5.845 -Cy 2.00 -Width 10.55 -Height 0.50 -Text "⑥ 校验与输出`n自选时段须完整落在单条覆盖窗口内；输出单链路窗口 + 连续覆盖窗口" -Fill $white -Line $stationLine -TextColor $ink -FontSize 10.9 -Rounding 0.08 -Bold 0 -LineWeight 1.0
+
+    $foot5 = New-TransparentText -Page $p5 -Cx 5.845 -Cy 0.77 -Width 10.95 -Height 0.76 -Text "注 1：生产下传主线只使用站点仰角与卫星光照，不挂接对地载荷；挂接载荷的路径复用图 2 五项标准载荷判定。`n注 2：ANY 模式不执行 30 s 瞬时段过滤；前 / 后保护、允许断链和最小观测角换算的细节见正文第 5 章。" -FontSize 9.5 -TextColor $muted -Align 1
+
+    # 保存原生 Visio 文档，先确认退出状态，再分别以 Visio 导出五页 PNG。
     $vsdx = Join-Path $OutputDirectory 'visible-window-algorithm-flow.vsdx'
     $png1 = Join-Path $OutputDirectory 'visible-window-algorithm-flow-overview.png'
     $png2 = Join-Path $OutputDirectory 'visible-window-algorithm-flow-single-sample.png'
-    foreach ($path in @($vsdx, $png1, $png2)) { if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path -Force } }
+    $png3 = Join-Path $OutputDirectory 'visible-window-algorithm-flow-air-payload.png'
+    $png4 = Join-Path $OutputDirectory 'visible-window-algorithm-flow-ground-payload.png'
+    $png5 = Join-Path $OutputDirectory 'visible-window-algorithm-flow-ground-station.png'
+    foreach ($path in @($vsdx, $png1, $png2, $png3, $png4, $png5)) { if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path -Force } }
 
     $script:Visio.ScreenUpdating = $true
     $script:Visio.EventsEnabled = $true
@@ -357,14 +517,23 @@ try {
     $script:Visio.Settings.RasterExportUseTransparencyColor = $false
     $p1.Export($png1)
     $p2.Export($png2)
+    $p3.Export($png3)
+    $p4.Export($png4)
+    $p5.Export($png5)
 
     if (-not (Test-Path -LiteralPath $vsdx)) { throw 'Visio 未生成 VSDX 文件' }
     if (-not (Test-Path -LiteralPath $png1)) { throw 'Visio 未导出第一页 PNG' }
     if (-not (Test-Path -LiteralPath $png2)) { throw 'Visio 未导出第二页 PNG' }
+    if (-not (Test-Path -LiteralPath $png3)) { throw 'Visio 未导出第三页 PNG' }
+    if (-not (Test-Path -LiteralPath $png4)) { throw 'Visio 未导出第四页 PNG' }
+    if (-not (Test-Path -LiteralPath $png5)) { throw 'Visio 未导出第五页 PNG' }
     Write-Host "VSDX: $vsdx ($((Get-Item -LiteralPath $vsdx).Length) bytes)"
     Write-Host "PNG1: $png1 ($((Get-Item -LiteralPath $png1).Length) bytes)"
     Write-Host "PNG2: $png2 ($((Get-Item -LiteralPath $png2).Length) bytes)"
-    Write-Host "Pages=$($doc.Pages.Count) ShapesP1=$($p1.Shapes.Count) ShapesP2=$($p2.Shapes.Count)"
+    Write-Host "PNG3: $png3 ($((Get-Item -LiteralPath $png3).Length) bytes)"
+    Write-Host "PNG4: $png4 ($((Get-Item -LiteralPath $png4).Length) bytes)"
+    Write-Host "PNG5: $png5 ($((Get-Item -LiteralPath $png5).Length) bytes)"
+    Write-Host "Pages=$($doc.Pages.Count) ShapesP1=$($p1.Shapes.Count) ShapesP2=$($p2.Shapes.Count) ShapesP3=$($p3.Shapes.Count) ShapesP4=$($p4.Shapes.Count) ShapesP5=$($p5.Shapes.Count)"
 }
 catch {
     Write-Host "BUILD_FAILED: $($_.Exception.Message)"
