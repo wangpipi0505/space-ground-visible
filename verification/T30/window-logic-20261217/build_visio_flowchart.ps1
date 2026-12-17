@@ -40,6 +40,11 @@ $pass = 'RGB(6,118,71)'
 $passFill = 'RGB(232,248,239)'
 $passLine = 'RGB(52,211,153)'
 
+$phase = 'RGB(109,40,217)'
+$phaseDark = 'RGB(76,29,149)'
+$phaseFill = 'RGB(247,243,255)'
+$phaseLine = 'RGB(167,139,250)'
+
 $fontName = 'Microsoft YaHei'
 $script:Visio = $null
 $script:Doc = $null
@@ -235,7 +240,7 @@ try {
     $groundSteps = @(
         "弹道 ECEF 插值并转 J2000`n观测星：二体 / J2 长期`n或 J2 数值 RK4（默认）",
         "逐点判定（默认 1 s）`n按卫星 / 载荷 / 目标维护状态链",
-        "稳定过滤：≥2 点且 ≥0.001 s`n可并列计算阶段 / 海拔约束窗口",
+        "稳定过滤：≥2 点且 ≥0.001 s`n有阶段配置时并行判阶段 / 海拔 / 角色",
         "候选 = 发射偏移`n按载荷类型累计时长，严格更大才选优"
     )
     $stationSteps = @(
@@ -404,6 +409,7 @@ try {
             New-Arrow -Page $p3 -X1 ($miniCenters3[$i] + $miniWidth / 2.0) -Y1 3.63 -X2 ($miniCenters3[$i + 1] - $miniWidth / 2.0) -Y2 3.63 -Color $ground -Weight 1.1 | Out-Null
         }
     }
+    $phaseNote3 = New-TransparentText -Page $p3 -Cx 9.00 -Cy 3.10 -Width 3.96 -Height 0.44 -Text "若有阶段配置：并行判阶段 / 海拔 / 角色`n载荷是否允许按「目标类型 × 阶段」查表（图 5）" -FontSize 9.4 -TextColor 'RGB(91,33,182)' -Align 1
     $usageNote3 = New-Box -Page $p3 -Cx 9.00 -Cy 2.16 -Width 3.95 -Height 1.18 -Text "对空载荷并非只用于空间目标：`n姿态窗口允许朝下且其他条件均满足时，`n也可观测地面目标。`n此时不必经过任务级光照组合过滤。" -Fill 'RGB(248,250,252)' -Line $grid -TextColor $muted -FontSize 10.3 -Rounding 0.09 -Bold 0 -LineWeight 0.85
 
     $foot3 = New-TransparentText -Page $p3 -Cx 5.845 -Cy 0.56 -Width 11.1 -Height 0.46 -Text '注：标准对空 / 对地载荷共用单时刻公式，本页为对空载荷的默认约束与适用路径；历史配置见 2.8 节。' -FontSize 9.7 -TextColor $muted -Align 1
@@ -463,6 +469,7 @@ try {
             New-Arrow -Page $p4 -X1 ($miniCenters3[$i] + $miniWidth / 2.0) -Y1 3.63 -X2 ($miniCenters3[$i + 1] - $miniWidth / 2.0) -Y2 3.63 -Color $ground -Weight 1.1 | Out-Null
         }
     }
+    $phaseNote4 = New-TransparentText -Page $p4 -Cx 9.00 -Cy 3.10 -Width 3.96 -Height 0.44 -Text "若有阶段配置：并行判阶段 / 海拔 / 角色`n载荷是否允许按「目标类型 × 阶段」查表（图 5）" -FontSize 9.4 -TextColor 'RGB(91,33,182)' -Align 1
     $stationNote4 = New-Box -Page $p4 -Cx 9.00 -Cy 2.20 -Width 3.95 -Height 1.12 -Text "地面站链路（可选路径）`n在站点仰角、卫星光照要求之外，`n复用本页五项标准载荷判定。`n生产下传主线固定不启用这条路径。" -Fill $stationFill -Line $stationLine -TextColor $stationDark -FontSize 10.4 -Rounding 0.09 -Bold 0 -LineWeight 0.85
 
     $foot4 = New-TransparentText -Page $p4 -Cx 5.845 -Cy 0.56 -Width 11.1 -Height 0.46 -Text '注：标准对空 / 对地载荷共用单时刻公式，本页为对地载荷的默认约束与适用路径；历史配置见 2.8 节。' -FontSize 9.7 -TextColor $muted -Align 1
@@ -471,7 +478,7 @@ try {
     # 图 5：地面站下传窗口（站点仰角 + 光照，可选对地载荷）
     # =====================================================================
     $p5 = $doc.Pages.Add()
-    Initialize-Page -Page $p5 -Name '图5 地面站下传窗口流程'
+    Initialize-Page -Page $p5 -Name '图6 地面站下传窗口流程'
 
     $title5 = New-TransparentText -Page $p5 -Cx 4.35 -Cy 7.94 -Width 8.2 -Height 0.36 -Text '地面站下传窗口算法流程' -FontSize 24 -TextColor $ink -Bold 1
     $sub5 = New-TransparentText -Page $p5 -Cx 5.25 -Cy 7.59 -Width 10.2 -Height 0.26 -Text '生产主线用“站点仰角 + 卫星光照”；挂接对地载荷时才追加标准五项判定。' -FontSize 10.5 -TextColor $muted
@@ -498,14 +505,108 @@ try {
 
     $foot5 = New-TransparentText -Page $p5 -Cx 5.845 -Cy 0.77 -Width 10.95 -Height 0.76 -Text "注 1：生产下传主线只使用站点仰角与卫星光照，不挂接对地载荷；挂接载荷的路径复用图 2 五项标准载荷判定。`n注 2：ANY 模式不执行 30 s 瞬时段过滤；前 / 后保护、允许断链和最小观测角换算的细节见正文第 5 章。" -FontSize 9.5 -TextColor $muted -Align 1
 
-    # 保存原生 Visio 文档，先确认退出状态，再分别以 Visio 导出五页 PNG。
+    # =====================================================================
+    # 图 6：地面目标的阶段约束窗口（与原始窗口并列计算）
+    # =====================================================================
+    $p6 = $doc.Pages.Add()
+    Initialize-Page -Page $p6 -Name '图5 地面目标阶段约束流程'
+
+    $title6 = New-TransparentText -Page $p6 -Cx 4.60 -Cy 7.94 -Width 8.7 -Height 0.36 -Text '地面目标阶段约束窗口流程' -FontSize 24 -TextColor $ink -Bold 1
+    $sub6 = New-TransparentText -Page $p6 -Cx 5.25 -Cy 7.59 -Width 10.25 -Height 0.26 -Text '适用于弹道 / 高超目标；与原始可见性并列计算，原窗口不变，不自动切换载荷。' -FontSize 10.5 -TextColor $muted
+    $deco6 = $p6.DrawLine(8.64, 7.88, 11.25, 7.88)
+    Set-Cell $deco6 'LineColor' $phaseLine
+    Set-Cell $deco6 'LineWeight' '2.2 pt'
+    Set-Cell $deco6 'BeginArrow' '0'
+    Set-Cell $deco6 'EndArrow' '0'
+
+    $panelLeft6 = New-Box -Page $p6 -Cx 2.90 -Cy 4.20 -Width 4.98 -Height 6.32 -Fill $phaseFill -Line $phaseLine -Rounding 0.16 -LineWeight 1.1
+    $panelRight6 = New-Box -Page $p6 -Cx 8.46 -Cy 4.20 -Width 5.60 -Height 6.32 -Fill 'RGB(248,250,252)' -Line $grid -Rounding 0.16 -LineWeight 1.0
+    $headL6 = New-TransparentText -Page $p6 -Cx 2.90 -Cy 7.03 -Width 4.60 -Height 0.30 -Text 'A. 每个采样点的并列状态机' -FontSize 14.2 -TextColor $phaseDark -Bold 1 -Align 0
+
+    $orig6 = New-Box -Page $p6 -Cx 2.90 -Cy 6.39 -Width 4.48 -Height 0.56 -Text "原始路径（始终计算）`n几何 / 载荷可见 → 独立状态链 → 原始窗口不变" -Fill $passFill -Line $passLine -TextColor $pass -FontSize 10.9 -Rounding 0.09 -Bold 0 -LineWeight 0.95
+    New-Arrow -Page $p6 -X1 2.90 -Y1 6.11 -X2 2.90 -Y2 5.92 -Color $phase -Weight 1.25 | Out-Null
+
+    $stageRows = @(
+        "① 判阶段：目标类型 + 相对发射秒数",
+        "② 判相机允许：目标类型 × 阶段 × 载荷大类 / 角色",
+        "③ 判海拔（全阶段）：目标 WGS84 海拔 ≥ 最低海拔门槛"
+    )
+    $stageYs = @(5.68, 5.06, 4.44)
+    for ($i = 0; $i -lt 3; $i++) {
+        New-Box -Page $p6 -Cx 2.90 -Cy $stageYs[$i] -Width 4.48 -Height 0.44 -Text $stageRows[$i] -Fill $white -Line $phaseLine -TextColor $ink -FontSize 10.8 -Rounding 0.08 -Bold 0 -LineWeight 0.95 | Out-Null
+        if ($i -lt 2) {
+            New-Arrow -Page $p6 -X1 2.90 -Y1 ($stageYs[$i] - 0.22) -X2 2.90 -Y2 ($stageYs[$i + 1] + 0.22) -Color $phase -Weight 1.25 | Out-Null
+        }
+    }
+    New-Arrow -Page $p6 -X1 2.90 -Y1 4.22 -X2 2.90 -Y2 4.02 -Color $phase -Weight 1.25 | Out-Null
+    $phaseAnd6 = New-Box -Page $p6 -Cx 2.90 -Cy 3.77 -Width 4.48 -Height 0.48 -Text '阶段可见 = 原始可见 AND 相机允许 AND 海拔允许' -Fill $white -Line $phase -TextColor $phaseDark -FontSize 10.8 -Rounding 0.08 -Bold 1 -LineWeight 0.95
+    New-Arrow -Page $p6 -X1 2.90 -Y1 3.53 -X2 2.90 -Y2 3.32 -Color $phase -Weight 1.25 | Out-Null
+    $phaseStable6 = New-Box -Page $p6 -Cx 2.90 -Cy 3.07 -Width 4.48 -Height 0.48 -Text '独立状态链 → 稳定过滤（≥2 点且时长 ≥0.001 s）' -Fill $white -Line $phaseLine -TextColor $ink -FontSize 10.6 -Rounding 0.08 -Bold 0 -LineWeight 0.95
+    New-Arrow -Page $p6 -X1 2.90 -Y1 2.83 -X2 2.90 -Y2 2.62 -Color $phase -Weight 1.25 | Out-Null
+    $phaseOut6 = New-Box -Page $p6 -Cx 2.90 -Cy 2.37 -Width 3.74 -Height 0.44 -Text '阶段约束窗口（独立输出）' -Fill $phaseDark -Line $phaseDark -TextColor $white -FontSize 12.0 -Rounding 0.11 -Bold 1 -LineWeight 1.0
+    $phaseNote6 = New-TransparentText -Page $p6 -Cx 2.90 -Cy 1.57 -Width 4.45 -Height 0.76 -Text "未配置阶段的目标不做过滤；`n不自动切换载荷，只按允许矩阵筛选原有的每颗卫星 / 每个载荷结果。`n原窗口与阶段窗口分别输出。" -FontSize 9.8 -TextColor $muted -Align 0
+
+    $headR6 = New-TransparentText -Page $p6 -Cx 8.46 -Cy 7.03 -Width 5.25 -Height 0.30 -Text 'B. 载荷允许矩阵（目标类型 × 阶段）' -FontSize 14.2 -TextColor $ink -Bold 1 -Align 0
+    $legend6 = New-TransparentText -Page $p6 -Cx 8.46 -Cy 6.72 -Width 5.10 -Height 0.24 -Text '✓ 允许　　× 不允许　　对空：两类相机角色同权' -FontSize 9.4 -TextColor $muted -Align 0
+
+    $colWidths = @(0.95, 1.82, 0.93, 0.86, 0.82)
+    $colNames = @('目标类型', '飞行阶段', "对地`n监视引导", "对地`n精跟", "对空`n两类角色相同")
+    $colX = @()
+    $cursor = 5.77
+    for ($c = 0; $c -lt $colWidths.Count; $c++) {
+        $colX += $cursor + $colWidths[$c] / 2.0
+        $cursor += $colWidths[$c]
+    }
+    for ($c = 0; $c -lt $colWidths.Count; $c++) {
+        New-Box -Page $p6 -Cx $colX[$c] -Cy 6.36 -Width $colWidths[$c] -Height 0.52 -Text $colNames[$c] -Fill $phaseDark -Line $phaseDark -TextColor $white -FontSize 9.4 -Rounding 0.02 -Bold 1 -LineWeight 0.6 | Out-Null
+    }
+
+    $matrixRows = @(
+        @{ Type = '弹道'; Phase = '助推段'; GroundSurveillance = $true; GroundFine = $true; Air = $false },
+        @{ Type = '弹道'; Phase = '关机后自由段'; GroundSurveillance = $true; GroundFine = $false; Air = $true },
+        @{ Type = '弹道'; Phase = '再入段'; GroundSurveillance = $true; GroundFine = $true; Air = $false },
+        @{ Type = '高超'; Phase = '助推段'; GroundSurveillance = $true; GroundFine = $true; Air = $false },
+        @{ Type = '高超'; Phase = '滑翔前过渡段'; GroundSurveillance = $false; GroundFine = $false; Air = $true },
+        @{ Type = '高超'; Phase = '滑翔段'; GroundSurveillance = $true; GroundFine = $true; Air = $false },
+        @{ Type = '高超'; Phase = '滑翔后间隔段'; GroundSurveillance = $false; GroundFine = $false; Air = $true },
+        @{ Type = '高超'; Phase = '再入段'; GroundSurveillance = $true; GroundFine = $true; Air = $false }
+    )
+    $rowTop = 6.10
+    $rowH = 0.365
+    for ($r = 0; $r -lt $matrixRows.Count; $r++) {
+        $row = $matrixRows[$r]
+        $cy = $rowTop - $rowH * ($r + 0.5)
+        $rowFill = if ($row.Type -eq '弹道') { $spaceFill } else { $groundFill }
+        New-Box -Page $p6 -Cx $colX[0] -Cy $cy -Width $colWidths[0] -Height $rowH -Text $row.Type -Fill $rowFill -Line $grid -TextColor $ink -FontSize 9.7 -Rounding 0.02 -Bold 1 -LineWeight 0.55 | Out-Null
+        New-Box -Page $p6 -Cx $colX[1] -Cy $cy -Width $colWidths[1] -Height $rowH -Text $row.Phase -Fill $rowFill -Line $grid -TextColor $ink -FontSize 9.5 -Rounding 0.02 -Bold 0 -LineWeight 0.55 | Out-Null
+        $marks = @(
+            @{ Allowed = $row.GroundSurveillance },
+            @{ Allowed = $row.GroundFine },
+            @{ Allowed = $row.Air }
+        )
+        for ($m = 0; $m -lt 3; $m++) {
+            $allowed = $marks[$m].Allowed
+            $mark = if ($allowed) { '✓' } else { '×' }
+            $markColor = if ($allowed) { $pass } else { $reject }
+            New-Box -Page $p6 -Cx $colX[2 + $m] -Cy $cy -Width $colWidths[2 + $m] -Height $rowH -Text $mark -Fill $rowFill -Line $grid -TextColor $markColor -FontSize 12.0 -Rounding 0.02 -Bold 1 -LineWeight 0.55 | Out-Null
+        }
+    }
+
+    $matrixNote6 = New-TransparentText -Page $p6 -Cx 8.46 -Cy 2.49 -Width 5.12 -Height 1.30 -Text "角色：显式指定优先；标准载荷未指定时按监视引导。对空两种角色同权。`n口径：阶段、相机允许、海拔门槛三者取合取；海拔门槛全阶段生效。`n边界：阶段按固定顺序判定，发射前相对时间 < −1×10⁻⁹ s 不允许。`n前提：声明阶段参数才过滤；多目标任一目标声明时，`n其余目标也输出阶段结果（不过滤）。" -FontSize 9.25 -TextColor $muted -Align 0
+    $foot6 = New-TransparentText -Page $p6 -Cx 5.845 -Cy 0.56 -Width 11.05 -Height 0.46 -Text '注：阶段允许矩阵是业务规则，对标准载荷与历史兼容载荷的目标观测均按同一规则筛选；空间目标观测与地面站传统下传没有这一阶段过滤。' -FontSize 9.35 -TextColor $muted -Align 1
+
+    # 图5（阶段约束）位于正文4.5节，图6（地面站）位于5.5节；按正文出现顺序调整 Visio 页序。
+    $p5.Index = 6
+
+    # 保存原生 Visio 文档，先确认退出状态，再分别以 Visio 导出六页 PNG。
     $vsdx = Join-Path $OutputDirectory 'visible-window-algorithm-flow.vsdx'
     $png1 = Join-Path $OutputDirectory 'visible-window-algorithm-flow-overview.png'
     $png2 = Join-Path $OutputDirectory 'visible-window-algorithm-flow-single-sample.png'
     $png3 = Join-Path $OutputDirectory 'visible-window-algorithm-flow-air-payload.png'
     $png4 = Join-Path $OutputDirectory 'visible-window-algorithm-flow-ground-payload.png'
     $png5 = Join-Path $OutputDirectory 'visible-window-algorithm-flow-ground-station.png'
-    foreach ($path in @($vsdx, $png1, $png2, $png3, $png4, $png5)) { if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path -Force } }
+    $png6 = Join-Path $OutputDirectory 'visible-window-algorithm-flow-target-phase.png'
+    foreach ($path in @($vsdx, $png1, $png2, $png3, $png4, $png5, $png6)) { if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path -Force } }
 
     $script:Visio.ScreenUpdating = $true
     $script:Visio.EventsEnabled = $true
@@ -520,6 +621,7 @@ try {
     $p3.Export($png3)
     $p4.Export($png4)
     $p5.Export($png5)
+    $p6.Export($png6)
 
     if (-not (Test-Path -LiteralPath $vsdx)) { throw 'Visio 未生成 VSDX 文件' }
     if (-not (Test-Path -LiteralPath $png1)) { throw 'Visio 未导出第一页 PNG' }
@@ -527,13 +629,15 @@ try {
     if (-not (Test-Path -LiteralPath $png3)) { throw 'Visio 未导出第三页 PNG' }
     if (-not (Test-Path -LiteralPath $png4)) { throw 'Visio 未导出第四页 PNG' }
     if (-not (Test-Path -LiteralPath $png5)) { throw 'Visio 未导出第五页 PNG' }
+    if (-not (Test-Path -LiteralPath $png6)) { throw 'Visio 未导出第六页 PNG' }
     Write-Host "VSDX: $vsdx ($((Get-Item -LiteralPath $vsdx).Length) bytes)"
     Write-Host "PNG1: $png1 ($((Get-Item -LiteralPath $png1).Length) bytes)"
     Write-Host "PNG2: $png2 ($((Get-Item -LiteralPath $png2).Length) bytes)"
     Write-Host "PNG3: $png3 ($((Get-Item -LiteralPath $png3).Length) bytes)"
     Write-Host "PNG4: $png4 ($((Get-Item -LiteralPath $png4).Length) bytes)"
     Write-Host "PNG5: $png5 ($((Get-Item -LiteralPath $png5).Length) bytes)"
-    Write-Host "Pages=$($doc.Pages.Count) ShapesP1=$($p1.Shapes.Count) ShapesP2=$($p2.Shapes.Count) ShapesP3=$($p3.Shapes.Count) ShapesP4=$($p4.Shapes.Count) ShapesP5=$($p5.Shapes.Count)"
+    Write-Host "PNG6: $png6 ($((Get-Item -LiteralPath $png6).Length) bytes)"
+    Write-Host "Pages=$($doc.Pages.Count) ShapesP1=$($p1.Shapes.Count) ShapesP2=$($p2.Shapes.Count) ShapesP3=$($p3.Shapes.Count) ShapesP4=$($p4.Shapes.Count) ShapesP5=$($p5.Shapes.Count) ShapesP6=$($p6.Shapes.Count)"
 }
 catch {
     Write-Host "BUILD_FAILED: $($_.Exception.Message)"
