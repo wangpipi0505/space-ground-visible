@@ -22,6 +22,7 @@ def read(path, encoding="utf-8", errors="strict"):
 doc = read(DOC)
 space = read(os.path.join(RUNTIME, "space-probe.out"))
 ground = read(os.path.join(RUNTIME, "ground-probe.out"))
+downlink = read(os.path.join(RUNTIME, "downlink-probe.out"))
 cross = read(os.path.join(RUNTIME, "crosscheck.out"), encoding="utf-8", errors="replace")
 
 problems = []
@@ -103,6 +104,19 @@ evidence = [
     ("satellite=SAT-B samplesInRange=55444 elevationMin=-83.6588 elevationMax=-17.7084 samplesInsideDefaultSpaceElevation[-4,60]=0", ground),
     # 独立核算
     ("SUMMARY checks=26 passed=26 failed=0", cross),
+    # 地面站：下传探针（ANY 与 SHADOW）
+    ("station lon=116.00 lat=40.00 h=50 m; configuredMinElevation=10.0 deg effectiveMinElevation=5.0 deg maxElevation=90.0 deg", downlink),
+    ("1 2026-01-01T00:49:36Z 2026-01-01T00:55:40Z 364.0 12.0729 5.0049 SUNLIT SUNLIT", downlink),
+    ("2 2026-01-01T02:41:35Z 2026-01-01T02:52:58Z 683.0 25.8725 5.0531 SUNLIT SUNLIT", downlink),
+    ("3 2026-01-01T04:33:44Z 2026-01-01T04:45:37Z 713.0 30.5269 5.0086 SUNLIT SUNLIT", downlink),
+    ("4 2026-01-01T16:46:25Z 2026-01-01T16:52:22Z 357.0 13.0686 5.0114 UMBRA UMBRA", downlink),
+    ("5 2026-01-01T18:34:15Z 2026-01-01T18:46:29Z 734.0 34.0583 5.0450 UMBRA SUNLIT", downlink),
+    ("6 2026-01-01T20:28:11Z 2026-01-01T20:38:24Z 613.0 21.8400 5.0429 UMBRA SUNLIT", downlink),
+    ("7 2026-01-01T22:26:13Z 2026-01-01T22:30:49Z 276.0 9.9869 5.0245 SUNLIT SUNLIT", downlink),
+    ("1 2026-01-01T16:41:25Z 2026-01-01T16:52:22Z 657.0 5.0262 5.0114 UMBRA UMBRA", downlink),
+    ("2 2026-01-01T18:29:15Z 2026-01-01T18:45:51Z 996.0 5.0491 7.4600 UMBRA UMBRA", downlink),
+    ("3 2026-01-01T20:23:11Z 2026-01-01T20:34:34Z 683.0 5.0033 17.7730 UMBRA UMBRA", downlink),
+    ("4 2026-01-01T22:21:13Z 2026-01-01T22:23:18Z 125.0 5.0001 8.2257 UMBRA UMBRA", downlink),
 ]
 def squeeze(text):
     """忽略空白宽度与换行符差异，只比较非空白片段。"""
