@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""最终 DOCX 的可复现校验：原文字、样式、题注位置、表格与 Visio OLE 对象。"""
+"""最终 DOCX 的可复现校验：原文字、样式、题注位置、表格、OMML 公式与 Visio OLE 对象。"""
 from __future__ import annotations
 
 import re
@@ -15,7 +15,18 @@ MD = ROOT / "docs" / "空间目标与地面目标可见窗口计算逻辑.md"
 
 def plain(text: str) -> str:
     text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
-    return text.replace("**", "").replace("`", "")
+    text = text.replace("**", "").replace("`", "")
+    text = re.sub(r"\$[^$\n]+\$", "", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def word_text(element) -> str:
+    """只取普通 Word 文字 w:t；OMML 的 m:t 不计入，用于验证公式边界之外的原文字。"""
+    return "".join(t.text or "" for t in element.iter(qn("w:t")))
+
+
+def strip_math(text: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"\$[^$\n]+\$", "", text)).strip()
 
 
 def expected_paragraphs(lines):
@@ -25,6 +36,12 @@ def expected_paragraphs(lines):
         line = lines[i]
         if not line.strip():
             i += 1
+            continue
+        if line.strip() == "$$":
+            j = i + 1
+            while j < len(lines) and lines[j].strip() != "$$":
+                j += 1
+            i = j + 1
             continue
         if line.startswith("```"):
             j = i + 1
@@ -37,7 +54,7 @@ def expected_paragraphs(lines):
             continue
         if line.startswith("!["):
             m = re.match(r"^!\[([^\]]+)\]", line)
-            expected.append(m.group(1).strip())
+            expected.append(re.sub(r"\s+", " ", m.group(1).strip()))
             j = i + 1
             while j < len(lines) and not lines[j].strip():
                 j += 1
@@ -96,10 +113,11 @@ def main():
           sum(p.style.name == "Title" for p in doc.paragraphs) == 1
           and sum(p.style.name == "Heading 1" for p in doc.paragraphs) == 6
           and sum(p.style.name == "Heading 2" for p in doc.paragraphs) == 27)
-    check("表格 19 张、题注 25 条（图 6 + 表 19）、OLE 对象 6 个",
+    check("表格 19 张、题注 25 条（图 6 + 表 19）、OLE 对象 6 个、原生 OMML 公式 128 个",
           len(doc.tables) == 19
           and sum(p.style.name == "题注文本" for p in doc.paragraphs) == 25
-          and sum(len(p._element.xpath(".//w:object")) for p in doc.paragraphs) == 6)
+          and sum(len(p._element.xpath(".//w:object")) for p in doc.paragraphs) == 6
+          and len(list(doc.element.body.iter(qn("m:oMath")))) == 128)
 
     normal = doc.styles["Normal"]
     ind = normal.element.find(qn("w:pPr")).find(qn("w:ind"))
@@ -119,17 +137,47 @@ def main():
     for p in doc.paragraphs:
         if p.style.name == "题注文本" and p.text.startswith("表 "):
             continue
+        if p.style.name == "公式块":
+            continue
         if p.text == "" and p._element.xpath(".//w:object"):
             continue
-        actual_paragraphs.append(p.text)
-    check("正文段落文字（去除 Markdown 标记及新增表题）逐段与原稿一致",
+        actual_paragraphs.append(re.sub(r"\s+", " ", word_text(p._element)).strip())
+    check("正文中公式以外的文字（去除标记/新增表题/空白差异）逐段与原稿一致",
           actual_paragraphs == expected_paragraphs(lines))
     check("正文中无剩余 Markdown 粗体/行内代码标记",
           all("**" not in p.text and "`" not in p.text for p in doc.paragraphs))
 
     tables = expected_tables(lines)
-    actual_tables = [[[c.text for c in row.cells] for row in t.rows] for t in doc.tables]
-    check("19 张表逐单元格文字与原稿一致", tables == actual_tables)
+    actual_tables = [[[re.sub(r"\s+", " ", word_text(c._tc)).strip() for c in row.cells]
+                      for row in t.rows] for t in doc.tables]
+    check("19 张表逐单元格普通文字与原稿一致（单元格内 OMML 公式单独计数）",
+          tables == actual_tables)
+
+    # 当前 Markdown 的公式覆盖：10 个 $$ 显示块被拆成 36 行公式块，另有 92 处行内公式。
+    md_text = "\n".join(lines)
+    display_blocks = re.findall(r"(?m)^\$\$\n(.*?)\n\$\$$", md_text, re.S)
+    rest_text = re.sub(r"(?ms)^\$\$\n.*?\n\$\$$", "", md_text)
+    inline_math = re.findall(r"(?<!\\)\$([^$\n]+)\$", rest_text)
+    display_lines = 0
+    for block in display_blocks:
+        if "\\begin{aligned}" in block:
+            body = block.split("\\begin{aligned}", 1)[1].rsplit("\\end{aligned}", 1)[0]
+            body = re.sub(r"\\\\\[[^\]]+\]", r"\\\\", body)
+            display_lines += sum(1 for row in re.split(r"\\\\", body) if row.strip())
+        else:
+            display_lines += 1
+    formula_paras = [p for p in doc.paragraphs if p.style.name == "公式块"]
+    all_omml = list(doc.element.body.iter(qn("m:oMath")))
+    check("LaTeX 覆盖完整：10 个显示公式块→%d 行原生 OMML，%d 处行内公式→行内 OMML"
+          % (display_lines, len(inline_math)),
+          len(display_blocks) == 10 and len(formula_paras) == display_lines
+          and all(len(list(p._p.iter(qn("m:oMath")))) == 1 for p in formula_paras)
+          and len(all_omml) == display_lines + len(inline_math)
+          and all("".join(t.text or "" for t in om.iter(qn("m:t"))).strip() for om in all_omml))
+    all_wtext = "\n".join(word_text(p._element) for p in doc.paragraphs) + "\n" + "\n".join(
+        word_text(c._tc) for t in doc.tables for row in t.rows for c in row.cells)
+    check("Word 正文中无 LaTeX 源码/美元定界符残留（公式均为 Word 原生 OMML）",
+          "$" not in all_wtext and "\\frac" not in all_wtext and "\\text" not in all_wtext)
 
     # 表题紧邻表格上方；每个表头行加粗且所有单元格居中。
     for i, table in enumerate(doc.tables):

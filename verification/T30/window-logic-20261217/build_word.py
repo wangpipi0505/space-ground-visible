@@ -11,13 +11,14 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from pathlib import Path
 
 from docx import Document
 from docx.enum.style import WD_STYLE_TYPE
 from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT, WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK, WD_LINE_SPACING
-from docx.oxml import OxmlElement
+from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
@@ -26,6 +27,16 @@ SOURCE = ROOT / "docs" / "空间目标与地面目标可见窗口计算逻辑.md
 RUNTIME = ROOT / "verification" / "runtime" / "word-20261217"
 DRAFT = RUNTIME / "window-logic-word-draft.docx"
 MANIFEST = RUNTIME / "window-logic-word-figures.json"
+
+# Markdown 中的 LaTeX 公式转成 Word 原生公式（OMML）：latex2mathml 负责 LaTeX→MathML，
+# mathml2omml 负责 MathML→OMML。两个解析库仅用于本次文档转换，安装在工作区忽略目录
+# tmp/latexcheck 与 tmp/mathml2omml；生成的 DOCX 不依赖它们，公式是 Word 自己的 oMath。
+for _tool in ("latexcheck", "mathml2omml"):
+    sys.path.insert(0, str(ROOT / "tmp" / _tool))
+from latex2mathml.converter import convert as latex_to_mathml  # type: ignore  # noqa: E402
+from mathml2omml import convert as mathml_to_omml  # type: ignore  # noqa: E402
+
+M_NS = "http://schemas.openxmlformats.org/officeDocument/2006/math"
 
 # Word 中表格要求有表题；表题只进入 Word 版式，不改 Markdown 正文。
 TABLE_CAPTIONS = [
@@ -262,33 +273,110 @@ def configure_styles(doc: Document):
     tp.keep_together = False
     set_first_line_chars(table_text, 0)
 
+    formula = doc.styles.add_style("公式块", WD_STYLE_TYPE.PARAGRAPH)
+    formula.base_style = normal
+    formula.quick_style = True
+    set_style_font(formula, "Cambria Math", BODY_FONT, 12.0, False)
+    ff = formula.paragraph_format
+    ff.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    ff.first_line_indent = Pt(0)
+    ff.left_indent = Pt(0)
+    ff.right_indent = Pt(0)
+    ff.space_before = Pt(4)
+    ff.space_after = Pt(4)
+    ff.line_spacing = 1.0
+    ff.keep_together = True
+    set_first_line_chars(formula, 0)
 
-def add_inline_runs(paragraph, text: str) -> None:
-    """解析 **加粗**、`行内代码` 和 [文本](链接)，生成真实 Word run。"""
-    token_re = re.compile(r"(\*\*.*?\*\*|`[^`]*`|\[[^\]]+\]\([^)]+\))")
+
+def _adapt_aligned(latex: str) -> str:
+    """把 Markdown 里的 amsmath aligned 适配成 latex2mathml 支持的 array。"""
+    if "\\begin{aligned}" not in latex:
+        return latex
+    body = latex.split("\\begin{aligned}", 1)[1].rsplit("\\end{aligned}", 1)[0]
+    # latex2mathml 会把 array 行尾的可选间距 \\[4pt] 当成字面量 "[4pt]"；丢弃该间距。
+    body = re.sub(r"\\\\\[\d+(?:\.\d+)?pt\]", r"\\\\", body)
+    has_annotation = any("&&" in line for line in body.splitlines() if line.strip())
+    if has_annotation:
+        body = body.replace("&&", "&").replace("&=", "& =")
+        spec = "rll"
+    else:
+        body = body.replace("&=", "& =")
+        spec = "rl"
+    return "\\begin{array}{" + spec + "}" + body + "\\end{array}"
+
+
+def latex_to_omml(latex: str):
+    """LaTeX → MathML → Word 原生 OMML（m:oMath）。"""
+    mathml = latex_to_mathml(_adapt_aligned(latex))
+    omml = mathml_to_omml(mathml)
+    if not omml.startswith("<m:oMath"):
+        raise ValueError("MathML→OMML 输出不是 m:oMath")
+    omml = omml.replace("<m:oMath>", '<m:oMath xmlns:m="%s">' % M_NS, 1)
+    return parse_xml(omml)
+
+
+def display_math_lines(latex: str):
+    """把 aligned 多行公式拆成逐行表达式，Word 中按行居中排放。
+
+    WPS/Word 的 OMML 表格列宽策略与 MathJax 的 & 对齐不完全一致，直接用 m:m
+    矩阵会让等号列忽左忽右。逐行居中更接近论文里多行公式的常见排法，也能避免
+    注释列把公式本体挤压变形。
+    """
+    if "\\begin{aligned}" not in latex:
+        return [latex]
+    body = latex.split("\\begin{aligned}", 1)[1].rsplit("\\end{aligned}", 1)[0]
+    body = re.sub(r"\\\\\[\d+(?:\.\d+)?pt\]", r"\\\\", body)
+    rows = [row.strip() for row in re.split(r"\\\\", body) if row.strip()]
+    lines = []
+    for row in rows:
+        if "&&" in row:
+            main, annotation = row.split("&&", 1)
+            # WPS 不渲染 OMML 里由 \qquad 生成的 mspace；用全角空格 \text{　　}
+            # 保持公式与右侧中文注释之间的可见间隔。
+            row = main.replace("&", " ").strip() + "\\text{　　}" + annotation.strip()
+        else:
+            row = row.replace("&", "")
+        lines.append(row)
+    return lines
+
+
+def add_inline_runs(paragraph, text: str, bold: bool = False) -> None:
+    """解析 **加粗**、`行内代码`、行内 $LaTeX$ 和 [文本](链接)。
+
+    公式直接写入 Word 原生 OMML，而不是把 LaTeX 源码作为普通文字打印。
+    """
+    token_re = re.compile(r"(\*\*.*?\*\*|\$[^$\n]+\$|`[^`]*`|\[[^\]]+\]\([^)]+\))")
     position = 0
     for match in token_re.finditer(text):
         if match.start() > position:
-            paragraph.add_run(text[position:match.start()])
+            run = paragraph.add_run(text[position:match.start()])
+            if bold:
+                run.bold = True
         token = match.group(1)
         if token.startswith("**") and token.endswith("**"):
-            inner = token[2:-2]
-            # 原文无加粗内嵌行内代码或链接；保留内层纯文本与加粗语义。
-            run = paragraph.add_run(inner)
-            run.bold = True
+            add_inline_runs(paragraph, token[2:-2], bold=True)
+        elif token.startswith("$") and token.endswith("$"):
+            paragraph._p.append(latex_to_omml(token[1:-1]))
         elif token.startswith("`") and token.endswith("`"):
             inner = token[1:-1]
             run = paragraph.add_run(inner)
             rpr = run._element.get_or_add_rPr()
             set_rfonts(rpr, CODE_FONT, BODY_FONT)
+            if bold:
+                run.bold = True
         else:
             link_match = re.match(r"\[([^\]]+)\]\(([^)]+)\)", token)
             if link_match:
                 # 正文中的链接保留可见文字；图题注中的源文件提示不进入 Word 题注。
-                paragraph.add_run(link_match.group(1))
+                run = paragraph.add_run(link_match.group(1))
+                if bold:
+                    run.bold = True
         position = match.end()
     if position < len(text):
-        paragraph.add_run(text[position:])
+        run = paragraph.add_run(text[position:])
+        if bold:
+            run.bold = True
 
 
 def add_code_block(doc: Document, lines):
@@ -373,6 +461,9 @@ def add_table(doc: Document, rows, table_number: int) -> None:
             p.paragraph_format.first_line_indent = Pt(0)
             p.paragraph_format.space_before = Pt(0)
             p.paragraph_format.space_after = Pt(0)
+            # 小表尽量整表同页，避免只剩一行跨页；第 14、19 张本身跨页，交给表头重复。
+            if table_number not in (14, 19) and r_idx < len(body):
+                p.paragraph_format.keep_with_next = True
             add_inline_runs(p, value)
             if r_idx == 0:
                 for run in p.runs:
@@ -420,11 +511,34 @@ def main():
     i = 0
     table_no = 0
     figure_no = 0
+    display_math_no = 0
+    display_formula_lines = 0
     seen_title = False
     while i < len(lines):
         line = lines[i]
         if not line.strip():
             i += 1
+            continue
+        if line.strip() == "$$":
+            j = i + 1
+            block = []
+            while j < len(lines) and lines[j].strip() != "$$":
+                block.append(lines[j])
+                j += 1
+            if j >= len(lines):
+                raise ValueError("公式块未闭合：第 %d 行" % (i + 1))
+            formula_lines = display_math_lines("\n".join(block))
+            display_formula_lines += len(formula_lines)
+            for line_no, formula_line in enumerate(formula_lines):
+                p = doc.add_paragraph(style="公式块")
+                p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                # 多行公式拆成同块相邻段落：每行分别居中，块首尾保留原公式段前后距。
+                p.paragraph_format.space_before = Pt(4 if line_no == 0 else 0)
+                p.paragraph_format.space_after = Pt(4 if line_no == len(formula_lines) - 1 else 0)
+                p.paragraph_format.keep_with_next = line_no < len(formula_lines) - 1
+                p._p.append(latex_to_omml(formula_line))
+            display_math_no += 1
+            i = j + 1
             continue
         if line.startswith("```"):
             j = i + 1
@@ -525,7 +639,10 @@ def main():
     MANIFEST.write_text(json.dumps({"draft": str(DRAFT), "figures": manifest}, ensure_ascii=False, indent=2), encoding="utf-8")
     print("draft=%s" % DRAFT)
     print("manifest=%s" % MANIFEST)
-    print("tables=%d figures=%d paragraphs=%d" % (table_no, figure_no, len(doc.paragraphs)))
+    math_nodes = len(list(doc.element.body.iter(qn("m:oMath"))))
+    print("tables=%d figures=%d paragraphs=%d display_math=%d display_lines=%d omml_nodes=%d inline_math=%d" %
+          (table_no, figure_no, len(doc.paragraphs), display_math_no, display_formula_lines,
+           math_nodes, math_nodes - display_formula_lines))
 
 
 if __name__ == "__main__":
