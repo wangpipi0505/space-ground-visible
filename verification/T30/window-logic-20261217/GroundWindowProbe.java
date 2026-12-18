@@ -130,6 +130,107 @@ public final class GroundWindowProbe {
         // 第五步：普查全部 361 个候选、两颗卫星中斜距落在 1000~4000 km 的采样点，看俯仰角是否进入过默认对空窗口。
         System.out.println("== STEP5 elevation survey over all candidates ==");
         step5(parsed, request(csv, false).toSatellites());
+
+        // 第六步：视锥影响量化。在全部 361 个候选上按产品同款标准对地判定逐点复算，
+        // 统计判可见采样点落在旧视锥（57.5°/65.0° 天底半角）内外的数量，
+        // 并按“可见 且 在锥内”重算逐候选累计时长与最优偏移，与不加锥的标准结果对照。
+        System.out.println("== STEP6 cone impact survey over all candidates ==");
+        step6(parsed, request(csv, false).toSatellites());
+    }
+
+    private static void step6(ParsedBallisticCsv parsed, List<OrbitElements> satellites) {
+        List<BallisticPoint> samples = interpolateBallistic(sortedBallistic(parsed.points), 1.0);
+        PayloadConstraint ground = constraint(payload("P1", "对地", GROUND));
+        double[] coneHalf = {57.5, 65.0};
+        long standardVisible = 0L;
+        long[] coneVisible = new long[coneHalf.length];
+        double bestStandard = 0.0;
+        double[] bestCone = new double[coneHalf.length];
+        long bestStandardOffset = 0;
+        long[] bestConeOffset = new long[coneHalf.length];
+        double standardTotalAll = 0.0;
+        double[] coneTotalAll = new double[coneHalf.length];
+        int candidatesWithStandard = 0;
+        int[] candidatesWithCone = new int[coneHalf.length];
+        double standardBestTotalAtProductBest = 0.0;
+        for (int candidate = 0; candidate < 361; candidate++) {
+            long offset = -500L + 10L * candidate;
+            double launch = parsed.referenceEpochSec + offset;
+            double standardDuration = 0.0;
+            double[] coneDuration = new double[coneHalf.length];
+            for (OrbitElements elements : satellites) {
+                OrbitPropagationTool tool = BallisticOrbitPropagation.bind(definition(elements));
+                double runStartStandard = Double.NaN;
+                double lastStandard = Double.NaN;
+                int runLengthStandard = 0;
+                double[] runStartCone = new double[coneHalf.length];
+                double[] lastCone = new double[coneHalf.length];
+                int[] runLengthCone = new int[coneHalf.length];
+                for (int i = 0; i < samples.size(); i++) {
+                    Sample sample = evaluate(elements, tool, samples, i, launch);
+                    double t = samples.get(i).tSec;
+                    boolean visible = sample.visible(ground);
+                    if (visible) {
+                        standardVisible++;
+                        if (runLengthStandard == 0) runStartStandard = t;
+                        lastStandard = t;
+                        runLengthStandard++;
+                    } else if (runLengthStandard >= 2) {
+                        standardDuration += lastStandard - runStartStandard;
+                        runLengthStandard = 0;
+                    } else {
+                        runLengthStandard = 0;
+                    }
+                    for (int c = 0; c < coneHalf.length; c++) {
+                        boolean inCone = visible && sample.offNadirDeg <= coneHalf[c];
+                        if (inCone) {
+                            coneVisible[c]++;
+                            if (runLengthCone[c] == 0) runStartCone[c] = t;
+                            lastCone[c] = t;
+                            runLengthCone[c]++;
+                        } else if (runLengthCone[c] >= 2) {
+                            coneDuration[c] += lastCone[c] - runStartCone[c];
+                            runLengthCone[c] = 0;
+                        } else {
+                            runLengthCone[c] = 0;
+                        }
+                    }
+                }
+                if (runLengthStandard >= 2) standardDuration += lastStandard - runStartStandard;
+                for (int c = 0; c < coneHalf.length; c++) {
+                    if (runLengthCone[c] >= 2) coneDuration[c] += lastCone[c] - runStartCone[c];
+                }
+            }
+            standardTotalAll += standardDuration;
+            if (standardDuration > 0.0) candidatesWithStandard++;
+            if (standardDuration > bestStandard) {
+                bestStandard = standardDuration;
+                bestStandardOffset = offset;
+            }
+            if (offset == 2610L) standardBestTotalAtProductBest = standardDuration;
+            for (int c = 0; c < coneHalf.length; c++) {
+                coneTotalAll[c] += coneDuration[c];
+                if (coneDuration[c] > 0.0) candidatesWithCone[c]++;
+                if (coneDuration[c] > bestCone[c]) {
+                    bestCone[c] = coneDuration[c];
+                    bestConeOffset[c] = offset;
+                }
+            }
+        }
+        System.out.println(String.format(Locale.ROOT,
+                "standardVisibleSamples=%d cone57.5=%d cone65=%d visibleOutside57.5=%d (%.2f%%) visibleOutside65=%d (%.2f%%)",
+                standardVisible, coneVisible[0], coneVisible[1],
+                standardVisible - coneVisible[0], 100.0 * (standardVisible - coneVisible[0]) / Math.max(1, standardVisible),
+                standardVisible - coneVisible[1], 100.0 * (standardVisible - coneVisible[1]) / Math.max(1, standardVisible)));
+        System.out.println(String.format(Locale.ROOT,
+                "totalAll standard=%.1f cone57.5=%.1f cone65=%.1f candidatesWithWindows standard=%d cone57.5=%d cone65=%d",
+                standardTotalAll, coneTotalAll[0], coneTotalAll[1], candidatesWithStandard, candidatesWithCone[0], candidatesWithCone[1]));
+        System.out.println(String.format(Locale.ROOT,
+                "best standard: offset=%+d dur=%.1f s | best cone57.5: offset=%+d dur=%.1f s | best cone65: offset=%+d dur=%.1f s",
+                bestStandardOffset, bestStandard, bestConeOffset[0], bestCone[0], bestConeOffset[1], bestCone[1]));
+        System.out.println(String.format(Locale.ROOT,
+                "probe standard total at product best offset +2610 = %.1f s (product reported 1328.9 s)",
+                standardBestTotalAtProductBest));
     }
 
     private static void step5(ParsedBallisticCsv parsed, List<OrbitElements> satellites) {
