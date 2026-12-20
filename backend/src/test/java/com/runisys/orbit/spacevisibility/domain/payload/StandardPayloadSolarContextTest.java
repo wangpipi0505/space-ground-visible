@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
 /** 两个原物理上下文各自构造背日侧短LOS：不跨参考系比较或伪造共同太阳。 */
 class StandardPayloadSolarContextTest {
     private PayloadConstraint constraint(double sun) {
-        return StandardPayloads.create(PayloadType.SPACE,0.0,0.0,null,null,null,null,0.0,sun,null);
+        return StandardPayloads.create(PayloadType.SPACE,0.0,0.0,null,null,null,null,0.0,sun,null, 180.0);
     }
     @Test void 空间本影豁免而弹道背日侧仍回避原解析太阳() throws Exception {
         Instant instant=Instant.parse("2026-07-01T10:00:00Z");

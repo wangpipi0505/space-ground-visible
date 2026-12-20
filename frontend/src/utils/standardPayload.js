@@ -1,4 +1,4 @@
-/** 两业务共用典型默认值；对地窗口不是旧天底圆锥的等价映射。 */
+/** 两业务共用典型默认值；对地窗口不是旧天底圆锥的等价映射，视场半角随载荷类型给缺省值。 */
 export function createDefaultPayload(payloadType = 'SPACE') {
   return {
     payloadType,
@@ -11,9 +11,12 @@ export function createDefaultPayload(payloadType = 'SPACE') {
     angleRateDegPerSec: payloadType === 'SPACE' ? 0.3 : 1,
     sunAvoidHalfAngleDeg: payloadType === 'SPACE' ? 90 : 45,
     startupAngleRateDegPerSec: payloadType === 'SPACE' ? 0.07 : null,
+    // 天底轴视场半角（度）：对地沿用原合同监视口径 57.5；对空看水平面以上须大于 90，
+    // 缺省 120 与默认俯仰窗口（-4~60，等效天底离轴角 90~94 度）相交非空。
+    fovHalfAngleDeg: payloadType === 'SPACE' ? 120 : 57.5,
   }
 }
-/** 白名单提取十字段，移除身份、历史米/锥角/只读标志；不归一化 0/-1 sentinel。 */
+/** 白名单提取十一个标准字段，移除身份、历史米/锥角/只读标志；不归一化 0/-1 sentinel。 */
 export function standardPayloadFields(value) {
   return {
     payloadType: value.payloadType,
@@ -26,6 +29,7 @@ export function standardPayloadFields(value) {
     angleRateDegPerSec: value.angleRateDegPerSec ?? null,
     sunAvoidHalfAngleDeg: value.sunAvoidHalfAngleDeg ?? null,
     startupAngleRateDegPerSec: value.startupAngleRateDegPerSec ?? null,
+    fovHalfAngleDeg: value.fovHalfAngleDeg ?? null,
   }
 }
 /** 按 T20 接口规则返回中文问题列表，两业务提交和共用编辑器均调用此函数。 */
@@ -73,6 +77,9 @@ export function validateStandardPayload(value) {
   }
   if (!finite(fields.sunAvoidHalfAngleDeg) || fields.sunAvoidHalfAngleDeg < 0 || fields.sunAvoidHalfAngleDeg > 180)
     errors.push('太阳回避半角必须为 0..180 的有限数（度）')
+  // 视场半角为天底轴半角锥的必填参数：0 度无几何意义，180 度覆盖全空间等效不限。
+  if (!finite(fields.fovHalfAngleDeg) || fields.fovHalfAngleDeg <= 0 || fields.fovHalfAngleDeg > 180)
+    errors.push('视场半角必须为大于 0 且不超过 180 的有限数（度）')
   if (
     fields.startupAngleRateDegPerSec !== null &&
     (!finite(fields.startupAngleRateDegPerSec) ||
@@ -83,7 +90,7 @@ export function validateStandardPayload(value) {
 }
 
 /**
- * 十个标准业务字段；历史 profile 响应可缺失字段，空控件显式使用 null。身份由业务包装保留。
+ * 十一个标准业务字段；历史 profile 响应可缺失字段，空控件显式使用 null。身份由业务包装保留。
  * @typedef {Object} StandardPayloadConfiguration
  * @property {PayloadType} payloadType
  * @property {number | null} [minDistanceKm] 公里；下限非负，上限 0 不限，其他上限必须大于下限。
@@ -95,8 +102,9 @@ export function validateStandardPayload(value) {
  * @property {number | null} [angleRateDegPerSec] 度/秒；SPACE 0/-1 不限，GROUND 0 是真实零上限且不允许 -1。
  * @property {number | null} [sunAvoidHalfAngleDeg] 度；0..180，0 关闭太阳回避。
  * @property {number | null} [startupAngleRateDegPerSec] 度/秒；null/-1 禁用，其余非负有限；当前仅元数据，不参与计算。
+ * @property {number | null} fovHalfAngleDeg 度；天底轴视场半角，必填 0 < 半角 ≤ 180，180 等效全空间。
  */
 
-/** 提交结构必须明确包含十字段；缺失值变为 null 以触发必填或成对校验，不推测为零。
+/** 提交结构必须明确包含十一字段；缺失值变为 null 以触发必填或成对校验，不推测为零。
  * @typedef {Required<StandardPayloadConfiguration>} StandardPayloadRequest
  */

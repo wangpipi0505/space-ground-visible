@@ -225,7 +225,7 @@ class TargetPhaseVisibilityHttpAndDomainTest {
         fineGround.payloadName = "对地精跟";
         fineGround.sensorConfig = OrbitCalculator.SensorVisibilityConfig.standard(
                 com.runisys.orbit.spacevisibility.domain.payload.PayloadConstraint.ground(
-                        0.0, 800000.0, null, null, -91.0, -87.0, 10.0, 0.0, null),
+                        0.0, 800000.0, null, null, -91.0, -87.0, 10.0, 0.0, null, 180.0),
                 OrbitCalculator.CameraRole.FINE_TRACKING);
         sat.payloads.add(fineGround);
 
@@ -316,7 +316,7 @@ class TargetPhaseVisibilityHttpAndDomainTest {
                 .put("payloadId", "P1").put("payloadName", "精跟载荷").put("payloadType", "GROUND")
                 .put("cameraRole", "fine_tracking")
                 .put("minDistanceKm", 0.0).put("maxDistanceKm", 5000.0)
-                .put("angleRateDegPerSec", 5.0).put("sunAvoidHalfAngleDeg", 0.0);
+                .put("angleRateDegPerSec", 5.0).put("sunAvoidHalfAngleDeg", 0.0).put("fovHalfAngleDeg", 180.0);
         JsonNode previewOk = mapper.readTree(mockMvc.perform(post("/api/v1/ballistic/payloads/preview")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(mapper.writeValueAsBytes(previewPayload)))
@@ -682,7 +682,7 @@ class TargetPhaseVisibilityHttpAndDomainTest {
                 .put("minDistanceKm", 0.0)
                 .put("maxDistanceKm", 10000.0)
                 .put("angleRateDegPerSec", "SPACE".equals(type) ? -1.0 : 90.0)
-                .put("sunAvoidHalfAngleDeg", 0.0)
+                .put("sunAvoidHalfAngleDeg", 0.0).put("fovHalfAngleDeg", 180.0)
                 .put("startupAngleRateDegPerSec", -1.0);
         node.putNull("azimuthMinDeg").putNull("azimuthMaxDeg")
                 .putNull("elevationMinDeg").putNull("elevationMaxDeg");

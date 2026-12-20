@@ -6,13 +6,14 @@ public final class StandardPayloads {
 
     /**
      * 标准保存/新请求唯一严格入口：距离已转米，必填数值须有限；可选姿态必须成对。
+     * 视场半角为天底轴半角锥的必填参数，取值 (0,180]，180 等效全空间。
      * 校验顺序保持原空间保存入口，历史JSON读取仍调用独立归一方法保留缺字段语义。
      * 返回内部有效约束；调用方须另存原0/-1，启动角速度不参与可见性。
      */
     public static PayloadConstraint create(PayloadType payloadType,
             Double minDistanceM, Double maxDistanceM, Double azimuthMinDeg, Double azimuthMaxDeg,
             Double elevationMinDeg, Double elevationMaxDeg, Double angleRateDegPerSec,
-            Double sunAvoidHalfAngleDeg, Double startupAngleRateDegPerSec) {
+            Double sunAvoidHalfAngleDeg, Double startupAngleRateDegPerSec, Double fovHalfAngleDeg) {
         double minRange = requireFinite(minDistanceM, "最近探测距离");
         double maxRange = requireFinite(maxDistanceM, "最远探测距离");
         double[] azimuth = requireOptionalRange(azimuthMinDeg, azimuthMaxDeg, "方位角范围");
@@ -20,11 +21,12 @@ public final class StandardPayloads {
         double rawAngleRate = requireFinite(angleRateDegPerSec, "跟踪角速度");
         double angleRate = normalizeAngleRate(payloadType, rawAngleRate);
         double sunAvoidHalfAngle = requireFinite(sunAvoidHalfAngleDeg, "太阳回避半角");
+        double fovHalfAngle = requireFovHalfAngle(fovHalfAngleDeg);
         Double startupAngleRate = normalizeStartupAngleRate(validateConfiguredStartupAngleRate(startupAngleRateDegPerSec));
         return createNormalized(payloadType, minRange, maxRange,
                 azimuth == null ? null : azimuth[0], azimuth == null ? null : azimuth[1],
                 elevation == null ? null : elevation[0], elevation == null ? null : elevation[1],
-                angleRate, sunAvoidHalfAngle, startupAngleRate);
+                angleRate, sunAvoidHalfAngle, startupAngleRate, fovHalfAngle);
     }
 
     /**
@@ -49,13 +51,14 @@ public final class StandardPayloads {
                                             Double elevationMaxDeg,
                                             double angleRate,
                                             double sunAvoidHalfAngle,
-                                            Double startupAngleRate) {
+                                            Double startupAngleRate,
+                                            double fovHalfAngle) {
         if (payloadType == PayloadType.GROUND) {
             return PayloadConstraint.ground(minRange, maxRange, azimuthMinDeg, azimuthMaxDeg,
-                    elevationMinDeg, elevationMaxDeg, angleRate, sunAvoidHalfAngle, startupAngleRate);
+                    elevationMinDeg, elevationMaxDeg, angleRate, sunAvoidHalfAngle, startupAngleRate, fovHalfAngle);
         }
         return PayloadConstraint.space(minRange, maxRange, azimuthMinDeg, azimuthMaxDeg,
-                elevationMinDeg, elevationMaxDeg, angleRate, sunAvoidHalfAngle, startupAngleRate);
+                elevationMinDeg, elevationMaxDeg, angleRate, sunAvoidHalfAngle, startupAngleRate, fovHalfAngle);
     }
 
     /**
@@ -104,6 +107,19 @@ public final class StandardPayloads {
     public static double requireFinite(Double value, String parameterName) {
         if (value == null || !Double.isFinite(value)) {
             throw new IllegalArgumentException(parameterName + "必须为有效数值");
+        }
+        return value;
+    }
+
+    /**
+     * 校验视场半角：必填有限，取值 (0,180]。
+     * 天底轴半角锥以视线与天底方向的离轴角不超过该值判可见，0 度无几何意义，
+     * 180 度覆盖全空间等效不限；与方位/俯仰窗口取交集同时生效。
+     */
+    public static double requireFovHalfAngle(Double fovHalfAngleDeg) {
+        double value = requireFinite(fovHalfAngleDeg, "视场半角");
+        if (value <= 0.0 || value > 180.0) {
+            throw new IllegalArgumentException("视场半角必须为大于0且不超过180的数值（度）");
         }
         return value;
     }

@@ -367,6 +367,11 @@ public final class VisibilityRequest implements com.runisys.orbit.spacevisibilit
         public Double getStartupAngleRateDegPerSec() { return startupAngleRateDegPerSec; }
         public void setStartupAngleRateDegPerSec(Double value) { startupAngleRateDegPerSec = value; }
 
+        /** 天底轴视场半角（度），必填有限0<半角≤180；视线与天底方向离轴角不超过该值才可见。 */
+        private Double fovHalfAngleDeg;
+        public Double getFovHalfAngleDeg() { return fovHalfAngleDeg; }
+        public void setFovHalfAngleDeg(Double value) { fovHalfAngleDeg = value; }
+
         /** 可选相机细分角色（FINE_TRACKING 精跟 / SURVEILLANCE_GUIDANCE 监视引导）；缺省按监视引导兼容。 */
         private String cameraRole;
         public String getCameraRole() { return cameraRole; }
@@ -422,7 +427,7 @@ public final class VisibilityRequest implements com.runisys.orbit.spacevisibilit
                     minDistanceKm == null ? null : minDistanceKm * 1000.0,
                     maxDistanceKm == null ? null : maxDistanceKm * 1000.0,
                     azimuthMinDeg, azimuthMaxDeg, elevationMinDeg, elevationMaxDeg,
-                    angleRateDegPerSec, sunAvoidHalfAngleDeg, startupAngleRateDegPerSec);
+                    angleRateDegPerSec, sunAvoidHalfAngleDeg, startupAngleRateDegPerSec, fovHalfAngleDeg);
         }
 
         /** 完整标准配置预览；保留0/-1原标记与null，不泄露内部MAX_VALUE或旧圆锥缺省。 */
@@ -445,6 +450,7 @@ public final class VisibilityRequest implements com.runisys.orbit.spacevisibilit
             result.put("angleRateDegPerSec", angleRateDegPerSec);
             result.put("sunAvoidHalfAngleDeg", sunAvoidHalfAngleDeg);
             result.put("startupAngleRateDegPerSec", startupAngleRateDegPerSec);
+            result.put("fovHalfAngleDeg", fovHalfAngleDeg);
             return result;
         }
 

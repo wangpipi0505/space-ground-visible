@@ -494,6 +494,8 @@ public final class OrbitCalculator {
         public String payloadType;
         public double maxDetectRangeKm;
         public double sunExclusionAngleDeg;
+        /** 天底轴视场半角（度）；仅标准载荷输出实际值，历史口径与无约束场景保持 NaN 以输出 null。 */
+        public double fovHalfAngleDeg = Double.NaN;
         public double simpleConeHalfAngleDeg = Double.NaN;
         public double halfConeAngleDeg = Double.NaN;
         public double innerConeAngleDeg = Double.NaN;
@@ -506,6 +508,7 @@ public final class OrbitCalculator {
                 summary.payloadType = config.standardConstraint.getPayloadType().name();
                 summary.maxDetectRangeKm = config.standardConstraint.getMaxDetectRangeM() / 1000.0;
                 summary.sunExclusionAngleDeg = config.standardConstraint.getSunAvoidHalfAngleDeg();
+                summary.fovHalfAngleDeg = config.standardConstraint.getFovHalfAngleDeg();
                 // 矩形LVLH不能用圆锥表示：四个锥角维持NaN，旧JSON格式器输出null。
                 return summary;
             }

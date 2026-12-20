@@ -231,7 +231,7 @@ public class SpaceVisibilityController {
                 constraint.getAzimuthMinDeg(), constraint.getAzimuthMaxDeg(),
                 constraint.getElevationMinDeg(), constraint.getElevationMaxDeg(),
                 definition.getAngleRate(), constraint.getSunAvoidHalfAngleDeg(),
-                definition.getStartupAngleRate());
+                definition.getStartupAngleRate(), definition.getFovHalfAngleDeg());
     }
 
     /**
@@ -251,7 +251,7 @@ public class SpaceVisibilityController {
         return payloadConstraintFactory.createSpacePayloadJson(minDistanceM, maxDistanceM,
                 request.getAzimuthMinDeg(), request.getAzimuthMaxDeg(),
                 request.getElevationMinDeg(), request.getElevationMaxDeg(), request.getAngleRateDegPerSec(),
-                request.getSunAvoidHalfAngleDeg(), request.getStartupAngleRateDegPerSec());
+                request.getSunAvoidHalfAngleDeg(), request.getStartupAngleRateDegPerSec(), request.getFovHalfAngleDeg());
     }
 
     /** 保留空值供参数工厂生成统一的“必须为有效数值”错误，避免空值提前触发空指针。 */
@@ -272,12 +272,14 @@ public class SpaceVisibilityController {
     /**
      * 将单一持久化定义转为公里业务单位，避免前端接触内部米制数组。
      * 只有缺少标准距离字段的历史对地定义回显旧锥角字段；所有标准配置统一回显公共字段。
+     * 回显使用宽松解析：历史标准 profile 缺少视场半角时原样返回 null，
+     * 由前端编辑器显示为空并要求补填后方可保存，避免“先查看旧值再补字段”被阻断。
      */
     private SpacePlanningModels.PayloadProfileResponse toPayloadProfileResponse(PayloadConstraintFactory.PayloadDefinition definition) {
-        PayloadConstraint constraint = payloadConstraintFactory.parse(payloadConstraintFactory.replaceActiveProfile(null, definition));
+        PayloadConstraint constraint = payloadConstraintFactory.parseLenient(definition);
         if (constraint.isLegacyGroundCone()) {
             return new SpacePlanningModels.PayloadProfileResponse(PayloadType.GROUND.name(), true, null, null,
-                    null, null, null, null, null, null, null,
+                    null, null, null, null, null, null, null, null,
                     definition.getSensorFullConeAngleDeg(), definition.getMaxDetectRangeKm(), definition.getSunExclusionAngleDeg());
         }
         return new SpacePlanningModels.PayloadProfileResponse(constraint.getPayloadType().name(), false,
@@ -286,7 +288,7 @@ public class SpaceVisibilityController {
                 constraint.getAzimuthMinDeg(), constraint.getAzimuthMaxDeg(),
                 constraint.getElevationMinDeg(), constraint.getElevationMaxDeg(),
                 definition.getAngleRate(), constraint.getSunAvoidHalfAngleDeg(),
-                definition.getStartupAngleRate(), null, null, null);
+                definition.getStartupAngleRate(), definition.getFovHalfAngleDeg(), null, null, null);
     }
 
     /**
@@ -301,7 +303,7 @@ public class SpaceVisibilityController {
                     kilometresToMetres(request.getMinDistanceKm()), kilometresToMetres(request.getMaxDistanceKm()),
                     request.getAzimuthMinDeg(), request.getAzimuthMaxDeg(), request.getElevationMinDeg(),
                     request.getElevationMaxDeg(), request.getAngleRateDegPerSec(), request.getSunAvoidHalfAngleDeg(),
-                    request.getStartupAngleRateDegPerSec());
+                    request.getStartupAngleRateDegPerSec(), request.getFovHalfAngleDeg());
             return payloadConstraintFactory.readDefinition(payloadJson);
         }
         if (PayloadType.GROUND.name().equals(payloadType)) {
@@ -309,7 +311,7 @@ public class SpaceVisibilityController {
                     kilometresToMetres(request.getMinDistanceKm()), kilometresToMetres(request.getMaxDistanceKm()),
                     request.getAzimuthMinDeg(), request.getAzimuthMaxDeg(), request.getElevationMinDeg(),
                     request.getElevationMaxDeg(), request.getAngleRateDegPerSec(), request.getSunAvoidHalfAngleDeg(),
-                    request.getStartupAngleRateDegPerSec());
+                    request.getStartupAngleRateDegPerSec(), request.getFovHalfAngleDeg());
             return payloadConstraintFactory.readDefinition(payloadJson);
         }
         throw new IllegalArgumentException("载荷类型仅支持 SPACE 或 GROUND");

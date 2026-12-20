@@ -129,6 +129,7 @@ public class SpaceWindowCompatibilityController {
         return JsonNodeFactory.instance.objectNode().put("payloadType", constraint.getPayloadType().name())
                 .put("maxDetectRangeKm", constraint.getMaxDetectRangeM() / 1000.0)
                 .put("sunExclusionAngleDeg", constraint.getSunAvoidHalfAngleDeg())
+                .put("fovHalfAngleDeg", constraint.getFovHalfAngleDeg())
                 .putNull("simpleConeHalfAngleDeg").putNull("halfConeAngleDeg")
                 .putNull("innerConeAngleDeg").putNull("outerConeAngleDeg");
     }

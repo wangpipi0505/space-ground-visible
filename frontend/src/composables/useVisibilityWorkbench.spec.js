@@ -23,6 +23,7 @@ const configuredPayload = {
       angleRateDegPerSec: 0.3,
       sunAvoidHalfAngleDeg: 90,
       startupAngleRateDegPerSec: 0.07,
+      fovHalfAngleDeg: 120,
     },
   ],
 }
@@ -70,6 +71,7 @@ describe('useVisibilityWorkbench', () => {
       angleRateDegPerSec: 0.3,
       sunAvoidHalfAngleDeg: 90,
       startupAngleRateDegPerSec: 0.07,
+      fovHalfAngleDeg: 120,
     })
   })
   /** 单边清空姿态与非法数值必须在 HTTP 前拦截，不能交给 JSON.stringify 变成 null。 */
@@ -124,7 +126,7 @@ describe('useVisibilityWorkbench', () => {
       minDistanceKm: 800,
       elevationMinDeg: -91,
     })
-    expect(Object.keys(vi.mocked(putApi).mock.calls[0][1])).toHaveLength(10)
+    expect(Object.keys(vi.mocked(putApi).mock.calls[0][1])).toHaveLength(11)
   })
   it('maps the document ground profile into the same editable fields without persisting its legacy marker', async () => {
     const groundPayload = {
@@ -156,6 +158,7 @@ describe('useVisibilityWorkbench', () => {
       angleRateDegPerSec: 1,
       sunAvoidHalfAngleDeg: 45,
       startupAngleRateDegPerSec: 1,
+      fovHalfAngleDeg: 57.5,
     })
   })
   /** 仅读历史米字段且保留缺省姿态响应；标准保存明确成对 null，不混发米/公里或只读标记。 */
@@ -191,6 +194,7 @@ describe('useVisibilityWorkbench', () => {
       azimuthMaxDeg: null,
       elevationMinDeg: null,
       elevationMaxDeg: null,
+      fovHalfAngleDeg: 120,
       angleRateDegPerSec: 0,
       sunAvoidHalfAngleDeg: 0,
       startupAngleRateDegPerSec: null,

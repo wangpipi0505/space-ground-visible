@@ -21,10 +21,10 @@ class PayloadConstraintFactoryTest {
         PayloadConstraintFactory factory = new PayloadConstraintFactory(new ObjectMapper());
         String profiles = "{\"activePayloadType\":\"SPACE\",\"payloadProfiles\":{"
                 + "\"SPACE\":{\"payloadType\":\"SPACE\",\"distance\":[1000000,4000000],"
-                + "\"distanceUnit\":\"M\",\"angleRate\":1,\"sunAvoidHalfAngle\":45},"
+                + "\"distanceUnit\":\"M\",\"angleRate\":1,\"sunAvoidHalfAngle\":45,\"fovHalfAngleDeg\":180.0},"
                 + "\"GROUND\":{\"payloadType\":\"GROUND\",\"distance\":[800000,3500000],"
                 + "\"distanceUnit\":\"M\",\"elevation\":[-91,0],\"angleRate\":1,"
-                + "\"sunAvoidHalfAngle\":45,\"startupAngleRate\":1}}}";
+                + "\"sunAvoidHalfAngle\":45,\"fovHalfAngleDeg\":180.0,\"startupAngleRate\":1}}}";
 
         PayloadConstraint ground = factory.parseProfile(profiles, PayloadType.GROUND);
 
@@ -50,7 +50,7 @@ class PayloadConstraintFactoryTest {
 
         assertThat(factory.parse("\"{\\\"payloadType\\\":\\\"SPACE\\\","
                 + "\\\"distance\\\":[1000000,4000000],\\\"distanceUnit\\\":\\\"M\\\",\\\"angleRate\\\":0.3,"
-                + "\\\"sunAvoidHalfAngle\\\":0}\"").getMaxDetectRangeM()).isEqualTo(4_000_000.0);
+                + "\\\"sunAvoidHalfAngle\\\":0,\\\"fovHalfAngleDeg\\\":57.5}\"").getMaxDetectRangeM()).isEqualTo(4_000_000.0);
     }
 
     /**
@@ -64,7 +64,7 @@ class PayloadConstraintFactoryTest {
         PayloadConstraintFactory factory = new PayloadConstraintFactory(new ObjectMapper());
 
         PayloadConstraint constraint = factory.parse("{\"payloadType\":\"SPACE\","
-                + "\"distance\":[1000,4000],\"angleRate\":0.3,\"sunAvoidHalfAngle\":0}");
+                + "\"distance\":[1000,4000],\"angleRate\":0.3,\"sunAvoidHalfAngle\":0,\"fovHalfAngleDeg\":180.0}");
 
         assertThat(constraint.getMinDetectRangeM()).isEqualTo(1_000_000.0);
         assertThat(constraint.getMaxDetectRangeM()).isEqualTo(4_000_000.0);
@@ -77,7 +77,7 @@ class PayloadConstraintFactoryTest {
 
         PayloadConstraint constraint = factory.parse("{\"payloadType\":\"SPACE\","
                 + "\"distance\":[1000,4000],\"distanceUnit\":\"M\",\"azimuth\":[90,270],\"elevation\":[-4,60],"
-                + "\"angleRate\":0.3,\"sunAvoidHalfAngle\":90,\"startupAngleRate\":0.07}");
+                + "\"angleRate\":0.3,\"sunAvoidHalfAngle\":90,\"fovHalfAngleDeg\":180.0,\"startupAngleRate\":0.07}");
 
         assertThat(constraint.getMinDetectRangeM()).isEqualTo(1000.0);
         assertThat(constraint.getMaxDetectRangeM()).isEqualTo(4000.0);
@@ -97,7 +97,7 @@ class PayloadConstraintFactoryTest {
 
         PayloadConstraint constraint = factory.parse("{\"payloadType\":\"SPACE\","
                 + "\"distance\":[1000,4000],\"distanceUnit\":\"M\",\"azimuth\":[90,270],\"elevation\":[-4,60],"
-                + "\"angleRate\":0.3,\"sunAvoidHalfAngle\":90}");
+                + "\"angleRate\":0.3,\"sunAvoidHalfAngle\":90,\"fovHalfAngleDeg\":180.0}");
 
         assertThat(constraint.getStartupAngleRateDegPerSec()).isNull();
     }
@@ -112,9 +112,9 @@ class PayloadConstraintFactoryTest {
         PayloadConstraintFactory factory = new PayloadConstraintFactory(objectMapper);
 
         String zeroRateJson = factory.createSpacePayloadJson(1_000_000.0, 4_000_000.0,
-                90.0, 270.0, -4.0, 60.0, 0.0, 90.0, 0.07);
+                90.0, 270.0, -4.0, 60.0, 0.0, 90.0, 0.07, 180.0);
         String minusOneRateJson = factory.createSpacePayloadJson(1_000_000.0, 4_000_000.0,
-                null, null, -28.5, 60.0, -1.0, 60.0, -1.0);
+                null, null, -28.5, 60.0, -1.0, 60.0, -1.0, 180.0);
 
         assertThat(objectMapper.readTree(zeroRateJson).get("angleRate").asDouble()).isZero();
         assertThat(factory.parse(zeroRateJson).getAngleRateDegPerSec()).isEqualTo(Double.MAX_VALUE);
@@ -131,7 +131,7 @@ class PayloadConstraintFactoryTest {
 
         PayloadConstraint constraint = factory.parse("{\"payloadType\":\"SPACE\","
                 + "\"distance\":[1000,4000],\"distanceUnit\":\"M\",\"azimuth\":[0,360],\"elevation\":[-90,90],"
-                + "\"angleRate\":0.3,\"sunAvoidHalfAngle\":90}");
+                + "\"angleRate\":0.3,\"sunAvoidHalfAngle\":90,\"fovHalfAngleDeg\":180.0}");
 
         assertThat(constraint.getAzimuthMinDeg()).isEqualTo(0.0);
         assertThat(constraint.getAzimuthMaxDeg()).isEqualTo(360.0);
@@ -144,7 +144,7 @@ class PayloadConstraintFactoryTest {
         PayloadConstraintFactory factory = new PayloadConstraintFactory(objectMapper);
 
         String payloadJson = factory.createSpacePayloadJson(1000.0, 4000.0, 90.0, 270.0,
-                -4.0, 60.0, 0.3, 90.0, 0.07);
+                -4.0, 60.0, 0.3, 90.0, 0.07, 180.0);
 
         JsonNode node = objectMapper.readTree(payloadJson);
         assertThat(node.get("payloadType").asText()).isEqualTo("SPACE");
@@ -175,7 +175,7 @@ class PayloadConstraintFactoryTest {
         PayloadConstraintFactory factory = new PayloadConstraintFactory(objectMapper);
 
         String payloadJson = factory.createGroundPayloadJson(1_000_000.0, 4_000_000.0,
-                null, null, -91.0, -10.0, 1.0, 40.0, -1.0);
+                null, null, -91.0, -10.0, 1.0, 40.0, -1.0, 180.0);
 
         JsonNode node = objectMapper.readTree(payloadJson);
         assertThat(node.get("payloadType").asText()).isEqualTo("GROUND");

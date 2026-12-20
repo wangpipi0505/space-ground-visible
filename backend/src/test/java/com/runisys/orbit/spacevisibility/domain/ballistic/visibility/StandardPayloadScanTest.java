@@ -22,7 +22,7 @@ class StandardPayloadScanTest {
     private OrbitCalculator.SatellitePayloadConfig payload(String id,String type,double rate,Double startup,double min,double max) {
         OrbitCalculator.SatellitePayloadConfig p=new OrbitCalculator.SatellitePayloadConfig();p.payloadId=id;p.payloadName=id;
         p.sensorConfig=OrbitCalculator.SensorVisibilityConfig.standard(StandardPayloads.create(PayloadType.valueOf(type),
-                min,max,null,null,null,null,rate,0.0,startup));return p;
+                min,max,null,null,null,null,rate,0.0,startup, 180.0));return p;
     }
     private List<OrbitCalculator.BallisticPoint> points(OrbitCalculator.OrbitElements satellite,OrbitCalculator.OrbitModel model) {
         List<OrbitCalculator.BallisticPoint> points=new ArrayList<>();
@@ -79,11 +79,11 @@ class StandardPayloadScanTest {
             OrbitCalculator.SatellitePayloadConfig ground=payload("GROUND-ALLOW","GROUND",46,null,1000,2000);
             // 初始沿迹+Y方位0°，下一点法向+Z方位90°；接收此矩形但原对地圆锥不会接收近水平LOS。
             ground.sensorConfig=OrbitCalculator.SensorVisibilityConfig.standard(StandardPayloads.create(PayloadType.GROUND,
-                    1000.0,2000.0,0.0,100.0,-1.0,1.0,46.0,0.0,null));
+                    1000.0,2000.0,0.0,100.0,-1.0,1.0,46.0,0.0,null, 180.0));
             s.payloads.add(ground);
             OrbitCalculator.SatellitePayloadConfig reject=payload("GROUND-REJECT","GROUND",46,null,1000,2000);
             reject.sensorConfig=OrbitCalculator.SensorVisibilityConfig.standard(StandardPayloads.create(PayloadType.GROUND,
-                    1000.0,2000.0,100.0,200.0,-1.0,1.0,46.0,0.0,null));
+                    1000.0,2000.0,100.0,200.0,-1.0,1.0,46.0,0.0,null, 180.0));
             s.payloads.add(reject);
             OrbitCalculator.LaunchSearchResultV2 result=scan(s,model,0);
             assertEquals(1,result.best.visibleSatellites.size());

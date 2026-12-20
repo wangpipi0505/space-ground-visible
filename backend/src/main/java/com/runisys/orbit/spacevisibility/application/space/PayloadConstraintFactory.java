@@ -34,8 +34,9 @@ public class PayloadConstraintFactory {
 
     /**
      * 解析我方卫星载荷 JSON。新格式的对地、对空载荷均采用 distance、azimuth、elevation、
-     * angleRate、sunAvoidHalfAngle 和 startupAngleRate 标准字段；缺少 {@code distance} 的
-     * 历史对地 JSON 才采用天底全锥角兼容规则。
+     * angleRate、sunAvoidHalfAngle、startupAngleRate 和 fovHalfAngleDeg 标准字段；缺少
+     * {@code distance} 的历史对地 JSON 才采用天底全锥角兼容规则。
+     * 保存校验与可见性计算走本严格入口：标准载荷缺少视场半角将明确报错，须重新保存配置。
      *
      * @param payloadJson 数据库中保存的载荷参数 JSON
      * @return 完成参数校验后的不可变载荷约束
@@ -53,7 +54,8 @@ public class PayloadConstraintFactory {
      *
      * <p>业务计算必须显式指定载荷类型：目标观测使用 {@code SPACE}，防止用户保存或查看
      * {@code GROUND} profile 后改变观测结果。{@link #parse(String)} 仅保留给历史兼容接口，
-     * 它按 {@code activePayloadType} 读取当前 profile。</p>
+     * 它按 {@code activePayloadType} 读取当前 profile。两个入口均为严格解析，
+     * 标准载荷缺少视场半角时报错指引用户重新保存配置。</p>
      *
      * @param payloadJson 数据库中保存的全部载荷 profile
      * @param payloadType 本次计算需要的载荷类型
@@ -70,17 +72,42 @@ public class PayloadConstraintFactory {
         return parseDefinition(definition);
     }
 
-    /** 将已定位的单个 profile 转换为标准约束或历史对地锥角兼容约束。 */
+    /**
+     * 回显专用宽松解析：与严格解析执行相同的字段单位换算，仅视场半角缺失或无效时不报错
+     * （约束内以 180 度占位，不参与回显数值）。供配置回显读取历史标准 profile，
+     * 避免用户“先查看旧值再补字段”被必填校验阻断；回显不产生任何计算结果，
+     * 缺失的视场半角由前端编辑器显示为空并要求补填后方可保存。
+     *
+     * @param definition 单个持久化载荷定义
+     * @return 完成除视场半角外全部校验的不可变载荷约束
+     */
+    public PayloadConstraint parseLenient(PayloadDefinition definition) {
+        if (definition == null) {
+            throw new IllegalArgumentException("我方卫星缺少载荷参数");
+        }
+        return parseDefinition(definition, false);
+    }
+
+    /** 将已定位的单个 profile 转换为标准约束或历史对地锥角兼容约束；默认要求视场半角必填。 */
     private PayloadConstraint parseDefinition(PayloadDefinition definition) {
+        return parseDefinition(definition, true);
+    }
+
+    /**
+     * 将已定位的单个 profile 转换为标准约束或历史对地锥角兼容约束。
+     *
+     * @param requireFov true 为保存/计算路径，视场半角必填；false 为回显路径，缺失时以 180 度占位
+     */
+    private PayloadConstraint parseDefinition(PayloadDefinition definition, boolean requireFov) {
         if ("GROUND".equalsIgnoreCase(definition.getPayloadType())) {
             if (definition.getDistance() != null) {
-                return parseStandardFormat(PayloadType.GROUND, definition);
+                return parseStandardFormat(PayloadType.GROUND, definition, requireFov);
             }
             return PayloadConstraint.legacyGroundCone(valueOrZero(definition.getSensorFullConeAngleDeg()),
                     valueOrZero(definition.getMaxDetectRangeKm()), valueOrZero(definition.getSunExclusionAngleDeg()));
         }
         if ("SPACE".equalsIgnoreCase(definition.getPayloadType())) {
-            return parseStandardFormat(PayloadType.SPACE, definition);
+            return parseStandardFormat(PayloadType.SPACE, definition, requireFov);
         }
         throw new IllegalArgumentException("载荷类型仅支持 GROUND 或 SPACE");
     }
@@ -90,24 +117,37 @@ public class PayloadConstraintFactory {
      * 图纸中的 {@code angleRate=0/-1} 表示不限制跟踪角速度，
      * {@code startupAngleRate=-1} 表示禁用启动角速度。领域层只接收已归一的有效值，
      * 但持久化定义保留原始标记，以便配置界面与 WinTool 参数逐项一致地回显。
+     * 视场半角按 {@code requireFov} 区分严格必填与回显占位。
      */
-    private PayloadConstraint parseStandardFormat(PayloadType payloadType, PayloadDefinition definition) {
+    private PayloadConstraint parseStandardFormat(PayloadType payloadType, PayloadDefinition definition,
+                                                  boolean requireFov) {
         double[] distance = distanceInMetres(definition);
         double[] azimuth = definition.getAzimuth() == null ? null : requireRange(definition.getAzimuth(), "方位角范围");
         double[] elevation = definition.getElevation() == null ? null : requireRange(definition.getElevation(), "俯仰角范围");
         double angleRate = normalizeAngleRate(payloadType, definition.getAngleRate());
         Double startupAngleRate = normalizeStartupAngleRate(definition.getStartupAngleRate());
+        double fovHalfAngle = requireFov
+                ? requireFovHalfAngle(definition.getFovHalfAngleDeg())
+                : lenientFovHalfAngle(definition.getFovHalfAngleDeg());
         if (payloadType == PayloadType.GROUND) {
             return PayloadConstraint.ground(distance[0], distance[1],
                     azimuth == null ? null : azimuth[0], azimuth == null ? null : azimuth[1],
                     elevation == null ? null : elevation[0], elevation == null ? null : elevation[1],
-                    angleRate, valueOrZero(definition.getSunAvoidHalfAngle()), startupAngleRate);
+                    angleRate, valueOrZero(definition.getSunAvoidHalfAngle()), startupAngleRate, fovHalfAngle);
         }
         return PayloadConstraint.space(distance[0], distance[1],
                 azimuth == null ? null : azimuth[0], azimuth == null ? null : azimuth[1],
                 elevation == null ? null : elevation[0], elevation == null ? null : elevation[1],
                 angleRate, valueOrZero(definition.getSunAvoidHalfAngle()),
-                startupAngleRate);
+                startupAngleRate, fovHalfAngle);
+    }
+
+    /**
+     * 回显路径的视场半角取值：缺失时以 180 度（全空间）占位，保证约束可构建且视场判定不生效；
+     * 已有数值原样返回，其合法性在保存时已校验。
+     */
+    private double lenientFovHalfAngle(Double fovHalfAngleDeg) {
+        return fovHalfAngleDeg == null ? 180.0 : fovHalfAngleDeg;
     }
 
     /**
@@ -185,6 +225,7 @@ public class PayloadConstraintFactory {
      * @param angleRateDegPerSec 跟踪角速度上限（度/秒）
      * @param sunAvoidHalfAngleDeg 太阳回避半角（度）
      * @param startupAngleRateDegPerSec 启动角速度元数据（度/秒）；当前仅保存和回显，可空表示禁用
+     * @param fovHalfAngleDeg 天底轴视场半角（度），必填，0 < 半角 ≤ 180
      * @return 可直接保存到卫星表 PAYLOAD_JSON_ 字段的 JSON
      */
     public String createSpacePayloadJson(Double minDistanceM,
@@ -195,10 +236,11 @@ public class PayloadConstraintFactory {
                                          Double elevationMaxDeg,
                                          Double angleRateDegPerSec,
                                          Double sunAvoidHalfAngleDeg,
-                                         Double startupAngleRateDegPerSec) {
+                                         Double startupAngleRateDegPerSec,
+                                         Double fovHalfAngleDeg) {
         return createStandardPayloadJson(PayloadType.SPACE, minDistanceM, maxDistanceM,
                 azimuthMinDeg, azimuthMaxDeg, elevationMinDeg, elevationMaxDeg,
-                angleRateDegPerSec, sunAvoidHalfAngleDeg, startupAngleRateDegPerSec);
+                angleRateDegPerSec, sunAvoidHalfAngleDeg, startupAngleRateDegPerSec, fovHalfAngleDeg);
     }
 
     /**
@@ -213,14 +255,16 @@ public class PayloadConstraintFactory {
                                           Double elevationMaxDeg,
                                           Double angleRateDegPerSec,
                                           Double sunAvoidHalfAngleDeg,
-                                          Double startupAngleRateDegPerSec) {
+                                          Double startupAngleRateDegPerSec,
+                                          Double fovHalfAngleDeg) {
         return createStandardPayloadJson(PayloadType.GROUND, minDistanceM, maxDistanceM,
                 azimuthMinDeg, azimuthMaxDeg, elevationMinDeg, elevationMaxDeg,
-                angleRateDegPerSec, sunAvoidHalfAngleDeg, startupAngleRateDegPerSec);
+                angleRateDegPerSec, sunAvoidHalfAngleDeg, startupAngleRateDegPerSec, fovHalfAngleDeg);
     }
 
     /**
      * 唯一的新格式序列化入口，保证两类载荷不会因不同字段或不同单位再次产生语义漂移。
+     * 视场半角先经严格校验再写入定义，历史 JSON 缺该键时由读取路径按严格/宽松入口区分处理。
      */
     private String createStandardPayloadJson(PayloadType payloadType,
                                              Double minDistanceM,
@@ -231,10 +275,11 @@ public class PayloadConstraintFactory {
                                              Double elevationMaxDeg,
                                              Double angleRateDegPerSec,
                                              Double sunAvoidHalfAngleDeg,
-                                             Double startupAngleRateDegPerSec) {
+                                             Double startupAngleRateDegPerSec,
+                                             Double fovHalfAngleDeg) {
         StandardPayloads.create(payloadType, minDistanceM, maxDistanceM,
                 azimuthMinDeg, azimuthMaxDeg, elevationMinDeg, elevationMaxDeg,
-                angleRateDegPerSec, sunAvoidHalfAngleDeg, startupAngleRateDegPerSec);
+                angleRateDegPerSec, sunAvoidHalfAngleDeg, startupAngleRateDegPerSec, fovHalfAngleDeg);
         double minRange = minDistanceM;
         double maxRange = maxDistanceM;
         double[] azimuth = azimuthMinDeg == null ? null : new double[]{azimuthMinDeg, azimuthMaxDeg};
@@ -242,6 +287,7 @@ public class PayloadConstraintFactory {
         double rawAngleRate = angleRateDegPerSec;
         double sunAvoidHalfAngle = sunAvoidHalfAngleDeg;
         Double rawStartupAngleRate = startupAngleRateDegPerSec;
+        Double rawFovHalfAngle = fovHalfAngleDeg;
 
         PayloadDefinition definition = new PayloadDefinition();
         definition.setPayloadType(payloadType.name());
@@ -255,6 +301,7 @@ public class PayloadConstraintFactory {
         definition.setAngleRate(rawAngleRate);
         definition.setSunAvoidHalfAngle(sunAvoidHalfAngle);
         definition.setStartupAngleRate(rawStartupAngleRate);
+        definition.setFovHalfAngleDeg(rawFovHalfAngle);
         try {
             return objectMapper.writeValueAsString(definition);
         } catch (java.io.IOException exception) {
@@ -329,6 +376,8 @@ public class PayloadConstraintFactory {
         private Double angleRate;
         private Double sunAvoidHalfAngle;
         private Double startupAngleRate;
+        /** 天底轴视场半角（度）；历史 JSON 缺该键时为 null，由严格/宽松解析入口区分处理。 */
+        private Double fovHalfAngleDeg;
         private Double sensorFullConeAngleDeg;
         private Double maxDetectRangeKm;
         private Double sunExclusionAngleDeg;
@@ -349,6 +398,8 @@ public class PayloadConstraintFactory {
         public void setSunAvoidHalfAngle(Double sunAvoidHalfAngle) { this.sunAvoidHalfAngle = sunAvoidHalfAngle; }
         public Double getStartupAngleRate() { return startupAngleRate; }
         public void setStartupAngleRate(Double startupAngleRate) { this.startupAngleRate = startupAngleRate; }
+        public Double getFovHalfAngleDeg() { return fovHalfAngleDeg; }
+        public void setFovHalfAngleDeg(Double fovHalfAngleDeg) { this.fovHalfAngleDeg = fovHalfAngleDeg; }
         public Double getSensorFullConeAngleDeg() { return sensorFullConeAngleDeg; }
         public void setSensorFullConeAngleDeg(Double sensorFullConeAngleDeg) { this.sensorFullConeAngleDeg = sensorFullConeAngleDeg; }
         public Double getMaxDetectRangeKm() { return maxDetectRangeKm; }

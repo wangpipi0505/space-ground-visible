@@ -38,7 +38,7 @@ class StandardPayloadHttpTest {
     private ObjectNode standard(String id,String type) {
         ObjectNode p=mapper.createObjectNode();p.put("payloadId",id).put("payloadName",id).put("payloadType",type);
         p.put("minDistanceKm",0.0).put("maxDistanceKm",0.0).put("angleRateDegPerSec",type.equals("SPACE")?-1.0:180.0)
-                .put("sunAvoidHalfAngleDeg",0.0).put("startupAngleRateDegPerSec",-1.0);
+                .put("sunAvoidHalfAngleDeg", 0.0).put("fovHalfAngleDeg", 180.0).put("startupAngleRateDegPerSec",-1.0);
         p.putNull("azimuthMinDeg").putNull("azimuthMaxDeg").putNull("elevationMinDeg").putNull("elevationMaxDeg");
         return p;
     }

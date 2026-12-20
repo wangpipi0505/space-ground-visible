@@ -215,15 +215,20 @@ final class BallisticResultWriter {
         VisibilityConstraintSummary active = summary == null
                 ? VisibilityConstraintSummary.fromConfig(SensorVisibilityConfig.forPayload(PayloadType.GROUND_SURVEILLANCE))
                 : summary;
-        sb.append("{");
-        sb.append("\"payloadType\": \"").append(jsonEscape(active.payloadType)).append("\", ");
-        sb.append("\"maxDetectRangeKm\": ").append(formatJsonNumber(active.maxDetectRangeKm)).append(", ");
-        sb.append("\"sunExclusionAngleDeg\": ").append(formatJsonNumber(active.sunExclusionAngleDeg)).append(", ");
-        sb.append("\"simpleConeHalfAngleDeg\": ").append(formatJsonNumber(active.simpleConeHalfAngleDeg)).append(", ");
-        sb.append("\"halfConeAngleDeg\": ").append(formatJsonNumber(active.halfConeAngleDeg)).append(", ");
-        sb.append("\"innerConeAngleDeg\": ").append(formatJsonNumber(active.innerConeAngleDeg)).append(", ");
-        sb.append("\"outerConeAngleDeg\": ").append(formatJsonNumber(active.outerConeAngleDeg));
-        sb.append("}");
+        // 字段按序收集后统一拼接：视场半角仅标准载荷输出，历史口径与旧圆锥摘要
+        // 维持 NaN 并整字段省略，保证旧 JSON 形状与改动前逐字节一致。
+        java.util.List<String> fields = new java.util.ArrayList<String>();
+        fields.add("\"payloadType\": \"" + jsonEscape(active.payloadType) + "\"");
+        fields.add("\"maxDetectRangeKm\": " + formatJsonNumber(active.maxDetectRangeKm));
+        fields.add("\"sunExclusionAngleDeg\": " + formatJsonNumber(active.sunExclusionAngleDeg));
+        if (!Double.isNaN(active.fovHalfAngleDeg)) {
+            fields.add("\"fovHalfAngleDeg\": " + formatJsonNumber(active.fovHalfAngleDeg));
+        }
+        fields.add("\"simpleConeHalfAngleDeg\": " + formatJsonNumber(active.simpleConeHalfAngleDeg));
+        fields.add("\"halfConeAngleDeg\": " + formatJsonNumber(active.halfConeAngleDeg));
+        fields.add("\"innerConeAngleDeg\": " + formatJsonNumber(active.innerConeAngleDeg));
+        fields.add("\"outerConeAngleDeg\": " + formatJsonNumber(active.outerConeAngleDeg));
+        sb.append("{").append(String.join(", ", fields)).append("}");
     }
 
     private static void appendTimeWindowJson(StringBuilder sb, TimeWindowSummary window) {

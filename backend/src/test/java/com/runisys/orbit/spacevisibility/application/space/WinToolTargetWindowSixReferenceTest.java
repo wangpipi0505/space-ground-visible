@@ -44,7 +44,7 @@ class WinToolTargetWindowSixReferenceTest {
             VisibilityPlanningService service = new VisibilityPlanningService(executor, 1);
             PayloadConstraint documentPayload = PayloadConstraint.space(
                     1_000_000.0, 4_000_000.0, 90.0, 270.0, -4.0, 60.0,
-                    0.3, 90.0, 0.07);
+                    0.3, 90.0, 0.07, 180.0);
 
             List<VisibilityPairResult> results = service.plan(
                     Collections.singletonList(new VisibilityObserver("A", A, documentPayload)),

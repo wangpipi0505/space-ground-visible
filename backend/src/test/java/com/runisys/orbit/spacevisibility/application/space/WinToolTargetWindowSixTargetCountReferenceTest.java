@@ -72,13 +72,13 @@ class WinToolTargetWindowSixTargetCountReferenceTest {
         List<VisibilityObserver> restricted = Arrays.asList(
                 new VisibilityObserver("A", A, payload("{\"payloadType\":\"SPACE\",\"distance\":[1000000,4000000],"
                         + "\"distanceUnit\":\"M\",\"azimuth\":[90,270],\"elevation\":[-4,60],"
-                        + "\"angleRate\":0.3,\"sunAvoidHalfAngle\":90,\"startupAngleRate\":0.07}")),
+                        + "\"angleRate\":0.3,\"sunAvoidHalfAngle\":90,\"fovHalfAngleDeg\":180.0,\"startupAngleRate\":0.07}")),
                 new VisibilityObserver("B", B, payload("{\"payloadType\":\"SPACE\",\"distance\":[1000000,4000000],"
                         + "\"distanceUnit\":\"M\",\"elevation\":[-26,60],\"angleRate\":0.3,"
-                        + "\"sunAvoidHalfAngle\":45,\"startupAngleRate\":-1}")),
+                        + "\"sunAvoidHalfAngle\":45,\"fovHalfAngleDeg\":180.0,\"startupAngleRate\":-1}")),
                 new VisibilityObserver("C", C, payload("{\"payloadType\":\"SPACE\",\"distance\":[1000000,4000000],"
                         + "\"distanceUnit\":\"M\",\"elevation\":[-28.5,60],\"angleRate\":0.3,"
-                        + "\"sunAvoidHalfAngle\":60,\"startupAngleRate\":-1}")));
+                        + "\"sunAvoidHalfAngle\":60,\"fovHalfAngleDeg\":180.0,\"startupAngleRate\":-1}")));
 
         System.out.println("WINDOW_SIX_ANGLE_RATE_AB current-0.30 => " + targetIds(plan(restricted)));
         System.out.println("WINDOW_SIX_ANGLE_RATE_AB disabled => " + targetIds(plan(observers())));
@@ -108,13 +108,13 @@ class WinToolTargetWindowSixTargetCountReferenceTest {
         return Arrays.asList(
                 new VisibilityObserver("A", A, payload("{\"payloadType\":\"SPACE\",\"distance\":[1000000,4000000],"
                         + "\"distanceUnit\":\"M\",\"azimuth\":[90,270],\"elevation\":[-4,60],"
-                        + "\"angleRate\":0,\"sunAvoidHalfAngle\":90,\"startupAngleRate\":0.07}")),
+                        + "\"angleRate\":0,\"sunAvoidHalfAngle\":90,\"fovHalfAngleDeg\":180.0,\"startupAngleRate\":0.07}")),
                 new VisibilityObserver("B", B, payload("{\"payloadType\":\"SPACE\",\"distance\":[1000000,4000000],"
                         + "\"distanceUnit\":\"M\",\"elevation\":[-26,60],\"angleRate\":0,"
-                        + "\"sunAvoidHalfAngle\":45,\"startupAngleRate\":-1}")),
+                        + "\"sunAvoidHalfAngle\":45,\"fovHalfAngleDeg\":180.0,\"startupAngleRate\":-1}")),
                 new VisibilityObserver("C", C, payload("{\"payloadType\":\"SPACE\",\"distance\":[1000000,4000000],"
                         + "\"distanceUnit\":\"M\",\"elevation\":[-28.5,60],\"angleRate\":-1,"
-                        + "\"sunAvoidHalfAngle\":60,\"startupAngleRate\":-1}")));
+                        + "\"sunAvoidHalfAngle\":60,\"fovHalfAngleDeg\":180.0,\"startupAngleRate\":-1}")));
     }
 
     private static PayloadConstraint payload(String json) {

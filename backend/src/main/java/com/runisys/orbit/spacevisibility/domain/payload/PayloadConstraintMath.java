@@ -15,6 +15,16 @@ public final class PayloadConstraintMath {
                 || (constraint.getMaxDetectRangeM() > 0.0 && rangeM > constraint.getMaxDetectRangeM()));
     }
 
+    /**
+     * 判断目标视线是否落在以天底为轴的载荷视场半角锥内。
+     * 天底方向取观测星位置的反向（指向地心），离轴角等于半角视为通过；
+     * 视场半角 180 度覆盖全空间，因此对该取值的约束恒通过。
+     * 仅目标观测判定链调用本方法：地面站下传的可见性由站点仰角与光照决定，不使用载荷视场锥。
+     */
+    public static boolean insideFovCone(Vector3 observer, Vector3 lineOfSight, PayloadConstraint constraint) {
+        return observer.scale(-1.0).angleDeg(lineOfSight) <= constraint.getFovHalfAngleDeg();
+    }
+
     /** 首点/非正间隔沿用空间零速率约定；其余用实际相邻采样秒数。 */
     public static double lineOfSightRate(Vector3 lineOfSight, Vector3 previous, double elapsedSec) {
         return previous == null || elapsedSec <= 0.0 ? 0.0 : lineOfSight.angleDeg(previous) / elapsedSec;
@@ -35,6 +45,7 @@ public final class PayloadConstraintMath {
     /**
      * 在调用方原几何/太阳上下文内判定标准载荷；无圆锥映射或启动角速度判定。
      * 弹道只用此入口，不调用携带空间历表/圆柱影的完整evaluate。
+     * 判定顺序：视线有效与遮挡、斜距、视场半角锥、太阳回避、姿态窗口、视线角速度。
      */
     public static boolean isVisible(Vector3 observer, Vector3 velocity, Vector3 target,
             PayloadConstraint constraint, Vector3 previous, double elapsedSec,
@@ -42,6 +53,7 @@ public final class PayloadConstraintMath {
         Vector3 los = target.subtract(observer);
         double range = los.norm();
         if (range == 0.0 || !hasLineOfSight || !insideRange(range, constraint)) return false;
+        if (!insideFovCone(observer, los, constraint)) return false;
         return outsideSunAvoidance(los, sunDirection, constraint, sunAvoidanceApplies)
                 && insideAttitudeWindow(lvlhAngles(observer, velocity, los), constraint)
                 && insideRate(lineOfSightRate(los, previous, elapsedSec), previous, elapsedSec, constraint);

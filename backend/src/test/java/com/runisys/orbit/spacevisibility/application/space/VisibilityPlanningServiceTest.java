@@ -39,7 +39,7 @@ class VisibilityPlanningServiceTest {
             List<VisibilityPairResult> results = service.plan(
                     Arrays.asList(new VisibilityObserver("A", observerOrbit,
                             PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null,
-                                    10.0, 0.0, 0.0001))),
+                                    10.0, 0.0, 0.0001, 180.0))),
                     Arrays.asList(new VisibilityTarget("T", targetOrbit)), start, start.plusSeconds(5), 1.0, 1.0,
                     IlluminationConstraint.from("ANY", java.util.Collections.<String>emptyList(),
                             java.util.Collections.<String>emptyList()));
@@ -64,7 +64,7 @@ class VisibilityPlanningServiceTest {
 
             List<VisibilityPairResult> results = service.plan(
                     Arrays.asList(new VisibilityObserver("A", observerOrbit,
-                            PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null, 0.0, 0.0, null))),
+                            PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null, 0.0, 0.0, null, 180.0))),
                     Arrays.asList(new VisibilityTarget("T", targetOrbit)),
                     Instant.parse("2026-01-01T00:00:00Z"),
                     Instant.parse("2026-01-01T00:00:02Z"), 1.0, 0.001,
@@ -90,9 +90,9 @@ class VisibilityPlanningServiceTest {
 
             List<VisibilityPairResult> results = service.plan(
                     Arrays.asList(new VisibilityObserver("B", observerOrbit,
-                                    PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null, 0.0, 0.0, null)),
+                                    PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null, 0.0, 0.0, null, 180.0)),
                             new VisibilityObserver("A", observerOrbit,
-                                    PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null, 0.0, 0.0, null))),
+                                    PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null, 0.0, 0.0, null, 180.0))),
                     Arrays.asList(new VisibilityTarget("T-2", targetOrbit),
                             new VisibilityTarget("T-1", targetOrbit)),
                     Instant.parse("2026-01-01T00:00:00Z"),
@@ -118,9 +118,9 @@ class VisibilityPlanningServiceTest {
 
             List<VisibilityPairResult> results = service.plan(
                     Arrays.asList(new VisibilityObserver("A", observerOrbit,
-                                    PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null, 0.0, 0.0, null)),
+                                    PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null, 0.0, 0.0, null, 180.0)),
                             new VisibilityObserver("B", observerOrbit,
-                                    PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null, 0.0, 0.0, null))),
+                                    PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null, 0.0, 0.0, null, 180.0))),
                     Arrays.asList(new VisibilityTarget("T-1", targetOrbit),
                             new VisibilityTarget("T-2", targetOrbit)),
                     Instant.parse("2026-01-01T00:00:00Z"),
@@ -155,7 +155,7 @@ class VisibilityPlanningServiceTest {
                 results = service.plan(
                         Arrays.asList(new VisibilityObserver("A", observerOrbit,
                                 PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null,
-                                        0.0, 0.0, null))),
+                                        0.0, 0.0, null, 180.0))),
                         Arrays.asList(new VisibilityTarget("HEALTHY", healthyTargetOrbit),
                                 new VisibilityTarget("FAILING", failingTargetOrbit)),
                         start, start.plusSeconds(2), 1.0, 1.0);
@@ -185,7 +185,7 @@ class VisibilityPlanningServiceTest {
 
             List<VisibilityPairResult> results = service.plan(
                     Arrays.asList(new VisibilityObserver("A", observerOrbit,
-                            PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null, 0.0, 0.0, null))),
+                            PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null, 0.0, 0.0, null, 180.0))),
                     Arrays.asList(new VisibilityTarget("T-1", targetOrbit),
                             new VisibilityTarget("T-2", targetOrbit)),
                     Instant.parse("2026-01-01T00:00:00Z"),

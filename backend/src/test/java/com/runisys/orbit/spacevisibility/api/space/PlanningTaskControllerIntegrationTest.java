@@ -62,7 +62,7 @@ class PlanningTaskControllerIntegrationTest {
         satellite.setArgumentOfPerigee(BigDecimal.ZERO);
         satellite.setMeanAnomaly(BigDecimal.ZERO);
         satellite.setEpochTime(LocalDateTime.of(2000, 1, 1, 12, 0));
-        satellite.setPayloadJson("{\"payloadType\":\"SPACE\",\"distance\":[0,3000000],\"angleRate\":1,\"sunAvoidHalfAngle\":0}");
+        satellite.setPayloadJson("{\"payloadType\":\"SPACE\",\"distance\":[0,3000000],\"angleRate\":1,\"sunAvoidHalfAngle\":0,\"fovHalfAngleDeg\":180.0}");
         satelliteMapper.insert(satellite);
 
         com.runisys.orbit.spacevisibility.infrastructure.space.persistence.entity.TargetEntity target =

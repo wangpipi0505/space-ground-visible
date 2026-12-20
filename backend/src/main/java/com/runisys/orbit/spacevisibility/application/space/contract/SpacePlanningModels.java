@@ -52,6 +52,8 @@ public final class SpacePlanningModels {
         private Double sunAvoidHalfAngleDeg;
         /** 启动角速度，度/秒；null/-1禁用，其余非负有限，当前仅保存元数据。 */
         private Double startupAngleRateDegPerSec;
+        /** 天底轴视场半角，度；必填有限0<半角≤180，视线与天底方向离轴角不超过该值才可见。 */
+        private Double fovHalfAngleDeg;
 
         public Double getMinDistanceKm() { return minDistanceKm; }
         public void setMinDistanceKm(Double minDistanceKm) { this.minDistanceKm = minDistanceKm; }
@@ -75,6 +77,8 @@ public final class SpacePlanningModels {
         public void setSunAvoidHalfAngleDeg(Double sunAvoidHalfAngleDeg) { this.sunAvoidHalfAngleDeg = sunAvoidHalfAngleDeg; }
         public Double getStartupAngleRateDegPerSec() { return startupAngleRateDegPerSec; }
         public void setStartupAngleRateDegPerSec(Double startupAngleRateDegPerSec) { this.startupAngleRateDegPerSec = startupAngleRateDegPerSec; }
+        public Double getFovHalfAngleDeg() { return fovHalfAngleDeg; }
+        public void setFovHalfAngleDeg(Double fovHalfAngleDeg) { this.fovHalfAngleDeg = fovHalfAngleDeg; }
     }
 
     /** 对空观测载荷配置读取结果；未配置时仅返回 configured=false。 */
@@ -92,6 +96,7 @@ public final class SpacePlanningModels {
         private final Double angleRateDegPerSec;
         private final Double sunAvoidHalfAngleDeg;
         private final Double startupAngleRateDegPerSec;
+        private final Double fovHalfAngleDeg;
 
         private SpacePayloadConfigurationResponse(boolean configured,
                                                   String payloadType,
@@ -105,7 +110,8 @@ public final class SpacePlanningModels {
                                                   Double elevationMaxDeg,
                                                   Double angleRateDegPerSec,
                                                   Double sunAvoidHalfAngleDeg,
-                                                  Double startupAngleRateDegPerSec) {
+                                                  Double startupAngleRateDegPerSec,
+                                                  Double fovHalfAngleDeg) {
             this.configured = configured;
             this.payloadType = payloadType;
             this.minDistanceKm = minDistanceKm;
@@ -119,11 +125,12 @@ public final class SpacePlanningModels {
             this.angleRateDegPerSec = angleRateDegPerSec;
             this.sunAvoidHalfAngleDeg = sunAvoidHalfAngleDeg;
             this.startupAngleRateDegPerSec = startupAngleRateDegPerSec;
+            this.fovHalfAngleDeg = fovHalfAngleDeg;
         }
 
         public static SpacePayloadConfigurationResponse unconfigured() {
             return new SpacePayloadConfigurationResponse(false, "SPACE", null, null, null, null, null, null,
-                    null, null, null, null, null);
+                    null, null, null, null, null, null);
         }
 
         public static SpacePayloadConfigurationResponse configured(Double minDistanceKm,
@@ -136,10 +143,11 @@ public final class SpacePlanningModels {
                                                                    Double elevationMaxDeg,
                                                                    Double angleRateDegPerSec,
                                                                    Double sunAvoidHalfAngleDeg,
-                                                                   Double startupAngleRateDegPerSec) {
+                                                                   Double startupAngleRateDegPerSec,
+                                                                   Double fovHalfAngleDeg) {
             return new SpacePayloadConfigurationResponse(true, "SPACE", minDistanceKm, maxDistanceKm, minDistanceM, maxDistanceM,
                     azimuthMinDeg, azimuthMaxDeg, elevationMinDeg, elevationMaxDeg,
-                    angleRateDegPerSec, sunAvoidHalfAngleDeg, startupAngleRateDegPerSec);
+                    angleRateDegPerSec, sunAvoidHalfAngleDeg, startupAngleRateDegPerSec, fovHalfAngleDeg);
         }
 
         public boolean isConfigured() { return configured; }
@@ -155,6 +163,7 @@ public final class SpacePlanningModels {
         public Double getAngleRateDegPerSec() { return angleRateDegPerSec; }
         public Double getSunAvoidHalfAngleDeg() { return sunAvoidHalfAngleDeg; }
         public Double getStartupAngleRateDegPerSec() { return startupAngleRateDegPerSec; }
+        public Double getFovHalfAngleDeg() { return fovHalfAngleDeg; }
     }
 
     /**
@@ -198,6 +207,8 @@ public final class SpacePlanningModels {
         private Double sunAvoidHalfAngleDeg;
         /** 启动角速度，度/秒；null/-1禁用，其余非负有限，当前仅保存元数据。 */
         private Double startupAngleRateDegPerSec;
+        /** 天底轴视场半角，度；必填有限0<半角≤180，视线与天底方向离轴角不超过该值才可见。 */
+        private Double fovHalfAngleDeg;
         private Double sensorFullConeAngleDeg;
         private Double maxDetectRangeKm;
         private Double sunExclusionAngleDeg;
@@ -222,6 +233,8 @@ public final class SpacePlanningModels {
         public void setSunAvoidHalfAngleDeg(Double sunAvoidHalfAngleDeg) { this.sunAvoidHalfAngleDeg = sunAvoidHalfAngleDeg; }
         public Double getStartupAngleRateDegPerSec() { return startupAngleRateDegPerSec; }
         public void setStartupAngleRateDegPerSec(Double startupAngleRateDegPerSec) { this.startupAngleRateDegPerSec = startupAngleRateDegPerSec; }
+        public Double getFovHalfAngleDeg() { return fovHalfAngleDeg; }
+        public void setFovHalfAngleDeg(Double fovHalfAngleDeg) { this.fovHalfAngleDeg = fovHalfAngleDeg; }
         public Double getSensorFullConeAngleDeg() { return sensorFullConeAngleDeg; }
         public void setSensorFullConeAngleDeg(Double sensorFullConeAngleDeg) { this.sensorFullConeAngleDeg = sensorFullConeAngleDeg; }
         public Double getMaxDetectRangeKm() { return maxDetectRangeKm; }
@@ -244,6 +257,8 @@ public final class SpacePlanningModels {
         private final Double angleRateDegPerSec;
         private final Double sunAvoidHalfAngleDeg;
         private final Double startupAngleRateDegPerSec;
+        /** 天底轴视场半角（度）；历史 profile 缺该字段时为 null，前端编辑为空并要求补填。 */
+        private final Double fovHalfAngleDeg;
         private final Double sensorFullConeAngleDeg;
         private final Double maxDetectRangeKm;
         private final Double sunExclusionAngleDeg;
@@ -253,6 +268,7 @@ public final class SpacePlanningModels {
                                       Double azimuthMinDeg, Double azimuthMaxDeg, Double elevationMinDeg,
                                       Double elevationMaxDeg, Double angleRateDegPerSec,
                                       Double sunAvoidHalfAngleDeg, Double startupAngleRateDegPerSec,
+                                      Double fovHalfAngleDeg,
                                       Double sensorFullConeAngleDeg, Double maxDetectRangeKm,
                                       Double sunExclusionAngleDeg) {
             this.payloadType = payloadType;
@@ -266,6 +282,7 @@ public final class SpacePlanningModels {
             this.angleRateDegPerSec = angleRateDegPerSec;
             this.sunAvoidHalfAngleDeg = sunAvoidHalfAngleDeg;
             this.startupAngleRateDegPerSec = startupAngleRateDegPerSec;
+            this.fovHalfAngleDeg = fovHalfAngleDeg;
             this.sensorFullConeAngleDeg = sensorFullConeAngleDeg;
             this.maxDetectRangeKm = maxDetectRangeKm;
             this.sunExclusionAngleDeg = sunExclusionAngleDeg;
@@ -282,6 +299,7 @@ public final class SpacePlanningModels {
         public Double getAngleRateDegPerSec() { return angleRateDegPerSec; }
         public Double getSunAvoidHalfAngleDeg() { return sunAvoidHalfAngleDeg; }
         public Double getStartupAngleRateDegPerSec() { return startupAngleRateDegPerSec; }
+        public Double getFovHalfAngleDeg() { return fovHalfAngleDeg; }
         public Double getSensorFullConeAngleDeg() { return sensorFullConeAngleDeg; }
         public Double getMaxDetectRangeKm() { return maxDetectRangeKm; }
         public Double getSunExclusionAngleDeg() { return sunExclusionAngleDeg; }

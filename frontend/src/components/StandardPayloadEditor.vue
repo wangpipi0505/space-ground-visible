@@ -4,8 +4,8 @@ export default { name: 'StandardPayloadEditor' }
 
 <script setup>
 /**
- * 空间长期 profile 与弹道多载荷共用的十字段编辑器。父级持有数据与配置身份；
- * 本组件只派发十字段更新/类型选择，不保存 HTTP、不修改已保存响应。
+ * 空间长期 profile 与弹道多载荷共用的标准字段编辑器。父级持有数据与配置身份；
+ * 本组件只派发标准字段更新/类型选择，不保存 HTTP、不修改已保存响应。
  * 类型选择交由父级回填对应 profile 或当前弹道载荷，避免复用另一份身份/长期配置。
  */
 import { computed } from 'vue'
@@ -27,6 +27,7 @@ const fields = [
   { key: 'angleRateDegPerSec', label: '跟踪角速度（度/秒）', step: 0.01 },
   { key: 'sunAvoidHalfAngleDeg', label: '太阳回避半角（度）' },
   { key: 'startupAngleRateDegPerSec', label: '启动角速度（度/秒，留空或 -1 表示不启用)', step: 0.01 },
+  { key: 'fovHalfAngleDeg', label: '视场半角（度）' },
 ]
 const errors = computed(() => validateStandardPayload(props.modelValue))
 /** ElementUI 清空返回 undefined/null；只有清空映射 null，NaN 等原值保留以阻止提交。 */
@@ -56,9 +57,10 @@ function selectType(value) {
           @change="!disabled && updateNumber(field.key, $event)" @input.native="!disabled && updateNumber(field.key, $event.target.value === '' ? null : Number($event.target.value))" />
       </el-form-item>
     </el-form>
-    <details v-if="compact" class="ballistic-help"><summary>单位与约束说明</summary><p>距离上限 0 不限；方位/俯仰双端留空不限。LVLH 方位 0° 沿速度方向，俯仰正向背离地球；SPACE 俯仰下限 −90°，GROUND 下限 −91°。</p><p>对空跟踪角速度 0/−1 不限；对地 0 为真实零上限，不支持 −1。太阳回避 0 关闭；启动角速度留空/−1 禁用，其余非负值仅为元数据。</p></details>
+    <details v-if="compact" class="ballistic-help"><summary>单位与约束说明</summary><p>距离上限 0 不限；方位/俯仰双端留空不限。LVLH 方位 0° 沿速度方向，俯仰正向背离地球；SPACE 俯仰下限 −90°，GROUND 下限 −91°。</p><p>对空跟踪角速度 0/−1 不限；对地 0 为真实零上限，不支持 −1。太阳回避 0 关闭；启动角速度留空/−1 禁用，其余非负值仅为元数据。</p><p>视场半角为天底轴半角锥的必填参数：视线与天底方向的离轴角不超过该值才可见，90° 恰为水平面，对空覆盖水平面以上视场需大于 90°。</p></details>
     <p v-if="!compact" class="payload-explanation">距离上限 0 不限；姿态双端留空不限。LVLH 方位 0° 沿速度方向，俯仰正向背离地球；这是矩形姿态窗口。SPACE 俯仰下限 -90°，GROUND 下限 -91°。</p>
     <p v-if="!compact" class="payload-explanation">对空跟踪角速度 0/-1 不限；对地 0 为真实零上限，不支持 -1。太阳回避半角 0 关闭；启动角速度留空/-1 禁用，其余非负值仅为元数据，当前不参与计算。</p>
+    <p v-if="!compact" class="payload-explanation">视场半角为天底轴半角锥的必填参数：视线与天底方向的离轴角不超过该值才可见，90° 恰为水平面，对空覆盖水平面以上视场需大于 90°；与方位/俯仰窗口同时生效取交集。</p>
     <el-alert v-if="errors.length" type="error" :closable="false" title="载荷参数需要修正" show-icon>
       <ul class="payload-validation-errors"><li v-for="error in errors" :key="error">{{ error }}</li></ul>
     </el-alert>

@@ -20,6 +20,7 @@ describe('SatellitePayloadPanel', () => {
             angleRateDegPerSec: 0.3,
             sunAvoidHalfAngleDeg: 90,
             startupAngleRateDegPerSec: 0.07,
+            fovHalfAngleDeg: 120,
           },
         },
         loadingSatelliteIds: [],
@@ -55,6 +56,7 @@ describe('SatellitePayloadPanel', () => {
       '跟踪角速度（度/秒）',
       '太阳回避半角（度）',
       '启动角速度（度/秒，留空或 -1 表示不启用)',
+      '视场半角（度）',
     ])
   })
   it('warns before a legacy ground cone profile is replaced by unified fields', () => {

@@ -51,7 +51,7 @@ class PlanningFacadeServicePayloadTest {
         when(orbitStateProviderFactory.fromTarget(target)).thenReturn(targetOrbit);
         when(payloadConstraintFactory.parseProfile("dual-profile", PayloadType.SPACE))
                 .thenReturn(PayloadConstraint.space(0.0, 4_000_000.0, null, null, null, null,
-                        0.0, 0.0, null));
+                        0.0, 0.0, null, 180.0));
         PlanningFacadeService service = new PlanningFacadeService(referenceDataService, orbitStateProviderFactory,
                 payloadConstraintFactory, visibilityPlanningService, new DownlinkPlanningService(Runnable::run, 1),
                 new PlanningTaskService(Runnable::run, 2L), mock(VisibilityTaskResultService.class),

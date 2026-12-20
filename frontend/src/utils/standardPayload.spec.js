@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { createDefaultPayload, standardPayloadFields, validateStandardPayload } from './standardPayload'
 /** 期望来源为 T20 冻结协议，包含每个数值边界与 sentinel，不从待测逻辑生成期望。 */
 describe('统一标准载荷边界', () => {
-  it('保留十字段、双null、SPACE零负一及startup负一原值', () => {
+  it('保留十一字段、双null、SPACE零负一及startup负一原值', () => {
     const payload = {
       ...createDefaultPayload(),
       azimuthMinDeg: null,
@@ -14,7 +14,7 @@ describe('统一标准载荷边界', () => {
     }
     expect(validateStandardPayload(payload)).toEqual([])
     expect(standardPayloadFields({ ...payload, payloadId: '不应进入标准对象' })).toEqual(payload)
-    expect(Object.keys(standardPayloadFields(payload))).toHaveLength(10)
+    expect(Object.keys(standardPayloadFields(payload))).toHaveLength(11)
     expect(validateStandardPayload({ ...payload, angleRateDegPerSec: 0, maxDistanceKm: 0 })).toEqual([])
     expect(
       validateStandardPayload({
@@ -48,6 +48,9 @@ describe('统一标准载荷边界', () => {
       { sunAvoidHalfAngleDeg: -1 },
       { sunAvoidHalfAngleDeg: 181 },
       { startupAngleRateDegPerSec: -0.5 },
+      { fovHalfAngleDeg: 0 },
+      { fovHalfAngleDeg: -1 },
+      { fovHalfAngleDeg: 180.1 },
     ]
     for (const change of invalid) expect(validateStandardPayload({ ...base, ...change }).length).toBeGreaterThan(0)
     for (const field of [
@@ -60,11 +63,12 @@ describe('统一标准载荷边界', () => {
       'angleRateDegPerSec',
       'sunAvoidHalfAngleDeg',
       'startupAngleRateDegPerSec',
+      'fovHalfAngleDeg',
     ]) {
       for (const value of [NaN, Infinity, -Infinity])
         expect(validateStandardPayload({ ...base, [field]: value }).length).toBeGreaterThan(0)
     }
-    for (const field of ['minDistanceKm', 'maxDistanceKm', 'angleRateDegPerSec', 'sunAvoidHalfAngleDeg']) {
+    for (const field of ['minDistanceKm', 'maxDistanceKm', 'angleRateDegPerSec', 'sunAvoidHalfAngleDeg', 'fovHalfAngleDeg']) {
       expect(validateStandardPayload({ ...base, [field]: null }).length).toBeGreaterThan(0)
     }
     expect(
