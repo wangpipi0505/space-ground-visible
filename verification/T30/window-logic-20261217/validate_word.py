@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """最终 DOCX 的可复现校验：原文字、样式、题注位置、表格、OMML 公式与 Visio OLE 对象。"""
 from __future__ import annotations
 
@@ -109,15 +109,15 @@ def main():
         if not condition:
             raise AssertionError(name)
 
-    check("文档标题 1 个、一级标题 6 个、二级标题 26 个（已删原 2.8 节）",
+    check("文档标题 1 个、一级标题 6 个、二级标题 27 个（含视场半角 2.4 节）",
           sum(p.style.name == "Title" for p in doc.paragraphs) == 1
           and sum(p.style.name == "Heading 1" for p in doc.paragraphs) == 6
-          and sum(p.style.name == "Heading 2" for p in doc.paragraphs) == 26)
-    check("表格 19 张、题注 25 条（图 6 + 表 19）、OLE 对象 6 个、原生 OMML 公式 126 个",
-          len(doc.tables) == 19
-          and sum(p.style.name == "题注文本" for p in doc.paragraphs) == 25
+          and sum(p.style.name == "Heading 2" for p in doc.paragraphs) == 27)
+    check("表格 18 张、题注 24 条（图 6 + 表 18）、OLE 对象 6 个、原生 OMML 公式 129 个",
+          len(doc.tables) == 18
+          and sum(p.style.name == "题注文本" for p in doc.paragraphs) == 24
           and sum(len(p._element.xpath(".//w:object")) for p in doc.paragraphs) == 6
-          and len(list(doc.element.body.iter(qn("m:oMath")))) == 126)
+          and len(list(doc.element.body.iter(qn("m:oMath")))) == 129)
 
     normal = doc.styles["Normal"]
     ind = normal.element.find(qn("w:pPr")).find(qn("w:ind"))
@@ -150,10 +150,10 @@ def main():
     tables = expected_tables(lines)
     actual_tables = [[[re.sub(r"\s+", " ", word_text(c._tc)).strip() for c in row.cells]
                       for row in t.rows] for t in doc.tables]
-    check("19 张表逐单元格普通文字与原稿一致（单元格内 OMML 公式单独计数）",
+    check("18 张表逐单元格普通文字与原稿一致（单元格内 OMML 公式单独计数）",
           tables == actual_tables)
 
-    # 当前 Markdown 的公式覆盖：10 个 $$ 显示块被拆成 36 行公式块，另有 90 处行内公式。
+    # 当前 Markdown 的公式覆盖：11 个 $$ 显示块被拆成 38 行公式块，另有 91 处行内公式。
     md_text = "\n".join(lines)
     display_blocks = re.findall(r"(?m)^\$\$\n(.*?)\n\$\$$", md_text, re.S)
     rest_text = re.sub(r"(?ms)^\$\$\n.*?\n\$\$$", "", md_text)
@@ -168,9 +168,9 @@ def main():
             display_lines += 1
     formula_paras = [p for p in doc.paragraphs if p.style.name == "公式块"]
     all_omml = list(doc.element.body.iter(qn("m:oMath")))
-    check("LaTeX 覆盖完整：10 个显示公式块→%d 行原生 OMML，%d 处行内公式→行内 OMML"
+    check("LaTeX 覆盖完整：11 个显示公式块→%d 行原生 OMML，%d 处行内公式→行内 OMML"
           % (display_lines, len(inline_math)),
-          len(display_blocks) == 10 and len(formula_paras) == display_lines
+          len(display_blocks) == 11 and len(formula_paras) == display_lines
           and all(len(list(p._p.iter(qn("m:oMath")))) == 1 for p in formula_paras)
           and len(all_omml) == display_lines + len(inline_math)
           and all("".join(t.text or "" for t in om.iter(qn("m:t"))).strip() for om in all_omml))
@@ -198,7 +198,7 @@ def main():
                         raise AssertionError("表格单元格未使用表格文字样式: %d" % (i + 1))
                     if ri == 0 and any(r.text and not r.bold for r in p.runs):
                         raise AssertionError("表头有未加粗文字: %d" % (i + 1))
-    checks.append(("19 张表均表题在上、表头加粗、表头跨页重复、全表文字居中", True))
+    checks.append(("18 张表均表题在上、表头加粗、表头跨页重复、全表文字居中", True))
 
     objects = [p for p in doc.paragraphs if p._element.xpath(".//w:object")]
     for i, p in enumerate(objects, 1):

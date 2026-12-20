@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """收尾 Word：去掉 WPS 保存时在表后自动追加的空段，并清除未使用内置样式的 Courier。
 
 WPS 的 Word.Application 保存文档时会在文末补一个 Normal 空段，使完整末表已经收在
@@ -43,7 +43,7 @@ def main(path: Path) -> int:
     print("removed_trailing_empty_paragraphs=%d" % removed)
     print("paragraphs=%d tables=%d ole_objects=%d placeholders=%d" %
           (len(check.paragraphs), len(check.tables), objects, len(placeholders)))
-    if len(check.tables) != 19 or objects != 6 or placeholders:
+    if len(check.tables) != 18 or objects != 6 or placeholders:
         print("FINALIZE_CHECK_FAILED", file=sys.stderr)
         return 1
     return 0

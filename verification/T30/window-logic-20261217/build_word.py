@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """把正式版 Markdown 排成 Word，供后续嵌入 Visio OLE 对象和最终导出 PDF。
 
 本脚本只生成带六个 OLE 占位段落的 DOCX 草稿，不改 Markdown 原文。
@@ -40,25 +40,25 @@ M_NS = "http://schemas.openxmlformats.org/officeDocument/2006/math"
 
 # Word 中表格要求有表题；表题只进入 Word 版式，不改 Markdown 正文。
 TABLE_CAPTIONS = [
-    "单时刻可见判定的五个条件",
+    "单时刻可见判定的六个条件",
     "空间口径与弹道口径的遮挡边界对照",
     "对地与对空载荷的姿态窗口默认值",
     "单时刻判定步骤与执行顺序",
     "空间目标轨道输入与外推方式",
-    "虚构双星单点判定代入结果",
-    "虚构双星可见窗口边界变化",
     "虚构双星原始可见窗口",
+    "虚构双星单点判定代入结果",
     "虚构双星候选偏移与累计时长比较",
     "地面目标观测星轨道模型",
     "地面目标飞行阶段与载荷允许矩阵",
     "示例弹道默认载荷的搜索结果",
     "示例弹道最优候选的可见弧段",
-    "示例弹道 +2610 秒候选 SAT-A 单点复算",
+    "示例弹道 +2450 秒候选 SAT-A 单点复算",
     "示例弹道原始窗口与阶段约束窗口对照",
     "地面站卫星光照要求",
     "单星单站不限光照（ANY）的窗口",
     "单星单站本影要求（SHADOW）的窗口",
     "空间目标、地面目标与地面站计算差异对照",
+
 ]
 
 FIGURES = [
@@ -91,20 +91,20 @@ TABLE_WIDTHS_CM = [
     [2.2, 2.3, 2.4, 8.9],
     [1.4, 4.8, 2.0, 7.5],
     [2.0, 13.8],
-    [2.1, 7.5, 2.9, 3.3],
-    [2.4, 6.2, 3.4, 3.8],
     [2.0, 2.8, 2.8, 1.8, 6.4],
+    [2.1, 7.5, 2.9, 3.3],
     [1.8, 3.0, 2.5, 1.8, 4.9, 1.8],
     [2.3, 9.1, 4.4],
     [1.65, 2.35, 5.15, 2.9, 2.25, 1.5],
     [2.4, 4.6, 2.0, 4.1, 2.7],
     [2.2, 3.6, 5.1, 2.3, 2.6],
-    [0.92, 1.54, 2.10, 2.10, 2.10, 1.66, 1.92, 1.72, 1.72],
+    [0.70, 1.70, 1.60, 1.88, 1.88, 1.88, 1.42, 1.53, 1.50, 1.51],
     [2.3, 6.5, 7.0],
     [2.1, 13.7],
     [1.0, 2.4, 2.4, 1.6, 1.8, 1.8, 4.8],
     [1.0, 2.4, 2.4, 1.6, 1.8, 1.8, 4.8],
     [1.9, 4.6, 4.5, 4.8],
+
 ]
 
 
@@ -407,8 +407,8 @@ def add_table(doc: Document, rows, table_number: int) -> None:
     cap.paragraph_format.keep_with_next = True
     cap.paragraph_format.space_before = Pt(8)
     cap.paragraph_format.space_after = Pt(3)
-    if table_number == 19:
-        # 第 19 张表紧接章标题；略收紧章题/表题的段前后距，整表同页。
+    if table_number == 18:
+        # 第 18 张表紧接章标题；略收紧章题/表题的段前后距，整表同页。
         cap.paragraph_format.space_before = Pt(3)
         cap.paragraph_format.space_after = Pt(1)
 
@@ -431,8 +431,8 @@ def add_table(doc: Document, rows, table_number: int) -> None:
         raise ValueError("第 %d 张表的列宽数量不符" % table_number)
     # 紧凑的单元格内边距，五号字长表也能保住连续数字不拆行。
     tbl_mar = OxmlElement("w:tblCellMar")
-    vertical_pad = "0" if table_number == 19 else "20"
-    horizontal_pad = "0" if table_number == 14 else "30"
+    vertical_pad = "0" if table_number == 18 else "20"
+    horizontal_pad = "0" if table_number == 13 else "30"
     for side, value in (("top", vertical_pad), ("left", horizontal_pad), ("bottom", vertical_pad), ("right", horizontal_pad)):
         node = OxmlElement("w:" + side)
         node.set(qn("w:w"), value)
@@ -465,10 +465,10 @@ def add_table(doc: Document, rows, table_number: int) -> None:
             p.paragraph_format.first_line_indent = Pt(0)
             p.paragraph_format.space_before = Pt(0)
             p.paragraph_format.space_after = Pt(0)
-            if table_number == 19:
+            if table_number == 18:
                 p.paragraph_format.line_spacing = 0.95
-            # 小表尽量整表同页，避免只剩一行跨页；第 14、19 张本身跨页，交给表头重复。
-            if table_number not in (14, 19) and r_idx < len(body):
+            # 小表尽量整表同页，避免只剩一行跨页；第 13、18 张本身跨页，交给表头重复。
+            if table_number not in (13, 18) and r_idx < len(body):
                 p.paragraph_format.keep_with_next = True
             add_inline_runs(p, value)
             if r_idx == 0:

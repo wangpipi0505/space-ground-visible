@@ -298,26 +298,28 @@ try {
     $start2 = New-Box -Page $p2 -Cx $spineX -Cy 7.12 -Width 5.55 -Height 0.36 -Text '输入采样时刻 t：计算观测星、目标（或站点）位置与视线 L' -Fill $startFill -Line $startLine -TextColor $ink -FontSize 11.8 -Rounding 0.13 -Bold 0 -LineWeight 1.0
     New-Arrow -Page $p2 -X1 $spineX -Y1 6.94 -X2 $spineX -Y2 6.80 -Color $muted | Out-Null
 
-    $decisionYs = @(6.48, 5.63, 4.78, 3.93, 3.08)
+    $decisionYs = @(6.48, 5.82, 5.16, 4.50, 3.84, 3.18)
     $decisionTexts = @(
         '① 视线有效且未遮挡？',
         '② 斜距在允许范围内？',
-        '③ 太阳回避满足要求？',
-        '④ 姿态角在允许窗口内？',
-        '⑤ 跟踪角速度不超上限？'
+        '③ 视场半角锥内？',
+        '④ 太阳回避满足要求？',
+        '⑤ 姿态角在允许窗口内？',
+        '⑥ 跟踪角速度不超上限？'
     )
     $detailTexts = @(
         "L = q − p，‖L‖ > 0`nWGS84 椭球：空间相切算遮挡，弹道相切算可见",
         "最近距离 ≤ d ≤ 最远距离（闭区间）`n最远距离为 0 表示不限",
+        "天底轴：θ = arccos((−L/‖L‖)·R) ≤ 视场半角`nθ=90° 为水平面；等边界通过；与姿态窗口取交集",
         "α = arccos(U·S) ≥ 太阳回避半角；半角为 0 关闭`n空间目标：观测星本影豁免；地面目标：不豁免",
         "先俯仰、后方位，二者均取闭区间`n俯仰、方位窗口各自成对配置；垂直视线方位按 0° 处理",
         "ω = 夹角(L(t), L(t−Δt)) / Δt ≤ 上限`n空间目标 / 地面站载荷取前一精选步长`n地面目标取上一采样点（首点按 0）"
     )
 
-    # 右侧统一“不可见”出口，五点共用。
+    # 右侧统一“不可见”出口，六点共用。
     $rejectBox = New-Box -Page $p2 -Cx 9.81 -Cy 4.86 -Width 2.88 -Height 3.96 -Text "任一条件不通过`n`n→ 立即返回不可见`n`n不再检查后续条件" -Fill $rejectFill -Line $rejectLine -TextColor $reject -FontSize 13.0 -Rounding 0.14 -Bold 1 -LineWeight 1.4
 
-    for ($i = 0; $i -lt 5; $i++) {
+    for ($i = 0; $i -lt 6; $i++) {
         $y = $decisionYs[$i]
         $diamond = New-Diamond -Page $p2 -Cx $spineX -Cy $y -Width $dW -Height $dH -Text $decisionTexts[$i] -FontSize 12.2 -Fill $white -Line $startLine
         # 左侧判定口径说明盒。
@@ -326,7 +328,7 @@ try {
         New-Arrow -Page $p2 -X1 ($spineX + $dW / 2.0) -Y1 $y -X2 (9.81 - 2.88 / 2.0) -Y2 $y -Color $reject -Weight 1.15 | Out-Null
         $noLabel = New-TransparentText -Page $p2 -Cx 7.55 -Cy ($y + 0.10) -Width 0.30 -Height 0.20 -Text '否' -FontSize 9.5 -TextColor $reject -Bold 1 -Align 1
         # 通过：下一条判定；最后一条进入“可见”出口。
-        if ($i -lt 4) {
+        if ($i -lt 5) {
             New-Arrow -Page $p2 -X1 $spineX -Y1 ($y - $dH / 2.0) -X2 $spineX -Y2 ($decisionYs[$i + 1] + $dH / 2.0) -Color $pass -Weight 1.25 | Out-Null
             $yesLabel = New-TransparentText -Page $p2 -Cx ($spineX + 0.24) -Cy (($y - $dH / 2.0 + $decisionYs[$i + 1] + $dH / 2.0) / 2.0) -Width 0.30 -Height 0.19 -Text '是' -FontSize 9.5 -TextColor $pass -Bold 1 -Align 1
         }
@@ -337,9 +339,9 @@ try {
     $yesLast = New-TransparentText -Page $p2 -Cx ($spineX + 0.24) -Cy 2.68 -Width 0.30 -Height 0.19 -Text '是' -FontSize 9.5 -TextColor $pass -Bold 1 -Align 1
 
     $footText = @'
-注 1：本图仅列标准载荷（GROUND / SPACE）的五项几何与载荷条件。
-注 2：空间目标任务在五项通过后，还须通过任务级“观测星—目标光照组合约束”（缺省 ANY 不限）；该过滤属于任务规划层。
-注 3：地面站传统路径只判站点仰角与卫星光照，不套用本图；挂接对地载荷时才复用上述判定。
+注 1：本图仅列标准载荷（GROUND / SPACE）的六项几何与载荷条件。
+注 2：空间目标任务在六项通过后，还须通过任务级“观测星—目标光照组合约束”（缺省 ANY 不限）；该过滤属于任务规划层。
+注 3：地面站下传只判站点仰角与卫星光照（挂接对地载荷时复用除视场锥外的标准条件），视场锥不参与下传。
 '@
     $foot2 = New-TransparentText -Page $p2 -Cx 5.845 -Cy 1.01 -Width 10.95 -Height 1.02 -Text $footText.TrimEnd() -FontSize 9.4 -TextColor $muted -Align 0
     # 脚注框左对齐时根据全宽排版；显式收窄到版心。
@@ -353,7 +355,7 @@ try {
     Initialize-Page -Page $p3 -Name '图3 对空载荷观测流程'
 
     $title3 = New-TransparentText -Page $p3 -Cx 4.75 -Cy 7.94 -Width 8.7 -Height 0.36 -Text '标准对空载荷观测流程（SPACE）' -FontSize 24 -TextColor $ink -Bold 1
-    $sub3 = New-TransparentText -Page $p3 -Cx 4.98 -Cy 7.59 -Width 9.1 -Height 0.26 -Text '与标准对地载荷共用单时刻五条件判定；差异集中在默认约束和取值语义。' -FontSize 10.5 -TextColor $muted
+    $sub3 = New-TransparentText -Page $p3 -Cx 4.98 -Cy 7.59 -Width 9.1 -Height 0.26 -Text '与标准对地载荷共用单时刻六条件判定；差异集中在默认约束和取值语义。' -FontSize 10.5 -TextColor $muted
     $deco3 = $p3.DrawLine(8.72, 7.88, 11.25, 7.88)
     Set-Cell $deco3 'LineColor' $spaceLine
     Set-Cell $deco3 'LineWeight' '2.2 pt'
@@ -367,21 +369,22 @@ try {
     $airRows = @(
         "① 视线有效且未被地球遮挡`n按目标类型采用空间 / 弹道遮挡口径",
         "② 探测距离：1000 km ≤ d ≤ 4000 km（默认）`n恰好等于边界也通过；最远距离 0 表示不限",
-        "③ 太阳回避：α ≥ 90°（默认）`n观测星处于地球本影时，本项豁免",
-        "④ 姿态窗口（LVLH，默认窗口）`n俯仰 −4°～60°；方位 90°～270°",
-        "⑤ 跟踪角速度：ω ≤ 0.3°/s（默认）`n配置值 0 或 −1 表示不限；启动角速度不参与判定"
+        "③ 视场半角锥（天底轴，默认 120°）`nθ = arccos((−L/‖L‖)·R) ≤ 半角；与姿态窗口同时生效",
+        "④ 太阳回避：α ≥ 90°（默认）`n观测星处于地球本影时，本项豁免",
+        "⑤ 姿态窗口（LVLH，默认窗口）`n俯仰 −4°～60°；方位 90°～270°",
+        "⑥ 跟踪角速度：ω ≤ 0.3°/s（默认）`n配置值 0 或 −1 表示不限；启动角速度不参与判定"
     )
-    $airYs = @(6.42, 5.66, 4.90, 4.14, 3.38)
+    $airYs = @(6.56, 5.96, 5.36, 4.76, 4.16, 3.56)
     $leftCenters3 = @(3.42)
     for ($i = 0; $i -lt $airRows.Count; $i++) {
-        $rowBox = New-Box -Page $p3 -Cx 3.42 -Cy $airYs[$i] -Width 5.64 -Height 0.60 -Text $airRows[$i] -Fill $white -Line $spaceLine -TextColor $ink -FontSize 11.8 -Rounding 0.08 -Bold 0 -LineWeight 0.95
+        $rowBox = New-Box -Page $p3 -Cx 3.42 -Cy $airYs[$i] -Width 5.64 -Height 0.52 -Text $airRows[$i] -Fill $white -Line $spaceLine -TextColor $ink -FontSize 11.8 -Rounding 0.08 -Bold 0 -LineWeight 0.95
         if ($i -lt $airRows.Count - 1) {
-            New-Arrow -Page $p3 -X1 3.42 -Y1 ($airYs[$i] - 0.30) -X2 3.42 -Y2 ($airYs[$i + 1] + 0.30) -Color $space -Weight 1.25 | Out-Null
+            New-Arrow -Page $p3 -X1 3.42 -Y1 ($airYs[$i] - 0.26) -X2 3.42 -Y2 ($airYs[$i + 1] + 0.26) -Color $space -Weight 1.25 | Out-Null
         }
     }
-    $airPass = New-Box -Page $p3 -Cx 3.42 -Cy 2.58 -Width 4.70 -Height 0.44 -Text '五项全过 → 单时刻几何 / 载荷可见' -Fill $passFill -Line $passLine -TextColor $pass -FontSize 12.4 -Rounding 0.12 -Bold 1 -LineWeight 1.2
-    New-Arrow -Page $p3 -X1 3.42 -Y1 3.08 -X2 3.42 -Y2 2.80 -Color $pass -Weight 1.25 | Out-Null
-    $airFootnoteBox = New-TransparentText -Page $p3 -Cx 3.42 -Cy 1.68 -Width 5.50 -Height 0.68 -Text "任务级光照组合过滤不属于上述五项判定。`n对空间目标任务，它在五项通过之后另行检查（见右侧分支）。" -FontSize 10.2 -TextColor $muted -Align 0
+    $airPass = New-Box -Page $p3 -Cx 3.42 -Cy 2.58 -Width 4.70 -Height 0.44 -Text '六项全过 → 单时刻几何 / 载荷可见' -Fill $passFill -Line $passLine -TextColor $pass -FontSize 12.4 -Rounding 0.12 -Bold 1 -LineWeight 1.2
+    New-Arrow -Page $p3 -X1 3.42 -Y1 3.30 -X2 3.42 -Y2 2.80 -Color $pass -Weight 1.25 | Out-Null
+    $airFootnoteBox = New-TransparentText -Page $p3 -Cx 3.42 -Cy 1.68 -Width 5.50 -Height 0.68 -Text "任务级光照组合过滤不属于上述六项判定。`n对空间目标任务，它在六项通过之后另行检查（见右侧分支）。" -FontSize 10.2 -TextColor $muted -Align 0
 
     $headR3 = New-TransparentText -Page $p3 -Cx 9.00 -Cy 7.02 -Width 4.18 -Height 0.30 -Text 'B. 后续流程按目标类型选择' -FontSize 14.2 -TextColor $ink -Bold 1 -Align 0
     $introR3 = New-TransparentText -Page $p3 -Cx 9.00 -Cy 6.63 -Width 4.10 -Height 0.46 -Text "对空 / 对地是载荷方向，不是目标类型。`n后续由输入的目标类型决定。" -FontSize 10.2 -TextColor $muted -Align 0
@@ -421,7 +424,7 @@ try {
     Initialize-Page -Page $p4 -Name '图4 对地载荷观测流程'
 
     $title4 = New-TransparentText -Page $p4 -Cx 4.85 -Cy 7.94 -Width 8.9 -Height 0.36 -Text '标准对地载荷观测流程（GROUND）' -FontSize 24 -TextColor $ink -Bold 1
-    $sub4 = New-TransparentText -Page $p4 -Cx 5.00 -Cy 7.59 -Width 9.3 -Height 0.26 -Text '与标准对空载荷共用单时刻五条件判定；差异集中在默认约束、取值语义及可选地面站路径。' -FontSize 10.5 -TextColor $muted
+    $sub4 = New-TransparentText -Page $p4 -Cx 5.00 -Cy 7.59 -Width 9.3 -Height 0.26 -Text '与标准对空载荷共用单时刻六条件判定；差异集中在默认约束、取值语义及可选地面站路径。' -FontSize 10.5 -TextColor $muted
     $deco4 = $p4.DrawLine(8.78, 7.88, 11.25, 7.88)
     Set-Cell $deco4 'LineColor' $groundLine
     Set-Cell $deco4 'LineWeight' '2.2 pt'
@@ -435,19 +438,20 @@ try {
     $groundRows = @(
         "① 视线有效且未被地球遮挡`n按目标类型采用空间 / 弹道遮挡口径",
         "② 探测距离：1000 km ≤ d ≤ 4000 km（默认）`n恰好等于边界也通过；最远距离 0 表示不限",
-        "③ 太阳回避：α ≥ 45°（默认）`n始终执行，不因观测星进入地球本影而豁免",
-        "④ 姿态窗口（LVLH，默认窗口）`n俯仰 −91°～0°；方位不限",
-        "⑤ 跟踪角速度：ω ≤ 1°/s（默认）`n配置 0 表示零速率（真的零）；−1 不允许；启动角速度不参与"
+        "③ 视场半角锥（天底轴，默认 57.5°）`nθ = arccos((−L/‖L‖)·R) ≤ 半角；与姿态窗口同时生效",
+        "④ 太阳回避：α ≥ 45°（默认）`n始终执行，不因观测星进入地球本影而豁免",
+        "⑤ 姿态窗口（LVLH，默认窗口）`n俯仰 −91°～0°；方位不限",
+        "⑥ 跟踪角速度：ω ≤ 1°/s（默认）`n配置 0 表示零速率（真的零）；−1 不允许；启动角速度不参与"
     )
     for ($i = 0; $i -lt $groundRows.Count; $i++) {
-        New-Box -Page $p4 -Cx 3.42 -Cy $airYs[$i] -Width 5.64 -Height 0.60 -Text $groundRows[$i] -Fill $white -Line $groundLine -TextColor $ink -FontSize 11.8 -Rounding 0.08 -Bold 0 -LineWeight 0.95 | Out-Null
+        New-Box -Page $p4 -Cx 3.42 -Cy $airYs[$i] -Width 5.64 -Height 0.52 -Text $groundRows[$i] -Fill $white -Line $groundLine -TextColor $ink -FontSize 11.8 -Rounding 0.08 -Bold 0 -LineWeight 0.95 | Out-Null
         if ($i -lt $groundRows.Count - 1) {
-            New-Arrow -Page $p4 -X1 3.42 -Y1 ($airYs[$i] - 0.30) -X2 3.42 -Y2 ($airYs[$i + 1] + 0.30) -Color $ground -Weight 1.25 | Out-Null
+            New-Arrow -Page $p4 -X1 3.42 -Y1 ($airYs[$i] - 0.26) -X2 3.42 -Y2 ($airYs[$i + 1] + 0.26) -Color $ground -Weight 1.25 | Out-Null
         }
     }
-    $groundPass = New-Box -Page $p4 -Cx 3.42 -Cy 2.58 -Width 4.70 -Height 0.44 -Text '五项全过 → 单时刻几何 / 载荷可见' -Fill $passFill -Line $passLine -TextColor $pass -FontSize 12.4 -Rounding 0.12 -Bold 1 -LineWeight 1.2
-    New-Arrow -Page $p4 -X1 3.42 -Y1 3.08 -X2 3.42 -Y2 2.80 -Color $pass -Weight 1.25 | Out-Null
-    $groundFootnoteBox = New-TransparentText -Page $p4 -Cx 3.42 -Cy 1.68 -Width 5.50 -Height 0.68 -Text "地面站链路挂接对地载荷时复用上述五项判定，`n但传统主线下传不启用它，只使用站点仰角与卫星光照。" -FontSize 10.2 -TextColor $muted -Align 0
+    $groundPass = New-Box -Page $p4 -Cx 3.42 -Cy 2.58 -Width 4.70 -Height 0.44 -Text '六项全过 → 单时刻几何 / 载荷可见' -Fill $passFill -Line $passLine -TextColor $pass -FontSize 12.4 -Rounding 0.12 -Bold 1 -LineWeight 1.2
+    New-Arrow -Page $p4 -X1 3.42 -Y1 3.30 -X2 3.42 -Y2 2.80 -Color $pass -Weight 1.25 | Out-Null
+    $groundFootnoteBox = New-TransparentText -Page $p4 -Cx 3.42 -Cy 1.68 -Width 5.50 -Height 0.68 -Text "地面站下传不适用视场锥；挂接对地载荷时只复用上述除视场锥外的五项，`n传统主线下传只用站点仰角与卫星光照。" -FontSize 10.2 -TextColor $muted -Align 0
 
     $headR4 = New-TransparentText -Page $p4 -Cx 9.00 -Cy 7.02 -Width 4.18 -Height 0.30 -Text 'B. 后续流程按目标类型选择' -FontSize 14.2 -TextColor $ink -Bold 1 -Align 0
     $introR4 = New-TransparentText -Page $p4 -Cx 9.00 -Cy 6.63 -Width 4.10 -Height 0.46 -Text "对空 / 对地是载荷方向，不是目标类型。`n后续由输入的目标类型决定。" -FontSize 10.2 -TextColor $muted -Align 0
@@ -470,7 +474,7 @@ try {
         }
     }
     $phaseNote4 = New-TransparentText -Page $p4 -Cx 9.00 -Cy 3.10 -Width 3.96 -Height 0.44 -Text "若有阶段配置：并行判阶段 / 海拔 / 角色`n载荷是否允许按「目标类型 × 阶段」查表（图 5）" -FontSize 9.4 -TextColor 'RGB(91,33,182)' -Align 1
-    $stationNote4 = New-Box -Page $p4 -Cx 9.00 -Cy 2.20 -Width 3.95 -Height 1.12 -Text "地面站链路（可选路径）`n在站点仰角、卫星光照要求之外，`n复用本页五项标准载荷判定。`n生产下传主线固定不启用这条路径。" -Fill $stationFill -Line $stationLine -TextColor $stationDark -FontSize 10.4 -Rounding 0.09 -Bold 0 -LineWeight 0.85
+    $stationNote4 = New-Box -Page $p4 -Cx 9.00 -Cy 2.20 -Width 3.95 -Height 1.12 -Text "地面站链路（可选路径）`n在站点仰角、卫星光照要求之外，`n复用除视场锥外的五项标准载荷判定。`n生产下传主线固定不启用这条路径。" -Fill $stationFill -Line $stationLine -TextColor $stationDark -FontSize 10.4 -Rounding 0.09 -Bold 0 -LineWeight 0.85
 
     $foot4 = New-TransparentText -Page $p4 -Cx 5.845 -Cy 0.56 -Width 11.1 -Height 0.46 -Text '注：标准对空 / 对地载荷共用单时刻公式，本页为对地载荷的默认约束与适用路径。' -FontSize 9.7 -TextColor $muted -Align 1
 
@@ -481,7 +485,7 @@ try {
     Initialize-Page -Page $p5 -Name '图6 地面站下传窗口流程'
 
     $title5 = New-TransparentText -Page $p5 -Cx 4.35 -Cy 7.94 -Width 8.2 -Height 0.36 -Text '地面站下传窗口算法流程' -FontSize 24 -TextColor $ink -Bold 1
-    $sub5 = New-TransparentText -Page $p5 -Cx 5.25 -Cy 7.59 -Width 10.2 -Height 0.26 -Text '生产主线用“站点仰角 + 卫星光照”；挂接对地载荷时才追加标准五项判定。' -FontSize 10.5 -TextColor $muted
+    $sub5 = New-TransparentText -Page $p5 -Cx 5.25 -Cy 7.59 -Width 10.2 -Height 0.26 -Text '生产主线用“站点仰角 + 卫星光照”；挂接对地载荷时只复用标准五项判定，不含视场锥。' -FontSize 10.5 -TextColor $muted
     $deco5 = $p5.DrawLine(8.32, 7.88, 11.25, 7.88)
     Set-Cell $deco5 'LineColor' $stationLine
     Set-Cell $deco5 'LineWeight' '2.2 pt'
@@ -493,7 +497,7 @@ try {
 
     $stage1 = New-Box -Page $p5 -Cx 5.845 -Cy 6.38 -Width 10.55 -Height 0.66 -Text "① 站点几何与观测角（逐采样时刻）`n站址 WGS84 → ECEF；卫星 TEME → ECEF（GMST）；E = atan2(up, √(east² + north²))`n保存的最小观测角为正时折半；最高仰角 ≤ 0 表示不限上限" -Fill $stationFill -Line $stationLine -TextColor $ink -FontSize 10.9 -Rounding 0.08 -Bold 0 -LineWeight 1.0
     New-Arrow -Page $p5 -X1 5.845 -Y1 6.05 -X2 5.845 -Y2 5.94 -Color $station -Weight 1.25 | Out-Null
-    $stage2 = New-Box -Page $p5 -Cx 5.845 -Cy 5.59 -Width 10.55 -Height 0.68 -Text "② 单时刻可见性（状态为布尔值）`n站点仰角 E ∈ [Emin, Emax]；卫星光照满足 ANY / SUNLIT / SHADOW`n若挂接对地载荷：再通过标准五项判定（图 2）；否则只判仰角与光照" -Fill $white -Line $stationLine -TextColor $ink -FontSize 10.9 -Rounding 0.08 -Bold 0 -LineWeight 1.0
+    $stage2 = New-Box -Page $p5 -Cx 5.845 -Cy 5.59 -Width 10.55 -Height 0.68 -Text "② 单时刻可见性（状态为布尔值）`n站点仰角 E ∈ [Emin, Emax]；卫星光照满足 ANY / SUNLIT / SHADOW`n若挂接对地载荷：再通过标准五项判定（图 2 中不含视场锥）；否则只判仰角与光照" -Fill $white -Line $stationLine -TextColor $ink -FontSize 10.9 -Rounding 0.08 -Bold 0 -LineWeight 1.0
     New-Arrow -Page $p5 -X1 5.845 -Y1 5.25 -X2 5.845 -Y2 5.14 -Color $station -Weight 1.25 | Out-Null
     $stage3 = New-Box -Page $p5 -Cx 5.845 -Cy 4.82 -Width 10.55 -Height 0.62 -Text "③ 时间扫描：粗选 30 s → 自适应探针（最小关注事件 30 s）→ 精选 1 s`n布尔状态扫描；起点为首个可见采样点，原始终点为末个可见采样点" -Fill $stationFill -Line $stationLine -TextColor $ink -FontSize 10.9 -Rounding 0.08 -Bold 0 -LineWeight 1.0
     New-Arrow -Page $p5 -X1 5.845 -Y1 4.51 -X2 5.845 -Y2 4.30 -Color $station -Weight 1.25 | Out-Null
@@ -503,7 +507,7 @@ try {
     New-Arrow -Page $p5 -X1 5.845 -Y1 2.62 -X2 5.845 -Y2 2.26 -Color $station -Weight 1.25 | Out-Null
     $stage6 = New-Box -Page $p5 -Cx 5.845 -Cy 2.00 -Width 10.55 -Height 0.50 -Text "⑥ 校验与输出`n自选时段须完整落在单条覆盖窗口内；输出单链路窗口 + 连续覆盖窗口" -Fill $white -Line $stationLine -TextColor $ink -FontSize 10.9 -Rounding 0.08 -Bold 0 -LineWeight 1.0
 
-    $foot5 = New-TransparentText -Page $p5 -Cx 5.845 -Cy 0.77 -Width 10.95 -Height 0.76 -Text "注 1：生产下传主线只使用站点仰角与卫星光照，不挂接对地载荷；挂接载荷的路径复用图 2 五项标准载荷判定。`n注 2：ANY 模式不执行 30 s 瞬时段过滤；前 / 后保护、允许断链和最小观测角换算的细节见正文第 5 章。" -FontSize 9.5 -TextColor $muted -Align 1
+    $foot5 = New-TransparentText -Page $p5 -Cx 5.845 -Cy 0.77 -Width 10.95 -Height 0.76 -Text "注 1：生产下传主线只使用站点仰角与卫星光照，不挂接对地载荷；挂接载荷的路径复用图 2 中除视场锥外的五项标准判定。`n注 2：ANY 模式不执行 30 s 瞬时段过滤；前 / 后保护、允许断链和最小观测角换算的细节见正文第 5 章。" -FontSize 9.5 -TextColor $muted -Align 1
 
     # =====================================================================
     # 图 6：地面目标的阶段约束窗口（与原始窗口并列计算）
