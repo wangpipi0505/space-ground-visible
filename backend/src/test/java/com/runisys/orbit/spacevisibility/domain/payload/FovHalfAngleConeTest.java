@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
  * 天底轴视场半角锥的边界与注入位置测试。
@@ -89,12 +90,45 @@ class FovHalfAngleConeTest {
         String jsonWithoutFov = "{\"payloadType\":\"SPACE\",\"distance\":[1000000,4000000],"
                 + "\"distanceUnit\":\"M\",\"angleRate\":0.3,\"sunAvoidHalfAngle\":90}";
         assertThatThrownBy(() -> factory.parse(jsonWithoutFov))
-                .isInstanceOf(IllegalArgumentException.class).hasMessageContaining("视场半角");
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("载荷缺少视场半角，请重新保存配置");
         PayloadConstraint lenient = factory.parseLenient(
                 mapper.readValue(jsonWithoutFov, PayloadConstraintFactory.PayloadDefinition.class));
         assertThat(lenient.getFovHalfAngleDeg()).isEqualTo(180.0);
         String jsonWithFov = "{\"payloadType\":\"SPACE\",\"distance\":[1000000,4000000],"
                 + "\"distanceUnit\":\"M\",\"angleRate\":0.3,\"sunAvoidHalfAngle\":90,\"fovHalfAngleDeg\":57.5}";
         assertThat(factory.parse(jsonWithFov).getFovHalfAngleDeg()).isEqualTo(57.5);
+    }
+
+
+    /** 构造器自身也拒绝 NaN/Infinity：绕过 StandardPayloads 的直接工厂调用同样不能漏过。 */
+    @Test
+    void payloadConstraintConstructorRejectsNonFiniteFov() {
+        assertThrows(IllegalArgumentException.class, () -> PayloadConstraint.space(
+                0.0, 40_000_000.0, null, null, null, null, 0.0, 0.0, null, Double.NaN));
+        assertThrows(IllegalArgumentException.class, () -> PayloadConstraint.ground(
+                0.0, 40_000_000.0, null, null, null, null, 0.0, 0.0, null, Double.POSITIVE_INFINITY));
+    }
+
+    /** 视场锥与姿态窗口独立生效取交集：窗口内锥外、锥内窗口外都不可见，交集内才可见。 */
+    @Test
+    void fovConeAndAttitudeWindowIntersect() {
+        Vector3 targetAt60Deg = targetAtOffAxis(60.0);
+        // 天底离轴角 60°；俯仰 −30°（arcsin(−0.5)）。
+        // 组合一：俯仰窗口含 −30°（窗口内），视场半角 57.5°（锥外）→ 不可见。
+        PayloadConstraint windowInsideFovOutside = StandardPayloads.create(PayloadType.GROUND,
+                0.0, 40_000_000.0, null, null, -91.0, 0.0, 0.0, 0.0, null, 57.5);
+        assertThat(PayloadConstraintMath.isVisible(OBSERVER, new Vector3(0.0, 1.0, 0.0), targetAt60Deg,
+                windowInsideFovOutside, null, 0.0, true, new Vector3(0.0, 0.0, 1.0), true)).isFalse();
+        // 组合二：视场半角 65°（锥内），俯仰窗口 −10°～0° 不含 −30°（窗口外）→ 不可见。
+        PayloadConstraint fovInsideWindowOutside = StandardPayloads.create(PayloadType.GROUND,
+                0.0, 40_000_000.0, null, null, -10.0, 0.0, 0.0, 0.0, null, 65.0);
+        assertThat(PayloadConstraintMath.isVisible(OBSERVER, new Vector3(0.0, 1.0, 0.0), targetAt60Deg,
+                fovInsideWindowOutside, null, 0.0, true, new Vector3(0.0, 0.0, 1.0), true)).isFalse();
+        // 组合三：两者都满足 → 可见。
+        PayloadConstraint bothInside = StandardPayloads.create(PayloadType.GROUND,
+                0.0, 40_000_000.0, null, null, -91.0, 0.0, 0.0, 0.0, null, 65.0);
+        assertThat(PayloadConstraintMath.isVisible(OBSERVER, new Vector3(0.0, 1.0, 0.0), targetAt60Deg,
+                bothInside, null, 0.0, true, new Vector3(0.0, 0.0, 1.0), true)).isTrue();
     }
 }

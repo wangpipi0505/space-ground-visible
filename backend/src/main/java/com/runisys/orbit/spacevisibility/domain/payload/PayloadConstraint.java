@@ -46,6 +46,7 @@ public final class PayloadConstraint {
                 || angleRateDegPerSec < 0.0
                 || (startupAngleRateDegPerSec != null && startupAngleRateDegPerSec < 0.0)
                 || sunAvoidHalfAngleDeg < 0.0 || sunAvoidHalfAngleDeg > 180.0
+                || !Double.isFinite(fovHalfAngleDeg)
                 || fovHalfAngleDeg <= 0.0 || fovHalfAngleDeg > 180.0) {
             throw new IllegalArgumentException("载荷参数无效");
         }

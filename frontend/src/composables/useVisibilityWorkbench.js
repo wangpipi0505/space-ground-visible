@@ -58,9 +58,9 @@ function profileFormFor(configuration, payloadType) {
     result.minDistanceKm = savedProfile.minDistanceM / 1000
   if (result.maxDistanceKm === undefined && savedProfile.maxDistanceM !== undefined)
     result.maxDistanceKm = savedProfile.maxDistanceM / 1000
-  // 视场半角为必填参数：历史响应缺失时按载荷类型回填典型缺省值，由用户核对后再保存。
-  if (result.fovHalfAngleDeg === undefined || result.fovHalfAngleDeg === null)
-    result.fovHalfAngleDeg = createDefaultPayload(payloadType).fovHalfAngleDeg
+  // 视场半角缺失时保持 null：编辑器显示为空并由校验阻止保存，禁止静默补默认值，
+  // 避免未经用户确认就把典型缺省写进历史配置（对地 57.5 / 对空 120 仅是编辑器新增行时的初始值）。
+  if (result.fovHalfAngleDeg === undefined) result.fovHalfAngleDeg = null
   return result
 }
 /** 将时间选择器返回的本地日期范围转换为接口使用的 UTC 时刻。 */

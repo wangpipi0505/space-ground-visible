@@ -8,6 +8,7 @@ vi.mock('../api/client', () => ({
 }))
 import { deleteApi, getApi, postApi, putApi } from '../api/client'
 import { useVisibilityWorkbench } from './useVisibilityWorkbench'
+import { validateStandardPayload } from '../utils/standardPayload'
 /** 已按新载荷参数完成配置的卫星载荷响应。 */
 const configuredPayload = {
   activePayloadType: 'SPACE',
@@ -158,7 +159,7 @@ describe('useVisibilityWorkbench', () => {
       angleRateDegPerSec: 1,
       sunAvoidHalfAngleDeg: 45,
       startupAngleRateDegPerSec: 1,
-      fovHalfAngleDeg: 57.5,
+      fovHalfAngleDeg: null,
     })
   })
   /** 仅读历史米字段且保留缺省姿态响应；标准保存明确成对 null，不混发米/公里或只读标记。 */
@@ -184,7 +185,13 @@ describe('useVisibilityWorkbench', () => {
       minDistanceM: 100000,
       maxDistanceM: 8000000,
     })
+    // 历史响应缺失视场半角：表单保持 null（编辑器显示为空），校验拦截保存；
+    // 用户补填后才发送该字段，不做静默补值。
+    expect(workbench.satellitePayloadForms[1].fovHalfAngleDeg).toBeNull()
+    expect(validateStandardPayload(workbench.satellitePayloadForms[1]))
+      .toContain('视场半角必须为大于 0 且不超过 180 的有限数（度）')
     vi.mocked(putApi).mockResolvedValue({ activePayloadType: 'SPACE', profiles: configuredPayload.profiles })
+    workbench.satellitePayloadForms[1].fovHalfAngleDeg = 120
     await workbench.saveSatellitePayload(1)
     expect(putApi).toHaveBeenCalledWith('/satellites/1/payload-profiles', {
       payloadType: 'SPACE',

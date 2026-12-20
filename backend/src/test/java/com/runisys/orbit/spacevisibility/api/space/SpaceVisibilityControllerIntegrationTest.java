@@ -370,6 +370,23 @@ class SpaceVisibilityControllerIntegrationTest {
     }
 
     /** 超出建议近似时长的开普勒星历仍应进入计算，并在响应中保留可审计的中文风险提示。 */
+    /** 历史标准 profile 缺少视场半角时，空间目标观测在严格解析处报指引文案而非静默缺省。 */
+    @Test
+    void plansVisibilityRejectsProfilesMissingFovHalfAngleWithGuidance() throws Exception {
+        SatelliteEntity legacy = satelliteMapper.selectById(1L);
+        legacy.setPayloadJson("{\"payloadType\":\"SPACE\",\"distance\":[0,3000000],"
+                + "\"distanceUnit\":\"M\",\"angleRate\":1,\"sunAvoidHalfAngle\":0}");
+        satelliteMapper.updateById(legacy);
+
+        mockMvc.perform(post("/api/v1/space/visibility/plan")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"observerSatelliteIds\":[1],\"targetIds\":[2],"
+                                + "\"startTime\":\"2000-01-01T12:00:00Z\",\"endTime\":\"2000-01-01T12:00:05Z\","
+                                + "\"coarseStepSec\":1,\"fineStepSec\":1}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error").value("载荷缺少视场半角，请重新保存配置"));
+    }
+
     @Test
     void calculatesOutOfRangeEphemerisAndReturnsWarningInsteadOfFilteringItOut() throws Exception {
         SatelliteEntity satellite = satelliteMapper.selectById(1L);
@@ -509,6 +526,11 @@ class SpaceVisibilityControllerIntegrationTest {
                 .andExpect(jsonPath("$.profiles.length()").value(2))
                 .andExpect(jsonPath("$.profiles[?(@.payloadType == 'GROUND')].minDistanceKm").value(800.0));
 
+        // 视场半角随保存回显，供前端核对补填值。
+        mockMvc.perform(get("/api/v1/space/satellites/1/payload-profiles"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.profiles[?(@.payloadType == 'SPACE')].fovHalfAngleDeg").value(180.0))
+                .andExpect(jsonPath("$.profiles[?(@.payloadType == 'GROUND')].fovHalfAngleDeg").value(180.0));
         mockMvc.perform(get("/api/v1/space/satellites/1/payload-profiles"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.activePayloadType").value("SPACE"))

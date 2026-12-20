@@ -127,7 +127,7 @@ public class PayloadConstraintFactory {
         double angleRate = normalizeAngleRate(payloadType, definition.getAngleRate());
         Double startupAngleRate = normalizeStartupAngleRate(definition.getStartupAngleRate());
         double fovHalfAngle = requireFov
-                ? requireFovHalfAngle(definition.getFovHalfAngleDeg())
+                ? requireFovHalfAngleForHistory(definition.getFovHalfAngleDeg())
                 : lenientFovHalfAngle(definition.getFovHalfAngleDeg());
         if (payloadType == PayloadType.GROUND) {
             return PayloadConstraint.ground(distance[0], distance[1],
@@ -148,6 +148,18 @@ public class PayloadConstraintFactory {
      */
     private double lenientFovHalfAngle(Double fovHalfAngleDeg) {
         return fovHalfAngleDeg == null ? 180.0 : fovHalfAngleDeg;
+    }
+
+    /**
+     * 保存/计算路径的视场半角校验。历史标准 profile 缺少该键时抛出方案约定的
+     * 指引文案（提示重新保存配置），而不是通用的“必须为有效数值”；
+     * 已提供数值时交给领域校验（有限且 0 < 半角 ≤ 180）。
+     */
+    private double requireFovHalfAngleForHistory(Double fovHalfAngleDeg) {
+        if (fovHalfAngleDeg == null) {
+            throw new IllegalArgumentException("载荷缺少视场半角，请重新保存配置");
+        }
+        return requireFovHalfAngle(fovHalfAngleDeg);
     }
 
     /**
