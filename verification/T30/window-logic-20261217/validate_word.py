@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """最终 DOCX 的可复现校验：原文字、样式、题注位置、表格、OMML 公式与 Visio OLE 对象。"""
 from __future__ import annotations
 
@@ -113,11 +113,11 @@ def main():
           sum(p.style.name == "Title" for p in doc.paragraphs) == 1
           and sum(p.style.name == "Heading 1" for p in doc.paragraphs) == 6
           and sum(p.style.name == "Heading 2" for p in doc.paragraphs) == 27)
-    check("表格 18 张、题注 24 条（图 6 + 表 18）、OLE 对象 6 个、原生 OMML 公式 129 个",
+    check("表格 18 张、题注 24 条（图 6 + 表 18）、OLE 对象 6 个、原生 OMML 公式 130 个",
           len(doc.tables) == 18
           and sum(p.style.name == "题注文本" for p in doc.paragraphs) == 24
           and sum(len(p._element.xpath(".//w:object")) for p in doc.paragraphs) == 6
-          and len(list(doc.element.body.iter(qn("m:oMath")))) == 129)
+          and len(list(doc.element.body.iter(qn("m:oMath")))) == 130)
 
     normal = doc.styles["Normal"]
     ind = normal.element.find(qn("w:pPr")).find(qn("w:ind"))
@@ -153,7 +153,7 @@ def main():
     check("18 张表逐单元格普通文字与原稿一致（单元格内 OMML 公式单独计数）",
           tables == actual_tables)
 
-    # 当前 Markdown 的公式覆盖：11 个 $$ 显示块被拆成 38 行公式块，另有 91 处行内公式。
+    # 当前 Markdown 的公式覆盖：11 个 $$ 显示块被拆成 38 行公式块，另有 92 处行内公式。
     md_text = "\n".join(lines)
     display_blocks = re.findall(r"(?m)^\$\$\n(.*?)\n\$\$$", md_text, re.S)
     rest_text = re.sub(r"(?ms)^\$\$\n.*?\n\$\$$", "", md_text)
