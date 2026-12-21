@@ -43,7 +43,7 @@ def main(path: Path) -> int:
     print("removed_trailing_empty_paragraphs=%d" % removed)
     print("paragraphs=%d tables=%d ole_objects=%d placeholders=%d" %
           (len(check.paragraphs), len(check.tables), objects, len(placeholders)))
-    if len(check.tables) != 18 or objects != 6 or placeholders:
+    if len(check.tables) != 19 or objects != 6 or placeholders:
         print("FINALIZE_CHECK_FAILED", file=sys.stderr)
         return 1
     return 0
