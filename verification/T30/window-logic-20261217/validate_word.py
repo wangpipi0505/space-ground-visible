@@ -113,11 +113,11 @@ def main():
           sum(p.style.name == "Title" for p in doc.paragraphs) == 1
           and sum(p.style.name == "Heading 1" for p in doc.paragraphs) == 6
           and sum(p.style.name == "Heading 2" for p in doc.paragraphs) == 27)
-    check("表格 19 张、题注 25 条（图 6 + 表 19）、OLE 对象 6 个、原生 OMML 公式 161 个",
+    check("表格 19 张、题注 25 条（图 6 + 表 19）、OLE 对象 6 个、原生 OMML 公式 164 个",
           len(doc.tables) == 19
           and sum(p.style.name == "题注文本" for p in doc.paragraphs) == 25
           and sum(len(p._element.xpath(".//w:object")) for p in doc.paragraphs) == 6
-          and len(list(doc.element.body.iter(qn("m:oMath")))) == 161)
+          and len(list(doc.element.body.iter(qn("m:oMath")))) == 164)
 
     normal = doc.styles["Normal"]
     ind = normal.element.find(qn("w:pPr")).find(qn("w:ind"))
@@ -153,7 +153,7 @@ def main():
     check("19 张表逐单元格普通文字与原稿一致（单元格内 OMML 公式单独计数）",
           tables == actual_tables)
 
-    # 当前 Markdown 的公式覆盖：15 个 $$ 显示块被拆成 42 行公式块，另有 119 处行内公式。
+    # 当前 Markdown 的公式覆盖：15 个 $$ 显示块被拆成 42 行公式块，另有 122 处行内公式。
     md_text = "\n".join(lines)
     display_blocks = re.findall(r"(?m)^\$\$\n(.*?)\n\$\$$", md_text, re.S)
     rest_text = re.sub(r"(?ms)^\$\$\n.*?\n\$\$$", "", md_text)
