@@ -15,6 +15,36 @@ vi.mock('./api/client', () => ({
 import App from './App.vue'
 import { getApi, postApi } from './api/client'
 describe('App', () => {
+  it('顶部标题跟随一级Tab切换，弹道和结果页不再残留空间规划标题', async () => {
+    // 标题只依赖一级Tab状态；隔离各懒加载业务页，避免为验证标题额外发起各页面的接口请求。
+    const wrapper = mount(App, {
+      global: {
+        plugins: [ElementUI],
+        stubs: {
+          TaskResultRecordsPanel: true,
+          SpaceWindowSearchView: true,
+          BallisticPayloadConfigurationView: true,
+          BallisticFitView: true,
+          BallisticSimulationView: true,
+          BallisticRetimeView: true,
+        },
+      },
+    })
+    await flushPromises()
+    const expected = {
+      'tab-workbench': '空间目标可见窗口规划',
+      'tab-records': '任务结果记录',
+      'tab-space-window-search': '空间目标可见窗口计算',
+      'tab-ballistic-payloads': '弹道目标可见窗口计算',
+      'tab-ballistic-fit': '目标弹道拟合',
+    }
+    for (const [tab, title] of Object.entries(expected)) {
+      await wrapper.get(`#${tab}`).trigger('click')
+      await flushPromises()
+      expect(wrapper.get('.workspace-title').text()).toBe(title)
+    }
+    wrapper.destroy()
+  })
   it('空间窗口与弹道窗口同级，保留规划工作台及拟合子页', async () => {
     const wrapper = mount(App, { global: { plugins: [ElementUI] } })
     await flushPromises()

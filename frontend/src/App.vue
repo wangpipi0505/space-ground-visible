@@ -81,6 +81,15 @@ const {
 } = useVisibilityWorkbench()
 /** 原工作台始终由 tabs 保留挂载；弹道草稿首次打开后同样保留，不重置任务、目录选择或草稿。 */
 const activeView = ref('workbench')
+/** 顶部标题必须随当前一级Tab切换，避免弹道等页面仍显示空间规划标题造成误判。 */
+const viewTitles = Object.freeze({
+  workbench: '空间目标可见窗口规划',
+  records: '任务结果记录',
+  'space-window-search': '空间目标可见窗口计算',
+  'ballistic-payloads': '弹道目标可见窗口计算',
+  'ballistic-fit': '目标弹道拟合',
+})
+const workspaceTitle = computed(() => viewTitles[activeView.value] || viewTitles.workbench)
 /** 拟合父页只管理三个子入口；各子页首次访问后保留挂载和真实生成引用。 */
 const activeFitView = ref('package102')
 /** 三种来源独立撤销，仅合并真实201引用并按fileId去重；刷新不持久化，不复制卫星载荷草稿。 */
@@ -109,7 +118,7 @@ onMounted(() => {
 <template>
   <main class="workspace-shell">
     <header class="workspace-toolbar">
-      <h1 class="workspace-title">空间目标可见窗口规划</h1>
+      <h1 class="workspace-title">{{ workspaceTitle }}</h1>
     </header>
 
     <el-tabs v-model="activeView" class="workspace-tabs">

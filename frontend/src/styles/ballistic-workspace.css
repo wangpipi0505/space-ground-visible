@@ -27,7 +27,10 @@
 .ballistic-workspace :is(.ballistic-generator,.ballistic-catalog):not([open]) { display: inline-block; }
 .ballistic-workspace .ballistic-muted { color: #64748b; font-size: 13px; }
 .ballistic-workspace .ballistic-badge { display: inline-flex; padding: 3px 8px; border: 1px solid #dce5ef; border-radius: 4px; background: #f4f7fa; color: #52677d; font-size: 12px; white-space: nowrap; }
-.ballistic-workspace label { display: grid; gap: 4px; font-size: 13px; color: #40566e; min-width: 0; }
+/* 原生表单标签纵向排版；Element UI单选/复选组件必须保持自身横向结构，不能让本规则把圆圈和文字拆成上下两行。 */
+.ballistic-workspace label:not(.el-radio):not(.el-checkbox) { display: grid; gap: 4px; font-size: 13px; color: #40566e; min-width: 0; }
+.ballistic-workspace .el-radio-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.ballistic-workspace .el-radio { display: inline-flex; align-items: center; min-width: 0; margin-right: 0; }
 .ballistic-workspace :is(.el-input,.el-select,.el-textarea) { width: 100%; max-width: 100%; min-width: 0; font: inherit; }
 .ballistic-workspace .el-form-item { min-width: 0; }
 .ballistic-workspace :is(.el-input__wrapper,.el-select__wrapper):focus-within,

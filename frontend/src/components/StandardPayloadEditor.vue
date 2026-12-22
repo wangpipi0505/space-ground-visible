@@ -92,3 +92,9 @@ function selectMode(value) {
     </el-alert>
   </div>
 </template>
+
+<style scoped>
+/* 共用编辑器在两套工作台都保证单选横向对齐；主题的通用label规则不得覆盖Element UI内部结构。 */
+.standard-payload-editor :deep(.el-radio-group) { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.standard-payload-editor :deep(.el-radio) { display: inline-flex; align-items: center; margin-right: 0; }
+</style>
