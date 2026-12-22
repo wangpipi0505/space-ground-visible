@@ -225,7 +225,7 @@ class TargetPhaseVisibilityHttpAndDomainTest {
         fineGround.payloadName = "对地精跟";
         fineGround.sensorConfig = OrbitCalculator.SensorVisibilityConfig.standard(
                 com.runisys.orbit.spacevisibility.domain.payload.PayloadConstraint.ground(
-                        0.0, 800000.0, null, null, -91.0, -87.0, 10.0, 0.0, null, 180.0),
+                        0.0, 800000.0, null, null, -91.0, -87.0, 10.0, 0.0, null),
                 OrbitCalculator.CameraRole.FINE_TRACKING);
         sat.payloads.add(fineGround);
 
@@ -316,7 +316,7 @@ class TargetPhaseVisibilityHttpAndDomainTest {
                 .put("payloadId", "P1").put("payloadName", "精跟载荷").put("payloadType", "GROUND")
                 .put("cameraRole", "fine_tracking")
                 .put("minDistanceKm", 0.0).put("maxDistanceKm", 5000.0)
-                .put("angleRateDegPerSec", 5.0).put("sunAvoidHalfAngleDeg", 0.0).put("fovHalfAngleDeg", 180.0);
+                .put("angleRateDegPerSec", 5.0).put("sunAvoidHalfAngleDeg", 0.0);
         JsonNode previewOk = mapper.readTree(mockMvc.perform(post("/api/v1/ballistic/payloads/preview")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(mapper.writeValueAsBytes(previewPayload)))
@@ -329,47 +329,6 @@ class TargetPhaseVisibilityHttpAndDomainTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(mapper.writeValueAsBytes(previewPayload)))
                 .andExpect(status().isBadRequest());
-    }
-
-    /**
-     * 视场半角是标准载荷必填参数：预览接口对缺失、非法取值一律 400，
-     * 错误文案区分“缺字段”与“取值越界”两类输入错误。
-     */
-    @Test
-    void payloadPreviewRejectsMissingAndOutOfRangeFovHalfAngle() throws Exception {
-        ObjectMapper mapper = new ObjectMapper();
-        ObjectNode payload = mapper.createObjectNode()
-                .put("payloadId", "P1").put("payloadName", "视场载荷").put("payloadType", "SPACE")
-                .put("minDistanceKm", 1000.0).put("maxDistanceKm", 4000.0)
-                .put("angleRateDegPerSec", 0.3).put("sunAvoidHalfAngleDeg", 90.0).put("pointingMode", "FOV_CONE");
-
-        // 缺 fovHalfAngleDeg：必填校验拒绝。
-        byte[] missing = mockMvc.perform(post("/api/v1/ballistic/payloads/preview")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(mapper.writeValueAsBytes(payload)))
-                .andExpect(status().isBadRequest())
-                .andReturn().getResponse().getContentAsByteArray();
-        assertTrue(mapper.readTree(missing).path("error").asText().contains("视场锥半角"));
-
-        // 数值越界（0、负值、超过 180）：范围校验拒绝。
-        for (double invalid : new double[]{0.0, -1.0, 180.1}) {
-            byte[] body = mockMvc.perform(post("/api/v1/ballistic/payloads/preview")
-                            .contentType(MediaType.APPLICATION_JSON)
-                            .content(mapper.writeValueAsBytes(
-                                    payload.deepCopy().put("fovHalfAngleDeg", invalid))))
-                    .andExpect(status().isBadRequest())
-                    .andReturn().getResponse().getContentAsByteArray();
-            assertTrue(mapper.readTree(body).path("error").asText().contains("视场锥半角"));
-        }
-
-        // 边界值 180（全空间等效不限）与 57.5 合法，预览通过。
-        for (double valid : new double[]{57.5, 180.0}) {
-            mockMvc.perform(post("/api/v1/ballistic/payloads/preview")
-                            .contentType(MediaType.APPLICATION_JSON)
-                            .content(mapper.writeValueAsBytes(
-                                    payload.deepCopy().put("fovHalfAngleDeg", valid))))
-                    .andExpect(status().isOk());
-        }
     }
 
     @Test
@@ -723,7 +682,7 @@ class TargetPhaseVisibilityHttpAndDomainTest {
                 .put("minDistanceKm", 0.0)
                 .put("maxDistanceKm", 10000.0)
                 .put("angleRateDegPerSec", "SPACE".equals(type) ? -1.0 : 90.0)
-                .put("sunAvoidHalfAngleDeg", 0.0).put("fovHalfAngleDeg", 180.0)
+                .put("sunAvoidHalfAngleDeg", 0.0)
                 .put("startupAngleRateDegPerSec", -1.0);
         node.putNull("azimuthMinDeg").putNull("azimuthMaxDeg")
                 .putNull("elevationMinDeg").putNull("elevationMaxDeg");

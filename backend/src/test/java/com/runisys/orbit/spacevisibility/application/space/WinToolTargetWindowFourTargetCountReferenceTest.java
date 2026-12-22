@@ -170,11 +170,11 @@ class WinToolTargetWindowFourTargetCountReferenceTest {
                                                        double cAngleRate) {
         return Arrays.asList(
                 new VisibilityObserver("A", A, PayloadConstraint.space(1_000_000.0, 4_000_000.0,
-                        90.0, 270.0, -4.0, 60.0, aAngleRate, 90.0, 0.07, 180.0)),
+                        90.0, 270.0, -4.0, 60.0, aAngleRate, 90.0, 0.07)),
                 new VisibilityObserver("B", B, PayloadConstraint.space(1_000_000.0, 4_000_000.0,
-                        null, null, -26.0, 60.0, bAngleRate, 45.0, 0.16, 180.0)),
+                        null, null, -26.0, 60.0, bAngleRate, 45.0, 0.16)),
                 new VisibilityObserver("C", C, PayloadConstraint.space(1_000_000.0, 4_000_000.0,
-                        null, null, -28.5, 60.0, cAngleRate, 60.0, 0.10, 180.0)));
+                        null, null, -28.5, 60.0, cAngleRate, 60.0, 0.10)));
     }
 
     private static List<VisibilityObservationResult> plan(List<VisibilityObserver> observers) {

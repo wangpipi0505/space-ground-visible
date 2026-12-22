@@ -107,7 +107,7 @@ class WinToolAttitudeConventionDiagnosticTest {
     @Test
     void acceptsDocumentAObservationWhenTheObserverIsInUmbra() {
         PayloadConstraint constraint = PayloadConstraint.space(1_000_000.0, 4_000_000.0,
-                90.0, 270.0, -4.0, 60.0, 0.3, 90.0, 0.07, 180.0);
+                90.0, 270.0, -4.0, 60.0, 0.3, 90.0, 0.07);
         Vector3 observerPosition = A.provider.positionAt(DOCUMENT_WINDOW_START);
         Vector3 targetPosition = TARGET.positionAt(DOCUMENT_WINDOW_START);
         Vector3 previousLineOfSight = TARGET.positionAt(DOCUMENT_WINDOW_START.minusSeconds(1))

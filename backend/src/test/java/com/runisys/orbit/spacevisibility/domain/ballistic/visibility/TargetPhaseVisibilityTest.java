@@ -162,12 +162,12 @@ class TargetPhaseVisibilityTest {
     void 相机角色解析标准载荷缺省为监视引导且旧别名对地引导为监视引导() {
         // 标准载荷未显式给角色：按监视引导兼容
         OrbitCalculator.SensorVisibilityConfig standard = OrbitCalculator.SensorVisibilityConfig.standard(
-                PayloadConstraint.ground(0.0, 800000.0, null, null, -91.0, -87.0, 10.0, 0.0, null, 180.0));
+                PayloadConstraint.ground(0.0, 800000.0, null, null, -91.0, -87.0, 10.0, 0.0, null));
         assertTrue(TargetPhaseVisibility.isGroundPayload(standard));
         assertEquals(OrbitCalculator.CameraRole.SURVEILLANCE_GUIDANCE, TargetPhaseVisibility.resolveCameraRole(standard));
         // 显式角色优先
         OrbitCalculator.SensorVisibilityConfig explicit = OrbitCalculator.SensorVisibilityConfig.standard(
-                PayloadConstraint.ground(0.0, 800000.0, null, null, -91.0, -87.0, 10.0, 0.0, null, 180.0),
+                PayloadConstraint.ground(0.0, 800000.0, null, null, -91.0, -87.0, 10.0, 0.0, null),
                 OrbitCalculator.CameraRole.FINE_TRACKING);
         assertEquals(OrbitCalculator.CameraRole.FINE_TRACKING, TargetPhaseVisibility.resolveCameraRole(explicit));
         // 旧中文四类：对地跟踪/对空跟踪为精跟，对地监视/对空监视为监视引导
@@ -182,7 +182,7 @@ class TargetPhaseVisibilityTest {
         assertTrue(TargetPhaseVisibility.isGroundPayload(legacy("对地监视")));
         assertFalse(TargetPhaseVisibility.isGroundPayload(legacy("对空监视")));
         assertFalse(TargetPhaseVisibility.isGroundPayload(OrbitCalculator.SensorVisibilityConfig.standard(
-                PayloadConstraint.space(0.0, 8000000.0, null, null, null, null, 0.0, 0.0, null, 180.0), null)));
+                PayloadConstraint.space(0.0, 8000000.0, null, null, null, null, 0.0, 0.0, null), null)));
         // 归一化配置时角色须随配置复制，避免在窗口扫描入口丢失
         assertEquals(OrbitCalculator.CameraRole.FINE_TRACKING,
                 BallisticVisibilityGeometry.normalizeSensorConfig(explicit, 140.0).cameraRole);

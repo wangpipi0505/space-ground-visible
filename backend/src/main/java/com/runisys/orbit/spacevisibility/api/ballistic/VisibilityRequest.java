@@ -367,16 +367,6 @@ public final class VisibilityRequest implements com.runisys.orbit.spacevisibilit
         public Double getStartupAngleRateDegPerSec() { return startupAngleRateDegPerSec; }
         public void setStartupAngleRateDegPerSec(Double value) { startupAngleRateDegPerSec = value; }
 
-        /** 天底轴视场半角（度），必填有限0<半角≤180；视线与天底方向离轴角不超过该值才可见。 */
-        private Double fovHalfAngleDeg;
-        public Double getFovHalfAngleDeg() { return fovHalfAngleDeg; }
-        public void setFovHalfAngleDeg(Double value) { fovHalfAngleDeg = value; }
-
-        /** 指向约束模式：FOV_CONE（视场锥）或 ATTITUDE_WINDOW（姿态范围），新请求必填。 */
-        private String pointingMode;
-        public String getPointingMode() { return pointingMode; }
-        public void setPointingMode(String value) { pointingMode = value; }
-
         /** 可选相机细分角色（FINE_TRACKING 精跟 / SURVEILLANCE_GUIDANCE 监视引导）；缺省按监视引导兼容。 */
         private String cameraRole;
         public String getCameraRole() { return cameraRole; }
@@ -428,23 +418,11 @@ public final class VisibilityRequest implements com.runisys.orbit.spacevisibilit
         /** 公里转米只在适配边界进行；共享严格校验也拒绝乘1000后的溢出。 */
         public PayloadConstraint toStandardConstraint() {
             if (!isStandard()) throw new IllegalArgumentException("标准载荷类型仅支持 SPACE 或 GROUND");
-            com.runisys.orbit.spacevisibility.domain.payload.PayloadPointingMode mode;
-            if (pointingMode == null || pointingMode.trim().isEmpty()) {
-                // 旧客户端缺模式时保留原标准语义：方位/俯仰姿态范围；新页面始终显式传模式。
-                mode = com.runisys.orbit.spacevisibility.domain.payload.PayloadPointingMode.ATTITUDE_WINDOW;
-            } else {
-                try {
-                    mode = com.runisys.orbit.spacevisibility.domain.payload.PayloadPointingMode.valueOf(
-                            pointingMode.trim().toUpperCase(Locale.ROOT));
-                } catch (IllegalArgumentException exception) {
-                    throw new IllegalArgumentException("指向约束模式仅支持视场锥或姿态范围");
-                }
-            }
             return StandardPayloads.create(PayloadType.valueOf(payloadType.trim().toUpperCase(Locale.ROOT)),
                     minDistanceKm == null ? null : minDistanceKm * 1000.0,
                     maxDistanceKm == null ? null : maxDistanceKm * 1000.0,
                     azimuthMinDeg, azimuthMaxDeg, elevationMinDeg, elevationMaxDeg,
-                    angleRateDegPerSec, sunAvoidHalfAngleDeg, startupAngleRateDegPerSec, fovHalfAngleDeg, mode);
+                    angleRateDegPerSec, sunAvoidHalfAngleDeg, startupAngleRateDegPerSec);
         }
 
         /** 完整标准配置预览；保留0/-1原标记与null，不泄露内部MAX_VALUE或旧圆锥缺省。 */
@@ -467,8 +445,6 @@ public final class VisibilityRequest implements com.runisys.orbit.spacevisibilit
             result.put("angleRateDegPerSec", angleRateDegPerSec);
             result.put("sunAvoidHalfAngleDeg", sunAvoidHalfAngleDeg);
             result.put("startupAngleRateDegPerSec", startupAngleRateDegPerSec);
-            result.put("fovHalfAngleDeg", fovHalfAngleDeg);
-            result.put("pointingMode", pointingMode);
             return result;
         }
 

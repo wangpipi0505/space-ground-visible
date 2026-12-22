@@ -88,7 +88,6 @@ public final class SpaceWindowProbe {
         payload.setAngleRateDegPerSec(space ? 0.3 : 1.0);
         payload.setSunAvoidHalfAngleDeg(space ? 90.0 : 45.0);
         payload.setStartupAngleRateDegPerSec(space ? 0.07 : null);
-        payload.setFovHalfAngleDeg(space ? 120.0 : 57.5);
         return payload;
     }
 
@@ -96,8 +95,7 @@ public final class SpaceWindowProbe {
         boolean space = "SPACE".equals(type);
         return StandardPayloads.create(PayloadType.valueOf(type), 1_000_000.0, 4_000_000.0,
                 space ? 90.0 : null, space ? 270.0 : null, space ? -4.0 : -91.0, space ? 60.0 : 0.0,
-                space ? 0.3 : 1.0, space ? 90.0 : 45.0, space ? 0.07 : null,
-                space ? 120.0 : 57.5);
+                space ? 0.3 : 1.0, space ? 90.0 : 45.0, space ? 0.07 : null);
     }
 
     private static SpaceWindowSearchController.Request request() {

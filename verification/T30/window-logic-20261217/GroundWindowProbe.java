@@ -339,7 +339,6 @@ public final class GroundWindowProbe {
         payload.setAngleRateDegPerSec(space ? 0.3 : 1.0);
         payload.setSunAvoidHalfAngleDeg(space ? 90.0 : 45.0);
         payload.setStartupAngleRateDegPerSec(space ? 0.07 : null);
-        payload.setFovHalfAngleDeg(space ? 120.0 : 57.5);
         return payload;
     }
 
@@ -552,12 +551,12 @@ public final class GroundWindowProbe {
 
     private static PayloadConstraint elevationOnly(PayloadConstraint constraint) {
         return StandardPayloads.createNormalized(constraint.getPayloadType(), 0.0, 0.0, null, null,
-                constraint.getElevationMinDeg(), constraint.getElevationMaxDeg(), Double.MAX_VALUE, 0.0, null, 180.0);
+                constraint.getElevationMinDeg(), constraint.getElevationMaxDeg(), Double.MAX_VALUE, 0.0, null);
     }
 
     private static PayloadConstraint azimuthOnly(PayloadConstraint constraint) {
         return StandardPayloads.createNormalized(constraint.getPayloadType(), 0.0, 0.0,
-                constraint.getAzimuthMinDeg(), constraint.getAzimuthMaxDeg(), null, null, Double.MAX_VALUE, 0.0, null, 180.0);
+                constraint.getAzimuthMinDeg(), constraint.getAzimuthMaxDeg(), null, null, Double.MAX_VALUE, 0.0, null);
     }
 
     private static OrbitCalculator.Vector3 legacy(Vector3 vector) {

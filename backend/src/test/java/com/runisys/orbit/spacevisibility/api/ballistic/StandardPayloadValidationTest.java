@@ -13,7 +13,6 @@ class StandardPayloadValidationTest {
         VisibilityRequest.PayloadDef p = new VisibilityRequest.PayloadDef();
         p.setPayloadType(type); p.setMinDistanceKm(1.0); p.setMaxDistanceKm(2.0);
         p.setAngleRateDegPerSec(0.0); p.setSunAvoidHalfAngleDeg(0.0);
-        p.setFovHalfAngleDeg(180.0); p.setPointingMode("ATTITUDE_WINDOW");
         return p;
     }
 
@@ -28,14 +27,14 @@ class StandardPayloadValidationTest {
                     p.setAzimuthMinDeg(0.0); p.setAzimuthMaxDeg(360.0);
                     PayloadConstraint actual = p.toStandardConstraint();
                     String saved = type.equals("SPACE")
-                            ? factory.createSpacePayloadJson(1000.0,2000.0,0.0,360.0,-90.0,90.0,rate,0.0,startup, 180.0)
-                            : factory.createGroundPayloadJson(1000.0,2000.0,0.0,360.0,-91.0,90.0,rate,0.0,startup, 180.0);
+                            ? factory.createSpacePayloadJson(1000.0,2000.0,0.0,360.0,-90.0,90.0,rate,0.0,startup)
+                            : factory.createGroundPayloadJson(1000.0,2000.0,0.0,360.0,-91.0,90.0,rate,0.0,startup);
                     PayloadConstraint space = factory.parse(saved);
                     assertEquals(1000,actual.getMinDetectRangeM()); assertEquals(2000,actual.getMaxDetectRangeM());
                     assertEquals(space.getAngleRateDegPerSec(),actual.getAngleRateDegPerSec());
                     assertEquals(space.getStartupAngleRateDegPerSec(),actual.getStartupAngleRateDegPerSec());
                     Map<String,Object> echo=p.standardConfiguration();
-                    assertEquals(14,echo.size()); assertEquals(rate,echo.get("angleRateDegPerSec"));
+                    assertEquals(12,echo.size()); assertEquals(rate,echo.get("angleRateDegPerSec"));
                     assertEquals(startup,echo.get("startupAngleRateDegPerSec"));
                     assertEquals(type,echo.get("payloadType"));
                 }

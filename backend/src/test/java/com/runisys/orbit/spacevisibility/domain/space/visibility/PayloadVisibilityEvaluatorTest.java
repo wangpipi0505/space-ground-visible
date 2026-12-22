@@ -23,7 +23,7 @@ class PayloadVisibilityEvaluatorTest {
         VisibilitySample sample = PayloadVisibilityEvaluator.evaluate(
                 OBSERVER, OBSERVER_VELOCITY,
                 new Vector3(7_000_000.0, 1_000_000.0, 0.0),
-                PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null, 0.0, 0.0, null, 180.0),
+                PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null, 0.0, 0.0, null),
                 INSTANT, null, 1.0);
 
         assertThat(sample.isGeometryVisible()).isTrue();
@@ -54,7 +54,7 @@ class PayloadVisibilityEvaluatorTest {
     @Test
     void evaluatesStandardGroundPayloadWithUnifiedAttitudeConstraints() {
         PayloadConstraint constraint = PayloadConstraint.ground(400_000.0, 3_500_000.0,
-                null, null, -91.0, -26.0, 2.0, 0.0, 10.0, 180.0);
+                null, null, -91.0, -26.0, 2.0, 0.0, 10.0);
 
         boolean visible = PayloadVisibilityEvaluator.isVisible(
                 OBSERVER, OBSERVER_VELOCITY,
@@ -72,7 +72,7 @@ class PayloadVisibilityEvaluatorTest {
     @Test
     void rejectsSpaceTargetBelowMinimumDetectRange() {
         PayloadConstraint constraint = PayloadConstraint.space(500_000.0, 2_000_000.0,
-                null, null, null, null, 0.0, 0.0, null, 180.0);
+                null, null, null, null, 0.0, 0.0, null);
 
         boolean visible = PayloadVisibilityEvaluator.isVisible(
                 OBSERVER, OBSERVER_VELOCITY,
@@ -89,7 +89,7 @@ class PayloadVisibilityEvaluatorTest {
     @Test
     void rejectsSpaceTargetOutsideAzimuthWindow() {
         PayloadConstraint constraint = PayloadConstraint.space(0.0, 2_000_000.0,
-                90.0, 270.0, null, null, 0.0, 0.0, null, 180.0);
+                90.0, 270.0, null, null, 0.0, 0.0, null);
 
         boolean alongTrackVisible = PayloadVisibilityEvaluator.isVisible(
                 OBSERVER, OBSERVER_VELOCITY,
@@ -108,7 +108,7 @@ class PayloadVisibilityEvaluatorTest {
     @Test
     void rejectsSpaceTargetOutsideElevationWindow() {
         PayloadConstraint constraint = PayloadConstraint.space(0.0, 2_000_000.0,
-                null, null, 10.0, 80.0, 0.0, 0.0, null, 180.0);
+                null, null, 10.0, 80.0, 0.0, 0.0, null);
 
         boolean horizontalVisible = PayloadVisibilityEvaluator.isVisible(
                 OBSERVER, OBSERVER_VELOCITY,
@@ -134,9 +134,9 @@ class PayloadVisibilityEvaluatorTest {
         Vector3 sunDirection = SolarGeometry.sunDirectionEci(INSTANT);
         Vector3 target = OBSERVER.add(sunDirection.scale(1_000_000.0));
         PayloadConstraint avoided = PayloadConstraint.space(0.0, 2_000_000.0,
-                null, null, null, null, 0.0, 90.0, null, 180.0);
+                null, null, null, null, 0.0, 90.0, null);
         PayloadConstraint notAvoided = PayloadConstraint.space(0.0, 2_000_000.0,
-                null, null, null, null, 0.0, 0.0, null, 180.0);
+                null, null, null, null, 0.0, 0.0, null);
 
         assertThat(PayloadVisibilityEvaluator.isVisible(OBSERVER, OBSERVER_VELOCITY, target,
                 avoided, INSTANT, null, 1.0)).isFalse();
@@ -147,7 +147,7 @@ class PayloadVisibilityEvaluatorTest {
     @Test
     void rejectsSpaceTargetWhenTrackingRateExceedsPayloadLimit() {
         PayloadConstraint constraint = PayloadConstraint.space(0.0, 2_000_000.0,
-                null, null, null, null, 1.0, 0.0, null, 180.0);
+                null, null, null, null, 1.0, 0.0, null);
 
         VisibilitySample sample = PayloadVisibilityEvaluator.evaluate(
                 OBSERVER, OBSERVER_VELOCITY,

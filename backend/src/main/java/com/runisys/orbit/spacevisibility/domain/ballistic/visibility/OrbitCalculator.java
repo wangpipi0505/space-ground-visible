@@ -494,10 +494,6 @@ public final class OrbitCalculator {
         public String payloadType;
         public double maxDetectRangeKm;
         public double sunExclusionAngleDeg;
-        /** 标准指向约束模式：FOV_CONE 或 ATTITUDE_WINDOW；历史载荷为 null。 */
-        public String pointingMode;
-        /** 视场锥半角（度）；仅标准 FOV_CONE 模式输出实际值，其它场景保持 NaN 以输出 null。 */
-        public double fovHalfAngleDeg = Double.NaN;
         public double simpleConeHalfAngleDeg = Double.NaN;
         public double halfConeAngleDeg = Double.NaN;
         public double innerConeAngleDeg = Double.NaN;
@@ -510,11 +506,6 @@ public final class OrbitCalculator {
                 summary.payloadType = config.standardConstraint.getPayloadType().name();
                 summary.maxDetectRangeKm = config.standardConstraint.getMaxDetectRangeM() / 1000.0;
                 summary.sunExclusionAngleDeg = config.standardConstraint.getSunAvoidHalfAngleDeg();
-                summary.pointingMode = config.standardConstraint.getPointingMode() == null
-                        ? null : config.standardConstraint.getPointingMode().name();
-                if (config.standardConstraint.getFovHalfAngleDeg() != null) {
-                    summary.fovHalfAngleDeg = config.standardConstraint.getFovHalfAngleDeg();
-                }
                 // 矩形LVLH不能用圆锥表示：四个锥角维持NaN，旧JSON格式器输出null。
                 return summary;
             }

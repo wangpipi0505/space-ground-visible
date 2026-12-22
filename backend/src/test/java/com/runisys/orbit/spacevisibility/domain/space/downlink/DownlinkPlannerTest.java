@@ -28,7 +28,7 @@ class DownlinkPlannerTest {
         OrbitStateProvider provider = nadirPointingOrbit();
         GroundStationCoordinate station = stationBelow(provider.positionAt(start), start);
         PayloadConstraint groundPayload = PayloadConstraint.ground(
-                1_000_000.0, 2_000_000.0, null, null, -91.0, 0.0, 10.0, 0.0, null, 180.0);
+                1_000_000.0, 2_000_000.0, null, null, -91.0, 0.0, 10.0, 0.0, null);
 
         List<TimeInterval> windows = DownlinkPlanner.planEffectiveWindows(
                 provider, station, start, start.plusSeconds(5),
@@ -48,7 +48,7 @@ class DownlinkPlannerTest {
         OrbitStateProvider provider = nadirPointingOrbit();
         GroundStationCoordinate station = stationBelow(provider.positionAt(start), start);
         PayloadConstraint groundPayload = PayloadConstraint.ground(
-                600_000.0, 2_000_000.0, null, null, -91.0, 0.0, 10.0, 0.0, null, 180.0);
+                600_000.0, 2_000_000.0, null, null, -91.0, 0.0, 10.0, 0.0, null);
 
         List<TimeInterval> windows = DownlinkPlanner.planEffectiveWindows(
                 provider, station, start, start.plusSeconds(5),
@@ -68,7 +68,7 @@ class DownlinkPlannerTest {
         OrbitStateProvider provider = linearGroundPass(start);
         GroundStationCoordinate station = stationBelow(provider.positionAt(start), start);
         PayloadConstraint groundPayload = PayloadConstraint.ground(
-                0.0, 2_000_000.0, null, null, -91.0, 0.0, 10.0, 0.0, 0.5, 180.0);
+                0.0, 2_000_000.0, null, null, -91.0, 0.0, 10.0, 0.0, 0.5);
 
         List<TimeInterval> windows = DownlinkPlanner.planEffectiveWindows(
                 provider, station, start, start.plusSeconds(100),

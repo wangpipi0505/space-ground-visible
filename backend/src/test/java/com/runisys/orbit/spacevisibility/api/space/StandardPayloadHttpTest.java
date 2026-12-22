@@ -38,7 +38,7 @@ class StandardPayloadHttpTest {
     private ObjectNode standard(String id,String type) {
         ObjectNode p=mapper.createObjectNode();p.put("payloadId",id).put("payloadName",id).put("payloadType",type);
         p.put("minDistanceKm",0.0).put("maxDistanceKm",0.0).put("angleRateDegPerSec",type.equals("SPACE")?-1.0:180.0)
-                .put("sunAvoidHalfAngleDeg", 0.0).put("fovHalfAngleDeg", 180.0).put("startupAngleRateDegPerSec",-1.0).put("pointingMode","FOV_CONE");
+                .put("sunAvoidHalfAngleDeg",0.0).put("startupAngleRateDegPerSec",-1.0);
         p.putNull("azimuthMinDeg").putNull("azimuthMaxDeg").putNull("elevationMinDeg").putNull("elevationMaxDeg");
         return p;
     }
@@ -47,7 +47,7 @@ class StandardPayloadHttpTest {
         ResponseEntity<JsonNode> response=http.postForEntity("/api/v1/ballistic/payloads/preview",p,JsonNode.class);
         assertEquals(200,response.getStatusCodeValue());assertEquals(p,response.getBody());
         assertEquals(-1,response.getBody().path("angleRateDegPerSec").asInt());
-        p.put("pointingMode","ATTITUDE_WINDOW").put("azimuthMinDeg",0);
+        p.put("azimuthMinDeg",0);
         response=http.postForEntity("/api/v1/ballistic/payloads/preview",p,JsonNode.class);
         assertEquals(400,response.getStatusCodeValue());assertEquals("INVALID_ARGUMENT",response.getBody().path("code").asText());
         p=standard("P","GROUND");p.put("angleRateDegPerSec",-1);

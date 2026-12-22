@@ -8,7 +8,6 @@ vi.mock('../api/client', () => ({
 }))
 import { deleteApi, getApi, postApi, putApi } from '../api/client'
 import { useVisibilityWorkbench } from './useVisibilityWorkbench'
-import { validateStandardPayload } from '../utils/standardPayload'
 /** 已按新载荷参数完成配置的卫星载荷响应。 */
 const configuredPayload = {
   activePayloadType: 'SPACE',
@@ -24,8 +23,6 @@ const configuredPayload = {
       angleRateDegPerSec: 0.3,
       sunAvoidHalfAngleDeg: 90,
       startupAngleRateDegPerSec: 0.07,
-      pointingMode: 'ATTITUDE_WINDOW',
-      fovHalfAngleDeg: null,
     },
   ],
 }
@@ -73,8 +70,6 @@ describe('useVisibilityWorkbench', () => {
       angleRateDegPerSec: 0.3,
       sunAvoidHalfAngleDeg: 90,
       startupAngleRateDegPerSec: 0.07,
-      pointingMode: 'ATTITUDE_WINDOW',
-      fovHalfAngleDeg: null,
     })
   })
   /** 单边清空姿态与非法数值必须在 HTTP 前拦截，不能交给 JSON.stringify 变成 null。 */
@@ -127,10 +122,9 @@ describe('useVisibilityWorkbench', () => {
     expect(workbench.satellitePayloadForms[1]).toMatchObject({
       angleRateDegPerSec: 0,
       minDistanceKm: 800,
-      pointingMode: 'FOV_CONE',
-      fovHalfAngleDeg: 57.5,
+      elevationMinDeg: -91,
     })
-    expect(Object.keys(vi.mocked(putApi).mock.calls[0][1])).toHaveLength(12)
+    expect(Object.keys(vi.mocked(putApi).mock.calls[0][1])).toHaveLength(10)
   })
   it('maps the document ground profile into the same editable fields without persisting its legacy marker', async () => {
     const groundPayload = {
@@ -155,7 +149,6 @@ describe('useVisibilityWorkbench', () => {
     await vi.advanceTimersByTimeAsync(0)
     expect(workbench.satellitePayloadForms[1]).toEqual({
       payloadType: 'GROUND',
-      pointingMode: 'ATTITUDE_WINDOW',
       minDistanceKm: 800,
       maxDistanceKm: 3500,
       elevationMinDeg: -91,
@@ -163,7 +156,6 @@ describe('useVisibilityWorkbench', () => {
       angleRateDegPerSec: 1,
       sunAvoidHalfAngleDeg: 45,
       startupAngleRateDegPerSec: 1,
-      fovHalfAngleDeg: null,
     })
   })
   /** 仅读历史米字段且保留缺省姿态响应；标准保存明确成对 null，不混发米/公里或只读标记。 */
@@ -189,22 +181,16 @@ describe('useVisibilityWorkbench', () => {
       minDistanceM: 100000,
       maxDistanceM: 8000000,
     })
-    // 旧标准响应未带模式时按原口径转换为姿态范围，视场锥半角为null且无需补填。
-    expect(workbench.satellitePayloadForms[1].pointingMode).toBe('ATTITUDE_WINDOW')
-    expect(workbench.satellitePayloadForms[1].fovHalfAngleDeg).toBeNull()
-    expect(validateStandardPayload(workbench.satellitePayloadForms[1])).toEqual([])
     vi.mocked(putApi).mockResolvedValue({ activePayloadType: 'SPACE', profiles: configuredPayload.profiles })
     await workbench.saveSatellitePayload(1)
     expect(putApi).toHaveBeenCalledWith('/satellites/1/payload-profiles', {
       payloadType: 'SPACE',
-      pointingMode: 'ATTITUDE_WINDOW',
       minDistanceKm: 100,
       maxDistanceKm: 8000,
       azimuthMinDeg: null,
       azimuthMaxDeg: null,
       elevationMinDeg: null,
       elevationMaxDeg: null,
-      fovHalfAngleDeg: null,
       angleRateDegPerSec: 0,
       sunAvoidHalfAngleDeg: 0,
       startupAngleRateDegPerSec: null,

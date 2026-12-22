@@ -10,7 +10,7 @@ class StandardPayloadRequestTest {
     @Test
     void 标准字段应进入真实约束且不伪造圆锥() throws Exception {
         String json = "{\"payloadType\":\"space\",\"minDistanceKm\":1,\"maxDistanceKm\":2,"
-                + "\"angleRateDegPerSec\":-1,\"sunAvoidHalfAngleDeg\":0,\"fovHalfAngleDeg\":180.0,\"startupAngleRateDegPerSec\":-1}";
+                + "\"angleRateDegPerSec\":-1,\"sunAvoidHalfAngleDeg\":0,\"startupAngleRateDegPerSec\":-1}";
         VisibilityRequest.PayloadDef definition = assertDoesNotThrow(() ->
                 new ObjectMapper().readValue(json, VisibilityRequest.PayloadDef.class));
         OrbitCalculator.SatellitePayloadConfig config = definition.toPayloadConfig("S", 0);

@@ -216,11 +216,11 @@ class WinToolAzimuthConventionAnalysisTest {
                 "2 54214  59.9954 119.4031 0017772  18.6395 341.5288 14.29566330197528");
         return Arrays.asList(
                 new VisibilityObserver("A", a, PayloadConstraint.space(1_000_000.0, 4_000_000.0,
-                        90.0, 270.0, -4.0, 60.0, Double.MAX_VALUE, 90.0, 0.07, 180.0)),
+                        90.0, 270.0, -4.0, 60.0, Double.MAX_VALUE, 90.0, 0.07)),
                 new VisibilityObserver("B", b, PayloadConstraint.space(1_000_000.0, 4_000_000.0,
-                        null, null, -26.0, 60.0, Double.MAX_VALUE, 45.0, 0.16, 180.0)),
+                        null, null, -26.0, 60.0, Double.MAX_VALUE, 45.0, 0.16)),
                 new VisibilityObserver("C", c, PayloadConstraint.space(1_000_000.0, 4_000_000.0,
-                        null, null, -28.5, 60.0, Double.MAX_VALUE, 60.0, 0.10, 180.0)));
+                        null, null, -28.5, 60.0, Double.MAX_VALUE, 60.0, 0.10)));
     }
 
     /** 观测星 LVLH 基：R 径向、T 沿速度、N=R×T；返回 [T, N] 作为方位参考轴组合。 */

@@ -30,11 +30,10 @@ public class DemoDataInitializer implements ApplicationRunner {
         }
         // H2 1.4.200 的 JSON 列会把 JDBC 字符串当作 JSON 字符串值；FORMAT JSON 明确按对象解析，
         // 避免目录返回双重转义而触发原解析器的历史兼容回退。此语法只在 demo 初始化器使用。
-        // 视场半角 120 度与演示俯仰窗口（-80~80）保持一致的天底轴半角锥口径。
         if (missing("ZG_XZ_MANAGE", 1L)) {
             jdbc.update("INSERT INTO ZG_XZ_MANAGE (ID_,NAME_,MODEL_TYPE_,EPOCH_TIME_,A_,E_,I_,M_,RAAN_,ARG_PER_,PAYLOAD_JSON_) VALUES (?,?,?,?,?,?,?,?,?,?,? FORMAT JSON)",
                     1L, "演示观测星（非生产资料）", "KEPLER_6", "2026-07-01 10:00:00", 7078137, 0, 50, 0, 30, 0,
-                    "{\"payloadType\":\"SPACE\",\"distance\":[100000,8000000],\"distanceUnit\":\"M\",\"azimuth\":[10,350],\"elevation\":[-80,80],\"angleRate\":0.5,\"sunAvoidHalfAngle\":15,\"fovHalfAngleDeg\":120}");
+                    "{\"payloadType\":\"SPACE\",\"distance\":[100000,8000000],\"distanceUnit\":\"M\",\"azimuth\":[10,350],\"elevation\":[-80,80],\"angleRate\":0.5,\"sunAvoidHalfAngle\":15}");
         }
         if (missing("ZG_XZ_MANAGE_TARGET", 2L)) {
             jdbc.update("INSERT INTO ZG_XZ_MANAGE_TARGET (ID_,NAME_,MODEL_TYPE_,EPOCH_TIME_,A_,E_,I_,M_,RAAN_,ARG_PER_,BELONG_,WEIGHT_,LAUNCH_) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",

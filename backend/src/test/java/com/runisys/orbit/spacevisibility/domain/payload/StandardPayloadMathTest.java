@@ -12,7 +12,7 @@ class StandardPayloadMathTest {
     private PayloadConstraint constraint(String type, Double azMin, Double azMax,
             Double elMin, Double elMax, double rate, double sun, Double startup) {
         return StandardPayloads.create(PayloadType.valueOf(type), 1000.0, 2000.0,
-                azMin, azMax, elMin, elMax, rate, sun, startup, 180.0);
+                azMin, azMax, elMin, elMax, rate, sun, startup);
     }
 
     @Test void 方位四象限和俯仰正负及径向退化() {

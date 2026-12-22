@@ -370,26 +370,10 @@ class SpaceVisibilityControllerIntegrationTest {
     }
 
     /** 超出建议近似时长的开普勒星历仍应进入计算，并在响应中保留可审计的中文风险提示。 */
-    /** 历史标准 profile 缺少视场半角时，空间目标观测在严格解析处报指引文案而非静默缺省。 */
-    @Test
-    void plansVisibilityRejectsProfilesMissingFovHalfAngleWithGuidance() throws Exception {
-        SatelliteEntity legacy = satelliteMapper.selectById(1L);
-        legacy.setPayloadJson("{\"payloadType\":\"SPACE\",\"distance\":[0,3000000],"
-                + "\"distanceUnit\":\"M\",\"angleRate\":1,\"sunAvoidHalfAngle\":0}");
-        satelliteMapper.updateById(legacy);
-
-        mockMvc.perform(post("/api/v1/space/visibility/plan")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"observerSatelliteIds\":[1],\"targetIds\":[2],"
-                                + "\"startTime\":\"2000-01-01T12:00:00Z\",\"endTime\":\"2000-01-01T12:00:05Z\","
-                                + "\"coarseStepSec\":1,\"fineStepSec\":1}"))
-                .andExpect(status().isOk());
-    }
-
     @Test
     void calculatesOutOfRangeEphemerisAndReturnsWarningInsteadOfFilteringItOut() throws Exception {
         SatelliteEntity satellite = satelliteMapper.selectById(1L);
-        satellite.setPayloadJson("{\"payloadType\":\"SPACE\",\"distance\":[0,3000000],\"distanceUnit\":\"M\",\"angleRate\":1,\"sunAvoidHalfAngle\":0,\"fovHalfAngleDeg\":180.0}");
+        satellite.setPayloadJson("{\"payloadType\":\"SPACE\",\"distance\":[0,3000000],\"distanceUnit\":\"M\",\"angleRate\":1,\"sunAvoidHalfAngle\":0}");
         satelliteMapper.updateById(satellite);
         com.runisys.orbit.spacevisibility.infrastructure.space.persistence.entity.TargetEntity target = targetMapper.selectById(2L);
         // 仅早于任务开始 1 秒，既稳定制造“超出 0 天建议时效”的风险，又不改变该用例的可见几何。
@@ -423,7 +407,6 @@ class SpaceVisibilityControllerIntegrationTest {
                                 + "\"minTleEpochCode\":\"23340\",\"excludeNameRegex\":\"测试目标\","
                                 + "\"startTime\":\"2000-01-01T12:00:00Z\",\"endTime\":\"2000-01-01T12:00:05Z\","
                                 + "\"coarseStepSec\":1,\"fineStepSec\":1}"))
-                .andDo(org.springframework.test.web.servlet.result.MockMvcResultHandlers.print())
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.targetFilterBreakdown.excludeHit").value(1));
     }
@@ -466,7 +449,7 @@ class SpaceVisibilityControllerIntegrationTest {
                         .content("{\"minDistanceKm\":1000,\"maxDistanceKm\":4000,"
                                 + "\"azimuthMinDeg\":90,\"azimuthMaxDeg\":270,"
                                 + "\"elevationMinDeg\":-4,\"elevationMaxDeg\":60,"
-                                + "\"angleRateDegPerSec\":0.3,\"sunAvoidHalfAngleDeg\":25,\"fovHalfAngleDeg\":180.0,"
+                                + "\"angleRateDegPerSec\":0.3,\"sunAvoidHalfAngleDeg\":25,"
                                 + "\"startupAngleRateDegPerSec\":0.07}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.payloadType").value("SPACE"))
@@ -498,10 +481,10 @@ class SpaceVisibilityControllerIntegrationTest {
     void preservesBothPayloadProfilesWhenSwitchingActivePayloadType() throws Exception {
         mockMvc.perform(put("/api/v1/space/satellites/1/payload-profiles")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"payloadType\":\"GROUND\",\"pointingMode\":\"ATTITUDE_WINDOW\",\"minDistanceKm\":800,\"maxDistanceKm\":3500,"
+                        .content("{\"payloadType\":\"GROUND\",\"minDistanceKm\":800,\"maxDistanceKm\":3500,"
                                 + "\"azimuthMinDeg\":null,\"azimuthMaxDeg\":null,\"elevationMinDeg\":-91,"
                                 + "\"elevationMaxDeg\":0,\"angleRateDegPerSec\":1,"
-                                + "\"sunAvoidHalfAngleDeg\":45,\"fovHalfAngleDeg\":180.0,\"startupAngleRateDegPerSec\":1}"))
+                                + "\"sunAvoidHalfAngleDeg\":45,\"startupAngleRateDegPerSec\":1}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.activePayloadType").value("GROUND"))
                 .andExpect(jsonPath("$.profiles.length()").value(2))
@@ -516,20 +499,15 @@ class SpaceVisibilityControllerIntegrationTest {
 
         mockMvc.perform(put("/api/v1/space/satellites/1/payload-profiles")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"payloadType\":\"SPACE\",\"pointingMode\":\"ATTITUDE_WINDOW\",\"minDistanceKm\":1000,\"maxDistanceKm\":4000,"
+                        .content("{\"payloadType\":\"SPACE\",\"minDistanceKm\":1000,\"maxDistanceKm\":4000,"
                                 + "\"azimuthMinDeg\":90,\"azimuthMaxDeg\":270,\"elevationMinDeg\":-4,"
                                 + "\"elevationMaxDeg\":60,\"angleRateDegPerSec\":0.3,"
-                                + "\"sunAvoidHalfAngleDeg\":90,\"fovHalfAngleDeg\":180.0,\"startupAngleRateDegPerSec\":null}"))
+                                + "\"sunAvoidHalfAngleDeg\":90,\"startupAngleRateDegPerSec\":null}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.activePayloadType").value("SPACE"))
                 .andExpect(jsonPath("$.profiles.length()").value(2))
                 .andExpect(jsonPath("$.profiles[?(@.payloadType == 'GROUND')].minDistanceKm").value(800.0));
 
-        // 视场半角随保存回显，供前端核对补填值。
-        mockMvc.perform(get("/api/v1/space/satellites/1/payload-profiles"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.profiles[?(@.payloadType == 'SPACE')].pointingMode").value("ATTITUDE_WINDOW"))
-                .andExpect(jsonPath("$.profiles[?(@.payloadType == 'GROUND')].pointingMode").value("ATTITUDE_WINDOW"));
         mockMvc.perform(get("/api/v1/space/satellites/1/payload-profiles"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.activePayloadType").value("SPACE"))
@@ -688,7 +666,7 @@ class SpaceVisibilityControllerIntegrationTest {
     /** 复用 H2 中的合成轨道和 SPACE 载荷，创建整个 5 秒区间可见的测试对。 */
     private void prepareVisibleCatalogPair() {
         SatelliteEntity satellite = satelliteMapper.selectById(1L);
-        satellite.setPayloadJson("{\"payloadType\":\"SPACE\",\"distance\":[0,3000000],\"distanceUnit\":\"M\",\"angleRate\":1,\"sunAvoidHalfAngle\":0,\"fovHalfAngleDeg\":180.0}");
+        satellite.setPayloadJson("{\"payloadType\":\"SPACE\",\"distance\":[0,3000000],\"distanceUnit\":\"M\",\"angleRate\":1,\"sunAvoidHalfAngle\":0}");
         satelliteMapper.updateById(satellite);
         com.runisys.orbit.spacevisibility.infrastructure.space.persistence.entity.TargetEntity target = targetMapper.selectById(2L);
         target.setMeanAnomaly(BigDecimal.ONE);
@@ -768,7 +746,7 @@ class SpaceVisibilityControllerIntegrationTest {
                         .content("{\"satellites\":[{\"satelliteId\":\"inline-sat\",\"name\":\"手工观测星\","
                                 + "\"orbit\":{" + inlineOrbit(satelliteMapper.selectById(1L)) + "},"
                                 + "\"payloads\":[{\"payloadId\":\"P1\",\"payloadName\":\"试验载荷\",\"minDistanceKm\":0,"
-                                + "\"maxDistanceKm\":3000,\"angleRateDegPerSec\":1,\"sunAvoidHalfAngleDeg\":0,\"fovHalfAngleDeg\":180.0}]}],"
+                                + "\"maxDistanceKm\":3000,\"angleRateDegPerSec\":1,\"sunAvoidHalfAngleDeg\":0}]}],"
                                 + "\"targets\":[{\"catalogId\":2}],\"startTime\":\"2000-01-01T12:00:00Z\","
                                 + "\"endTime\":\"2000-01-01T12:00:05Z\",\"coarseStepSec\":1}"))
                 .andExpect(status().isOk())
@@ -795,7 +773,7 @@ class SpaceVisibilityControllerIntegrationTest {
         observer.put("epochUtc", "2000/01/01 12:00:00.000").remove("modelType");
         observer.putArray("payloads").addObject().put("payloadId", "P1").put("payloadType", "SPACE")
                 .put("minDistanceKm", 0).put("maxDistanceKm", 3000)
-                .put("angleRateDegPerSec", 1).put("sunAvoidHalfAngleDeg", 0).put("fovHalfAngleDeg", 180.0);
+                .put("angleRateDegPerSec", 1).put("sunAvoidHalfAngleDeg", 0);
         request.putArray("targets").addObject().put("targetId", "OBJ").put("targetName", "合成目标")
                 .set("orbit", targetOrbit);
         String wire = mockMvc.perform(post("/api/v1/space/visibility/search/compat")
@@ -891,8 +869,8 @@ class SpaceVisibilityControllerIntegrationTest {
         org.springframework.beans.BeanUtils.copyProperties(targetMapper.selectById(2L), orbit);
         mockMvc.perform(post("/api/v1/space/visibility/search").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"satellites\":[{\"catalogId\":1,\"payloads\":[{\"minDistanceKm\":0,\"maxDistanceKm\":3000,"
-                                + "\"angleRateDegPerSec\":1,\"sunAvoidHalfAngleDeg\":0,\"fovHalfAngleDeg\":180.0},{\"payloadType\":\"GROUND\",\"minDistanceKm\":0,"
-                                + "\"maxDistanceKm\":3000,\"angleRateDegPerSec\":1,\"sunAvoidHalfAngleDeg\":0,\"fovHalfAngleDeg\":180.0}]}],"
+                                + "\"angleRateDegPerSec\":1,\"sunAvoidHalfAngleDeg\":0},{\"payloadType\":\"GROUND\",\"minDistanceKm\":0,"
+                                + "\"maxDistanceKm\":3000,\"angleRateDegPerSec\":1,\"sunAvoidHalfAngleDeg\":0}]}],"
                                 + "\"targets\":[{\"targetId\":\"manual-target\",\"name\":\"手工目标\",\"orbit\":{" + inlineOrbit(orbit) + "}}],"
                                 + "\"startTime\":\"2000-01-01T12:00:00Z\",\"endTime\":\"2000-01-01T12:00:05Z\",\"coarseStepSec\":1}"))
                 .andExpect(status().isOk())
@@ -954,7 +932,7 @@ class SpaceVisibilityControllerIntegrationTest {
     @Test
     void returnsReadableIlluminationStatesWithMillisecondTimes() throws Exception {
         SatelliteEntity satellite = satelliteMapper.selectById(1L);
-        satellite.setPayloadJson("{\"payloadType\":\"SPACE\",\"distance\":[0,3000000],\"distanceUnit\":\"M\",\"angleRate\":1,\"sunAvoidHalfAngle\":0,\"fovHalfAngleDeg\":180.0}");
+        satellite.setPayloadJson("{\"payloadType\":\"SPACE\",\"distance\":[0,3000000],\"distanceUnit\":\"M\",\"angleRate\":1,\"sunAvoidHalfAngle\":0}");
         satelliteMapper.updateById(satellite);
         com.runisys.orbit.spacevisibility.infrastructure.space.persistence.entity.TargetEntity target = targetMapper.selectById(2L);
         target.setMeanAnomaly(BigDecimal.ONE);
@@ -985,11 +963,11 @@ class SpaceVisibilityControllerIntegrationTest {
     private String payloadProfilesJson(int groundMinDistanceKm, int groundMaxDistanceKm) {
         return "{\"activePayloadType\":\"SPACE\",\"payloadProfiles\":{"
                 + "\"SPACE\":{\"payloadType\":\"SPACE\",\"distance\":[0,2000000],"
-                + "\"distanceUnit\":\"M\",\"angleRate\":0,\"sunAvoidHalfAngle\":0,\"fovHalfAngleDeg\":180.0},"
+                + "\"distanceUnit\":\"M\",\"angleRate\":0,\"sunAvoidHalfAngle\":0},"
                 + "\"GROUND\":{\"payloadType\":\"GROUND\",\"distance\":["
                 + (groundMinDistanceKm * 1_000) + "," + (groundMaxDistanceKm * 1_000) + "],"
                 + "\"distanceUnit\":\"M\",\"elevation\":[-91,0],\"angleRate\":10,"
-                + "\"sunAvoidHalfAngle\":0,\"fovHalfAngleDeg\":180.0}}}";
+                + "\"sunAvoidHalfAngle\":0}}}";
     }
 
     /** 构造仅供目录筛选用的 TLE 目标；本用例不进入传播，因此无需填写两行根数。 */
