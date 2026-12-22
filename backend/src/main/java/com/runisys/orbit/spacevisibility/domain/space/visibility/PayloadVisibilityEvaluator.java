@@ -3,6 +3,7 @@ package com.runisys.orbit.spacevisibility.domain.space.visibility;
 import com.runisys.orbit.spacevisibility.domain.geometry.Vector3;
 import com.runisys.orbit.spacevisibility.domain.payload.PayloadConstraint;
 import com.runisys.orbit.spacevisibility.domain.payload.PayloadConstraintMath;
+import com.runisys.orbit.spacevisibility.domain.payload.PayloadPointingMode;
 import com.runisys.orbit.spacevisibility.domain.space.geometry.GroundStationGeometry;
 import com.runisys.orbit.spacevisibility.domain.space.illumination.IlluminationState;
 import com.runisys.orbit.spacevisibility.domain.space.illumination.SolarGeometry;
@@ -116,7 +117,10 @@ public final class PayloadVisibilityEvaluator {
                     <= constraint.getSensorFullConeAngleDeg() / 2.0, observerIllumination, targetIllumination,
                     lineOfSightRateDegPerSec, rangeM, azimuthDeg, elevationDeg);
         }
-        if (!insideAttitudeWindow(angles, constraint)) {
+        // 姿态范围模式才在此检查方位/俯仰窗口；视场锥模式由空间目标观测专属的
+        // ObservationSampleEvaluator 在样本可见后施加，不能污染共享的下传路径。
+        if (constraint.getPointingMode() == PayloadPointingMode.ATTITUDE_WINDOW
+                && !insideAttitudeWindow(angles, constraint)) {
             return new VisibilitySample(false, observerIllumination, targetIllumination,
                     lineOfSightRateDegPerSec, rangeM, azimuthDeg, elevationDeg);
         }

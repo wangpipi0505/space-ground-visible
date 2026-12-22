@@ -20,7 +20,8 @@ describe('SatellitePayloadPanel', () => {
             angleRateDegPerSec: 0.3,
             sunAvoidHalfAngleDeg: 90,
             startupAngleRateDegPerSec: 0.07,
-            fovHalfAngleDeg: 120,
+            pointingMode: 'ATTITUDE_WINDOW',
+            fovHalfAngleDeg: null,
           },
         },
         loadingSatelliteIds: [],
@@ -38,7 +39,7 @@ describe('SatellitePayloadPanel', () => {
       props: {
         satellites: [{ id: 1, name: '观测卫星一号', modelType: 'TLE_SGP4' }],
         configurations: { 1: { activePayloadType: 'GROUND', profiles: [{ payloadType: 'GROUND' }] } },
-        forms: { 1: { payloadType: 'GROUND' } },
+        forms: { 1: { payloadType: 'GROUND', pointingMode: 'FOV_CONE', fovHalfAngleDeg: 57.5, minDistanceKm: 1000, maxDistanceKm: 4000, angleRateDegPerSec: 1, sunAvoidHalfAngleDeg: 45, startupAngleRateDegPerSec: null } },
         loadingSatelliteIds: [],
         savingSatelliteId: null,
       },
@@ -47,16 +48,13 @@ describe('SatellitePayloadPanel', () => {
     const labels = wrapper.findAll('.el-form-item__label').map((label) => label.text())
     expect(labels).toEqual([
       '载荷类型',
+      '指向约束模式',
       '距离下限（公里）',
       '距离上限（公里）',
-      '方位角下限（度，双端留空表示不限）',
-      '方位角上限（度，双端留空表示不限）',
-      '俯仰角下限（度）',
-      '俯仰角上限（度）',
-      '跟踪角速度（度/秒）',
+      '最大视线跟踪角速度（度/秒）',
       '太阳回避半角（度）',
       '启动角速度（度/秒，留空或 -1 表示不启用)',
-      '视场半角（度）',
+      '视场锥半角（度）',
     ])
   })
   it('warns before a legacy ground cone profile is replaced by unified fields', () => {

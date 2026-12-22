@@ -13,20 +13,44 @@ public final class StandardPayloads {
     public static PayloadConstraint create(PayloadType payloadType,
             Double minDistanceM, Double maxDistanceM, Double azimuthMinDeg, Double azimuthMaxDeg,
             Double elevationMinDeg, Double elevationMaxDeg, Double angleRateDegPerSec,
-            Double sunAvoidHalfAngleDeg, Double startupAngleRateDegPerSec, Double fovHalfAngleDeg) {
+            Double sunAvoidHalfAngleDeg, Double startupAngleRateDegPerSec, Double fovHalfAngleDeg,
+            PayloadPointingMode pointingMode) {
+        if (pointingMode == null) {
+            throw new IllegalArgumentException("指向约束模式不能为空");
+        }
         double minRange = requireFinite(minDistanceM, "最近探测距离");
         double maxRange = requireFinite(maxDistanceM, "最远探测距离");
-        double[] azimuth = requireOptionalRange(azimuthMinDeg, azimuthMaxDeg, "方位角范围");
-        double[] elevation = requireOptionalRange(elevationMinDeg, elevationMaxDeg, "俯仰角范围");
         double rawAngleRate = requireFinite(angleRateDegPerSec, "跟踪角速度");
         double angleRate = normalizeAngleRate(payloadType, rawAngleRate);
         double sunAvoidHalfAngle = requireFinite(sunAvoidHalfAngleDeg, "太阳回避半角");
-        double fovHalfAngle = requireFovHalfAngle(fovHalfAngleDeg);
+        double[] azimuth = null;
+        double[] elevation = null;
+        Double fovHalfAngle = null;
+        if (pointingMode == PayloadPointingMode.FOV_CONE) {
+            fovHalfAngle = requireFovHalfAngle(fovHalfAngleDeg);
+        } else {
+            azimuth = requireOptionalRange(azimuthMinDeg, azimuthMaxDeg, "方位角范围");
+            elevation = requireOptionalRange(elevationMinDeg, elevationMaxDeg, "俯仰角范围");
+        }
         Double startupAngleRate = normalizeStartupAngleRate(validateConfiguredStartupAngleRate(startupAngleRateDegPerSec));
         return createNormalized(payloadType, minRange, maxRange,
                 azimuth == null ? null : azimuth[0], azimuth == null ? null : azimuth[1],
                 elevation == null ? null : elevation[0], elevation == null ? null : elevation[1],
-                angleRate, sunAvoidHalfAngle, startupAngleRate, fovHalfAngle);
+                angleRate, sunAvoidHalfAngle, startupAngleRate, fovHalfAngle, pointingMode);
+    }
+
+    /**
+     * 兼容Vue2改造前尚未携带模式的历史Java调用：旧标准语义是方位/俯仰姿态窗口，
+     * 不再要求视场锥半角。HTTP/JSON新保存入口必须使用带 {@link PayloadPointingMode} 的重载。
+     */
+    @Deprecated
+    public static PayloadConstraint create(PayloadType payloadType,
+            Double minDistanceM, Double maxDistanceM, Double azimuthMinDeg, Double azimuthMaxDeg,
+            Double elevationMinDeg, Double elevationMaxDeg, Double angleRateDegPerSec,
+            Double sunAvoidHalfAngleDeg, Double startupAngleRateDegPerSec, Double fovHalfAngleDeg) {
+        return create(payloadType, minDistanceM, maxDistanceM, azimuthMinDeg, azimuthMaxDeg,
+                elevationMinDeg, elevationMaxDeg, angleRateDegPerSec, sunAvoidHalfAngleDeg,
+                startupAngleRateDegPerSec, null, PayloadPointingMode.ATTITUDE_WINDOW);
     }
 
     /**
@@ -52,13 +76,16 @@ public final class StandardPayloads {
                                             double angleRate,
                                             double sunAvoidHalfAngle,
                                             Double startupAngleRate,
-                                            double fovHalfAngle) {
+                                            Double fovHalfAngle,
+                                            PayloadPointingMode pointingMode) {
         if (payloadType == PayloadType.GROUND) {
             return PayloadConstraint.ground(minRange, maxRange, azimuthMinDeg, azimuthMaxDeg,
-                    elevationMinDeg, elevationMaxDeg, angleRate, sunAvoidHalfAngle, startupAngleRate, fovHalfAngle);
+                    elevationMinDeg, elevationMaxDeg, angleRate, sunAvoidHalfAngle, startupAngleRate,
+                    fovHalfAngle, pointingMode);
         }
         return PayloadConstraint.space(minRange, maxRange, azimuthMinDeg, azimuthMaxDeg,
-                elevationMinDeg, elevationMaxDeg, angleRate, sunAvoidHalfAngle, startupAngleRate, fovHalfAngle);
+                elevationMinDeg, elevationMaxDeg, angleRate, sunAvoidHalfAngle, startupAngleRate,
+                fovHalfAngle, pointingMode);
     }
 
     /**
@@ -117,9 +144,9 @@ public final class StandardPayloads {
      * 180 度覆盖全空间等效不限；与方位/俯仰窗口取交集同时生效。
      */
     public static double requireFovHalfAngle(Double fovHalfAngleDeg) {
-        double value = requireFinite(fovHalfAngleDeg, "视场半角");
+        double value = requireFinite(fovHalfAngleDeg, "视场锥半角");
         if (value <= 0.0 || value > 180.0) {
-            throw new IllegalArgumentException("视场半角必须为大于0且不超过180的数值（度）");
+            throw new IllegalArgumentException("视场锥半角必须为大于0且不超过180的数值（度）");
         }
         return value;
     }

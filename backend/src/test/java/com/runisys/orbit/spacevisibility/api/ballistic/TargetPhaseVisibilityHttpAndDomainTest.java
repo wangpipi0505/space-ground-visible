@@ -341,7 +341,7 @@ class TargetPhaseVisibilityHttpAndDomainTest {
         ObjectNode payload = mapper.createObjectNode()
                 .put("payloadId", "P1").put("payloadName", "视场载荷").put("payloadType", "SPACE")
                 .put("minDistanceKm", 1000.0).put("maxDistanceKm", 4000.0)
-                .put("angleRateDegPerSec", 0.3).put("sunAvoidHalfAngleDeg", 90.0);
+                .put("angleRateDegPerSec", 0.3).put("sunAvoidHalfAngleDeg", 90.0).put("pointingMode", "FOV_CONE");
 
         // 缺 fovHalfAngleDeg：必填校验拒绝。
         byte[] missing = mockMvc.perform(post("/api/v1/ballistic/payloads/preview")
@@ -349,7 +349,7 @@ class TargetPhaseVisibilityHttpAndDomainTest {
                         .content(mapper.writeValueAsBytes(payload)))
                 .andExpect(status().isBadRequest())
                 .andReturn().getResponse().getContentAsByteArray();
-        assertTrue(mapper.readTree(missing).path("error").asText().contains("视场半角"));
+        assertTrue(mapper.readTree(missing).path("error").asText().contains("视场锥半角"));
 
         // 数值越界（0、负值、超过 180）：范围校验拒绝。
         for (double invalid : new double[]{0.0, -1.0, 180.1}) {
@@ -359,7 +359,7 @@ class TargetPhaseVisibilityHttpAndDomainTest {
                                     payload.deepCopy().put("fovHalfAngleDeg", invalid))))
                     .andExpect(status().isBadRequest())
                     .andReturn().getResponse().getContentAsByteArray();
-            assertTrue(mapper.readTree(body).path("error").asText().contains("视场半角"));
+            assertTrue(mapper.readTree(body).path("error").asText().contains("视场锥半角"));
         }
 
         // 边界值 180（全空间等效不限）与 57.5 合法，预览通过。

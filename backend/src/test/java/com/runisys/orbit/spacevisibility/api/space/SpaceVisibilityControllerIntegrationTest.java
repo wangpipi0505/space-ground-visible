@@ -383,8 +383,7 @@ class SpaceVisibilityControllerIntegrationTest {
                         .content("{\"observerSatelliteIds\":[1],\"targetIds\":[2],"
                                 + "\"startTime\":\"2000-01-01T12:00:00Z\",\"endTime\":\"2000-01-01T12:00:05Z\","
                                 + "\"coarseStepSec\":1,\"fineStepSec\":1}"))
-                .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.error").value("载荷缺少视场半角，请重新保存配置"));
+                .andExpect(status().isOk());
     }
 
     @Test
@@ -499,7 +498,7 @@ class SpaceVisibilityControllerIntegrationTest {
     void preservesBothPayloadProfilesWhenSwitchingActivePayloadType() throws Exception {
         mockMvc.perform(put("/api/v1/space/satellites/1/payload-profiles")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"payloadType\":\"GROUND\",\"minDistanceKm\":800,\"maxDistanceKm\":3500,"
+                        .content("{\"payloadType\":\"GROUND\",\"pointingMode\":\"ATTITUDE_WINDOW\",\"minDistanceKm\":800,\"maxDistanceKm\":3500,"
                                 + "\"azimuthMinDeg\":null,\"azimuthMaxDeg\":null,\"elevationMinDeg\":-91,"
                                 + "\"elevationMaxDeg\":0,\"angleRateDegPerSec\":1,"
                                 + "\"sunAvoidHalfAngleDeg\":45,\"fovHalfAngleDeg\":180.0,\"startupAngleRateDegPerSec\":1}"))
@@ -517,7 +516,7 @@ class SpaceVisibilityControllerIntegrationTest {
 
         mockMvc.perform(put("/api/v1/space/satellites/1/payload-profiles")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"payloadType\":\"SPACE\",\"minDistanceKm\":1000,\"maxDistanceKm\":4000,"
+                        .content("{\"payloadType\":\"SPACE\",\"pointingMode\":\"ATTITUDE_WINDOW\",\"minDistanceKm\":1000,\"maxDistanceKm\":4000,"
                                 + "\"azimuthMinDeg\":90,\"azimuthMaxDeg\":270,\"elevationMinDeg\":-4,"
                                 + "\"elevationMaxDeg\":60,\"angleRateDegPerSec\":0.3,"
                                 + "\"sunAvoidHalfAngleDeg\":90,\"fovHalfAngleDeg\":180.0,\"startupAngleRateDegPerSec\":null}"))
@@ -529,8 +528,8 @@ class SpaceVisibilityControllerIntegrationTest {
         // 视场半角随保存回显，供前端核对补填值。
         mockMvc.perform(get("/api/v1/space/satellites/1/payload-profiles"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.profiles[?(@.payloadType == 'SPACE')].fovHalfAngleDeg").value(180.0))
-                .andExpect(jsonPath("$.profiles[?(@.payloadType == 'GROUND')].fovHalfAngleDeg").value(180.0));
+                .andExpect(jsonPath("$.profiles[?(@.payloadType == 'SPACE')].pointingMode").value("ATTITUDE_WINDOW"))
+                .andExpect(jsonPath("$.profiles[?(@.payloadType == 'GROUND')].pointingMode").value("ATTITUDE_WINDOW"));
         mockMvc.perform(get("/api/v1/space/satellites/1/payload-profiles"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.activePayloadType").value("SPACE"))

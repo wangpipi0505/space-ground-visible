@@ -58,9 +58,18 @@ function profileFormFor(configuration, payloadType) {
     result.minDistanceKm = savedProfile.minDistanceM / 1000
   if (result.maxDistanceKm === undefined && savedProfile.maxDistanceM !== undefined)
     result.maxDistanceKm = savedProfile.maxDistanceM / 1000
-  // 视场半角缺失时保持 null：编辑器显示为空并由校验阻止保存，禁止静默补默认值，
-  // 避免未经用户确认就把典型缺省写进历史配置（对地 57.5 / 对空 120 仅是编辑器新增行时的初始值）。
-  if (result.fovHalfAngleDeg === undefined) result.fovHalfAngleDeg = null
+  // 新标准必须明确模式；兼容未带该键的旧响应时只按原标准口径转换：对空为姿态范围，
+  // 对地有旧视场半角的按视场锥、否则按姿态范围。保存后统一写回新模式和当前模式字段。
+  if (!result.pointingMode) {
+    result.pointingMode = payloadType === 'SPACE' ? 'ATTITUDE_WINDOW'
+      : result.fovHalfAngleDeg != null ? 'FOV_CONE' : 'ATTITUDE_WINDOW'
+  }
+  if (result.pointingMode === 'FOV_CONE') {
+    result.azimuthMinDeg = result.azimuthMaxDeg = result.elevationMinDeg = result.elevationMaxDeg = null
+    if (result.fovHalfAngleDeg == null) result.fovHalfAngleDeg = payloadType === 'GROUND' ? 57.5 : 120
+  } else {
+    result.fovHalfAngleDeg = null
+  }
   return result
 }
 /** 将时间选择器返回的本地日期范围转换为接口使用的 UTC 时刻。 */

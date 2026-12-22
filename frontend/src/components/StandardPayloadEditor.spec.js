@@ -15,16 +15,16 @@ describe('共用标准载荷编辑器', () => {
     expect(wrapper.emitted('update:modelValue')?.at(-1)?.[0]).toMatchObject({ elevationMinDeg: -90 })
     expect(wrapper.find('.ballistic-help').exists()).toBe(true)
     await wrapper.setProps({ compact: false })
-    expect(wrapper.findAllComponents({ name: 'ElInputNumber' })).toHaveLength(10)
+    expect(wrapper.findAllComponents({ name: 'ElInputNumber' })).toHaveLength(9)
     expect(wrapper.findAll('.payload-explanation')).toHaveLength(3)
   })
   /** 使用真正 ElementUI 控件，验证清空后派发 null 而非默认 0/NaN。 */
-  it('十个数字字段清空为null并展示成对校验与LVLH说明', async () => {
+  it('姿态范围模式九个数字字段清空为null并展示成对校验与LVLH说明', async () => {
     const wrapper = mount(StandardPayloadEditor, {
       props: { modelValue: createDefaultPayload() },
       global: { plugins: [ElementUI] },
     })
-    expect(wrapper.findAllComponents({ name: 'ElInputNumber' })).toHaveLength(10)
+    expect(wrapper.findAllComponents({ name: 'ElInputNumber' })).toHaveLength(9)
     const input = wrapper.get('[data-field="azimuthMinDeg"] input')
     await input.setValue('')
     await input.trigger('change')

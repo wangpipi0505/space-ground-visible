@@ -221,6 +221,9 @@ final class BallisticResultWriter {
         fields.add("\"payloadType\": \"" + jsonEscape(active.payloadType) + "\"");
         fields.add("\"maxDetectRangeKm\": " + formatJsonNumber(active.maxDetectRangeKm));
         fields.add("\"sunExclusionAngleDeg\": " + formatJsonNumber(active.sunExclusionAngleDeg));
+        if (active.pointingMode != null) {
+            fields.add("\"pointingMode\": \"" + jsonEscape(active.pointingMode) + "\"");
+        }
         if (!Double.isNaN(active.fovHalfAngleDeg)) {
             fields.add("\"fovHalfAngleDeg\": " + formatJsonNumber(active.fovHalfAngleDeg));
         }

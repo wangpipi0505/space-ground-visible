@@ -3,8 +3,9 @@ package com.runisys.orbit.spacevisibility.domain.payload;
 /**
  * 表示一颗我方卫星载荷的长期观测约束。
  *
- * <p>新保存的对地、对空载荷都使用相同的距离区间、LVLH 方位/俯仰窗口、
- * 跟踪角速度、太阳回避和天底轴视场半角锥约束。仅为兼容历史数据库中只有
+ * <p>新保存的对地、对空载荷都使用距离区间、跟踪角速度、太阳回避及
+ * 天底轴视场锥半角或 LVLH 方位/俯仰窗口之一：由 {@link PayloadPointingMode}
+ * 明确选择方向约束，两种判据不再同时叠加。仅为兼容历史数据库中只有
  * “天底全锥角”的对地配置，才保留 {@link #legacyGroundCone(double, double, double)}
  * 这一显式旧格式；历史分支的天底锥角语义由 {@code sensorFullConeAngleDeg} 承载，
  * 与新格式的视场半角互不混用。</p>
@@ -24,8 +25,10 @@ public final class PayloadConstraint {
     private final double angleRateDegPerSec;
     private final Double startupAngleRateDegPerSec;
     private final double sunAvoidHalfAngleDeg;
-    /** 天底轴视场半角（度）：视线与天底方向的离轴角不超过该值才可见；180 度等效全空间。 */
-    private final double fovHalfAngleDeg;
+    /** {@link PayloadPointingMode#FOV_CONE} 的视场锥半角（度）；姿态范围模式为 null。 */
+    private final Double fovHalfAngleDeg;
+    /** 标准载荷的指向约束模式；旧对地锥角兼容约束为 null。 */
+    private final PayloadPointingMode pointingMode;
 
     private PayloadConstraint(PayloadType payloadType,
                               boolean legacyGroundCone,
@@ -39,16 +42,24 @@ public final class PayloadConstraint {
                               double angleRateDegPerSec,
                               Double startupAngleRateDegPerSec,
                               double sunAvoidHalfAngleDeg,
-                              double fovHalfAngleDeg) {
+                              Double fovHalfAngleDeg,
+                              PayloadPointingMode pointingMode) {
         if (sensorFullConeAngleDeg < 0.0 || sensorFullConeAngleDeg > 180.0
                 || minDetectRangeM < 0.0 || maxDetectRangeM < 0.0
                 || (maxDetectRangeM > 0.0 && maxDetectRangeM <= minDetectRangeM)
                 || angleRateDegPerSec < 0.0
                 || (startupAngleRateDegPerSec != null && startupAngleRateDegPerSec < 0.0)
-                || sunAvoidHalfAngleDeg < 0.0 || sunAvoidHalfAngleDeg > 180.0
-                || !Double.isFinite(fovHalfAngleDeg)
-                || fovHalfAngleDeg <= 0.0 || fovHalfAngleDeg > 180.0) {
+                || sunAvoidHalfAngleDeg < 0.0 || sunAvoidHalfAngleDeg > 180.0) {
             throw new IllegalArgumentException("载荷参数无效");
+        }
+        if (!legacyGroundCone && pointingMode == null) {
+            throw new IllegalArgumentException("载荷缺少指向约束模式");
+        }
+        if (pointingMode == PayloadPointingMode.FOV_CONE) {
+            if (fovHalfAngleDeg == null || !Double.isFinite(fovHalfAngleDeg)
+                    || fovHalfAngleDeg <= 0.0 || fovHalfAngleDeg > 180.0) {
+                throw new IllegalArgumentException("视场锥半角必须为大于 0 且不超过 180 的数值（度）");
+            }
         }
         if ((azimuthMinDeg == null) != (azimuthMaxDeg == null)
                 || (azimuthMinDeg != null && (azimuthMinDeg < 0.0 || azimuthMaxDeg > 360.0
@@ -76,6 +87,7 @@ public final class PayloadConstraint {
         this.startupAngleRateDegPerSec = startupAngleRateDegPerSec;
         this.sunAvoidHalfAngleDeg = sunAvoidHalfAngleDeg;
         this.fovHalfAngleDeg = fovHalfAngleDeg;
+        this.pointingMode = pointingMode;
     }
 
     /**
@@ -91,7 +103,7 @@ public final class PayloadConstraint {
                                                      double maxDetectRangeKm,
                                                      double sunAvoidHalfAngleDeg) {
         return new PayloadConstraint(PayloadType.GROUND, true, sensorFullConeAngleDeg, 0.0,
-                maxDetectRangeKm * 1_000.0, null, null, null, null, 0.0, null, sunAvoidHalfAngleDeg, 180.0);
+                maxDetectRangeKm * 1_000.0, null, null, null, null, 0.0, null, sunAvoidHalfAngleDeg, null, null);
     }
 
     /**
@@ -119,10 +131,23 @@ public final class PayloadConstraint {
                                            double angleRateDegPerSec,
                                            double sunAvoidHalfAngleDeg,
                                            Double startupAngleRateDegPerSec,
-                                           double fovHalfAngleDeg) {
+                                           Double fovHalfAngleDeg,
+                                           PayloadPointingMode pointingMode) {
         return new PayloadConstraint(PayloadType.GROUND, false, 0.0, minDetectRangeM, maxDetectRangeM,
                 azimuthMinDeg, azimuthMaxDeg, elevationMinDeg, elevationMaxDeg,
-                angleRateDegPerSec, startupAngleRateDegPerSec, sunAvoidHalfAngleDeg, fovHalfAngleDeg);
+                angleRateDegPerSec, startupAngleRateDegPerSec, sunAvoidHalfAngleDeg, fovHalfAngleDeg, pointingMode);
+    }
+
+    /** 兼容改造前的Java调用：旧标准只按方位/俯仰姿态范围判定，忽略已废弃的视场半角入参。 */
+    @Deprecated
+    public static PayloadConstraint ground(double minDetectRangeM, double maxDetectRangeM,
+                                           Double azimuthMinDeg, Double azimuthMaxDeg, Double elevationMinDeg,
+                                           Double elevationMaxDeg, double angleRateDegPerSec,
+                                           double sunAvoidHalfAngleDeg, Double startupAngleRateDegPerSec,
+                                           double fovHalfAngleDeg) {
+        return ground(minDetectRangeM, maxDetectRangeM, azimuthMinDeg, azimuthMaxDeg, elevationMinDeg,
+                elevationMaxDeg, angleRateDegPerSec, sunAvoidHalfAngleDeg, startupAngleRateDegPerSec,
+                null, PayloadPointingMode.ATTITUDE_WINDOW);
     }
 
     /**
@@ -151,10 +176,23 @@ public final class PayloadConstraint {
                                           double angleRateDegPerSec,
                                           double sunAvoidHalfAngleDeg,
                                           Double startupAngleRateDegPerSec,
-                                          double fovHalfAngleDeg) {
+                                          Double fovHalfAngleDeg,
+                                          PayloadPointingMode pointingMode) {
         return new PayloadConstraint(PayloadType.SPACE, false, 0.0, minDetectRangeM, maxDetectRangeM,
                 azimuthMinDeg, azimuthMaxDeg, elevationMinDeg, elevationMaxDeg,
-                angleRateDegPerSec, startupAngleRateDegPerSec, sunAvoidHalfAngleDeg, fovHalfAngleDeg);
+                angleRateDegPerSec, startupAngleRateDegPerSec, sunAvoidHalfAngleDeg, fovHalfAngleDeg, pointingMode);
+    }
+
+    /** 兼容改造前的Java调用：旧标准只按方位/俯仰姿态范围判定，忽略已废弃的视场半角入参。 */
+    @Deprecated
+    public static PayloadConstraint space(double minDetectRangeM, double maxDetectRangeM,
+                                          Double azimuthMinDeg, Double azimuthMaxDeg, Double elevationMinDeg,
+                                          Double elevationMaxDeg, double angleRateDegPerSec,
+                                          double sunAvoidHalfAngleDeg, Double startupAngleRateDegPerSec,
+                                          double fovHalfAngleDeg) {
+        return space(minDetectRangeM, maxDetectRangeM, azimuthMinDeg, azimuthMaxDeg, elevationMinDeg,
+                elevationMaxDeg, angleRateDegPerSec, sunAvoidHalfAngleDeg, startupAngleRateDegPerSec,
+                null, PayloadPointingMode.ATTITUDE_WINDOW);
     }
 
     public PayloadType getPayloadType() { return payloadType; }
@@ -170,5 +208,6 @@ public final class PayloadConstraint {
     public Double getStartupAngleRateDegPerSec() { return startupAngleRateDegPerSec; }
     public double getSunAvoidHalfAngleDeg() { return sunAvoidHalfAngleDeg; }
     /** @return 天底轴视场半角（度）；视线与天底方向的离轴角不超过该值才可见。 */
-    public double getFovHalfAngleDeg() { return fovHalfAngleDeg; }
+    public Double getFovHalfAngleDeg() { return fovHalfAngleDeg; }
+    public PayloadPointingMode getPointingMode() { return pointingMode; }
 }

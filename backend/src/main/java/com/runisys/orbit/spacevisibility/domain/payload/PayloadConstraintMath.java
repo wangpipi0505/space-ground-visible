@@ -25,6 +25,22 @@ public final class PayloadConstraintMath {
         return observer.scale(-1.0).angleDeg(lineOfSight) <= constraint.getFovHalfAngleDeg();
     }
 
+    /**
+     * 按载荷配置的指向约束模式执行唯一的方向判据：视场锥或 LVLH 姿态窗口二选一。
+     * 两种模式不叠加；旧中文分类/旧对地圆锥由调用方各自的分支处理，不进入本方法。
+     */
+    public static boolean insidePointingConstraint(Vector3 observer, Vector3 velocity,
+                                                   Vector3 lineOfSight, PayloadConstraint constraint) {
+        PayloadPointingMode mode = constraint.getPointingMode();
+        if (mode == PayloadPointingMode.FOV_CONE) {
+            return insideFovCone(observer, lineOfSight, constraint);
+        }
+        if (mode == PayloadPointingMode.ATTITUDE_WINDOW) {
+            return insideAttitudeWindow(lvlhAngles(observer, velocity, lineOfSight), constraint);
+        }
+        throw new IllegalArgumentException("标准载荷缺少有效的指向约束模式");
+    }
+
     /** 首点/非正间隔沿用空间零速率约定；其余用实际相邻采样秒数。 */
     public static double lineOfSightRate(Vector3 lineOfSight, Vector3 previous, double elapsedSec) {
         return previous == null || elapsedSec <= 0.0 ? 0.0 : lineOfSight.angleDeg(previous) / elapsedSec;
@@ -45,7 +61,7 @@ public final class PayloadConstraintMath {
     /**
      * 在调用方原几何/太阳上下文内判定标准载荷；无圆锥映射或启动角速度判定。
      * 弹道只用此入口，不调用携带空间历表/圆柱影的完整evaluate。
-     * 判定顺序：视线有效与遮挡、斜距、视场半角锥、太阳回避、姿态窗口、视线角速度。
+     * 判定顺序：视线有效与遮挡、斜距、按模式二选一的方向约束、太阳回避、视线角速度。
      */
     public static boolean isVisible(Vector3 observer, Vector3 velocity, Vector3 target,
             PayloadConstraint constraint, Vector3 previous, double elapsedSec,
@@ -53,9 +69,8 @@ public final class PayloadConstraintMath {
         Vector3 los = target.subtract(observer);
         double range = los.norm();
         if (range == 0.0 || !hasLineOfSight || !insideRange(range, constraint)) return false;
-        if (!insideFovCone(observer, los, constraint)) return false;
+        if (!insidePointingConstraint(observer, velocity, los, constraint)) return false;
         return outsideSunAvoidance(los, sunDirection, constraint, sunAvoidanceApplies)
-                && insideAttitudeWindow(lvlhAngles(observer, velocity, los), constraint)
                 && insideRate(lineOfSightRate(los, previous, elapsedSec), previous, elapsedSec, constraint);
     }
 

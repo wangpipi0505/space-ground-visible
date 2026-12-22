@@ -183,9 +183,10 @@ public final class SpaceWindowInputResolver {
     /** 无目录对空配置时的标准默认约束。兼容入口用同一个配置回显约束摘要。 */
     public static PayloadConstraint defaultSpacePayload() {
         // 与页面共用编辑器的对空默认参数一致，公里按标准入口转米；
-        // 视场半角缺省 120 度，保证与默认俯仰窗口（-4~60）相交非空。
+        // 缺省采用姿态范围，保留原对空默认方位/俯仰窗口；该模式不使用视场锥半角。
         return StandardPayloads.create(PayloadType.SPACE, 1_000_000.0, 4_000_000.0,
-                90.0, 270.0, -4.0, 60.0, 0.3, 90.0, 0.07, 120.0);
+                90.0, 270.0, -4.0, 60.0, 0.3, 90.0, 0.07, null,
+                com.runisys.orbit.spacevisibility.domain.payload.PayloadPointingMode.ATTITUDE_WINDOW);
     }
 
     private static PayloadConstraint standardPayload(SpaceWindowInput.Payload payload) {
@@ -201,7 +202,21 @@ public final class SpaceWindowInputResolver {
         return StandardPayloads.create(type, min == null ? null : min * 1000, max == null ? null : max * 1000,
                 payload.getAzimuthMinDeg(), payload.getAzimuthMaxDeg(), payload.getElevationMinDeg(), payload.getElevationMaxDeg(),
                 payload.getAngleRateDegPerSec(), payload.getSunAvoidHalfAngleDeg(), payload.getStartupAngleRateDegPerSec(),
-                payload.getFovHalfAngleDeg());
+                payload.getFovHalfAngleDeg(), requiredPointingMode(payload.getPointingMode()));
+    }
+
+    /** 内联窗口请求必须显式选择当前唯一的指向约束模式，缺值不静默推断。 */
+    private static com.runisys.orbit.spacevisibility.domain.payload.PayloadPointingMode requiredPointingMode(String raw) {
+        if (raw == null || raw.trim().isEmpty()) {
+            // 旧标准窗口请求未带模式时沿用原方位/俯仰姿态范围。
+            return com.runisys.orbit.spacevisibility.domain.payload.PayloadPointingMode.ATTITUDE_WINDOW;
+        }
+        try {
+            return com.runisys.orbit.spacevisibility.domain.payload.PayloadPointingMode.valueOf(
+                    raw.trim().toUpperCase(Locale.ROOT));
+        } catch (IllegalArgumentException exception) {
+            throw new IllegalArgumentException("指向约束模式仅支持视场锥或姿态范围");
+        }
     }
 
     /** 响应使用真实请求身份，不暴露为原计算分配的内部键。 */

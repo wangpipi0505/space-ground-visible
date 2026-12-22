@@ -3,6 +3,7 @@ package com.runisys.orbit.spacevisibility.domain.space.visibility;
 import com.runisys.orbit.spacevisibility.domain.geometry.Vector3;
 import com.runisys.orbit.spacevisibility.domain.orbit.OrbitStateProvider;
 import com.runisys.orbit.spacevisibility.domain.payload.PayloadConstraint;
+import com.runisys.orbit.spacevisibility.domain.payload.PayloadPointingMode;
 import com.runisys.orbit.spacevisibility.domain.space.visibility.VisibilitySample;
 import org.junit.jupiter.api.Test;
 
@@ -27,7 +28,7 @@ class ObservationSampleEvaluatorTest {
             return new Vector3(7_000_000.0, 1_000_000.0, 0.0);
         };
         VisibilityObserver observer = new VisibilityObserver("A", observerOrbit,
-                PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null, 0.0, 0.0, null, 180.0));
+                PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null, 0.0, 0.0, null, null, PayloadPointingMode.ATTITUDE_WINDOW));
         VisibilityTarget target = new VisibilityTarget("T", targetOrbit);
 
         ObservationSampleEvaluator evaluator = new ObservationSampleEvaluator();
@@ -56,9 +57,9 @@ class ObservationSampleEvaluatorTest {
         OrbitPositionCache targetCache = new OrbitPositionCache(10);
         Instant instant = Instant.parse("2026-01-01T00:00:01Z");
         VisibilityObserver narrow = new VisibilityObserver("A", observerOrbit,
-                PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null, 0.0, 0.0, null, 57.5));
+                PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null, 0.0, 0.0, null, 57.5, PayloadPointingMode.FOV_CONE));
         VisibilityObserver wide = new VisibilityObserver("A", observerOrbit,
-                PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null, 0.0, 0.0, null, 65.0));
+                PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null, 0.0, 0.0, null, 65.0, PayloadPointingMode.FOV_CONE));
         VisibilityTarget target = new VisibilityTarget("T", targetOrbit);
 
         assertThat(evaluator.evaluate(narrow, target, observerCache, targetCache, instant, 1.0)

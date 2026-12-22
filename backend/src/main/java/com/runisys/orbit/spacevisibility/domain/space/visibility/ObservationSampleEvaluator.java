@@ -2,6 +2,7 @@ package com.runisys.orbit.spacevisibility.domain.space.visibility;
 
 import com.runisys.orbit.spacevisibility.domain.geometry.Vector3;
 import com.runisys.orbit.spacevisibility.domain.payload.PayloadConstraintMath;
+import com.runisys.orbit.spacevisibility.domain.payload.PayloadPointingMode;
 import java.time.Instant;
 
 /**
@@ -52,9 +53,11 @@ public final class ObservationSampleEvaluator {
                 .subtract(observerPositionCache.positionAt(observer.getOrbit(), previousInstant));
         VisibilitySample sample = PayloadVisibilityEvaluator.evaluate(observerPosition, observerVelocity, targetPosition,
                 observer.getPayload(), instant, previousLineOfSight, previousSampleElapsedSec, sunAngularRadiusDeg);
-        // 视场半角锥为天底轴判定：几何可见但视线落在视场锥外时按不可见返回。
+        // 只有视场锥模式才在空间目标观测专属入口施加天底轴锥：几何可见但
+        // 视线落在锥外时按不可见返回；姿态范围模式不检查视场锥半角。
         // 光照与几何统计值原样保留，使视场边界与其它条件边界在扫描中同等处理。
-        if (sample.isGeometryVisible()) {
+        if (sample.isGeometryVisible()
+                && observer.getPayload().getPointingMode() == PayloadPointingMode.FOV_CONE) {
             Vector3 lineOfSight = targetPosition.subtract(observerPosition);
             if (!PayloadConstraintMath.insideFovCone(observerPosition, lineOfSight, observer.getPayload())) {
                 return new VisibilitySample(false, sample.getObserverIllumination(), sample.getTargetIllumination(),
