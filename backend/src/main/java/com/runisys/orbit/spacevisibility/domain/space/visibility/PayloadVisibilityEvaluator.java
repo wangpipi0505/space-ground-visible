@@ -69,8 +69,9 @@ public final class PayloadVisibilityEvaluator {
     }
 
     /**
-     * 在同一个采样时刻计算几何/载荷可见性与双方光照状态，并由调用方指定本影判据的太阳视半径。
-     * 生产规划传入配置值，旧工具和历史回归仍通过无参重载保持 0.2666° 兼容口径。
+     * 在同一个采样时刻计算几何/载荷可见性与双方光照状态。太阳视半径形参为历史兼容形参：
+     * A3/T35 起双方光照一律按 {@code SolarGeometry} 球面三态模型判定（γ=16′ 内部常量，
+     * 半影真实产生，豁免只认 UMBRA），传入值不参与判定。
      * 相对速度 = 目标惯性速度 − 观测星惯性速度（A1 唯一相对口径），位置/速度必须同系同刻。
      */
     public static VisibilitySample evaluate(Vector3 observer,
@@ -110,7 +111,8 @@ public final class PayloadVisibilityEvaluator {
         // 太阳规避保护的是传感器免受直射太阳影响，而不是把太阳方向作为永久几何禁区。
         // 当观测星处于本影时，地球已完全遮住太阳盘，视线即使接近地心—太阳方向也不存在
         // 直射风险。若继续用夹角拒绝，会把 WinTool 文档窗口 4 中 A 星整段本影观测错误截断。
-        // 半影仍能接收到部分太阳直射，按保守原则继续执行规避；只有 UMBRA 才能豁免。
+        // A3/T35 球面三态落地：半影（部分太阳直射）与 β≤γ 环食区（归类 SUNLIT 的伪本影区，
+        // 太阳环仍直射）均按保守原则继续执行规避；只有 UMBRA 才能豁免。
         if (!outsideSunAvoidance(lineOfSight, sunDirection, constraint,
                 observerIllumination != IlluminationState.UMBRA)) {
             return new VisibilitySample(false, observerIllumination, targetIllumination,

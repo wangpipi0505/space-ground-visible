@@ -31,7 +31,11 @@ public final class ObservationSampleEvaluator {
                 com.runisys.orbit.spacevisibility.domain.space.illumination.SolarGeometry.DEFAULT_SUN_ANGULAR_RADIUS_DEG);
     }
 
-    /** 按本次规划指定的太阳视半径计算采样结果，保证目标观测与下传使用同一光照口径。 */
+    /**
+     * 按本次规划形参计算采样结果。太阳视半径形参为历史兼容形参：A3/T35 起载荷判定域的光照
+     * 一律按 {@code SolarGeometry} 球面三态模型（γ=16′ 内部常量，半影真实产生）判定，传入值
+     * 不参与判定；目标观测与下传的光照按各自域口径独立成立（下传保持 WinTool 确认的圆柱影）。
+     */
     public VisibilitySample evaluate(VisibilityObserver observer,
                               VisibilityTarget target,
                               OrbitPositionCache observerPositionCache,

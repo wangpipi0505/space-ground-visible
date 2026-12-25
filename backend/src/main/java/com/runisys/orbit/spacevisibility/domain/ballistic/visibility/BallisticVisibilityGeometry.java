@@ -140,23 +140,26 @@ final class BallisticVisibilityGeometry {
     }
 
     /**
-     * 标准弹道载荷判定入口；对地口径太阳回避按观测星地影状态豁免（文档对齐改动方案 A2，T32 落地）。
+     * 标准弹道载荷判定入口；对地口径太阳回避按观测星地影状态豁免（文档对齐改动方案 A2/T32 落地，
+     * A3/T35 起地影状态升级为球面三态模型）。
      *
      * <p>豁免政策（文档 1.2.2/1.2.3 注“卫星如果在地影区域则不需要考虑太阳规避角”）：太阳回避保护
      * 的是观测相机免受太阳直射，判定主体是观测星（红方卫星）自身的地影状态，与目标是否处于
-     * 地影无关；观测星处于本影（{@link SolarGeometry#illumination} 现有二态模型输出
-     * {@link IlluminationState#UMBRA}）时豁免太阳回避，光照照常执行。当前二态模型没有半影状态；
-     * A3/T35 升级球面三态后半影按保守原则归入“照常执行”（半影仍有部分太阳直射），本方法按
-     * “非 UMBRA 即生效”书写，届时自动扩展，豁免逻辑与归因不变。旧语义（恒回避）不设运行时开关，
+     * 地影无关；观测星处于本影（{@link SolarGeometry#illumination} 球面三态模型输出
+     * {@link IlluminationState#UMBRA}）时豁免太阳回避。A3/T35 起该模型启用有限太阳视半径
+     * γ=16′（内部常量），可输出半影——半影仍有部分太阳直射，按保守原则<b>照常执行</b>太阳回避
+     * （β≤γ 的环食区归类 SUNLIT，同样照常执行），本方法自 T32 起按“非 UMBRA 即生效”书写，
+     * 三态落地后自动扩展，豁免逻辑与归因不变。旧语义（恒回避）不设运行时开关，
      * 语义一次切换；旧口径窗口由保留的旧黄金基准与探针复现，不双口径并存。</p>
      *
      * <p>帧一致性：观测星位置、目标位置与太阳方向同处 EME2000——弹道位置经 LegacyJ2000Frames 的
      * IAU1976 岁差/简化 IAU1980 章动/GAST 链定义在 EME2000 口径，T31 起 {@link #sunDirectionEci}
      * 已输出 DE405/EME2000 太阳方向，视线与太阳夹角、观测星与背日射线的几何均在同一系内计算，
-     * 无跨帧混用。{@link SolarGeometry#illumination} 的 WGS84 椭球二次型绕地轴（Z 轴）旋转对称，
-     * 其既有“TEME 与 ECEF 仅差绕 Z 轴自转、二次型不变”的论证同样覆盖 EME2000：EME2000 与 TEME
-     * 均为地心惯性系，极轴差只使模型椭球姿态相差岁差/极移量级，对本影边界的影响与 A3 已记账的
-     * 模型口径漂移同阶，不影响豁免判定；A3 换球面三态模型后按新模型统一处理。</p>
+     * 无跨帧混用。A3/T35 起观测星地影判定换用 {@link SolarGeometry#illumination} 的球面三态
+     * 模型：地球取正球体（Re=6 378 137 m，见 SolarGeometry.ILLUMINATION_EARTH_RADIUS_M 元数据），
+     * 判定只用量值 |r| 与夹角 α，球对称使结果与惯性系旋转无关；WGS84 椭球射线求交已在载荷判定
+     * 域退役为测试对照实现，本影边界随模型口径的变化（椭球赤道隆起的秒级漂移）由探针量化记账，
+     * 不作为缺陷处理。</p>
      *
      * <p>速度口径（改动方案 A1/T33）：视线角速度按矢量法判定，相对速度 = 目标惯性速度 −
      * 观测星惯性速度，二者必须同处 EME2000 且为显式瞬时速度（观测星=传播器解析/积分速度，
@@ -173,11 +176,12 @@ final class BallisticVisibilityGeometry {
             com.runisys.orbit.spacevisibility.domain.geometry.Vector3 velocity, Vector3 target,
             com.runisys.orbit.spacevisibility.domain.geometry.Vector3 targetVelocity,
             PayloadConstraint constraint, double absoluteJ2000Sec) {
-        // 太阳方向只取一次，同时供太阳回避夹角与观测星本影判定使用（DE405 方向按 UTC 整秒缓存，
-        // 本影判定只是椭球二次型求交，不引入额外星历查询）。
+        // 太阳方向只取一次，同时供太阳回避夹角与观测星地影判定使用（DE405 方向按 UTC 整秒缓存）。
         com.runisys.orbit.spacevisibility.domain.geometry.Vector3 sunDirection =
                 toDomainVector(sunDirectionEci(absoluteJ2000Sec));
-        // 观测星处于本影 → 豁免（sunAvoidanceApplies=false）；光照 → 照常执行；T35 三态落地后半影自动归入照常执行。
+        // A3/T35 球面三态：观测星处于本影（UMBRA）→ 豁免（sunAvoidanceApplies=false）；
+        // 半影与光照（含 β≤γ 环食区的 SUNLIT 归类）→ 照常执行太阳回避。豁免主体与 T32 一致，
+        // 仍按“非 UMBRA 即生效”比较，三态输出自动扩展，无需改接线。
         boolean sunAvoidanceApplies = SolarGeometry.illumination(toDomainVector(satellite), sunDirection)
                 != IlluminationState.UMBRA;
         return PayloadConstraintMath.isVisible(toDomainVector(satellite), velocity, toDomainVector(target),

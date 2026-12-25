@@ -8,8 +8,9 @@ import java.util.Set;
 
 /**
  * 表示一次目标观测规划临时使用的“观测星—目标”光照组合约束。
- * WinTool 已确认圆柱影且不考虑半影，因此预置阴影条件只包含本影；自定义模式保留历史
- * PENUMBRA 枚举的反序列化兼容性，但圆柱影计算不会产生该状态。
+ * 预置阴影条件只包含本影：WinTool 确认的下传圆柱影不考虑半影；载荷判定域自 A3/T35 起
+ * 升级为球面三态后 {@link IlluminationState#PENUMBRA} 真实产生，但半影仍有部分太阳直射，
+ * 按保守原则不并入阴影条件（自定义模式仍可显式选择 PENUMBRA 参与组合）。
  */
 public final class IlluminationConstraint {
 
