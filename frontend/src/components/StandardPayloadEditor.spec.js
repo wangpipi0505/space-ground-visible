@@ -35,6 +35,18 @@ describe('共用标准载荷编辑器', () => {
     expect(wrapper.text()).toContain('方位 0° 沿速度方向')
     expect(wrapper.text()).toContain('俯仰正向背离地球')
   })
+  // A5/T34：表单提示说明方位左开右闭与跨 0° 环绕窗口；环绕区间合法、归一化后等值拒绝。
+  it('展示方位左开右闭与环绕提示并按A5语义展示校验', async () => {
+    const wrapper = mount(StandardPayloadEditor, {
+      props: { modelValue: createDefaultPayload() },
+      global: { plugins: [ElementUI] },
+    })
+    expect(wrapper.text()).toContain('下限大于上限表示跨 0° 环绕窗口')
+    await wrapper.setProps({ modelValue: { ...createDefaultPayload(), azimuthMinDeg: 330, azimuthMaxDeg: 30 } })
+    expect(wrapper.find('.payload-validation-errors').exists()).toBe(false)
+    await wrapper.setProps({ modelValue: { ...createDefaultPayload(), azimuthMinDeg: 360, azimuthMaxDeg: 0 } })
+    expect(wrapper.text()).toContain('归一化后相等')
+  })
   it('切换类型事件交由业务包装处理且标准事件不带身份', async () => {
     const wrapper = mount(StandardPayloadEditor, {
       props: { modelValue: createDefaultPayload() },

@@ -71,20 +71,25 @@ public final class PayloadConstraintMath {
     }
 
     /**
-     * 视线角速度阈值判定：实际角速度不超过配置上限即放行（闭边界，A6 严格性另行处理）。
-     * 矢量法下每个采样时刻都可判定，不再有“首点/无效间隔自动放行”分支；
-     * SPACE 的 0/−1“不限”哨兵已在输入归一层（{@code StandardPayloads.normalizeAngleRate}）
-     * 转为 Double.MAX_VALUE（有限 +∞），GROUND 的 0 是真零上限，均不依赖本方法特判。
+     * 视线角速度阈值判定（A6/T34 对齐文档严格性）：实际角速度 ω 必须 < 配置上限 L 才放行，
+     * ω ≥ L 一律拒绝（恰等于上限不再可见）。矢量法下每个采样时刻都可判定，不再有
+     * “首点/无效间隔自动放行”分支；SPACE 的 0/−1“不限”哨兵已在输入归一层
+     * （{@code StandardPayloads.normalizeAngleRate}）转为 Double.MAX_VALUE（有限 +∞），
+     * GROUND 的 0 是真零上限，均不依赖本方法特判。
      */
     public static boolean insideRate(double rateDegPerSec, PayloadConstraint constraint) {
-        return rateDegPerSec <= constraint.getAngleRateDegPerSec();
+        return rateDegPerSec < constraint.getAngleRateDegPerSec();
     }
 
-    /** 太阳角等于半角允许；0关闭。sunAvoidanceApplies 由调用方按观测星本影状态传入（空间与弹道口径自 T32 起一致：本影豁免、非本影执行）。 */
+    /**
+     * 太阳回避边界判定（A6/T34 对齐文档严格性）：视线与太阳方向夹角 θ 必须 > 半角 G 才放行，
+     * θ ≤ G 一律拒绝（恰等于半角不再可见）。0 关闭；sunAvoidanceApplies 由调用方按观测星
+     * 本影状态传入（空间与弹道口径自 T32 起一致：本影豁免、非本影执行）。
+     */
     public static boolean outsideSunAvoidance(Vector3 los, Vector3 sunDirection,
             PayloadConstraint constraint, boolean sunAvoidanceApplies) {
         return !(constraint.getSunAvoidHalfAngleDeg() > 0.0 && sunAvoidanceApplies
-                && los.angleDeg(sunDirection) < constraint.getSunAvoidHalfAngleDeg());
+                && los.angleDeg(sunDirection) <= constraint.getSunAvoidHalfAngleDeg());
     }
 
     /**
@@ -128,7 +133,8 @@ public final class PayloadConstraintMath {
      * 判断目标视线是否落入对空载荷的 LVLH 方位/俯仰窗口。
      * 参考系：R 为径向单位向量，T 为速度在垂直 R 平面上的投影单位向量，N = R × T；
      * 俯仰角为视线与当地水平面夹角（正值背向地球），方位角 0 度为沿速度方向。
-     * 姿态窗口未配置（方位、俯仰均为 null）时视为不限制。
+     * 方位窗口为左开右闭 (min, max] 且支持跨 0° 环绕区间（A5/T34 统一公式）；
+     * 俯仰窗口为闭区间 [min, max]。姿态窗口未配置（方位、俯仰均为 null）时视为不限制。
      */
     public static boolean insideAttitudeWindow(LvlhAngles angles, PayloadConstraint constraint) {
         if (angles == null) {
@@ -136,18 +142,44 @@ public final class PayloadConstraintMath {
             return constraint.getAzimuthMinDeg() == null && constraint.getElevationMinDeg() == null;
         }
         if (constraint.getElevationMinDeg() != null) {
+            // 俯仰窗口为闭区间 [min, max]（文档 ② 口径，A5/T34 维持现状不变）。
             if (angles.elevationDeg < constraint.getElevationMinDeg()
                     || angles.elevationDeg > constraint.getElevationMaxDeg()) {
                 return false;
             }
         }
         if (constraint.getAzimuthMinDeg() != null) {
-            if (angles.azimuthDeg < constraint.getAzimuthMinDeg()
-                    || angles.azimuthDeg > constraint.getAzimuthMaxDeg()) {
+            // A5/T34：方位窗口统一为左开右闭 (min, max]，普通区间与跨 0° 环绕区间共用同一公式
+            // insideAzimuthWindow（全文唯一实现）；俯仰闭区间判定不经过该式。
+            if (!insideAzimuthWindow(angles.azimuthDeg, constraint)) {
                 return false;
             }
         }
         return true;
+    }
+
+    /**
+     * A5/T34 方位窗口统一判定公式（包内可见，供 V6 边界用例绕开 LVLH 几何浮点噪声直测）：
+     * 可见 ⟺ 0 < ((a − min) mod 360) ≤ ((max − min) mod 360)，左开右闭 (min, max]。
+     * 端点已在构造时归一化到 [0,360)（360 规范为 0），归一化后 min != max，
+     * 因此覆盖宽度 width 恒在 (0,360)。由此：方位恰等于下限时偏移为 0，不可见（左开）；
+     * 恰等于上限时偏移等于覆盖宽度，可见（右闭）；环绕区间（如 330→30）下 0 与 360
+     * 等价且均可见、330 不可见、30 可见。取模必须用 floor 语义（Math.floorMod 等价），
+     * 结果恒非负，不得用可能返回负数的 % 直接比较。
+     */
+    static boolean insideAzimuthWindow(double azimuthDeg, PayloadConstraint constraint) {
+        double azimuthOffsetDeg = floorMod360(azimuthDeg - constraint.getAzimuthMinDeg());
+        double azimuthWidthDeg = floorMod360(constraint.getAzimuthMaxDeg() - constraint.getAzimuthMinDeg());
+        return azimuthOffsetDeg > 0.0 && azimuthOffsetDeg <= azimuthWidthDeg;
+    }
+
+    /**
+     * Math.floorMod 的 double 等价（floor 除法取模：value − floor(value/360)×360），
+     * 结果恒在 [0,360)，绝不返回负数；A5/T34 统一判定公式要求全系统唯一使用本归一化，
+     * 禁止直接用 Java 原生 %（对负数返回负余数）参与窗口比较。
+     */
+    private static double floorMod360(double valueDeg) {
+        return valueDeg - 360.0 * Math.floor(valueDeg / 360.0);
     }
 
     /**

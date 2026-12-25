@@ -103,9 +103,12 @@ class VisibilityPlanningServiceTest {
             OrbitStateProvider targetOrbit = orbitAt(new Vector3(7_000_000.0, 1_000_000.0, 0.0), velocity);
             VisibilityPlanningService service = new VisibilityPlanningService(executor, 10);
 
+            // A6/T34 前 rate=0 依赖旧闭边界 0 ≤ 0 放行同速样本（ω=0）；严格化后 0 是恒拒绝的
+            // 真零上限，期望可见弧段的用例改用有限大上限表达“速率不参与”。
             List<VisibilityPairResult> results = service.plan(
                     Arrays.asList(new VisibilityObserver("A", observerOrbit,
-                            PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null, 0.0, 0.0, null))),
+                            PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null,
+                                    Double.MAX_VALUE, 0.0, null))),
                     Arrays.asList(new VisibilityTarget("T", targetOrbit)),
                     Instant.parse("2026-01-01T00:00:00Z"),
                     Instant.parse("2026-01-01T00:00:02Z"), 1.0, 0.001,
@@ -130,11 +133,15 @@ class VisibilityPlanningServiceTest {
             OrbitStateProvider targetOrbit = orbitAt(new Vector3(7_000_000.0, 1_000_000.0, 0.0), velocity);
             VisibilityPlanningService service = new VisibilityPlanningService(executor, 10);
 
+            // A6/T34 前 rate=0 依赖旧闭边界 0 ≤ 0 放行同速样本（ω=0）；断言每对都有可见弧段，
+            // 严格化后 0 是恒拒绝的真零上限，改用有限大上限表达“速率不参与”。
             List<VisibilityPairResult> results = service.plan(
                     Arrays.asList(new VisibilityObserver("B", observerOrbit,
-                                    PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null, 0.0, 0.0, null)),
+                                    PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null,
+                                            Double.MAX_VALUE, 0.0, null)),
                             new VisibilityObserver("A", observerOrbit,
-                                    PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null, 0.0, 0.0, null))),
+                                    PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null,
+                                            Double.MAX_VALUE, 0.0, null))),
                     Arrays.asList(new VisibilityTarget("T-2", targetOrbit),
                             new VisibilityTarget("T-1", targetOrbit)),
                     Instant.parse("2026-01-01T00:00:00Z"),
@@ -159,11 +166,15 @@ class VisibilityPlanningServiceTest {
             OrbitStateProvider targetOrbit = orbitAt(new Vector3(7_000_000.0, 1_000_000.0, 0.0), velocity);
             VisibilityPlanningService service = new VisibilityPlanningService(executor, 1);
 
+            // A6/T34 前 rate=0 依赖旧闭边界 0 ≤ 0 放行同速样本（ω=0）；plan 只保留有可见弧段的组合
+            // （可见性为空的结果不进入返回列表），故期望组合数的用例同样改用有限大上限表达“速率不参与”。
             List<VisibilityPairResult> results = service.plan(
                     Arrays.asList(new VisibilityObserver("A", observerOrbit,
-                                    PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null, 0.0, 0.0, null)),
+                                    PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null,
+                                            Double.MAX_VALUE, 0.0, null)),
                             new VisibilityObserver("B", observerOrbit,
-                                    PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null, 0.0, 0.0, null))),
+                                    PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null,
+                                            Double.MAX_VALUE, 0.0, null))),
                     Arrays.asList(new VisibilityTarget("T-1", targetOrbit),
                             new VisibilityTarget("T-2", targetOrbit)),
                     Instant.parse("2026-01-01T00:00:00Z"),
@@ -204,10 +215,12 @@ class VisibilityPlanningServiceTest {
 
             List<VisibilityPairResult> results;
             try {
+                // A6/T34 前 rate=0 依赖旧闭边界放行同速样本；HEALTHY 组合必须保留可见弧段才会进入结果，
+                // 故改用有限大上限表达“速率不参与”（plan 只返回有可见弧段的组合）。
                 results = service.plan(
                         Arrays.asList(new VisibilityObserver("A", observerOrbit,
                                 PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null,
-                                        0.0, 0.0, null))),
+                                        Double.MAX_VALUE, 0.0, null))),
                         Arrays.asList(new VisibilityTarget("HEALTHY", healthyTargetOrbit),
                                 new VisibilityTarget("FAILING", failingTargetOrbit)),
                         start, start.plusSeconds(2), 1.0, 1.0);
@@ -244,9 +257,12 @@ class VisibilityPlanningServiceTest {
                     new Vector3(0.0, 7_500.0, 0.0));
             VisibilityPlanningService service = new VisibilityPlanningService(executor, 1, 10);
 
+            // A6/T34 前 rate=0 依赖旧闭边界放行同速样本（ω=0）；results 只含可见组合，
+            // 断言两目标组合均保留，故改用有限大上限表达“速率不参与”。
             List<VisibilityPairResult> results = service.plan(
                     Arrays.asList(new VisibilityObserver("A", observerOrbit,
-                            PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null, 0.0, 0.0, null))),
+                            PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null,
+                                    Double.MAX_VALUE, 0.0, null))),
                     Arrays.asList(new VisibilityTarget("T-1", targetOrbit),
                             new VisibilityTarget("T-2", targetOrbit)),
                     Instant.parse("2026-01-01T00:00:00Z"),

@@ -22,11 +22,14 @@ class PayloadVisibilityEvaluatorTest {
     /** 验证一次采样同时返回既有几何可见性和观测星、目标的精确光照状态；速率取矢量法瞬时值。 */
     @Test
     void evaluatesGeometryAndBothIlluminationStatesAtOneSample() {
+        // A6/T34 前 rate=0 依赖旧闭边界 0 ≤ 0 放行同速样本（ω=0）；严格化后 0 是“恒拒绝”的
+        // 真零上限，表达“速率不参与”必须显式使用有限大上限（与 SPACE 哨兵归一化结果一致）。
         VisibilitySample sample = PayloadVisibilityEvaluator.evaluate(
                 OBSERVER, OBSERVER_VELOCITY,
                 new Vector3(7_000_000.0, 1_000_000.0, 0.0),
                 CO_MOVING_TARGET_VELOCITY,
-                PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null, 0.0, 0.0, null),
+                PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null,
+                        Double.MAX_VALUE, 0.0, null),
                 INSTANT);
 
         assertThat(sample.isGeometryVisible()).isTrue();
@@ -86,11 +89,16 @@ class PayloadVisibilityEvaluatorTest {
         assertThat(visible).isFalse();
     }
 
-    /** 验证 LVLH 方位角窗口：沿迹方向方位角 0 度，轨道法线方向方位角 90 度。 */
+    /**
+     * 验证 LVLH 方位角窗口（A5/T34 左开右闭 (min, max]）：沿迹方向方位角 0 度在窗口外；
+     * 轨道法线方向方位角 90 度恰等于下限——旧闭区间断言可见，A5 左开后改为不可见；
+     * 窗口中点（180 度）与恰等于上限（270 度，右闭）保持可见。
+     */
     @Test
     void rejectsSpaceTargetOutsideAzimuthWindow() {
+        // A6/T34 前 rate=0 依赖旧闭边界 0 ≤ 0 放行同速样本；严格化后改用有限大上限表达“速率不参与”。
         PayloadConstraint constraint = PayloadConstraint.space(0.0, 2_000_000.0,
-                90.0, 270.0, null, null, 0.0, 0.0, null);
+                90.0, 270.0, null, null, Double.MAX_VALUE, 0.0, null);
 
         boolean alongTrackVisible = PayloadVisibilityEvaluator.isVisible(
                 OBSERVER, OBSERVER_VELOCITY,
@@ -102,16 +110,32 @@ class PayloadVisibilityEvaluatorTest {
                 new Vector3(7_000_000.0, 0.0, 1_000_000.0),
                 CO_MOVING_TARGET_VELOCITY,
                 constraint, INSTANT);
+        boolean antiVelocityVisible = PayloadVisibilityEvaluator.isVisible(
+                OBSERVER, OBSERVER_VELOCITY,
+                new Vector3(7_000_000.0, -1_000_000.0, 0.0),
+                CO_MOVING_TARGET_VELOCITY,
+                constraint, INSTANT);
+        boolean upperBoundVisible = PayloadVisibilityEvaluator.isVisible(
+                OBSERVER, OBSERVER_VELOCITY,
+                new Vector3(7_000_000.0, 0.0, -1_000_000.0),
+                CO_MOVING_TARGET_VELOCITY,
+                constraint, INSTANT);
 
         assertThat(alongTrackVisible).isFalse();
-        assertThat(orbitNormalVisible).isTrue();
+        // A5/T34 下限开：方位 90 恰等于下限。旧断言（A5 前，闭区间 [90,270] 含下限）：
+        // assertThat(orbitNormalVisible).isTrue();
+        assertThat(orbitNormalVisible).isFalse();
+        assertThat(antiVelocityVisible).isTrue();
+        // A5/T34 上限闭：方位 270 恰等于上限仍可见（与下限开形成等号对照）。
+        assertThat(upperBoundVisible).isTrue();
     }
 
-    /** 验证 LVLH 俯仰角窗口：当地水平面内视线俯仰角 0 度，背向地球视线俯仰角 90 度。 */
+    /** 验证 LVLH 俯仰角窗口（闭区间不变）：当地水平面内视线俯仰角 0 度，背向地球视线俯仰角 90 度。 */
     @Test
     void rejectsSpaceTargetOutsideElevationWindow() {
+        // A6/T34 前 rate=0 依赖旧闭边界 0 ≤ 0 放行同速样本；严格化后改用有限大上限表达“速率不参与”。
         PayloadConstraint constraint = PayloadConstraint.space(0.0, 2_000_000.0,
-                null, null, 10.0, 80.0, 0.0, 0.0, null);
+                null, null, 10.0, 80.0, Double.MAX_VALUE, 0.0, null);
 
         boolean horizontalVisible = PayloadVisibilityEvaluator.isVisible(
                 OBSERVER, OBSERVER_VELOCITY,
@@ -139,10 +163,11 @@ class PayloadVisibilityEvaluatorTest {
     void rejectsSpaceTargetInsideSunAvoidanceHalfAngle() {
         Vector3 sunDirection = SolarGeometry.sunDirectionEci(INSTANT);
         Vector3 target = OBSERVER.add(sunDirection.scale(1_000_000.0));
+        // A6/T34 前 notAvoided 的 rate=0 依赖旧闭边界 0 ≤ 0 放行同速样本；严格化后改用有限大上限。
         PayloadConstraint avoided = PayloadConstraint.space(0.0, 2_000_000.0,
-                null, null, null, null, 0.0, 90.0, null);
+                null, null, null, null, Double.MAX_VALUE, 90.0, null);
         PayloadConstraint notAvoided = PayloadConstraint.space(0.0, 2_000_000.0,
-                null, null, null, null, 0.0, 0.0, null);
+                null, null, null, null, Double.MAX_VALUE, 0.0, null);
 
         assertThat(PayloadVisibilityEvaluator.isVisible(OBSERVER, OBSERVER_VELOCITY, target,
                 CO_MOVING_TARGET_VELOCITY, avoided, INSTANT)).isFalse();

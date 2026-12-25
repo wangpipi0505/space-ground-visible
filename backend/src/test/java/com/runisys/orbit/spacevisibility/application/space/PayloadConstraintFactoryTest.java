@@ -124,17 +124,36 @@ class PayloadConstraintFactoryTest {
         assertThat(factory.parse(minusOneRateJson).getStartupAngleRateDegPerSec()).isNull();
     }
 
-    /** 验证方位角上限允许取 360 度，用于表达覆盖全向的方位窗口。 */
+    /**
+     * A5/T34 方位窗口语义定稿后的归一化与拒绝规则。
+     * 旧断言（A5 前）：azimuth [0,360] 合法且上限保持 360，用于表达覆盖全向的方位窗口。
+     * 新语义：端点先按圆周归一化到 [0,360)（360 规范为 0），归一化后 min==max 表达的
+     * 零宽/全周歧义必须拒绝——全周不限制只能用双 null，不设 0..360 特例；
+     * 下限大于上限表示跨 0° 环绕区间，合法且按归一化端点存储。
+     */
     @Test
-    void acceptsFullCircleAzimuthWindowWithUpperBound360() {
+    void normalizesAzimuthEndpointsAndRejectsZeroWidthOrFullCircleWindow() {
         PayloadConstraintFactory factory = new PayloadConstraintFactory(new ObjectMapper());
 
-        PayloadConstraint constraint = factory.parse("{\"payloadType\":\"SPACE\","
-                + "\"distance\":[1000,4000],\"distanceUnit\":\"M\",\"azimuth\":[0,360],\"elevation\":[-90,90],"
+        // 旧用例的 [0,360] 归一化后变为 [0,0]，从“合法全向”改为拒绝。
+        assertThatThrownBy(() ->
+                factory.parse("{\"payloadType\":\"SPACE\","
+                        + "\"distance\":[1000,4000],\"distanceUnit\":\"M\",\"azimuth\":[0,360],\"elevation\":[-90,90],"
+                        + "\"angleRate\":0.3,\"sunAvoidHalfAngle\":90}"))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("方位角范围无效");
+        // 360→10 等同于 0→10：存储归一化端点。
+        PayloadConstraint normalized = factory.parse("{\"payloadType\":\"SPACE\","
+                + "\"distance\":[1000,4000],\"distanceUnit\":\"M\",\"azimuth\":[360,10],\"elevation\":[-90,90],"
                 + "\"angleRate\":0.3,\"sunAvoidHalfAngle\":90}");
-
-        assertThat(constraint.getAzimuthMinDeg()).isEqualTo(0.0);
-        assertThat(constraint.getAzimuthMaxDeg()).isEqualTo(360.0);
+        assertThat(normalized.getAzimuthMinDeg()).isEqualTo(0.0);
+        assertThat(normalized.getAzimuthMaxDeg()).isEqualTo(10.0);
+        // 330→30 为跨 0° 环绕窗口：合法且两端点本就落在 [0,360)。
+        PayloadConstraint wrapAround = factory.parse("{\"payloadType\":\"SPACE\","
+                + "\"distance\":[1000,4000],\"distanceUnit\":\"M\",\"azimuth\":[330,30],\"elevation\":[-90,90],"
+                + "\"angleRate\":0.3,\"sunAvoidHalfAngle\":90}");
+        assertThat(wrapAround.getAzimuthMinDeg()).isEqualTo(330.0);
+        assertThat(wrapAround.getAzimuthMaxDeg()).isEqualTo(30.0);
     }
 
     /** 验证生成的对空载荷 JSON 使用标准字段，且可被解析还原为相同约束。 */

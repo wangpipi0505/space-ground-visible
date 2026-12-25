@@ -20,8 +20,9 @@ const emit = defineEmits(['update:modelValue', 'selectType'])
 const fields = [
   { key: 'minDistanceKm', label: '距离下限（公里）' },
   { key: 'maxDistanceKm', label: '距离上限（公里）' },
-  { key: 'azimuthMinDeg', label: '方位角下限（度，双端留空表示不限）' },
-  { key: 'azimuthMaxDeg', label: '方位角上限（度，双端留空表示不限）' },
+  // A5/T34：方位窗口为左开右闭 (min, max]，下限大于上限表示跨 0° 环绕窗口；360 归一化为 0。
+  { key: 'azimuthMinDeg', label: '方位角下限（度，双端留空表示不限；下限开）' },
+  { key: 'azimuthMaxDeg', label: '方位角上限（度，双端留空表示不限；上限闭，可小于下限表示跨 0° 环绕）' },
   { key: 'elevationMinDeg', label: '俯仰角下限（度）' },
   { key: 'elevationMaxDeg', label: '俯仰角上限（度）' },
   { key: 'angleRateDegPerSec', label: '跟踪角速度（度/秒）', step: 0.01 },
@@ -56,8 +57,8 @@ function selectType(value) {
           @change="!disabled && updateNumber(field.key, $event)" @input.native="!disabled && updateNumber(field.key, $event.target.value === '' ? null : Number($event.target.value))" />
       </el-form-item>
     </el-form>
-    <details v-if="compact" class="ballistic-help"><summary>单位与约束说明</summary><p>距离上限 0 不限；方位/俯仰双端留空不限。LVLH 方位 0° 沿速度方向，俯仰正向背离地球；SPACE 俯仰下限 −90°，GROUND 下限 −91°。</p><p>对空跟踪角速度 0/−1 不限；对地 0 为真实零上限，不支持 −1。太阳回避 0 关闭；启动角速度留空/−1 禁用，其余非负值仅为元数据。</p></details>
-    <p v-if="!compact" class="payload-explanation">距离上限 0 不限；姿态双端留空不限。LVLH 方位 0° 沿速度方向，俯仰正向背离地球；这是矩形姿态窗口。SPACE 俯仰下限 -90°，GROUND 下限 -91°。</p>
+    <details v-if="compact" class="ballistic-help"><summary>单位与约束说明</summary><p>距离上限 0 不限；方位/俯仰双端留空不限。LVLH 方位 0° 沿速度方向，俯仰正向背离地球；SPACE 俯仰下限 −90°，GROUND 下限 −91°。方位窗口下限开、上限闭；下限大于上限表示跨 0° 环绕窗口（360 等同 0°）。</p><p>对空跟踪角速度 0/−1 不限；对地 0 为真实零上限，不支持 −1。太阳回避 0 关闭；启动角速度留空/−1 禁用，其余非负值仅为元数据。</p></details>
+    <p v-if="!compact" class="payload-explanation">距离上限 0 不限；姿态双端留空不限。LVLH 方位 0° 沿速度方向，俯仰正向背离地球；这是矩形姿态窗口。SPACE 俯仰下限 -90°，GROUND 下限 -91°。方位窗口下限开、上限闭；下限大于上限表示跨 0° 环绕窗口（360 归一化为 0°，归一化后上下限相等拒绝）。</p>
     <p v-if="!compact" class="payload-explanation">对空跟踪角速度 0/-1 不限；对地 0 为真实零上限，不支持 -1。太阳回避半角 0 关闭；启动角速度留空/-1 禁用，其余非负值仅为元数据，当前不参与计算。</p>
     <el-alert v-if="errors.length" type="error" :closable="false" title="载荷参数需要修正" show-icon>
       <ul class="payload-validation-errors"><li v-for="error in errors" :key="error">{{ error }}</li></ul>

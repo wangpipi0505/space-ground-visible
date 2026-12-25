@@ -24,11 +24,13 @@ class StandardPayloadValidationTest {
                     VisibilityRequest.PayloadDef p = valid(type);
                     p.setAngleRateDegPerSec(rate); p.setStartupAngleRateDegPerSec(startup);
                     p.setElevationMinDeg(type.equals("SPACE")?-90.0:-91.0); p.setElevationMaxDeg(90.0);
-                    p.setAzimuthMinDeg(0.0); p.setAzimuthMaxDeg(360.0);
+                    // A5/T34 前 azimuth [0,360] 合法表达全向窗口；定稿后归一化 [0,0] 属零宽歧义拒绝，
+                    // 本用例只借方位窗口配置校验哨兵回显，故改用普通区间 (10,350]。
+                    p.setAzimuthMinDeg(10.0); p.setAzimuthMaxDeg(350.0);
                     PayloadConstraint actual = p.toStandardConstraint();
                     String saved = type.equals("SPACE")
-                            ? factory.createSpacePayloadJson(1000.0,2000.0,0.0,360.0,-90.0,90.0,rate,0.0,startup)
-                            : factory.createGroundPayloadJson(1000.0,2000.0,0.0,360.0,-91.0,90.0,rate,0.0,startup);
+                            ? factory.createSpacePayloadJson(1000.0,2000.0,10.0,350.0,-90.0,90.0,rate,0.0,startup)
+                            : factory.createGroundPayloadJson(1000.0,2000.0,10.0,350.0,-91.0,90.0,rate,0.0,startup);
                     PayloadConstraint space = factory.parse(saved);
                     assertEquals(1000,actual.getMinDetectRangeM()); assertEquals(2000,actual.getMaxDetectRangeM());
                     assertEquals(space.getAngleRateDegPerSec(),actual.getAngleRateDegPerSec());
@@ -66,10 +68,24 @@ class StandardPayloadValidationTest {
         VisibilityRequest.PayloadDef p=valid("SPACE");p.setMinDistanceKm(-1.0);
         assertThrows(IllegalArgumentException.class,p::toStandardConstraint);
         for (Double[] pair : new Double[][]{{0.0,null},{null,360.0},{Double.NaN,360.0},
-                {0.0,Double.POSITIVE_INFINITY},{-1.0,1.0},{1.0,1.0},{10.0,9.0},{0.0,361.0}}) {
+                {0.0,Double.POSITIVE_INFINITY},{-1.0,1.0},{1.0,1.0},{0.0,361.0}}) {
             p=valid("SPACE");p.setAzimuthMinDeg(pair[0]);p.setAzimuthMaxDeg(pair[1]);
             assertThrows(IllegalArgumentException.class,p::toStandardConstraint);
         }
+        // A5/T34 校验放宽：{10.0,9.0}（下限大于上限）旧按“范围无效”拒绝，现表示跨 0° 环绕窗口合法。
+        // 拒绝表保留 min==max（{1.0,1.0}，归一化后零宽歧义）与越界（{0.0,361.0}）两类方位非法项。
+        p=valid("SPACE");p.setAzimuthMinDeg(330.0);p.setAzimuthMaxDeg(30.0);
+        PayloadConstraint wrapAround=p.toStandardConstraint();
+        assertEquals(330.0,wrapAround.getAzimuthMinDeg());
+        assertEquals(30.0,wrapAround.getAzimuthMaxDeg());
+        // 360 归一化为 0（A5 实现规范化）：360→10 等同于 0→10。
+        p=valid("SPACE");p.setAzimuthMinDeg(360.0);p.setAzimuthMaxDeg(10.0);
+        PayloadConstraint normalized=p.toStandardConstraint();
+        assertEquals(0.0,normalized.getAzimuthMinDeg());
+        assertEquals(10.0,normalized.getAzimuthMaxDeg());
+        // 归一化后 min==max 同样拒绝：{360.0,0.0} 与 {0.0,360.0} 都表达零宽/全周歧义，全周只能双 null。
+        p=valid("SPACE");p.setAzimuthMinDeg(360.0);p.setAzimuthMaxDeg(0.0);
+        assertThrows(IllegalArgumentException.class,p::toStandardConstraint);
         for (Double[] pair : new Double[][]{{0.0,null},{null,90.0},{Double.NaN,90.0},
                 {-90.0,Double.POSITIVE_INFINITY},{-91.0,90.0},{1.0,1.0},{10.0,9.0},{0.0,91.0}}) {
             p=valid("SPACE");p.setElevationMinDeg(pair[0]);p.setElevationMaxDeg(pair[1]);

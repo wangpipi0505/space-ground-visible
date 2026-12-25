@@ -37,10 +37,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class BallisticUmbraSunAvoidanceExemptionTest {
     private static final double TIME = OrbitCalculator.utcToJ2000Sec("2026/07/01 10:00:00.000");
 
-    /** 距离不限（0=不限）、姿态窗口不限、目标与观测星同速（角速度零），仅保留太阳回避半角一个生效条件。 */
+    /**
+     * 距离不限（0=不限）、姿态窗口不限、目标与观测星同速（角速度零），仅保留太阳回避半角一个生效条件。
+     * A6/T34 前 rate=0 依赖旧闭边界 0 ≤ 0 放行同速样本；GROUND 的 0 本就是真实零上限，
+     * 严格化后 ω ≥ 0 恒拒绝，表达“速率不参与本用例”必须显式使用有限大上限。
+     */
     private static PayloadConstraint constraint(double sunAvoidHalfAngleDeg) {
-        return StandardPayloads.create(PayloadType.GROUND, 0.0, 0.0, null, null, null, null, 0.0,
-                sunAvoidHalfAngleDeg, null);
+        return StandardPayloads.create(PayloadType.GROUND, 0.0, 0.0, null, null, null, null,
+                Double.MAX_VALUE, sunAvoidHalfAngleDeg, null);
     }
 
     /** 弹道 Vector3（OrbitCalculator.Vector3）转共用域 Vector3，供 SolarGeometry 本影判定与生产入口一致取位。 */

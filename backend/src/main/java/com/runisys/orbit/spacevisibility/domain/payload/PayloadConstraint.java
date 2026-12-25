@@ -43,10 +43,23 @@ public final class PayloadConstraint {
                 || sunAvoidHalfAngleDeg < 0.0 || sunAvoidHalfAngleDeg > 180.0) {
             throw new IllegalArgumentException("载荷参数无效");
         }
+        // A5/T34：方位窗口语义定稿为左开右闭 (min, max]，支持跨 0° 环绕区间。
+        // 校验放宽：允许下限大于上限（环绕区间，如 330→30）；两端点仍须 ∈ [0,360] 且成对必现；
+        // 360 按圆周归一化为 0（360→10 等同于 0→10）。归一化后 min == max 表示零宽/全周歧义，
+        // 必须拒绝——全周不限制只能用双 null 表达，不设 0..360 特例。
         if ((azimuthMinDeg == null) != (azimuthMaxDeg == null)
-                || (azimuthMinDeg != null && (azimuthMinDeg < 0.0 || azimuthMaxDeg > 360.0
-                || azimuthMinDeg >= azimuthMaxDeg))) {
+                || (azimuthMinDeg != null && (azimuthMinDeg < 0.0 || azimuthMinDeg > 360.0
+                || azimuthMaxDeg < 0.0 || azimuthMaxDeg > 360.0))) {
             throw new IllegalArgumentException("载荷方位角范围无效");
+        }
+        if (azimuthMinDeg != null) {
+            double normalizedAzimuthMin = normalizeAzimuthDeg(azimuthMinDeg);
+            double normalizedAzimuthMax = normalizeAzimuthDeg(azimuthMaxDeg);
+            if (normalizedAzimuthMin == normalizedAzimuthMax) {
+                throw new IllegalArgumentException("载荷方位角范围无效");
+            }
+            azimuthMinDeg = normalizedAzimuthMin;
+            azimuthMaxDeg = normalizedAzimuthMax;
         }
         // 对地目标可处于严格天底方向（-90 度）。使用 -91 作为可配置下界，
         // 与交付文档参数完全一致，同时不改变对空载荷原有的 -90 度边界。
@@ -68,6 +81,16 @@ public final class PayloadConstraint {
         this.angleRateDegPerSec = angleRateDegPerSec;
         this.startupAngleRateDegPerSec = startupAngleRateDegPerSec;
         this.sunAvoidHalfAngleDeg = sunAvoidHalfAngleDeg;
+    }
+
+    /**
+     * 方位角按圆周归一化到 [0,360)：即 360 规范为 0（A5/T34 实现规范化）。
+     * 采用 Math.floorMod 同款的 floor 除法语义（value − floor(value/360)×360），
+     * 结果恒在 [0,360)，不会出现负余数；构造时即归一化并存储，
+     * 使 {@link PayloadConstraintMath} 的统一判定公式可直接使用归一化端点。
+     */
+    private static double normalizeAzimuthDeg(double azimuthDeg) {
+        return azimuthDeg - 360.0 * Math.floor(azimuthDeg / 360.0);
     }
 
     /**
@@ -120,8 +143,9 @@ public final class PayloadConstraint {
      *
      * @param minDetectRangeM 最近探测距离（米）
      * @param maxDetectRangeM 最远探测距离（米），0 表示不限
-     * @param azimuthMinDeg LVLH 方位角下限（度），0 度为沿速度方向
-     * @param azimuthMaxDeg LVLH 方位角上限（度）
+     * @param azimuthMinDeg LVLH 方位角下限（度），0 度为沿速度方向；窗口左开右闭，
+     *                      下限可大于上限表示跨 0° 环绕区间，360 归一化为 0，下限等于上限拒绝
+     * @param azimuthMaxDeg LVLH 方位角上限（度），窗口上限处可见（右闭）
      * @param elevationMinDeg LVLH 俯仰角下限（度），0 度为当地水平面
      * @param elevationMaxDeg LVLH 俯仰角上限（度）
      * @param angleRateDegPerSec 跟踪角速度上限（度/秒）

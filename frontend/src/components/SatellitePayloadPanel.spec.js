@@ -44,12 +44,13 @@ describe('SatellitePayloadPanel', () => {
       global: { plugins: [ElementUI] },
     })
     const labels = wrapper.findAll('.el-form-item__label').map((label) => label.text())
+    // A5/T34：方位窗口左开右闭，label 提示同步注明下限开/上限闭与跨 0° 环绕写法。
     expect(labels).toEqual([
       '载荷类型',
       '距离下限（公里）',
       '距离上限（公里）',
-      '方位角下限（度，双端留空表示不限）',
-      '方位角上限（度，双端留空表示不限）',
+      '方位角下限（度，双端留空表示不限；下限开）',
+      '方位角上限（度，双端留空表示不限；上限闭，可小于下限表示跨 0° 环绕）',
       '俯仰角下限（度）',
       '俯仰角上限（度）',
       '跟踪角速度（度/秒）',

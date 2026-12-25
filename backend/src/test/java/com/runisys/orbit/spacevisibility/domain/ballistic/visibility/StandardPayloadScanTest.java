@@ -78,8 +78,11 @@ class StandardPayloadScanTest {
             OrbitCalculator.OrbitElements s=satellite();
             OrbitCalculator.SatellitePayloadConfig ground=payload("GROUND-ALLOW","GROUND",46,null,1000,2000);
             // 初始沿迹+Y方位0°，下一点法向+Z方位90°；接收此矩形但原对地圆锥不会接收近水平LOS。
+            // A5/T34 前窗口 [0,100]（闭区间）两点均可见；左开右闭定稿后 t=0 方位恰等于下限 0 不可见，
+            // 因此本用例主断言改用跨 0° 环绕窗口 (359,100]：0 点偏移 1、90 点偏移 91，均落在窗口内，
+            // 保留“沿迹+法向两样本都接收”的用例意图并正面覆盖环绕区间生产判定链路。
             ground.sensorConfig=OrbitCalculator.SensorVisibilityConfig.standard(StandardPayloads.create(PayloadType.GROUND,
-                    1000.0,2000.0,0.0,100.0,-1.0,1.0,46.0,0.0,null));
+                    1000.0,2000.0,359.0,100.0,-1.0,1.0,46.0,0.0,null));
             s.payloads.add(ground);
             OrbitCalculator.SatellitePayloadConfig reject=payload("GROUND-REJECT","GROUND",46,null,1000,2000);
             reject.sensorConfig=OrbitCalculator.SensorVisibilityConfig.standard(StandardPayloads.create(PayloadType.GROUND,
@@ -90,6 +93,19 @@ class StandardPayloadScanTest {
             assertEquals("GROUND-ALLOW",result.best.visibleSatellites.get(0).payloadId);
             assertEquals(2,result.best.totalObservablePointCount());
             assertEquals(2,result.best.totalObservableDurationSec());
+            // A5/T34 下限开的生产链路对照：同一几何改回普通区间 (0,100]（闭区间旧值 0..100 会收两点）。
+            // t=0 方位恰等于下限 0 不可见（A5 语义变化）；t=2（法向 +Z，方位 90）逐样本判定仍可见，
+            // 但它是本几何下唯一可见样本，被既有“稳定可见弧段至少两个采样点”规则
+            // （BallisticLaunchSearch.MIN_STABLE_VISIBLE_POINT_COUNT，非本次改动）丢弃，
+            // 因此扫描聚合点数从旧闭区间的 2 变为 0。
+            s.payloads.clear();
+            OrbitCalculator.SatellitePayloadConfig leftOpen=payload("GROUND-LEFT-OPEN","GROUND",46,null,1000,2000);
+            leftOpen.sensorConfig=OrbitCalculator.SensorVisibilityConfig.standard(StandardPayloads.create(PayloadType.GROUND,
+                    1000.0,2000.0,0.0,100.0,-1.0,1.0,46.0,0.0,null));
+            s.payloads.add(leftOpen);
+            OrbitCalculator.LaunchSearchResultV2 leftOpenResult=scan(s,model,0);
+            assertEquals(0,leftOpenResult.best.totalObservablePointCount(),
+                    "A5 下限开排除 t=0；剩余 t=2 单点可见样本不满足稳定弧段两点规则，旧闭区间此处为 2 点");
         }
     }
 }

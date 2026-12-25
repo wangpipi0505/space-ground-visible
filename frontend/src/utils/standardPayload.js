@@ -59,7 +59,25 @@ export function validateStandardPayload(value) {
     if (!finite(min) || !finite(max) || min < lower || max > upper || min >= max)
       errors.push(`${label}必须为有限数且满足 ${lower} ≤ 下限 < 上限 ≤ ${upper}（度）`)
   }
-  checkWindow('方位角', fields.azimuthMinDeg, fields.azimuthMaxDeg, 0, 360)
+  // A5/T34：方位窗口语义定稿为左开右闭 (min, max]，与后端唯一判定公式
+  // 可见 ⟺ 0 < ((a − min) mod 360) ≤ ((max − min) mod 360) 一致：
+  // 360 按圆周归一化为 0；下限可大于上限表示跨 0° 环绕窗口；归一化后上下限相等
+  // 即零宽/全周歧义，必须拒绝——全周不限制只能双端留空。俯仰窗口仍为闭区间。
+  const checkAzimuthWindow = (min, max) => {
+    if (min === null && max === null) return
+    if (min === null || max === null) {
+      errors.push('方位角上下限必须同时填写或同时留空')
+      return
+    }
+    if (!finite(min) || !finite(max) || min < 0 || min > 360 || max < 0 || max > 360) {
+      errors.push('方位角上下限必须为 0..360 的有限数（度）')
+      return
+    }
+    const normalize = (deg) => ((deg % 360) + 360) % 360
+    if (normalize(min) === normalize(max))
+      errors.push('方位角上下限归一化后相等（360 等同 0°）表示零宽或全周窗口；全周不限制请双端留空')
+  }
+  checkAzimuthWindow(fields.azimuthMinDeg, fields.azimuthMaxDeg)
   checkWindow('俯仰角', fields.elevationMinDeg, fields.elevationMaxDeg, fields.payloadType === 'GROUND' ? -91 : -90, 90)
   if (
     !finite(fields.angleRateDegPerSec) ||
@@ -88,7 +106,8 @@ export function validateStandardPayload(value) {
  * @property {PayloadType} payloadType
  * @property {number | null} [minDistanceKm] 公里；下限非负，上限 0 不限，其他上限必须大于下限。
  * @property {number | null} [maxDistanceKm]
- * @property {number | null} [azimuthMinDeg] LVLH 方位度；双 null 不限，0 ≤ 下限 < 上限 ≤ 360。
+ * @property {number | null} [azimuthMinDeg] LVLH 方位度；双 null 不限，0 ≤ 端点 ≤ 360，360 归一化为 0；
+ *                                           窗口左开右闭，下限大于上限表示跨 0° 环绕窗口，归一化后上下限相等拒绝。
  * @property {number | null} [azimuthMaxDeg]
  * @property {number | null} [elevationMinDeg] LVLH 俯仰度；正向背地球，SPACE 下限 -90、GROUND 下限 -91，双 null 不限。
  * @property {number | null} [elevationMaxDeg]

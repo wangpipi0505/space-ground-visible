@@ -44,8 +44,11 @@ class ObservationSampleEvaluatorTest {
                 new Vector3(7_000_000.0, 0.0, 0.0), observerVelocity);
         OrbitStateProvider targetOrbit = positionProvider(targetCalls,
                 new Vector3(7_000_000.0, 1_000_000.0, 0.0), observerVelocity);
+        // A6/T34 前 rate=0 依赖旧闭边界 0 ≤ 0 放行同速样本（ω=0）；严格化后 0 是恒拒绝的真零上限，
+        // 表达“速率不参与本用例”必须显式使用有限大上限。
         VisibilityObserver observer = new VisibilityObserver("A", observerOrbit,
-                PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null, 0.0, 0.0, null));
+                PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null,
+                        Double.MAX_VALUE, 0.0, null));
         VisibilityTarget target = new VisibilityTarget("T", targetOrbit);
 
         ObservationSampleEvaluator evaluator = new ObservationSampleEvaluator();
