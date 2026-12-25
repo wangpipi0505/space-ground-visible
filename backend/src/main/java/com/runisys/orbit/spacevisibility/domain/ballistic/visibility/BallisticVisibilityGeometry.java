@@ -3,6 +3,8 @@ package com.runisys.orbit.spacevisibility.domain.ballistic.visibility;
 import com.runisys.orbit.spacevisibility.domain.geometry.GeometryMath;
 import com.runisys.orbit.spacevisibility.domain.payload.PayloadConstraint;
 import com.runisys.orbit.spacevisibility.domain.payload.PayloadConstraintMath;
+import com.runisys.orbit.spacevisibility.domain.space.illumination.SolarGeometry;
+import com.runisys.orbit.spacevisibility.domain.time.LegacyJ2000Time;
 
 import static com.runisys.orbit.spacevisibility.domain.ballistic.visibility.OrbitCalculator.*;
 
@@ -162,7 +164,28 @@ final class BallisticVisibilityGeometry {
         return normalized;
     }
 
+    /**
+     * 返回弹道判定用太阳单位方向（原 Vector3，位于本口径 EME2000/J2000）。
+     *
+     * <p>T31（2026-12-25）起生产方向统一来自 {@link SolarGeometry#sunDirectionJ2000(Instant)}
+     * 的 JPL DE405 星历：时间链以旧 UTC 日历零点 2000-01-01T12:00:00Z（非 Orekit J2000 TT）
+     * 为起点，先扣除 {@link OrbitCalculator#utcOffsetSec}（正常 UTC 流程该值为 0）再经
+     * {@link LegacyJ2000Time#j2000ToInstant(double, double)} 转 UTC Instant；DE405 数据缺失时
+     * 直接失败，不做解析式降级。原解析公式为当日分点口径，相对 EME2000 位置存在岁差级
+     * 帧错位，已退役为 {@link #legacyAnalyticSunDirectionEci(double)} 对照实现。</p>
+     */
     static Vector3 sunDirectionEci(double absoluteJ2000Sec) {
+        com.runisys.orbit.spacevisibility.domain.geometry.Vector3 direction =
+                SolarGeometry.sunDirectionJ2000(
+                        LegacyJ2000Time.j2000ToInstant(absoluteJ2000Sec, OrbitCalculator.utcOffsetSec));
+        return new Vector3(direction.getX(), direction.getY(), direction.getZ());
+    }
+
+    /**
+     * 已退役的原解析太阳公式（低精度当日分点黄经式）。仅保留给对照测试与 SunCompareProbe
+     * 量化 DE405 改造前后的角差与帧错位规模；生产判定禁止调用本方法。
+     */
+    static Vector3 legacyAnalyticSunDirectionEci(double absoluteJ2000Sec) {
         double jd = 2451545.0 + absoluteJ2000Sec / 86400.0;
         double n = jd - 2451545.0;
         double meanLon = Math.toRadians(normalizeDegrees(280.460 + 0.9856474 * n));

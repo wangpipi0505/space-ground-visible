@@ -1,5 +1,6 @@
 package com.runisys.orbit.spacevisibility.domain.time;
 
+import java.time.Instant;
 import java.util.Locale;
 
 /**
@@ -9,7 +10,29 @@ import java.util.Locale;
  * 本轮只抽取算法，不能用Instant往返修正旧double，也不能声称支持完整公历或闰秒。
  */
 public final class LegacyJ2000Time {
+
+    /** 旧秒历元：UTC 日历 2000-01-01T12:00:00Z，epoch 秒 946728000；非 Orekit J2000 TT。 */
+    private static final long EPOCH_SECOND_2000_NOON_UTC = 946_728_000L;
+
     private LegacyJ2000Time() {
+    }
+
+    /**
+     * 旧秒转 UTC Instant：先按原约定扣除显式偏移（正常 UTC 流程该值为 0），再以
+     * 2000-01-01T12:00:00Z 为零点累加整秒与纳秒，子秒精度保留到纳秒级。
+     *
+     * <p>仅供需要绝对时标的外部查询使用（如 T31 起弹道口径向 DE405 星历请求太阳方向）；
+     * 不替代原字符串路径 {@link #j2000ToUtc(double, double)}，且禁止把返回的 Instant
+     * 回写旧 double（纳秒量化会破坏旧浮点位模式约定）。</p>
+     */
+    public static Instant j2000ToInstant(double j2000Sec, double utcOffsetSec) {
+        if (!Double.isFinite(j2000Sec) || !Double.isFinite(utcOffsetSec)) {
+            throw new IllegalArgumentException("旧J2000秒及utcOffsetSec必须为有限数");
+        }
+        double utcSec = j2000Sec - utcOffsetSec;
+        long wholeSeconds = (long) Math.floor(utcSec);
+        long nanos = Math.round((utcSec - wholeSeconds) * 1_000_000_000.0);
+        return Instant.ofEpochSecond(EPOCH_SECOND_2000_NOON_UTC + wholeSeconds, nanos);
     }
 
     /** 解析原斜杠/连字符UTC日历字符串，单位秒；显式偏移仅为历史数据兼容。格式字段不足仍返回0，数字异常仍向外抛出。 */

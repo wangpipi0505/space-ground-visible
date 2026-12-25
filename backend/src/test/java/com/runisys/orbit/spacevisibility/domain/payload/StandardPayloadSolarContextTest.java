@@ -17,7 +17,7 @@ class StandardPayloadSolarContextTest {
     private PayloadConstraint constraint(double sun) {
         return StandardPayloads.create(PayloadType.SPACE,0.0,0.0,null,null,null,null,0.0,sun,null);
     }
-    @Test void 空间本影豁免而弹道背日侧仍回避原解析太阳() throws Exception {
+    @Test void 空间本影豁免而弹道背日侧仍回避太阳() throws Exception {
         Instant instant=Instant.parse("2026-07-01T10:00:00Z");
         Vector3 spaceSun=SolarGeometry.sunDirectionTeme(instant);
         Vector3 observer=spaceSun.scale(-7000000);
@@ -27,7 +27,7 @@ class StandardPayloadSolarContextTest {
         assertEquals(IlluminationState.UMBRA,space.getObserverIllumination());
         assertTrue(space.isGeometryVisible());
 
-        // 反射读取冻结保留的原解析太阳入口，仅用于构造几何，不计算期望；同向夹角必为0。
+        // 反射读取弹道太阳入口（T31 起为 DE405/EME2000 方向），仅用于构造几何，不计算期望；同向夹角必为0。
         double time=OrbitCalculator.utcToJ2000Sec("2026/07/01 10:00:00.000");
         Method sunMethod=Class.forName("com.runisys.orbit.spacevisibility.domain.ballistic.visibility.BallisticVisibilityGeometry").getDeclaredMethod("sunDirectionEci",double.class);
         sunMethod.setAccessible(true);

@@ -1859,7 +1859,8 @@ public final class OrbitCalculator {
     }
 
     /**
-     * 标准弹道载荷：原J2000解析太阳、原时刻旋转后的WGS84遮挡，与共用LVLH/距离/速率主体组合。
+     * 标准弹道载荷：DE405 J2000 太阳（T31 起经 SolarGeometry 统一来源，原解析式退役为对照）、
+     * 原时刻旋转后的WGS84遮挡，与共用LVLH/距离/速率主体组合。
      * 弹道始终回避太阳，不借用空间本影豁免。相邻LOS历史由每次独立扫描提供，单位米与秒。
      */
     public static boolean isStandardTargetObservable(Vector3 satellite,

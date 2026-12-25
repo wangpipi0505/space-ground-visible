@@ -18,10 +18,11 @@ import org.orekit.utils.PVCoordinates;
 /**
  * WinTool 共用光照几何。
  *
- * <p>口径已由用户确认并固定：太阳方向来自 JPL DE405，转换至与 SGP4 状态相同的 TEME；
- * 地球为 WGS84 旋转椭球；太阳按无限远平行光处理，故地影为圆柱影；不计大气折射、
- * 不计算半影。下传和空间目标观测都只能经本类得到光照状态，避免两条路径再次出现不同的
- * 星历、地球半径或阴影边界。</p>
+ * <p>口径已由用户确认并固定：太阳方向来自 JPL DE405，空间/下传口径转换至与 SGP4 状态相同的
+ * TEME；弹道口径（T31 起）由同一份 DE405 星历经 Orekit 帧链显式转换到 EME2000（即弹道所称
+ * J2000）。地球为 WGS84 旋转椭球；太阳按无限远平行光处理，故地影为圆柱影；不计大气折射、
+ * 不计算半影。下传、空间目标观测和弹道判定都只能经本类得到太阳方向与光照状态，避免三条
+ * 路径再次出现不同的星历、地球半径或阴影边界。</p>
  */
 public final class SolarGeometry {
 
@@ -47,11 +48,14 @@ public final class SolarGeometry {
 
     /** 按 UTC 整秒缓存太阳方向；扫描细化到秒以下时仍复用同一秒的 DE405/TEME 方向。 */
     private static final Map<Long, Vector3> TEME_SUN_BY_UTC_SECOND = new ConcurrentHashMap<Long, Vector3>();
-    /** 达到上限后整体清空，限制长时间服务的缓存占用。 */
-    private static final int TEME_SUN_CACHE_MAX_ENTRIES = 1 << 20;
+    /** 按 UTC 整秒缓存 DE405/EME2000 太阳方向，规则与 TEME 缓存一致，服务弹道口径。 */
+    private static final Map<Long, Vector3> J2000_SUN_BY_UTC_SECOND = new ConcurrentHashMap<Long, Vector3>();
+    /** 达到上限后整体清空，限制长时间服务的缓存占用（两条缓存共用同一上限）。 */
+    private static final int SUN_CACHE_MAX_ENTRIES = 1 << 20;
 
     private static volatile CelestialBody de405Sun;
     private static volatile Frame temeFrame;
+    private static volatile Frame eme2000Frame;
 
     private SolarGeometry() {
     }
@@ -88,10 +92,41 @@ public final class SolarGeometry {
         PVCoordinates sunPv = de405Sun.getPVCoordinates(date, temeFrame);
         Vector3 direction = new Vector3(sunPv.getPosition().getX(), sunPv.getPosition().getY(),
                 sunPv.getPosition().getZ()).normalize();
-        if (TEME_SUN_BY_UTC_SECOND.size() >= TEME_SUN_CACHE_MAX_ENTRIES) {
+        if (TEME_SUN_BY_UTC_SECOND.size() >= SUN_CACHE_MAX_ENTRIES) {
             TEME_SUN_BY_UTC_SECOND.clear();
         }
         TEME_SUN_BY_UTC_SECOND.put(epochSecond, direction);
+        return direction;
+    }
+
+    /**
+     * 返回 DE405 在 EME2000（即弹道口径所称 J2000）中的地心指向太阳的单位方向。
+     *
+     * <p>与 {@link #sunDirectionTeme(Instant)} 同源同缓存规则：同一份 DE405 星历，帧由 Orekit
+     * 帧链显式给出（EME2000 与 TEME 均为地心惯性系、原点平移为零，方向仅差岁差章动旋转）。
+     * 弹道可见性的位置、视线位于 EME2000 口径——弹道与地固系互转链含 IAU1976 岁差、简化
+     * IAU1980 章动与 GAST（{@code LegacyJ2000Frames}），因此太阳方向必须按本方法取用，
+     * 禁止与 TEME 方向或 TEME 位置混用。</p>
+     *
+     * <p>历史背景：弹道原解析太阳公式（低精度当日分点黄经式）相对 EME2000 位置存在岁差级
+     * （2026 年约 0.36°）帧错位；本方法是修正该错位后的唯一生产太阳方向，DE405 数据缺失时
+     * 直接失败，不做解析式降级。</p>
+     */
+    public static Vector3 sunDirectionJ2000(Instant instant) {
+        long epochSecond = instant.getEpochSecond();
+        Vector3 cached = J2000_SUN_BY_UTC_SECOND.get(epochSecond);
+        if (cached != null) {
+            return cached;
+        }
+        ensureDe405Handles();
+        AbsoluteDate date = SpaceTimeFrames.utcToAbsoluteDate(instant, TimeScalesFactory.getUTC());
+        PVCoordinates sunPv = de405Sun.getPVCoordinates(date, eme2000Frame);
+        Vector3 direction = new Vector3(sunPv.getPosition().getX(), sunPv.getPosition().getY(),
+                sunPv.getPosition().getZ()).normalize();
+        if (J2000_SUN_BY_UTC_SECOND.size() >= SUN_CACHE_MAX_ENTRIES) {
+            J2000_SUN_BY_UTC_SECOND.clear();
+        }
+        J2000_SUN_BY_UTC_SECOND.put(epochSecond, direction);
         return direction;
     }
 
@@ -179,6 +214,7 @@ public final class SolarGeometry {
         registerDe405Loader(CelestialBodyFactory.SUN, JPLEphemeridesLoader.EphemerisType.SUN, de405FileName);
         de405Sun = CelestialBodyFactory.getSun();
         temeFrame = FramesFactory.getTEME();
+        eme2000Frame = FramesFactory.getEME2000();
     }
 
     private static void registerDe405Loader(String bodyName,

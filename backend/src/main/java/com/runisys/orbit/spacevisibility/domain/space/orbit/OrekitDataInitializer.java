@@ -80,21 +80,31 @@ public final class OrekitDataInitializer {
         if (de405Metadata != null) {
             return de405Metadata;
         }
-        if (initializedDataDirectory == null) {
+        De405Metadata metadata = requireDe405In(initializedDataDirectory);
+        de405Metadata = metadata;
+        LOGGER.info("已确认 WinTool 太阳星历：JPL DE405，文件={}，大小={}字节，SHA-256前缀={}",
+                metadata.getFileName(), metadata.getSizeBytes(), metadata.getSha256Prefix());
+        return metadata;
+    }
+
+    /**
+     * 在给定数据目录纯查找已校验 DE405 文件元数据；不读写任何静态状态，供生产入口与缺失场景
+     * 测试共用。目录为 null 或不含匹配 {@code unx[mp]\d{4}.405} 的文件时按约定快速失败——
+     * DE405 缺失不允许解析式或 DE440 降级（T31 太阳方向统一口径）。
+     */
+    static synchronized De405Metadata requireDe405In(File dataDirectory) {
+        if (dataDirectory == null) {
             throw new IllegalStateException("未找到 Orekit 数据目录，无法加载 WinTool 要求的 JPL DE405 星历");
         }
         List<File> candidates = new ArrayList<File>();
-        collectDe405Files(initializedDataDirectory, candidates);
+        collectDe405Files(dataDirectory, candidates);
         if (candidates.isEmpty()) {
             throw new IllegalStateException("未找到 JPL DE405 原生 .405 星历；请将覆盖任务时间的 "
-                    + "unxp/lnxp*.405 文件置于 " + initializedDataDirectory.getAbsolutePath());
+                    + "unxp/lnxp*.405 文件置于 " + dataDirectory.getAbsolutePath());
         }
         Collections.sort(candidates, (left, right) -> left.getAbsolutePath().compareTo(right.getAbsolutePath()));
         File file = candidates.get(0);
-        de405Metadata = new De405Metadata(file.getName(), file.length(), sha256(file));
-        LOGGER.info("已确认 WinTool 太阳星历：JPL DE405，文件={}，大小={}字节，SHA-256前缀={}",
-                file.getAbsolutePath(), de405Metadata.getSizeBytes(), de405Metadata.getSha256Prefix());
-        return de405Metadata;
+        return new De405Metadata(file.getName(), file.length(), sha256(file));
     }
 
     /** 返回当前 DE405 文件名，供 Orekit 的精确文件名加载器使用。 */
