@@ -77,20 +77,21 @@ def check(label, expect, actual, tol):
 
 results = []
 
-print("== 空间目标页 零偏移 A→B 第 2359 秒（矢量法独立复算） ==")
-psat = (+3926.725527307, -5316.163651623, +2210.936283191)
-vsat = (+5.983260602, +2.927442270, -3.611730354)
-ptgt = (+2834.164904421, -5816.332552563, +2849.357402718)
-vtgt = (+6.645629122, +1.749447237, -3.057184326)
-sun = (+0.183967610, -0.901832597, -0.390965325)
+print("== 空间目标页 零偏移 A→B 第 2362 秒（矢量法独立复算；J2 归一化修复后重录） ==")
+psat = (+3930.563080575, -5326.066577766, +2233.983158828)
+vsat = (+5.981205974, +2.912225229, -3.591190093)
+ptgt = (+2834.567188942, -5825.900413608, +2870.888460970)
+vtgt = (+6.640016041, +1.738219193, -3.036659684)
+sun = (+0.183968318, -0.901832476, -0.390965272)
 los = sub(ptgt, psat)
 radial, along, normal, el, az, off_nadir = lvlh(psat, vsat, los)
-results.append(check("斜距 km", 1360.675997, norm(los), 5e-6))
-results.append(check("方位角 deg", 179.9765866, az, 5e-8))
-results.append(check("俯仰角 deg", -1.3275545, el, 5e-8))
-results.append(check("视线与太阳夹角 deg", 89.9801109, angle_deg(los, sun), 5e-7))
-results.append(check("矢量法视线角速度 deg/s", 0.0611353, vector_rate_deg(los, sub(vtgt, vsat)), 5e-8))
-results.append(check("差分对照角速度 deg/s", 0.0611351, diff_rate_deg(los, (-1093.222275196, -498.990758656, +637.866267810)), 5e-7))
+results.append(check("斜距 km", 1362.603839, norm(los), 5e-6))
+results.append(check("方位角 deg", 179.989499, az, 5e-8))
+results.append(check("俯仰角 deg", -1.3417014, el, 5e-8))
+results.append(check("视线与太阳夹角 deg", 89.9945332, angle_deg(los, sun), 5e-7))
+# 容差 2e-7：冻结输入为 7 位小数（探针打印精度），独立复算的固有舍入约 1.4e-7
+results.append(check("矢量法视线角速度 deg/s", 0.0608507, vector_rate_deg(los, sub(vtgt, vsat)), 2e-7))
+results.append(check("差分对照角速度 deg/s", 0.0608507, diff_rate_deg(los, (-1096.653990536, -498.659681675, +636.350469601)), 5e-7))
 print(f"  {'视线的 R/T/N 分量':<30} python=({dot(unit(los), radial):+.9f}, {dot(unit(los), along):+.9f}, {dot(unit(los), normal):+.9f})")
 print(f"  {'视线下点到地心距离 km':<28} python={segment_min_distance(psat, ptgt):.3f} (WGS84 赤道半径 6378.137)")
 

@@ -198,9 +198,13 @@ public final class KeplerOrbitStateProvider implements OrbitStateProvider {
 
     /** 构建无需外部重力场数据文件的二阶零阶 WGS84 归一化 J2 重力场。 */
     private static NormalizedSphericalHarmonicsProvider createJ2GravityField() {
+        // J2 归一化缺陷修复（M1 实测发现，用户 2026-12-26 裁定修复）：getNormalizedProvider
+        // 期望归一化系数，而 Constants.WGS84_EARTH_C20=-1.0826e-3 是非归一化值（=-J2）。
+        // 归一化 C̄20 = C20/√5 = -4.8417e-4（与 ICGEM EGM2008 的 (2,0) 系数逐位一致）；
+        // 历史缺陷使缺省档位以 √5≈2.24 倍 J2 强度积分，修复后全部六根数产线结果回正。
         return GravityFieldFactory.getNormalizedProvider(Constants.WGS84_EARTH_EQUATORIAL_RADIUS,
                 Constants.WGS84_EARTH_MU, TideSystem.TIDE_FREE,
-                new double[][]{{1.0}, {0.0}, {Constants.WGS84_EARTH_C20}},
+                new double[][]{{1.0}, {0.0}, {Constants.WGS84_EARTH_C20 / Math.sqrt(5.0)}},
                 new double[][]{{0.0}, {0.0}, {0.0}});
     }
 

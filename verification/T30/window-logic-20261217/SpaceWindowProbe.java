@@ -208,8 +208,9 @@ public final class SpaceWindowProbe {
         ObservationSampleEvaluator evaluator = new ObservationSampleEvaluator();
         OrbitPositionCache observerCache = new OrbitPositionCache(4);
         OrbitPositionCache targetCache = new OrbitPositionCache(4);
-        return evaluator.evaluate(observer, target, observerCache, targetCache, START.plusSeconds(offsetSec), FINE,
-                SolarGeometry.DEFAULT_SUN_ANGULAR_RADIUS_DEG);
+        // J2 修复后重录：evaluate 已收敛为（…Instant[, 太阳视半径兼容形参]）签名，步长形参随
+        // 粗选/精选两段扫描移除，采样点直接按时刻求值
+        return evaluator.evaluate(observer, target, observerCache, targetCache, START.plusSeconds(offsetSec));
     }
 
     private static String state(IlluminationState state) {
@@ -224,7 +225,10 @@ public final class SpaceWindowProbe {
         VisibilityObserver ground = new VisibilityObserver("A-GROUND", orbitA, constraint("GROUND"));
         VisibilityObserver space = new VisibilityObserver("A-SPACE", orbitA, constraint("SPACE"));
         System.out.println("offset range_km az_deg el_deg rate_deg_s sun_deg A_illum B_illum GROUND SPACE");
-        long[] offsets = {0, 71, 72, 73, 1278, 1279, 2358, 2359, 4391, 4392, 4847, 4848, 5400};
+        // J2 修复后重录：窗口边界移动（对空第一段止于 2362、本影豁免段起于 4412、止于 4897），
+        // 采样点取新旧边界邻域，用于定位太阳跨阈秒与本影豁免秒
+        long[] offsets = {0, 71, 72, 1263, 1264, 2358, 2359, 2360, 2361, 2362, 2363, 2364,
+                4411, 4412, 4896, 4897, 5399, 5400};
         for (long offset : offsets) {
             VisibilitySample groundSample = sample(ground, target, offset);
             VisibilitySample spaceSample = sample(space, target, offset);
@@ -238,16 +242,18 @@ public final class SpaceWindowProbe {
         }
     }
 
-    /** 第 2359 秒的全部中间量：位置、速度、视线、LVLH 三轴、太阳与遮挡。 */
+    /** 第 2362 秒的全部中间量：位置、速度、视线、LVLH 三轴、太阳与遮挡（J2 修复后对空拒绝秒）。 */
     private static void step4Detail(ExecutorService executor) {
-        System.out.println("== STEP4 detail at offset 2359 ==");
-        long offset = 2359L;
+        System.out.println("== STEP4 detail at offset 2362 ==");
+        long offset = 2362L;
         Instant instant = START.plusSeconds(offset);
         OrbitStateProvider orbitA = SpaceOrbitStateProvider.fromElements(7000000, 0, 35, 155, 0, 0, START, 10.0);
         OrbitStateProvider orbitB = SpaceOrbitStateProvider.fromElements(7100000, 0, 35, 155, 0, 352, START, 10.0);
         Vector3 pA = orbitA.positionAt(instant);
         Vector3 pB = orbitB.positionAt(instant);
-        Vector3 vA = orbitA.positionAt(instant.plusSeconds(1)).subtract(orbitA.positionAt(instant.minusSeconds(1))).scale(0.5);
+        // A1/T33：显式瞬时速度（禁止位置差分冒充）
+        Vector3 vA = orbitA.velocityAt(instant);
+        Vector3 vB = orbitB.velocityAt(instant);
         Vector3 los = pB.subtract(pA);
         Vector3 previousLos = orbitB.positionAt(instant.minusSeconds(1)).subtract(orbitA.positionAt(instant.minusSeconds(1)));
         Vector3 sun = SolarGeometry.sunDirectionTeme(instant);
@@ -258,6 +264,7 @@ public final class SpaceWindowProbe {
         printVector("pA_km", pA, 0.001);
         printVector("pB_km", pB, 0.001);
         printVector("vA_km_s", vA, 0.001);
+        printVector("vB_km_s", vB, 0.001);
         printVector("L_km", los, 0.001);
         printVector("previous_L_km", previousLos, 0.001);
         printVector("sun", sun, 1.0);

@@ -1,93 +1,482 @@
 {
-  "baseline": "space-scene-golden",
-  "generatedAt": "2026-12-25",
-  "headCommit": "3510e27",
-  "driver": "verification/runtime/window-logic-20261217/T35SpaceProbe.java",
-  "rawOutput": "verification/runtime/window-logic-20261217/space-probe-t39.out（不入库，数值已全量抄录于此）",
-  "scenario": {
-    "description": "虚构双星：观测星 A 半长轴 7000 km、平近点角 0°，目标 B 半长轴 7100 km、平近点角 352°；共用偏心率 0、倾角 35°、升交点赤经 155°、近地点幅角 0°、历元 2026-01-01T00:00:00Z；外推 KEPLER_6（EME2000 J2 RK4 10s，转 TEME）",
-    "observationWindow": "2026-01-01T00:00:00Z ~ 2026-01-01T01:30:00Z（候选偏移 −300/0/+300 秒）",
-    "coarseStepSec": 60.0,
-    "fineStepSec": 1.0,
-    "minEventSec": 10.0,
-    "illuminationCombination": "ANY",
-    "payloadGROUND": {"distanceKm": [1000, 4000], "azimuth": null, "elevationDeg": [-91, 0], "angleRateDegPerSec": 1.0, "sunAvoidHalfAngleDeg": 45.0},
-    "payloadSPACE": {"distanceKm": [1000, 4000], "azimuthDeg": [90, 270], "elevationDeg": [-4, 60], "angleRateDegPerSec": 0.3, "sunAvoidHalfAngleDeg": 90.0, "startupAngleRateDegPerSec": 0.07}
+ "baseline": "space-scene-golden",
+ "generatedAt": "2026-12-26",
+ "headCommit": "874bedf（M1 提交；本文件随 J2 归一化修复提交一并入库）",
+ "j2NormalizationFix": true,
+ "j2FixNote": "2026-12-26 修复 KeplerOrbitStateProvider 的 C20 归一化缺陷（非归一化 -1.0826e-3 被当归一化传入，J2 强度 sqrt5 倍）后全量重录；旧版数值见 2026-12-25 版（git 历史）",
+ "driver": "verification/runtime/window-logic-20261217/SpaceWindowProbe.java（rebuild-space-golden.py 解析重录）",
+ "rawOutput": "verification/runtime/window-logic-20261217/space-probe-j2fix.out（不入库，数值已全量抄录于此）",
+ "scenario": {
+  "description": "虚构双星：观测星 A 半长轴 7000 km、平近点角 0°，目标 B 半长轴 7100 km、平近点角 352°；共用偏心率 0、倾角 35°、升交点赤经 155°、近地点幅角 0°、历元 2026-01-01T00:00:00Z；外推 KEPLER_6（EME2000 J2 RK4 10s，转 TEME；J2 归一化修复后）",
+  "observationWindow": "2026-01-01T00:00:00Z ~ 2026-01-01T01:30:00Z（候选偏移 −300/0/+300 秒）",
+  "coarseStepSec": 60.0,
+  "fineStepSec": 1.0,
+  "minEventSec": 10.0,
+  "illuminationCombination": "ANY",
+  "payloadGROUND": {
+   "distanceKm": [
+    1000,
+    4000
+   ],
+   "azimuth": null,
+   "elevationDeg": [
+    -91,
+    0
+   ],
+   "angleRateDegPerSec": 1.0,
+   "sunAvoidHalfAngleDeg": 45.0
   },
-  "step1ControllerWindows": {
-    "GROUND": {
-      "offset-300": {"windowUtc": ["00:21:19", "01:25:00"], "sumSec": 3821},
-      "offset0": {"windowUtc": ["00:21:19", "01:30:00"], "sumSec": 4121},
-      "offset+300": {"windowUtc": ["00:21:19", "01:35:00"], "sumSec": 4421},
-      "best": "+300 bestVisibleDurationSec=4421"
-    },
-    "SPACE": {
-      "offset-300": {"arcsUtc": [["00:01:12", "00:39:19"], ["01:13:12", "01:20:48"]], "sumSec": 2743},
-      "offset0": {"arcsUtc": [["00:01:12", "00:39:19"], ["01:13:12", "01:20:48"]], "sumSec": 2743},
-      "offset+300": {"arcsUtc": [["00:05:00", "00:39:19"], ["01:13:12", "01:20:48"]], "sumSec": 2515},
-      "best": "-300 bestVisibleDurationSec=2743"
-    }
-  },
-  "step2DomainArcsWithIlluminationOffset0": {
-    "pairA-GROUND": [
-      {"relSec": [1279, 4377], "observer": "阳照", "target": "阳照"},
-      {"relSec": [4377, 4392], "observer": "半影", "target": "阳照"},
-      {"relSec": [4392, 4656], "observer": "本影", "target": "阳照"},
-      {"relSec": [4656, 4672], "observer": "本影", "target": "半影"},
-      {"relSec": [4672, 5400], "observer": "本影", "target": "本影"}
-    ],
-    "pairA-SPACE": [
-      {"relSec": [72, 258], "observer": "本影", "target": "本影"},
-      {"relSec": [258, 273], "observer": "半影", "target": "本影"},
-      {"relSec": [273, 345], "observer": "阳照", "target": "本影"},
-      {"relSec": [345, 361], "observer": "阳照", "target": "半影"},
-      {"relSec": [361, 2359], "observer": "阳照", "target": "阳照"},
-      {"relSec": [4392, 4656], "observer": "本影", "target": "阳照"},
-      {"relSec": [4656, 4672], "observer": "本影", "target": "半影"},
-      {"relSec": [4672, 4848], "observer": "本影", "target": "本影"}
-    ]
-  },
-  "step3BoundarySamples": [
-    {"t": 0, "rangeKm": 988.6121, "azDeg": 180.0000, "elDeg": 1.791316, "rateDegSec": 0.060177, "sunDeg": 113.6572, "observerIllum": "UMBRA", "targetIllum": "UMBRA", "groundVisible": false, "spaceVisible": false},
-    {"t": 71, "rangeKm": 999.8732, "azDeg": 180.0000, "elDeg": 1.679659, "rateDegSec": 0.060209, "sunDeg": 116.0811, "observerIllum": "UMBRA", "targetIllum": "UMBRA", "groundVisible": false, "spaceVisible": false},
-    {"t": 72, "rangeKm": 1000.0316, "azDeg": 180.0000, "elDeg": 1.678102, "rateDegSec": 0.060209, "sunDeg": 116.1146, "observerIllum": "UMBRA", "targetIllum": "UMBRA", "groundVisible": false, "spaceVisible": true},
-    {"t": 73, "rangeKm": 1000.1900, "azDeg": 180.0000, "elDeg": 1.676545, "rateDegSec": 0.060209, "sunDeg": 116.1480, "observerIllum": "UMBRA", "targetIllum": "UMBRA", "groundVisible": false, "spaceVisible": true},
-    {"t": 1278, "rangeKm": 1188.9345, "azDeg": 179.9977, "elDeg": 0.000714, "rateDegSec": 0.060692, "sunDeg": 127.3846, "observerIllum": "SUNLIT", "targetIllum": "SUNLIT", "groundVisible": false, "spaceVisible": true},
-    {"t": 1279, "rangeKm": 1189.0910, "azDeg": 179.9976, "elDeg": -0.000576, "rateDegSec": 0.060692, "sunDeg": 127.3638, "observerIllum": "SUNLIT", "targetIllum": "SUNLIT", "groundVisible": true, "spaceVisible": true},
-    {"t": 2358, "rangeKm": 1360.5146, "azDeg": 179.9766, "elDeg": -1.326395, "rateDegSec": 0.061135, "sunDeg": 90.0208, "observerIllum": "SUNLIT", "targetIllum": "SUNLIT", "groundVisible": true, "spaceVisible": true},
-    {"t": 2359, "rangeKm": 1360.6760, "azDeg": 179.9766, "elDeg": -1.327554, "rateDegSec": 0.061135, "sunDeg": 89.9801, "observerIllum": "SUNLIT", "targetIllum": "SUNLIT", "groundVisible": true, "spaceVisible": false},
-    {"t": 4391, "rangeKm": 1690.2121, "azDeg": 179.9883, "elDeg": -3.537420, "rateDegSec": 0.060984, "sunDeg": 56.4002, "observerIllum": "PENUMBRA", "targetIllum": "SUNLIT", "groundVisible": true, "spaceVisible": false},
-    {"t": 4392, "rangeKm": 1690.3740, "azDeg": 179.9883, "elDeg": -3.538462, "rateDegSec": 0.060983, "sunDeg": 56.4276, "observerIllum": "UMBRA", "targetIllum": "SUNLIT", "groundVisible": true, "spaceVisible": true},
-    {"t": 4847, "rangeKm": 1764.0282, "azDeg": 180.0098, "elDeg": -3.999169, "rateDegSec": 0.060918, "sunDeg": 71.6432, "observerIllum": "UMBRA", "targetIllum": "UMBRA", "groundVisible": true, "spaceVisible": true},
-    {"t": 4848, "rangeKm": 1764.1899, "azDeg": 180.0099, "elDeg": -4.000146, "rateDegSec": 0.060918, "sunDeg": 71.6810, "observerIllum": "UMBRA", "targetIllum": "UMBRA", "groundVisible": true, "spaceVisible": false},
-    {"t": 5400, "rangeKm": 1853.1909, "azDeg": 180.0364, "elDeg": -4.510395, "rateDegSec": 0.060918, "sunDeg": 93.7314, "observerIllum": "UMBRA", "targetIllum": "UMBRA", "groundVisible": false, "spaceVisible": false}
-  ],
-  "step3Notes": [
-    "t=4391 观测星 PENUMBRA、t=4392 本影——观测星本影豁免太阳回避使 SPACE 弧段在 4392 s 重新开窗（对空 90° 回避锥内 56.43°）",
-    "t=4848 俯仰 −4.000146 低于 −4 下限，SPACE 第 2 弧段结束；GROUND 全程连续到时段终点",
-    "t=1279 俯仰由 +0.000714 转负（进入对地俯仰窗口 [−91,0]），GROUND 开窗"
-  ],
-  "step4SinglePoint2359": {
-    "pAKm": [3926.725527307, -5316.163651623, 2210.936283191],
-    "pBKm": [2834.164904421, -5816.332552563, 2849.357402718],
-    "vAKmPerSec": [5.983260602, 2.927442270, -3.611730354],
-    "vBKmPerSec": [6.645629122, 1.749447237, -3.057184326],
-    "vADiffKmPerSec": [5.983259448, 2.927441730, -3.611729630],
-    "LKm": [-1092.560622886, -500.168900940, 638.421119528],
-    "previousLKm": [-1093.222275196, -498.990758656, 637.866267810],
-    "sunUnit": [0.183967610, -0.901832597, -0.390965325],
-    "rtnR": [0.563444218, -0.762814118, 0.317246331],
-    "rtnT": [0.790210982, 0.385577098, -0.476336967],
-    "rtnN": [0.241033644, 0.519080844, 0.820035280],
-    "lUnitRTN": [-0.023168123, -0.999731500, 0.000408531],
-    "ellipsoidClear": true,
-    "losSunCos": 3.4713071603721060e-04,
-    "losPrevCos": 9.9999943074597750e-01,
-    "geometry": {"rangeKm": 1360.675997, "azDeg": 179.9765866, "elDeg": -1.3275545, "sunDeg": 89.9801109, "vectorRateDegSec": 0.0611353, "differenceRateDegSec": 0.0611351},
-    "observerIllumination": "SUNLIT",
-    "targetIllumination": "SUNLIT",
-    "groundVisible": true,
-    "spaceVisible": false,
-    "spaceRejection": "SUN_AVOIDANCE（太阳夹角 89.9801109° 未达到 90° 严格大于）"
+  "payloadSPACE": {
+   "distanceKm": [
+    1000,
+    4000
+   ],
+   "azimuthDeg": [
+    90,
+    270
+   ],
+   "elevationDeg": [
+    -4,
+    60
+   ],
+   "angleRateDegPerSec": 0.3,
+   "sunAvoidHalfAngleDeg": 90.0,
+   "startupAngleRateDegPerSec": 0.07
   }
+ },
+ "step1ControllerWindows": {
+  "GROUND": {
+   "offset-300": {
+    "windowUtc": [
+     "00:01:12",
+     "00:39:22"
+    ],
+    "sumSec": 2775
+   },
+   "best": "+300 bestVisibleDurationSec=4436"
+  },
+  "SPACE": {
+   "offset-300": {
+    "arcsUtc": [
+     [
+      "00:01:12",
+      "00:39:22"
+     ],
+     [
+      "01:13:32",
+      "01:21:37"
+     ]
+    ],
+    "sumSec": 2775
+   },
+   "best": "-300 bestVisibleDurationSec=2775"
+  }
+ },
+ "step2DomainArcsWithIlluminationOffset0": {
+  "pairA-GROUND": [
+   {
+    "relSec": [
+     1264,
+     4397
+    ],
+    "observer": "阳照",
+    "target": "阳照"
+   },
+   {
+    "relSec": [
+     4397,
+     4412
+    ],
+    "observer": "半影",
+    "target": "阳照"
+   },
+   {
+    "relSec": [
+     4412,
+     4675
+    ],
+    "observer": "本影",
+    "target": "阳照"
+   },
+   {
+    "relSec": [
+     4675,
+     4691
+    ],
+    "observer": "本影",
+    "target": "半影"
+   },
+   {
+    "relSec": [
+     4691,
+     5400
+    ],
+    "observer": "本影",
+    "target": "本影"
+   }
+  ],
+  "pairA-SPACE": [
+   {
+    "relSec": [
+     72,
+     258
+    ],
+    "observer": "本影",
+    "target": "本影"
+   },
+   {
+    "relSec": [
+     258,
+     273
+    ],
+    "observer": "半影",
+    "target": "本影"
+   },
+   {
+    "relSec": [
+     273,
+     345
+    ],
+    "observer": "阳照",
+    "target": "本影"
+   },
+   {
+    "relSec": [
+     345,
+     361
+    ],
+    "observer": "阳照",
+    "target": "半影"
+   },
+   {
+    "relSec": [
+     361,
+     2362
+    ],
+    "observer": "阳照",
+    "target": "阳照"
+   },
+   {
+    "relSec": [
+     4412,
+     4675
+    ],
+    "observer": "本影",
+    "target": "阳照"
+   },
+   {
+    "relSec": [
+     4675,
+     4691
+    ],
+    "observer": "本影",
+    "target": "半影"
+   },
+   {
+    "relSec": [
+     4691,
+     4897
+    ],
+    "observer": "本影",
+    "target": "本影"
+   }
+  ]
+ },
+ "step3BoundarySamples": [
+  {
+   "t": 0,
+   "rangeKm": 988.6121,
+   "azDeg": 180.0,
+   "elDeg": 1.791316,
+   "rateDegSec": 0.060177,
+   "sunDeg": 113.6572,
+   "observerIllum": "UMBRA",
+   "targetIllum": "UMBRA",
+   "groundVisible": false,
+   "spaceVisible": false
+  },
+  {
+   "t": 71,
+   "rangeKm": 999.8803,
+   "azDeg": 180.0,
+   "elDeg": 1.679467,
+   "rateDegSec": 0.060203,
+   "sunDeg": 116.0808,
+   "observerIllum": "UMBRA",
+   "targetIllum": "UMBRA",
+   "groundVisible": false,
+   "spaceVisible": false
+  },
+  {
+   "t": 72,
+   "rangeKm": 1000.0389,
+   "azDeg": 180.0,
+   "elDeg": 1.677904,
+   "rateDegSec": 0.060203,
+   "sunDeg": 116.1142,
+   "observerIllum": "UMBRA",
+   "targetIllum": "UMBRA",
+   "groundVisible": false,
+   "spaceVisible": true
+  },
+  {
+   "t": 1263,
+   "rangeKm": 1188.0433,
+   "azDeg": 179.999,
+   "elDeg": 0.000867,
+   "rateDegSec": 0.060564,
+   "sunDeg": 127.6578,
+   "observerIllum": "SUNLIT",
+   "targetIllum": "SUNLIT",
+   "groundVisible": false,
+   "spaceVisible": true
+  },
+  {
+   "t": 1264,
+   "rangeKm": 1188.2011,
+   "azDeg": 179.999,
+   "elDeg": -0.000428,
+   "rateDegSec": 0.060565,
+   "sunDeg": 127.6376,
+   "observerIllum": "SUNLIT",
+   "targetIllum": "SUNLIT",
+   "groundVisible": true,
+   "spaceVisible": true
+  },
+  {
+   "t": 2358,
+   "rangeKm": 1361.9641,
+   "azDeg": 179.9895,
+   "elDeg": -1.337099,
+   "rateDegSec": 0.06085,
+   "sunDeg": 90.1565,
+   "observerIllum": "SUNLIT",
+   "targetIllum": "SUNLIT",
+   "groundVisible": true,
+   "spaceVisible": true
+  },
+  {
+   "t": 2359,
+   "rangeKm": 1362.124,
+   "azDeg": 179.9895,
+   "elDeg": -1.33825,
+   "rateDegSec": 0.06085,
+   "sunDeg": 90.116,
+   "observerIllum": "SUNLIT",
+   "targetIllum": "SUNLIT",
+   "groundVisible": true,
+   "spaceVisible": true
+  },
+  {
+   "t": 2360,
+   "rangeKm": 1362.284,
+   "azDeg": 179.9895,
+   "elDeg": -1.339401,
+   "rateDegSec": 0.06085,
+   "sunDeg": 90.0755,
+   "observerIllum": "SUNLIT",
+   "targetIllum": "SUNLIT",
+   "groundVisible": true,
+   "spaceVisible": true
+  },
+  {
+   "t": 2361,
+   "rangeKm": 1362.4439,
+   "azDeg": 179.9895,
+   "elDeg": -1.340551,
+   "rateDegSec": 0.060851,
+   "sunDeg": 90.035,
+   "observerIllum": "SUNLIT",
+   "targetIllum": "SUNLIT",
+   "groundVisible": true,
+   "spaceVisible": true
+  },
+  {
+   "t": 2362,
+   "rangeKm": 1362.6038,
+   "azDeg": 179.9895,
+   "elDeg": -1.341701,
+   "rateDegSec": 0.060851,
+   "sunDeg": 89.9945,
+   "observerIllum": "SUNLIT",
+   "targetIllum": "SUNLIT",
+   "groundVisible": true,
+   "spaceVisible": false
+  },
+  {
+   "t": 2363,
+   "rangeKm": 1362.7638,
+   "azDeg": 179.9895,
+   "elDeg": -1.342852,
+   "rateDegSec": 0.060851,
+   "sunDeg": 89.954,
+   "observerIllum": "SUNLIT",
+   "targetIllum": "SUNLIT",
+   "groundVisible": true,
+   "spaceVisible": false
+  },
+  {
+   "t": 2364,
+   "rangeKm": 1362.9237,
+   "azDeg": 179.9895,
+   "elDeg": -1.344002,
+   "rateDegSec": 0.060851,
+   "sunDeg": 89.9135,
+   "observerIllum": "SUNLIT",
+   "targetIllum": "SUNLIT",
+   "groundVisible": true,
+   "spaceVisible": false
+  },
+  {
+   "t": 4411,
+   "rangeKm": 1690.9627,
+   "azDeg": 179.9948,
+   "elDeg": -3.524263,
+   "rateDegSec": 0.060878,
+   "sunDeg": 56.7763,
+   "observerIllum": "PENUMBRA",
+   "targetIllum": "SUNLIT",
+   "groundVisible": true,
+   "spaceVisible": false
+  },
+  {
+   "t": 4412,
+   "rangeKm": 1691.1228,
+   "azDeg": 179.9948,
+   "elDeg": -3.525265,
+   "rateDegSec": 0.060877,
+   "sunDeg": 56.8039,
+   "observerIllum": "UMBRA",
+   "targetIllum": "SUNLIT",
+   "groundVisible": true,
+   "spaceVisible": true
+  },
+  {
+   "t": 4896,
+   "rangeKm": 1768.566,
+   "azDeg": 180.0051,
+   "elDeg": -3.999732,
+   "rateDegSec": 0.060863,
+   "sunDeg": 73.1521,
+   "observerIllum": "UMBRA",
+   "targetIllum": "UMBRA",
+   "groundVisible": true,
+   "spaceVisible": true
+  },
+  {
+   "t": 4897,
+   "rangeKm": 1768.726,
+   "azDeg": 180.0051,
+   "elDeg": -4.000687,
+   "rateDegSec": 0.060863,
+   "sunDeg": 73.1902,
+   "observerIllum": "UMBRA",
+   "targetIllum": "UMBRA",
+   "groundVisible": true,
+   "spaceVisible": false
+  },
+  {
+   "t": 5399,
+   "rangeKm": 1848.8809,
+   "azDeg": 180.0158,
+   "elDeg": -4.466191,
+   "rateDegSec": 0.060877,
+   "sunDeg": 93.2288,
+   "observerIllum": "UMBRA",
+   "targetIllum": "UMBRA",
+   "groundVisible": true,
+   "spaceVisible": false
+  },
+  {
+   "t": 5400,
+   "rangeKm": 1849.0403,
+   "azDeg": 180.0158,
+   "elDeg": -4.467091,
+   "rateDegSec": 0.060877,
+   "sunDeg": 93.2693,
+   "observerIllum": "UMBRA",
+   "targetIllum": "UMBRA",
+   "groundVisible": true,
+   "spaceVisible": false
+  }
+ ],
+ "step3Notes": [
+  "t=4411 观测星 PENUMBRA、t=4412 本影——观测星本影豁免太阳回避使 SPACE 弧段在 4412 s 重新开窗（对空 90° 回避锥内 56.80°）",
+  "t=4897 俯仰 −4.000687 低于 −4 下限，SPACE 第 2 弧段结束；GROUND 全程连续到时段终点",
+  "t=1264 俯仰由 +0.000867 转负（进入对地俯仰窗口 [−91,0]），GROUND 开窗",
+  "t=2362 太阳夹角 89.9945° 未严格大于 90°，SPACE 第 1 弧段结束（θ>G 严格不等式）"
+ ],
+ "step4SinglePoint2362": {
+  "offsetSec": 2362,
+  "pAKm": [
+   3930.563080575,
+   -5326.066577766,
+   2233.983158828
+  ],
+  "pBKm": [
+   2834.567188942,
+   -5825.900413608,
+   2870.88846097
+  ],
+  "vAKmPerSec": [
+   5.981205974,
+   2.912225229,
+   -3.591190093
+  ],
+  "vBKmPerSec": [
+   6.640016041,
+   1.738219193,
+   -3.036659684
+  ],
+  "LKm": [
+   -1095.995891633,
+   -499.833835843,
+   636.905302142
+  ],
+  "previousLKm": [
+   -1096.653990536,
+   -498.659681675,
+   636.350469601
+  ],
+  "sunUnit": [
+   0.183968318,
+   -0.901832476,
+   -0.390965272
+  ],
+  "rtnR": [
+   0.562618164,
+   -0.762369598,
+   0.319770851
+  ],
+  "rtnT": [
+   0.79142645,
+   0.384874275,
+   -0.474885214
+  ],
+  "rtnN": [
+   0.238966475,
+   0.520254157,
+   0.819896723
+  ],
+  "lUnitRTN": [
+   -0.023414967,
+   -0.999725815,
+   0.000183226
+  ],
+  "ellipsoidClear": true,
+  "losSunCos": 9.541326024874218e-05,
+  "losPrevCos": 0.9999994360295213,
+  "geometry": {
+   "rangeKm": 1362.603839,
+   "azDeg": 179.989499,
+   "elDeg": -1.3417014,
+   "sunDeg": 89.9945332,
+   "vectorRateDegSec": 0.0608507
+  },
+  "observerIllumination": "SUNLIT",
+  "targetIllumination": "SUNLIT",
+  "groundVisible": true,
+  "spaceVisible": false,
+  "spaceRejection": "SUN_AVOIDANCE（太阳夹角 89.9945332° 未达到 90° 严格大于）"
+ }
 }

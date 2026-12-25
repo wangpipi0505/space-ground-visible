@@ -1,45 +1,157 @@
 {
-  "baseline": "downlink-scene-golden",
-  "generatedAt": "2026-12-25",
-  "headCommit": "3510e27",
-  "driver": "verification/T30/window-logic-20261217/DownlinkProbe.java",
-  "rawOutput": "verification/runtime/window-logic-20261217/downlink-probe-t39.out（不入库，数值已全量抄录于此）",
-  "scenario": {
-    "description": "虚构站址东经 116°、北纬 40°、高程 50 m；SAT-A 示例根数（半长轴 7530612 m、偏心率 0.00085、倾角 64.8°、升交点赤经 120°、近地点幅角 270°、平近点角 30°、历元 2026-01-01T00:00:00 UTC）",
-    "period": "2026-01-01T00:00:00Z ~ 2026-01-02T00:00:00Z（24 小时）",
-    "coarseStepSec": 30.0,
-    "fineStepSec": 1.0,
-    "minEventSec": 30.0,
-    "configuredMinElevationDeg": 10.0,
-    "effectiveMinElevationDeg": 5.0,
-    "maxElevationDeg": 90.0,
-    "preGuardSec": 300.0,
-    "postGuardSec": 0.0,
-    "allowedGapSec": 0.0
+ "baseline": "downlink-scene-golden",
+ "generatedAt": "2026-12-26",
+ "headCommit": "874bedf（M1 提交；本文件随 J2 归一化修复提交一并入库）",
+ "driver": "verification/T30/window-logic-20261217/DownlinkProbe.java（J2 归一化修复后重录）",
+ "rawOutput": "verification/runtime/window-logic-20261217/downlink-probe-j2fix.out（不入库，数值已全量抄录于此）",
+ "scenario": {
+  "description": "虚构站址东经 116°、北纬 40°、高程 50 m；SAT-A 示例根数（半长轴 7530612 m、偏心率 0.00085、倾角 64.8°、升交点赤经 120°、近地点幅角 270°、平近点角 30°、历元 2026-01-01T00:00:00 UTC）",
+  "period": "2026-01-01T00:00:00Z ~ 2026-01-02T00:00:00Z（24 小时）",
+  "coarseStepSec": 30.0,
+  "fineStepSec": 1.0,
+  "minEventSec": 30.0,
+  "configuredMinElevationDeg": 10.0,
+  "effectiveMinElevationDeg": 5.0,
+  "maxElevationDeg": 90.0,
+  "preGuardSec": 300.0,
+  "postGuardSec": 0.0,
+  "allowedGapSec": 0.0
+ },
+ "windowsAny": [
+  {
+   "index": 1,
+   "startUtc": "2026-01-01T00:49:38Z",
+   "endUtc": "2026-01-01T00:55:29Z",
+   "durSec": 351.0,
+   "elevStartDeg": 11.8779,
+   "elevEndDeg": 5.015,
+   "illumStart": "SUNLIT",
+   "illumEnd": "SUNLIT"
   },
-  "windowsAny": [
-    {"index": 1, "startUtc": "2026-01-01T00:49:36Z", "endUtc": "2026-01-01T00:55:40Z", "durSec": 364.0, "elevStartDeg": 12.0729, "elevEndDeg": 5.0049, "illumStart": "SUNLIT", "illumEnd": "SUNLIT"},
-    {"index": 2, "startUtc": "2026-01-01T02:41:35Z", "endUtc": "2026-01-01T02:52:58Z", "durSec": 683.0, "elevStartDeg": 25.8725, "elevEndDeg": 5.0531, "illumStart": "SUNLIT", "illumEnd": "SUNLIT"},
-    {"index": 3, "startUtc": "2026-01-01T04:33:44Z", "endUtc": "2026-01-01T04:45:37Z", "durSec": 713.0, "elevStartDeg": 30.5269, "elevEndDeg": 5.0086, "illumStart": "SUNLIT", "illumEnd": "SUNLIT"},
-    {"index": 4, "startUtc": "2026-01-01T16:46:25Z", "endUtc": "2026-01-01T16:52:22Z", "durSec": 357.0, "elevStartDeg": 13.0686, "elevEndDeg": 5.0114, "illumStart": "UMBRA", "illumEnd": "UMBRA"},
-    {"index": 5, "startUtc": "2026-01-01T18:34:15Z", "endUtc": "2026-01-01T18:46:29Z", "durSec": 734.0, "elevStartDeg": 34.0583, "elevEndDeg": 5.0450, "illumStart": "UMBRA", "illumEnd": "SUNLIT"},
-    {"index": 6, "startUtc": "2026-01-01T20:28:11Z", "endUtc": "2026-01-01T20:38:24Z", "durSec": 613.0, "elevStartDeg": 21.8400, "elevEndDeg": 5.0429, "illumStart": "UMBRA", "illumEnd": "SUNLIT"},
-    {"index": 7, "startUtc": "2026-01-01T22:26:13Z", "endUtc": "2026-01-01T22:30:49Z", "durSec": 276.0, "elevStartDeg": 9.9869, "elevEndDeg": 5.0245, "illumStart": "SUNLIT", "illumEnd": "SUNLIT"}
-  ],
-  "windowsShadowPreGuard300": [
-    {"index": 1, "startUtc": "2026-01-01T16:41:25Z", "endUtc": "2026-01-01T16:52:22Z", "durSec": 657.0, "elevStartDeg": 5.0262, "elevEndDeg": 5.0114, "illumStart": "UMBRA", "illumEnd": "UMBRA"},
-    {"index": 2, "startUtc": "2026-01-01T18:29:15Z", "endUtc": "2026-01-01T18:45:51Z", "durSec": 996.0, "elevStartDeg": 5.0491, "elevEndDeg": 7.4600, "illumStart": "UMBRA", "illumEnd": "UMBRA"},
-    {"index": 3, "startUtc": "2026-01-01T20:23:11Z", "endUtc": "2026-01-01T20:34:34Z", "durSec": 683.0, "elevStartDeg": 5.0033, "elevEndDeg": 17.7730, "illumStart": "UMBRA", "illumEnd": "UMBRA"},
-    {"index": 4, "startUtc": "2026-01-01T22:21:13Z", "endUtc": "2026-01-01T22:23:18Z", "durSec": 125.0, "elevStartDeg": 5.0001, "elevEndDeg": 8.2257, "illumStart": "UMBRA", "illumEnd": "UMBRA"}
-  ],
-  "v5ZeroChangeEvidence": {
-    "claim": "2.3 下传链路在 T31—T38 判定链对齐期间零变化（方案 B5/V5）",
-    "method": "同一 DownlinkProbe 在对齐改动前（2026-12-20 基线 downlink-probe-new.out）与 T39 复跑（HEAD=3510e27，downlink-probe-t39.out）各执行一次，去除以 HH:MM:SS.SSS 开头的运行日志时间戳行后逐行比较",
-    "baselineRawSha256": "8fe4b0925554b16316d7ed149688fc68479cc63eca62f362a47bede244d22843",
-    "rerunRawSha256": "f7888a1095b571867acd473c1a312fba4dd60f8c23f990a75ae351a04e71da9a",
-    "filteredSha256Both": "c9c39dbfd403c07f1ff4d4feae1bfa2e9ffed40851613fcb4e91202da2b8ef77",
-    "filteredLineCount": 17,
-    "comparisonResult": "cmp 逐字节一致；原始文件 SHA 不同仅因两行运行日志的时间戳与 Orekit 数据目录路径",
-    "reason": "生产下传主链路只判站点仰角与圆柱影卫星光照（sunDirectionTeme 未改）；载荷判定链改动不触及 DownlinkPlanner 与 IlluminationRequirement"
+  {
+   "index": 2,
+   "startUtc": "2026-01-01T02:41:25Z",
+   "endUtc": "2026-01-01T02:52:36Z",
+   "durSec": 671.0,
+   "elevStartDeg": 25.6739,
+   "elevEndDeg": 5.0486,
+   "illumStart": "SUNLIT",
+   "illumEnd": "SUNLIT"
+  },
+  {
+   "index": 3,
+   "startUtc": "2026-01-01T04:33:22Z",
+   "endUtc": "2026-01-01T04:45:09Z",
+   "durSec": 707.0,
+   "elevStartDeg": 31.0515,
+   "elevEndDeg": 5.0605,
+   "illumStart": "SUNLIT",
+   "illumEnd": "SUNLIT"
+  },
+  {
+   "index": 4,
+   "startUtc": "2026-01-01T06:29:20Z",
+   "endUtc": "2026-01-01T06:29:59Z",
+   "durSec": 39.0,
+   "elevStartDeg": 5.6947,
+   "elevEndDeg": 5.0039,
+   "illumStart": "SUNLIT",
+   "illumEnd": "SUNLIT"
+  },
+  {
+   "index": 5,
+   "startUtc": "2026-01-01T16:45:50Z",
+   "endUtc": "2026-01-01T16:50:12Z",
+   "durSec": 262.0,
+   "elevStartDeg": 10.4902,
+   "elevEndDeg": 5.0242,
+   "illumStart": "UMBRA",
+   "illumEnd": "UMBRA"
+  },
+  {
+   "index": 6,
+   "startUtc": "2026-01-01T18:32:39Z",
+   "endUtc": "2026-01-01T18:44:42Z",
+   "durSec": 723.0,
+   "elevStartDeg": 33.4604,
+   "elevEndDeg": 5.0126,
+   "illumStart": "UMBRA",
+   "illumEnd": "SUNLIT"
+  },
+  {
+   "index": 7,
+   "startUtc": "2026-01-01T20:25:55Z",
+   "endUtc": "2026-01-01T20:36:30Z",
+   "durSec": 635.0,
+   "elevStartDeg": 23.5802,
+   "elevEndDeg": 5.0152,
+   "illumStart": "UMBRA",
+   "illumEnd": "SUNLIT"
+  },
+  {
+   "index": 8,
+   "startUtc": "2026-01-01T22:23:29Z",
+   "endUtc": "2026-01-01T22:28:29Z",
+   "durSec": 300.0,
+   "elevStartDeg": 10.6219,
+   "elevEndDeg": 5.0151,
+   "illumStart": "SUNLIT",
+   "illumEnd": "SUNLIT"
   }
+ ],
+ "windowsShadowPreGuard300": [
+  {
+   "index": 1,
+   "startUtc": "2026-01-01T16:40:50Z",
+   "endUtc": "2026-01-01T16:50:12Z",
+   "durSec": 562.0,
+   "elevStartDeg": 5.0227,
+   "elevEndDeg": 5.0242,
+   "illumStart": "UMBRA",
+   "illumEnd": "UMBRA"
+  },
+  {
+   "index": 2,
+   "startUtc": "2026-01-01T18:27:39Z",
+   "endUtc": "2026-01-01T18:44:05Z",
+   "durSec": 986.0,
+   "elevStartDeg": 5.0449,
+   "elevEndDeg": 7.357,
+   "illumStart": "UMBRA",
+   "illumEnd": "UMBRA"
+  },
+  {
+   "index": 3,
+   "startUtc": "2026-01-01T20:20:55Z",
+   "endUtc": "2026-01-01T20:32:38Z",
+   "durSec": 703.0,
+   "elevStartDeg": 5.021,
+   "elevEndDeg": 18.9109,
+   "illumStart": "UMBRA",
+   "illumEnd": "UMBRA"
+  },
+  {
+   "index": 4,
+   "startUtc": "2026-01-01T22:18:29Z",
+   "endUtc": "2026-01-01T22:21:11Z",
+   "durSec": 162.0,
+   "elevStartDeg": 5.0162,
+   "elevEndDeg": 9.2684,
+   "illumStart": "UMBRA",
+   "illumEnd": "UMBRA"
+  }
+ ],
+ "v5ZeroChangeEvidence": {
+  "claim": "2.3 下传链路在 T31—T38 判定链对齐期间零变化（方案 B5/V5）",
+  "method": "同一 DownlinkProbe 在对齐改动前（2026-12-20 基线 downlink-probe-new.out）与 T39 复跑（HEAD=3510e27，downlink-probe-t39.out）各执行一次，去除以 HH:MM:SS.SSS 开头的运行日志时间戳行后逐行比较",
+  "baselineRawSha256": "8fe4b0925554b16316d7ed149688fc68479cc63eca62f362a47bede244d22843",
+  "rerunRawSha256": "f7888a1095b571867acd473c1a312fba4dd60f8c23f990a75ae351a04e71da9a",
+  "filteredSha256Both": "c9c39dbfd403c07f1ff4d4feae1bfa2e9ffed40851613fcb4e91202da2b8ef77",
+  "filteredLineCount": 17,
+  "comparisonResult": "cmp 逐字节一致；原始文件 SHA 不同仅因两行运行日志的时间戳与 Orekit 数据目录路径",
+  "reason": "生产下传主链路只判站点仰角与圆柱影卫星光照（sunDirectionTeme 未改）；载荷判定链改动不触及 DownlinkPlanner 与 IlluminationRequirement",
+  "note": "V5 口径更新（2026-12-26）：下传链路代码自 T39 以来零改动（SHA-256 对照仍成立），但 J2 归一化修复改变了 KEPLER_6 卫星轨道，本场景窗口随之物理移动——\"零变化\"仅指链路实现，不再指窗口数值；旧对照记录见 git 历史"
+ },
+ "j2NormalizationFix": true,
+ "j2FixNote": "2026-12-26 修复 KeplerOrbitStateProvider 的 C20 归一化缺陷（J2 强度 sqrt5 倍）后全量重录：SAT-A 为 KEPLER_6 六根数，窗口随修复物理移动（ANY 7→8 个、SHADOW 4→4 个但时刻移动）；下传链路代码零改动，变化全部来自卫星轨道物理修正；旧版数值见 2026-12-25 版（git 历史）"
 }

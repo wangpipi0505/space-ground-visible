@@ -579,6 +579,8 @@ public final class GroundWindowProbe {
         Vector3 satellite;
         Vector3 velocity;
         Vector3 target;
+        /** 目标惯性速度（轨迹相邻采样差分，A1/T33 矢量法输入）。 */
+        Vector3 targetVelocity;
         Vector3 los;
         Vector3 previousLos;
         Vector3 unit;
@@ -614,13 +616,15 @@ public final class GroundWindowProbe {
         }
 
         boolean rateOk(PayloadConstraint constraint) {
-            return PayloadConstraintMath.insideRate(rate, previousLos, elapsed, constraint);
+            // A1/T33：insideRate 收敛为双参（矢量 ω 已含相对速度），previousLos/elapsed 仅留作显示
+            return PayloadConstraintMath.insideRate(rate, constraint);
         }
 
-        /** 与搜索完全相同的标准判定入口。 */
+        /** 与搜索完全相同的标准判定入口（A3/T35：太阳方向与本影豁免在入口内统一处理）。 */
         boolean visible(PayloadConstraint constraint) {
-            return isStandardTargetObservable(legacy(satellite), velocity, legacy(target), constraint, absoluteTime,
-                    previousLos, elapsed);
+            // A1/T33：目标速度按生产差分口径（轨迹相邻采样中心差分，端点单侧）
+            return isStandardTargetObservable(legacy(satellite), velocity, legacy(target), targetVelocity,
+                    constraint, absoluteTime);
         }
     }
 
@@ -635,6 +639,26 @@ public final class GroundWindowProbe {
                 OrbitDefinition.Frame.J2000);
         OrbitCalculator.Vector3 target = ballisticPointToEciAtTime(point, sample.absoluteTime);
         sample.target = toDomainVector(target);
+        // 目标惯性速度：相邻轨迹采样中心差分（端点单侧），与生产"轨迹速度列缺失时差分"口径一致
+        if (index > 0 && index + 1 < samples.size()) {
+            BallisticPoint nextPoint = samples.get(index + 1);
+            BallisticPoint prevPoint = samples.get(index - 1);
+            double dtSec = nextPoint.tSec - prevPoint.tSec;
+            OrbitCalculator.Vector3 nextEci = ballisticPointToEciAtTime(nextPoint, launchJ2000Sec + nextPoint.tSec);
+            OrbitCalculator.Vector3 prevEci = ballisticPointToEciAtTime(prevPoint, launchJ2000Sec + prevPoint.tSec);
+            sample.targetVelocity = toDomainVector(nextEci.subtract(prevEci).scale(1.0 / dtSec));
+        } else if (index + 1 < samples.size()) {
+            BallisticPoint nextPoint = samples.get(index + 1);
+            double dtSec = nextPoint.tSec - point.tSec;
+            sample.targetVelocity = toDomainVector(
+                    ballisticPointToEciAtTime(nextPoint, launchJ2000Sec + nextPoint.tSec).subtract(target)
+                            .scale(1.0 / dtSec));
+        } else {
+            BallisticPoint prevPoint = samples.get(index - 1);
+            double dtSec = point.tSec - prevPoint.tSec;
+            sample.targetVelocity = toDomainVector(target.subtract(
+                    ballisticPointToEciAtTime(prevPoint, launchJ2000Sec + prevPoint.tSec)).scale(1.0 / dtSec));
+        }
         OrbitCalculator.Vector3 los = target.subtract(satellite);
         sample.los = toDomainVector(los);
         sample.range = sample.los.norm();
@@ -655,7 +679,9 @@ public final class GroundWindowProbe {
                     .subtract(propagateAtAbsolute(elements, previousTime, MODEL)));
             sample.elapsed = point.tSec - previous.tSec;
         }
-        sample.rate = PayloadConstraintMath.lineOfSightRate(sample.los, sample.previousLos, sample.elapsed);
+        // A1/T33：显示列与生产判定同源——矢量法视线角速度（含目标相对速度）
+        sample.rate = PayloadConstraintMath.lineOfSightAngularRateDegPerSec(sample.los,
+                sample.targetVelocity.subtract(sample.velocity));
         sample.sunAngleDeg = sample.los.angleDeg(sample.sun);
         sample.losSunCos = sample.los.dot(sample.sun) / sample.los.norm();
         sample.losPrevCos = sample.previousLos == null ? Double.NaN

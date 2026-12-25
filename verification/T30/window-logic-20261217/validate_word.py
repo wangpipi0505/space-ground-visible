@@ -113,9 +113,9 @@ def main():
           sum(p.style.name == "Title" for p in doc.paragraphs) == 1
           and sum(p.style.name == "Heading 1" for p in doc.paragraphs) == 9
           and sum(p.style.name == "Heading 2" for p in doc.paragraphs) == 30)
-    check("表格 25 张、题注 31 条（图 6 + 表 25）、OLE 对象 6 个、原生 OMML 公式 247 个",
-          len(doc.tables) == 25
-          and sum(p.style.name == "题注文本" for p in doc.paragraphs) == 31
+    check("表格 26 张、题注 32 条（图 6 + 表 26）、OLE 对象 6 个、原生 OMML 公式 247 个",
+          len(doc.tables) == 26
+          and sum(p.style.name == "题注文本" for p in doc.paragraphs) == 32
           and sum(len(p._element.xpath(".//w:object")) for p in doc.paragraphs) == 6
           and len(list(doc.element.body.iter(qn("m:oMath")))) == 247)
 
