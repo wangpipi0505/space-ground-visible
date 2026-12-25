@@ -1,0 +1,93 @@
+{
+  "baseline": "space-scene-golden",
+  "generatedAt": "2026-12-25",
+  "headCommit": "3510e27",
+  "driver": "verification/runtime/window-logic-20261217/T35SpaceProbe.java",
+  "rawOutput": "verification/runtime/window-logic-20261217/space-probe-t39.out（不入库，数值已全量抄录于此）",
+  "scenario": {
+    "description": "虚构双星：观测星 A 半长轴 7000 km、平近点角 0°，目标 B 半长轴 7100 km、平近点角 352°；共用偏心率 0、倾角 35°、升交点赤经 155°、近地点幅角 0°、历元 2026-01-01T00:00:00Z；外推 KEPLER_6（EME2000 J2 RK4 10s，转 TEME）",
+    "observationWindow": "2026-01-01T00:00:00Z ~ 2026-01-01T01:30:00Z（候选偏移 −300/0/+300 秒）",
+    "coarseStepSec": 60.0,
+    "fineStepSec": 1.0,
+    "minEventSec": 10.0,
+    "illuminationCombination": "ANY",
+    "payloadGROUND": {"distanceKm": [1000, 4000], "azimuth": null, "elevationDeg": [-91, 0], "angleRateDegPerSec": 1.0, "sunAvoidHalfAngleDeg": 45.0},
+    "payloadSPACE": {"distanceKm": [1000, 4000], "azimuthDeg": [90, 270], "elevationDeg": [-4, 60], "angleRateDegPerSec": 0.3, "sunAvoidHalfAngleDeg": 90.0, "startupAngleRateDegPerSec": 0.07}
+  },
+  "step1ControllerWindows": {
+    "GROUND": {
+      "offset-300": {"windowUtc": ["00:21:19", "01:25:00"], "sumSec": 3821},
+      "offset0": {"windowUtc": ["00:21:19", "01:30:00"], "sumSec": 4121},
+      "offset+300": {"windowUtc": ["00:21:19", "01:35:00"], "sumSec": 4421},
+      "best": "+300 bestVisibleDurationSec=4421"
+    },
+    "SPACE": {
+      "offset-300": {"arcsUtc": [["00:01:12", "00:39:19"], ["01:13:12", "01:20:48"]], "sumSec": 2743},
+      "offset0": {"arcsUtc": [["00:01:12", "00:39:19"], ["01:13:12", "01:20:48"]], "sumSec": 2743},
+      "offset+300": {"arcsUtc": [["00:05:00", "00:39:19"], ["01:13:12", "01:20:48"]], "sumSec": 2515},
+      "best": "-300 bestVisibleDurationSec=2743"
+    }
+  },
+  "step2DomainArcsWithIlluminationOffset0": {
+    "pairA-GROUND": [
+      {"relSec": [1279, 4377], "observer": "阳照", "target": "阳照"},
+      {"relSec": [4377, 4392], "observer": "半影", "target": "阳照"},
+      {"relSec": [4392, 4656], "observer": "本影", "target": "阳照"},
+      {"relSec": [4656, 4672], "observer": "本影", "target": "半影"},
+      {"relSec": [4672, 5400], "observer": "本影", "target": "本影"}
+    ],
+    "pairA-SPACE": [
+      {"relSec": [72, 258], "observer": "本影", "target": "本影"},
+      {"relSec": [258, 273], "observer": "半影", "target": "本影"},
+      {"relSec": [273, 345], "observer": "阳照", "target": "本影"},
+      {"relSec": [345, 361], "observer": "阳照", "target": "半影"},
+      {"relSec": [361, 2359], "observer": "阳照", "target": "阳照"},
+      {"relSec": [4392, 4656], "observer": "本影", "target": "阳照"},
+      {"relSec": [4656, 4672], "observer": "本影", "target": "半影"},
+      {"relSec": [4672, 4848], "observer": "本影", "target": "本影"}
+    ]
+  },
+  "step3BoundarySamples": [
+    {"t": 0, "rangeKm": 988.6121, "azDeg": 180.0000, "elDeg": 1.791316, "rateDegSec": 0.060177, "sunDeg": 113.6572, "observerIllum": "UMBRA", "targetIllum": "UMBRA", "groundVisible": false, "spaceVisible": false},
+    {"t": 71, "rangeKm": 999.8732, "azDeg": 180.0000, "elDeg": 1.679659, "rateDegSec": 0.060209, "sunDeg": 116.0811, "observerIllum": "UMBRA", "targetIllum": "UMBRA", "groundVisible": false, "spaceVisible": false},
+    {"t": 72, "rangeKm": 1000.0316, "azDeg": 180.0000, "elDeg": 1.678102, "rateDegSec": 0.060209, "sunDeg": 116.1146, "observerIllum": "UMBRA", "targetIllum": "UMBRA", "groundVisible": false, "spaceVisible": true},
+    {"t": 73, "rangeKm": 1000.1900, "azDeg": 180.0000, "elDeg": 1.676545, "rateDegSec": 0.060209, "sunDeg": 116.1480, "observerIllum": "UMBRA", "targetIllum": "UMBRA", "groundVisible": false, "spaceVisible": true},
+    {"t": 1278, "rangeKm": 1188.9345, "azDeg": 179.9977, "elDeg": 0.000714, "rateDegSec": 0.060692, "sunDeg": 127.3846, "observerIllum": "SUNLIT", "targetIllum": "SUNLIT", "groundVisible": false, "spaceVisible": true},
+    {"t": 1279, "rangeKm": 1189.0910, "azDeg": 179.9976, "elDeg": -0.000576, "rateDegSec": 0.060692, "sunDeg": 127.3638, "observerIllum": "SUNLIT", "targetIllum": "SUNLIT", "groundVisible": true, "spaceVisible": true},
+    {"t": 2358, "rangeKm": 1360.5146, "azDeg": 179.9766, "elDeg": -1.326395, "rateDegSec": 0.061135, "sunDeg": 90.0208, "observerIllum": "SUNLIT", "targetIllum": "SUNLIT", "groundVisible": true, "spaceVisible": true},
+    {"t": 2359, "rangeKm": 1360.6760, "azDeg": 179.9766, "elDeg": -1.327554, "rateDegSec": 0.061135, "sunDeg": 89.9801, "observerIllum": "SUNLIT", "targetIllum": "SUNLIT", "groundVisible": true, "spaceVisible": false},
+    {"t": 4391, "rangeKm": 1690.2121, "azDeg": 179.9883, "elDeg": -3.537420, "rateDegSec": 0.060984, "sunDeg": 56.4002, "observerIllum": "PENUMBRA", "targetIllum": "SUNLIT", "groundVisible": true, "spaceVisible": false},
+    {"t": 4392, "rangeKm": 1690.3740, "azDeg": 179.9883, "elDeg": -3.538462, "rateDegSec": 0.060983, "sunDeg": 56.4276, "observerIllum": "UMBRA", "targetIllum": "SUNLIT", "groundVisible": true, "spaceVisible": true},
+    {"t": 4847, "rangeKm": 1764.0282, "azDeg": 180.0098, "elDeg": -3.999169, "rateDegSec": 0.060918, "sunDeg": 71.6432, "observerIllum": "UMBRA", "targetIllum": "UMBRA", "groundVisible": true, "spaceVisible": true},
+    {"t": 4848, "rangeKm": 1764.1899, "azDeg": 180.0099, "elDeg": -4.000146, "rateDegSec": 0.060918, "sunDeg": 71.6810, "observerIllum": "UMBRA", "targetIllum": "UMBRA", "groundVisible": true, "spaceVisible": false},
+    {"t": 5400, "rangeKm": 1853.1909, "azDeg": 180.0364, "elDeg": -4.510395, "rateDegSec": 0.060918, "sunDeg": 93.7314, "observerIllum": "UMBRA", "targetIllum": "UMBRA", "groundVisible": false, "spaceVisible": false}
+  ],
+  "step3Notes": [
+    "t=4391 观测星 PENUMBRA、t=4392 本影——观测星本影豁免太阳回避使 SPACE 弧段在 4392 s 重新开窗（对空 90° 回避锥内 56.43°）",
+    "t=4848 俯仰 −4.000146 低于 −4 下限，SPACE 第 2 弧段结束；GROUND 全程连续到时段终点",
+    "t=1279 俯仰由 +0.000714 转负（进入对地俯仰窗口 [−91,0]），GROUND 开窗"
+  ],
+  "step4SinglePoint2359": {
+    "pAKm": [3926.725527307, -5316.163651623, 2210.936283191],
+    "pBKm": [2834.164904421, -5816.332552563, 2849.357402718],
+    "vAKmPerSec": [5.983260602, 2.927442270, -3.611730354],
+    "vBKmPerSec": [6.645629122, 1.749447237, -3.057184326],
+    "vADiffKmPerSec": [5.983259448, 2.927441730, -3.611729630],
+    "LKm": [-1092.560622886, -500.168900940, 638.421119528],
+    "previousLKm": [-1093.222275196, -498.990758656, 637.866267810],
+    "sunUnit": [0.183967610, -0.901832597, -0.390965325],
+    "rtnR": [0.563444218, -0.762814118, 0.317246331],
+    "rtnT": [0.790210982, 0.385577098, -0.476336967],
+    "rtnN": [0.241033644, 0.519080844, 0.820035280],
+    "lUnitRTN": [-0.023168123, -0.999731500, 0.000408531],
+    "ellipsoidClear": true,
+    "losSunCos": 3.4713071603721060e-04,
+    "losPrevCos": 9.9999943074597750e-01,
+    "geometry": {"rangeKm": 1360.675997, "azDeg": 179.9765866, "elDeg": -1.3275545, "sunDeg": 89.9801109, "vectorRateDegSec": 0.0611353, "differenceRateDegSec": 0.0611351},
+    "observerIllumination": "SUNLIT",
+    "targetIllumination": "SUNLIT",
+    "groundVisible": true,
+    "spaceVisible": false,
+    "spaceRejection": "SUN_AVOIDANCE（太阳夹角 89.9801109° 未达到 90° 严格大于）"
+  }
+}

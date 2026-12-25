@@ -1,0 +1,37 @@
+{
+  "baseline": "sun-de405-golden",
+  "generatedAt": "2026-12-25",
+  "headCommit": "3510e27",
+  "driver": "verification/T30/window-logic-20261217/SunCompareProbe.java",
+  "rawOutput": "verification/runtime/window-logic-20261217/sun-compare-t39.out（不入库；与 T31 冻结基线 sun-compare-t31.out 去时间戳后逐行一致）",
+  "claim": "A4/T31 太阳方向统一 DE405：生产唯一来源为 JPL DE405（弹道口径 EME2000 帧链、空间口径 TEME 整秒缓存），退役解析式仅作对照",
+  "columns": {
+    "analyticVsProductionDeg": "退役解析式 vs 生产 DE405/EME2000（2026 年约 0.36° 岁差量级帧错位被本次切换修正）",
+    "temeVsJ2000Deg": "DE405/TEME vs DE405/EME2000（纯帧旋转差）",
+    "analyticVsTemeDeg": "退役解析式 vs DE405/TEME（星历差，与改造前实测一致）"
+  },
+  "samples": [
+    {"date": "2026-01-01", "analyticVsProductionDeg": 0.358382, "temeVsJ2000Deg": 0.363501, "analyticVsTemeDeg": 0.005731},
+    {"date": "2026-02-01", "analyticVsProductionDeg": 0.362488, "temeVsJ2000Deg": 0.364763, "analyticVsTemeDeg": 0.002812},
+    {"date": "2026-03-01", "analyticVsProductionDeg": 0.365310, "temeVsJ2000Deg": 0.365831, "analyticVsTemeDeg": 0.000595},
+    {"date": "2026-03-20", "analyticVsProductionDeg": 0.367548, "temeVsJ2000Deg": 0.366511, "analyticVsTemeDeg": 0.001258},
+    {"date": "2026-04-01", "analyticVsProductionDeg": 0.368870, "temeVsJ2000Deg": 0.366967, "analyticVsTemeDeg": 0.002238},
+    {"date": "2026-05-01", "analyticVsProductionDeg": 0.369998, "temeVsJ2000Deg": 0.368093, "analyticVsTemeDeg": 0.002965},
+    {"date": "2026-06-01", "analyticVsProductionDeg": 0.369690, "temeVsJ2000Deg": 0.369325, "analyticVsTemeDeg": 0.002771},
+    {"date": "2026-06-21", "analyticVsProductionDeg": 0.366543, "temeVsJ2000Deg": 0.370142, "analyticVsTemeDeg": 0.004553},
+    {"date": "2026-07-01", "analyticVsProductionDeg": 0.368262, "temeVsJ2000Deg": 0.370548, "analyticVsTemeDeg": 0.003416},
+    {"date": "2026-08-01", "analyticVsProductionDeg": 0.366744, "temeVsJ2000Deg": 0.371778, "analyticVsTemeDeg": 0.005325},
+    {"date": "2026-09-01", "analyticVsProductionDeg": 0.365333, "temeVsJ2000Deg": 0.372945, "analyticVsTemeDeg": 0.007623},
+    {"date": "2026-09-23", "analyticVsProductionDeg": 0.362465, "temeVsJ2000Deg": 0.373783, "analyticVsTemeDeg": 0.011353},
+    {"date": "2026-11-01", "analyticVsProductionDeg": 0.368068, "temeVsJ2000Deg": 0.375253, "analyticVsTemeDeg": 0.007551},
+    {"date": "2026-12-01", "analyticVsProductionDeg": 0.371649, "temeVsJ2000Deg": 0.376435, "analyticVsTemeDeg": 0.005552}
+  ],
+  "summary": {
+    "samples": 14,
+    "maxAnalyticVsProductionDeg": 0.371649,
+    "maxTemeVsJ2000Deg": 0.376435,
+    "maxAnalyticVsTemeDeg": 0.011353,
+    "de405File": "backend/orekit-data/unxp2000.405，4666512 字节，SHA-256 前缀 83EB7159D065",
+    "timeChain": "弹道旧 J2000 秒零点 = UTC 2000-01-01T12:00:00Z（LegacyJ2000Time.j2000ToInstant 权威转换），禁止按 TT/TDB 解释"
+  }
+}

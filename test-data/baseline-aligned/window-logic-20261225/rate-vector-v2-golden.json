@@ -1,0 +1,29 @@
+{
+  "baseline": "rate-vector-v2-golden",
+  "generatedAt": "2026-12-25",
+  "headCommit": "3510e27",
+  "driver": "backend/src/test/java/com/runisys/orbit/spacevisibility/domain/space/visibility/VectorRateConvergenceTest.java",
+  "rawOutput": "verification/runtime/window-logic-20261217/v4v2-t39.out",
+  "claim": "A1/T33 视线角速度改矢量法 ω=|r×v|/|r|²；差分 vs 矢量收敛对照通过方案量化验收 V2（Δt=1s <1%、Δt=0.1s <0.1%，整体随步长趋近）",
+  "scenario": "WinTool 窗口 4 同源 TLE 对，240 样本 × 5 s",
+  "convergenceTable": [
+    {"deltaSec": 30.0, "maxRelativeDiff": 3.157621e-02, "percent": 3.1576},
+    {"deltaSec": 10.0, "maxRelativeDiff": 1.067860e-02, "percent": 1.0679},
+    {"deltaSec": 3.0, "maxRelativeDiff": 3.221175e-03, "percent": 0.3221},
+    {"deltaSec": 1.0, "maxRelativeDiff": 1.076771e-03, "percent": 0.1077},
+    {"deltaSec": 0.3, "maxRelativeDiff": 3.247765e-04, "percent": 0.0325},
+    {"deltaSec": 0.1, "maxRelativeDiff": 1.098597e-04, "percent": 0.0110}
+  ],
+  "maxVectorRateDegPerSec": 0.1378,
+  "boundarySemantics": "ω < L 严格（ω≥L 拒绝，A6/T34）；SPACE 0/−1 不限在输入归一层转为 Double.MAX_VALUE；GROUND 0 为真零上限；速度缺失/非有限判不可见并标注 RATE_LIMIT/原因",
+  "firstPointNote": "矢量法每时刻可判定，首点自动放行语义随之消失（地面场景 t=0 矢量角速度 0.10877°/s，见 ground-scene-golden.json）",
+  "velocitySourceMatrix": {
+    "TLE档": "SGP4 getPVCoordinates().getVelocity() 瞬时速度（TEME 原生输出帧=接口合同帧）",
+    "六根数档": "RK4 积分状态速度经 SpaceTimeFrames.eme2000ToTeme 完整 PV 变换",
+    "弹道二体": "活力公式精确导数",
+    "弹道J2长期": "位置公式对时间精确导数（Ω̇/ω̇/Ṁ 漂移项全计入）",
+    "导弹轨迹": "ECI/ECEF 速度列优先（经同刻 ECEF→ECI 旋转+ω×r 自转项），缺列按相邻点差分并把来源写入 targetVelocitySource 元数据",
+    "地面目标": "v=ω_earth×r_ecef 经 GMST 链转惯性系",
+    "contractTest": "InstantaneousVelocityContractTest 6 项冻结“瞬时速度≠默认中心差分”；默认中心差分已显式命名降级为测试/兼容工具"
+  }
+}

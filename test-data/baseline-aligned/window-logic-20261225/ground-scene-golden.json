@@ -1,0 +1,85 @@
+{
+  "baseline": "ground-scene-golden",
+  "generatedAt": "2026-12-25",
+  "headCommit": "3510e27",
+  "driver": "verification/runtime/window-logic-20261217/T35GroundProbe.java",
+  "rawOutput": "verification/runtime/window-logic-20261217/ground-probe-t39.out（不入库，数值已全量抄录于此；与冻结基线 ground-probe-t35-after.out 去时间戳后仅 3 行 elapsedMs 与 1 处太阳方向第 9 位小数缓存噪声不同，全部数值一致）",
+  "scenario": {
+    "description": "示例弹道 trajectory-0.1s-standard.csv：参考历元 2026/07/01 07:57:00.000 UTC，8560 点，间隔 0.1 秒，飞行 855.9 秒，发射点北纬 38.70°、东经 111.57°；双星 SAT-A（平近点角 30°）/ SAT-B（0°），半长轴 7530612 m、偏心率 0.00085、倾角 64.8°、升交点赤经 120°、近地点幅角 270°、历元 2026/07/01 10:00:00 UTC；J2 数值积分",
+    "candidateOffsets": "361 个（−500 ~ +3100 秒，步长 10 秒）",
+    "sampleStepSec": 1.0,
+    "payloadsDefault": "每星默认对地（方位不限、俯仰 −91~0、速率 1°/s、太阳 45°）+ 默认对空（方位 90~270、俯仰 −4~60、速率 0.3°/s、太阳 90°）；旧对地监视锥（57.5°/65°）仅作普查对照，不参与判定（视场锥已回退）"
+  },
+  "step1PageDefaultSearch": {
+    "GROUND": {"bestOffsetSec": 2610, "bestLaunchUtc": "2026/07/01 08:40:30.000", "bestTotalSec": 1328.9, "withWindows": 180, "offsetRange": [1310, 3100],
+      "arcs": [
+        {"satellite": "SAT-A", "relSec": [0.0, 289.0], "durSec": 289.0, "points": 290, "utc": ["2026/07/01 08:40:30.000", "2026/07/01 08:45:19.000"]},
+        {"satellite": "SAT-B", "relSec": [235.0, 665.0], "durSec": 430.0, "points": 431, "utc": ["2026/07/01 08:44:25.000", "2026/07/01 08:51:35.000"]},
+        {"satellite": "SAT-A", "relSec": [314.0, 750.0], "durSec": 436.0, "points": 437, "utc": ["2026/07/01 08:45:44.000", "2026/07/01 08:53:00.000"]},
+        {"satellite": "SAT-B", "relSec": [682.0, 855.9], "durSec": 173.9, "points": 175, "utc": ["2026/07/01 08:51:52.000", "2026/07/01 08:54:45.900"]}
+      ],
+      "neighbours": "+2580->1280.9 +2590->1295.9 +2600->1314.9 +2610->1328.9 +2620->1316.9 +2630->1296.9 +2640->1281.9"},
+    "SPACEDefault": {"bestOffsetSec": -500, "bestTotalSec": 0.0, "withWindows": 0}
+  },
+  "step1bPageInitialExample": {
+    "description": "页面初始示例配置：每星单个对空载荷、俯仰窗口 −90~0（对应天底离轴角 0~90°）",
+    "SPACE": {"bestOffsetSec": 2880, "bestLaunchUtc": "2026/07/01 08:45:00.000", "bestTotalSec": 244.0, "withWindows": 95,
+      "arcs": [
+        {"satellite": "SAT-A", "relSec": [33.0, 228.0], "durSec": 195.0, "points": 196, "utc": ["2026/07/01 08:45:33.000", "2026/07/01 08:48:48.000"]},
+        {"satellite": "SAT-B", "relSec": [585.0, 634.0], "durSec": 49.0, "points": 50, "utc": ["2026/07/01 08:54:45.000", "2026/07/01 08:55:34.000"]}
+      ],
+      "neighbours": "+2850->157.0 +2860->179.0 +2870->236.0 +2880->244.0 +2890->241.0 +2900->239.0 +2910->236.0"}
+  },
+  "step2DownLookingSpace": {
+    "description": "对空改朝下：俯仰 −60~−5、速率不限（−1）",
+    "SPACE": {"bestOffsetSec": 2780, "bestLaunchUtc": "2026/07/01 08:43:20.000", "bestTotalSec": 262.0, "withWindows": 100,
+      "arcs": [
+        {"satellite": "SAT-A", "relSec": [116.0, 281.0], "durSec": 165.0, "points": 166, "utc": ["2026/07/01 08:45:16.000", "2026/07/01 08:48:01.000"]},
+        {"satellite": "SAT-B", "relSec": [645.0, 742.0], "durSec": 97.0, "points": 98, "utc": ["2026/07/01 08:54:05.000", "2026/07/01 08:55:42.000"]}
+      ],
+      "neighbours": "+2750->249.0 +2760->253.0 +2770->258.0 +2780->262.0 +2790->262.0 +2800->259.0 +2810->258.0"}
+  },
+  "step3PhaseConstrained": {
+    "declaration": "弹道目标、助推 60 秒、再入自 800 秒起、最低海拔 0 米；每星另加对地精跟载荷（参数同默认对地）",
+    "GROUND": {"bestOffsetSec": 2610, "bestTotalSec": 1444.8,
+      "fineTrackingArcs": [
+        {"satellite": "SAT-A", "relSec": [0.0, 60.0], "durSec": 60.0, "role": "FINE_TRACKING", "phases": ["BOOST"]},
+        {"satellite": "SAT-B", "relSec": [800.0, 855.9], "durSec": 55.9, "role": "FINE_TRACKING", "phases": ["REENTRY"]}
+      ]},
+    "SPACE": {"bestOffsetSec": 2780, "bestTotalSec": 262.0, "withWindows": 91, "bothArcsInMidcourse": true}
+  },
+  "step4BoundaryPointsSatAOffset2610": [
+    {"t": 0.0, "utc": "2026/07/01 08:40:30.000", "rangeKm": 2647.310, "offNadirDeg": 54.379, "azDeg": 324.9743, "elDeg": -35.6207, "sunDeg": 156.3196, "vectorRateDegSec": 0.10877, "groundVisible": true, "spaceDownVisible": false, "spaceDefaultVisible": false},
+    {"t": 255.0, "utc": "2026/07/01 08:44:45.000", "rangeKm": 1083.852, "offNadirDeg": 47.011, "azDeg": 270.2357, "elDeg": -42.9887, "sunDeg": 145.4809, "vectorRateDegSec": 0.44555, "groundVisible": true, "spaceDownVisible": false, "spaceDefaultVisible": false},
+    {"t": 256.0, "utc": "2026/07/01 08:44:46.000", "rangeKm": 1080.251, "offNadirDeg": 47.082, "azDeg": 269.6841, "elDeg": -42.9177, "sunDeg": 145.0458, "vectorRateDegSec": 0.44860, "groundVisible": true, "spaceDownVisible": true, "spaceDefaultVisible": false},
+    {"t": 289.0, "utc": "2026/07/01 08:45:19.000", "rangeKm": 1000.972, "offNadirDeg": 50.962, "azDeg": 250.4530, "elDeg": -39.0383, "sunDeg": 129.1437, "vectorRateDegSec": 0.52414, "groundVisible": true, "spaceDownVisible": true, "spaceDefaultVisible": false},
+    {"t": 290.0, "utc": "2026/07/01 08:45:20.000", "rangeKm": 999.903, "offNadirDeg": 51.125, "azDeg": 249.8623, "elDeg": -38.8748, "sunDeg": 128.6272, "vectorRateDegSec": 0.52525, "groundVisible": false, "spaceDownVisible": false, "spaceDefaultVisible": false},
+    {"t": 313.0, "utc": "2026/07/01 08:45:43.000", "rangeKm": 999.188, "offNadirDeg": 55.424, "azDeg": 236.7807, "elDeg": -34.5757, "sunDeg": 116.6357, "vectorRateDegSec": 0.52445, "groundVisible": false, "spaceDownVisible": false, "spaceDefaultVisible": false},
+    {"t": 314.0, "utc": "2026/07/01 08:45:44.000", "rangeKm": 1000.203, "offNadirDeg": 55.628, "azDeg": 236.2438, "elDeg": -34.3723, "sunDeg": 116.1194, "vectorRateDegSec": 0.52325, "groundVisible": true, "spaceDownVisible": true, "spaceDefaultVisible": false},
+    {"t": 373.0, "utc": "2026/07/01 08:46:43.000", "rangeKm": 1195.778, "offNadirDeg": 66.510, "azDeg": 211.2885, "elDeg": -23.4896, "sunDeg": 90.1985, "vectorRateDegSec": 0.35109, "groundVisible": true, "spaceDownVisible": true, "spaceDefaultVisible": false},
+    {"t": 374.0, "utc": "2026/07/01 08:46:44.000", "rangeKm": 1200.984, "offNadirDeg": 66.646, "azDeg": 210.9768, "elDeg": -23.3537, "sunDeg": 89.8594, "vectorRateDegSec": 0.34764, "groundVisible": true, "spaceDownVisible": false, "spaceDefaultVisible": false},
+    {"t": 750.0, "utc": "2026/07/01 08:53:00.000", "rangeKm": 3998.124, "offNadirDeg": 58.644, "azDeg": 176.3004, "elDeg": -31.3563, "sunDeg": 60.1384, "vectorRateDegSec": 0.03646, "groundVisible": true, "spaceDownVisible": false, "spaceDefaultVisible": false},
+    {"t": 751.0, "utc": "2026/07/01 08:53:01.000", "rangeKm": 4005.508, "offNadirDeg": 58.619, "azDeg": 176.2749, "elDeg": -31.3808, "sunDeg": 60.1021, "vectorRateDegSec": 0.03661, "groundVisible": false, "spaceDownVisible": false, "spaceDefaultVisible": false}
+  ],
+  "step4BoundaryNotes": [
+    "t=0 首采样点矢量角速度 0.10877°/s（差分旧口径首点放行为 0；矢量法每时刻可判定，A1/T33）",
+    "t=289→290 视线距离 1000.972→999.903 km 跌破最近 1000 km，弧段 1 结束；t=313→314 距离 999.188→1000.203 km 恢复，弧段 2 开窗",
+    "t=750→751 视线距离 3998.124→4005.508 km 超过最远 4000 km，弧段 2 结束",
+    "t=256 SAT-B 对空朝下方位 269.6841° 落入 (90,270]；t=255 方位 270.2357° 超上限不可见（上限右闭语义）",
+    "t=373→374 太阳夹角 90.1985→89.8594° 跌破对空 90° 严格下限（θ>G），SAT-A 对空朝下第 1 段结束",
+    "t=742→743 SAT-B 对空朝下太阳夹角 90.0645→89.9176°，第 2 段结束"
+  ],
+  "step6ConeImpactSurvey": {
+    "note": "普查仅作口径对照（57.5°/65° 为已回退的旧对地监视锥），生产判定不含视场锥",
+    "standardVisibleSamples": 141403,
+    "insideCone57_5": 59835,
+    "insideCone65": 99345,
+    "visibleOutsideCone57_5": "81568 (57.68%)",
+    "visibleOutsideCone65": "42058 (29.74%)",
+    "totalAllStandardSec": 140968.5,
+    "candidatesWithWindowsStandard": 180,
+    "bestStandard": {"offset": 2610, "durSec": 1328.9},
+    "bestCone57_5": {"offset": 2450, "durSec": 621.9},
+    "bestCone65": {"offset": 3030, "durSec": 973.9}
+  }
+}

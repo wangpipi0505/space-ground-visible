@@ -1,0 +1,40 @@
+{
+  "baseline": "eclipse-tristate-v4-golden",
+  "generatedAt": "2026-12-25",
+  "headCommit": "3510e27",
+  "driver": "backend/src/test/java/com/runisys/orbit/spacevisibility/domain/space/illumination/SolarGeometrySphericalTriStateV4Test.java",
+  "rawOutput": "verification/runtime/window-logic-20261217/v4v2-t39.out（`mvn -o test -Dtest='VectorRateConvergenceTest,SolarGeometrySphericalTriStateV4Test'`，6 项全过）",
+  "claim": "A3/T35 载荷判定地影升级为球面三态模型；与两类非同源参考实现 1000 随机样本一致率 100%（方案量化验收 V4）",
+  "modelMetadata": {
+    "model": "spherical-tri-state",
+    "sunAngularRadiusDeg": 0.26666666666666666,
+    "sunAngularRadiusNote": "γ=16′ 内部常量（LEO 处太阳视半径；需求文档以 R⊙=6.957e8 m 反正弦表达，LEO 距日距离下即 16′）",
+    "earthRadiusM": 6378137,
+    "earthRadiusNote": "WGS84 赤道半径，与文档球体口径一致"
+  },
+  "randomConsistency": {
+    "randomSamples": 1000,
+    "reference": "disk-overlap-distance（独立圆盘重叠距离判别，与生产 acos/asin 公式及分类函数不同源、不共享代码）",
+    "seed": 20261225,
+    "matched": 1000,
+    "bandExcluded": 0,
+    "mismatched": 0,
+    "populationNote": "30% 深空 |P|∈[1.4e9,3.0e9] m（β≤γ 族）+ 70% 近地 |P|∈[6.6e6,4.2e7] m（β>γ 族）"
+  },
+  "analyticBoundarySamples": [
+    {"family": "2Re（β=30°）", "alphaDeg": 0, "expected": "UMBRA", "production": "UMBRA"},
+    {"family": "2Re（β=30°）", "alphaDeg": 29.5, "expected": "UMBRA", "production": "UMBRA"},
+    {"family": "2Re（β=30°）", "alphaDeg": "β−γ±1e-6", "expected": "β−γ−δ UMBRA / β−γ+δ PENUMBRA", "production": "一致"},
+    {"family": "2Re（β=30°）", "alphaDeg": "β+γ±1e-6", "expected": "β+γ−δ PENUMBRA / β+γ+δ SUNLIT", "production": "一致"},
+    {"family": "深空 2e9 m（β≈0.182712°）", "alphaDeg": "γ−β±1e-6", "expected": "γ−β−δ SUNLIT（环食区）/ γ−β+δ PENUMBRA", "production": "一致"},
+    {"family": "深空 2e9 m（β≈0.182712°）", "alphaDeg": "β+γ±1e-6", "expected": "β+γ−δ PENUMBRA / β+γ+δ SUNLIT", "production": "一致"},
+    {"family": "γ=0 二态退化", "alphaDeg": "β±1e-6", "expected": "α<β UMBRA / α≥β SUNLIT（α=β 归光照）", "production": "一致"}
+  ],
+  "scanStepBandSamples": [
+    {"rKm": 12756.3, "betaDeg": 30.0, "cases": ["β−γ∓1 扫描步 UMBRA/PENUMBRA", "β+γ∓1 扫描步 PENUMBRA/SUNLIT"]},
+    {"rKm": 2000000.0, "betaDeg": 0.182720475, "cases": ["γ−β∓1 扫描步 SUNLIT（环食区）/PENUMBRA", "β+γ∓1 扫描步 PENUMBRA/SUNLIT"]}
+  ],
+  "segmentationEvidence": "空间场景半影分段（space-probe-t39.out STEP2）：观测星 [258,273) 与 [4377,4392) 半影 15 s；目标 [345,361) 与 [4656,4672) 半影 16 s——半影带角宽 2γ=0.5333° 在该轨道约 0.035°/s 地心方向角速率下的渡越时间；半影按保守原则照常执行太阳回避",
+  "exemptionPolicy": "只有 UMBRA 豁免太阳回避；豁免主体=观测星（红方卫星），半影与光照（含 β≤γ 环食区按光照归类）均照常执行；待文档方书面确认（反馈清单 D3-8）",
+  "legacyNote": "带 Instant 的 illumination 重载保持 WGS84 椭球圆柱影二态，仅服务下传 WinTool 域（SHADOW=本影、半影不并入，经 WinTool 确认的语义）；椭球射线求交已退役为测试对照实现，不参与载荷判定生产"
+}

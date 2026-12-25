@@ -40,26 +40,31 @@ M_NS = "http://schemas.openxmlformats.org/officeDocument/2006/math"
 
 # Word 中表格要求有表题；表题只进入 Word 版式，不改 Markdown 正文。
 TABLE_CAPTIONS = [
-    "单时刻可见判定的六个条件",
+    "单时刻可见判定的地球遮挡闸门与五条件",
+    "各判定项的边界语义",
     "空间口径与弹道口径的遮挡边界对照",
+    "方位窗口的配置语义与判定示例",
     "对地与对空载荷的姿态窗口默认值",
-    "最大视线跟踪角速度计算的输入量与来源",
+    "视线角速度的惯性速度来源矩阵",
     "单时刻判定步骤与执行顺序",
+    "球面三态地影判定分段表",
     "空间目标轨道输入与外推方式",
-    "虚构双星原始可见窗口",
+    "虚构双星弧段起止与成因",
     "虚构双星单点判定代入结果",
     "虚构双星候选偏移与累计时长比较",
     "地面目标观测星轨道模型",
     "地面目标飞行阶段与载荷允许矩阵",
     "示例弹道默认载荷的搜索结果",
     "示例弹道最优候选的可见弧段",
-    "示例弹道 +2450 秒候选 SAT-A 单点复算",
+    "示例弹道边界采样点复算",
     "示例弹道原始窗口与阶段约束窗口对照",
     "地面站卫星光照要求",
     "单星单站不限光照（ANY）的窗口",
     "单星单站本影要求（SHADOW）的窗口",
     "空间目标、地面目标与地面站计算差异对照",
-
+    "与需求文档的差异对照",
+    "轨道外推档位现状",
+    "HPOP 力模型通用默认值",
 ]
 
 FIGURES = [
@@ -87,25 +92,31 @@ INK = RGBColor(0, 0, 0)
 # 每张表按各列内容长度指定版心内列宽（厘米），合计约 15.8 cm。
 # 这避免 python-docx 默认等宽列让“短序号列”和“长说明列”一样宽、继而产生大量拆字换行。
 TABLE_WIDTHS_CM = [
-    [1.4, 6.4, 5.0, 3.0],
-    [1.55, 4.7, 1.65, 2.15, 2.25, 3.5],
-    [2.2, 2.3, 2.4, 8.9],
-    [3.4, 12.4],
-    [1.4, 4.8, 2.0, 7.5],
-    [2.0, 13.8],
-    [2.0, 2.8, 2.8, 1.8, 6.4],
-    [2.1, 7.5, 2.9, 3.3],
+    [1.4, 4.2, 5.2, 5.0],
+    [2.6, 6.6, 6.6],
+    [1.6, 5.6, 1.9, 2.0, 2.1, 2.6],
+    [2.2, 3.4, 10.2],
+    [2.4, 2.5, 2.6, 8.3],
+    [4.4, 11.4],
+    [1.2, 3.6, 2.4, 8.6],
+    [2.4, 6.2, 7.2],
+    [2.2, 6.8, 6.8],
+    [2.0, 2.6, 2.6, 1.7, 6.9],
+    [2.2, 5.0, 4.3, 4.3],
     [1.8, 3.0, 2.5, 1.8, 4.9, 1.8],
-    [2.3, 9.1, 4.4],
-    [1.65, 2.35, 5.15, 2.9, 2.25, 1.5],
+    [2.6, 8.6, 4.6],
+    [1.5, 2.4, 3.6, 2.7, 2.7, 2.9],
     [2.4, 4.6, 2.0, 4.1, 2.7],
-    [2.2, 3.6, 5.1, 2.3, 2.6],
-    [0.70, 1.70, 1.60, 1.88, 1.88, 1.88, 1.42, 1.53, 1.50, 1.51],
-    [2.3, 6.5, 7.0],
+    [2.0, 3.6, 5.1, 2.3, 2.6],
+    [1.7, 2.0, 1.9, 1.9, 1.9, 1.9, 1.5, 1.5, 1.5],
+    [2.6, 6.5, 6.7],
     [2.1, 13.7],
     [1.0, 2.4, 2.4, 1.6, 1.8, 1.8, 4.8],
     [1.0, 2.4, 2.4, 1.6, 1.8, 1.8, 4.8],
-    [1.9, 4.6, 4.5, 4.8],
+    [2.2, 3.2, 6.2, 4.2],
+    [1.0, 3.0, 5.6, 6.2],
+    [1.6, 2.4, 2.4, 9.4],
+    [3.6, 2.6, 9.6],
 
 ]
 
@@ -409,7 +420,7 @@ def add_table(doc: Document, rows, table_number: int) -> None:
     cap.paragraph_format.keep_with_next = True
     cap.paragraph_format.space_before = Pt(8)
     cap.paragraph_format.space_after = Pt(3)
-    if table_number == 19:
+    if table_number == 22:
         # 第 19 张表紧接章标题；略收紧章题/表题的段前后距，整表同页。
         cap.paragraph_format.space_before = Pt(3)
         cap.paragraph_format.space_after = Pt(1)
@@ -433,8 +444,8 @@ def add_table(doc: Document, rows, table_number: int) -> None:
         raise ValueError("第 %d 张表的列宽数量不符" % table_number)
     # 紧凑的单元格内边距，五号字长表也能保住连续数字不拆行。
     tbl_mar = OxmlElement("w:tblCellMar")
-    vertical_pad = "0" if table_number == 19 else "20"
-    horizontal_pad = "0" if table_number == 14 else "30"
+    vertical_pad = "0" if table_number == 22 else "20"
+    horizontal_pad = "0" if table_number == 17 else "30"
     for side, value in (("top", vertical_pad), ("left", horizontal_pad), ("bottom", vertical_pad), ("right", horizontal_pad)):
         node = OxmlElement("w:" + side)
         node.set(qn("w:w"), value)
@@ -467,10 +478,10 @@ def add_table(doc: Document, rows, table_number: int) -> None:
             p.paragraph_format.first_line_indent = Pt(0)
             p.paragraph_format.space_before = Pt(0)
             p.paragraph_format.space_after = Pt(0)
-            if table_number == 19:
+            if table_number == 22:
                 p.paragraph_format.line_spacing = 0.95
             # 小表尽量整表同页，避免只剩一行跨页；第 14、19 张本身跨页，交给表头重复。
-            if table_number not in (14, 19) and r_idx < len(body):
+            if table_number not in (17, 22) and r_idx < len(body):
                 p.paragraph_format.keep_with_next = True
             add_inline_runs(p, value)
             if r_idx == 0:
@@ -567,7 +578,7 @@ def main():
         if line.startswith("## "):
             heading = doc.add_paragraph(line[3:].strip(), style="Heading 1")
             # 第 6 章只有一张大表，略收紧章前距和表注前后距，使表尾不单独落一页。
-            if line.startswith("## 6 "):
+            if line.startswith("## 7 "):
                 heading.paragraph_format.space_before = Pt(6)
                 heading.paragraph_format.space_after = Pt(2)
             i += 1
