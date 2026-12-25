@@ -23,6 +23,24 @@ import static org.assertj.core.api.Assertions.assertThat;
 class VisibilityPlanningServiceTest {
 
     /**
+     * A1/T33：接口默认不再提供差分速度，测试桩 provider 必须显式给出瞬时速度。
+     * 位置与速度为固定常量的最简桩，供只关注规划流程的用例复用。
+     */
+    private static OrbitStateProvider orbitAt(Vector3 position, Vector3 velocity) {
+        return new OrbitStateProvider() {
+            @Override
+            public Vector3 positionAt(Instant instant) {
+                return position;
+            }
+
+            @Override
+            public Vector3 velocityAt(Instant instant) {
+                return velocity;
+            }
+        };
+    }
+
+    /**
      * WinTool 的启动角速度允许保存但不参与目标观测。若把它当作每个光照状态子弧的
      * 建立门槛，文档弧段 6 中 A 星对 ONEWEB 的连续观测会被错误截断。
      */
@@ -31,9 +49,31 @@ class VisibilityPlanningServiceTest {
         ExecutorService executor = Executors.newSingleThreadExecutor();
         try {
             Instant start = Instant.parse("2026-01-01T00:00:00Z");
-            OrbitStateProvider observerOrbit = instant -> new Vector3(7_000_000.0, 0.0, 0.0);
-            OrbitStateProvider targetOrbit = instant -> new Vector3(7_000_000.0,
-                    1_000_000.0 + secondsSince(start, instant) * 1_000.0, 0.0);
+            // A1/T33 矢量法：目标沿 +Y 每秒 1000 米且速度显式给出，视线与相对速度同向 → 角速度为 0；
+            // 观测星速度显式为零向量（LVLH 退化为 null，姿态窗口未配置时不受限）。
+            OrbitStateProvider observerOrbit = new OrbitStateProvider() {
+                @Override
+                public Vector3 positionAt(Instant instant) {
+                    return new Vector3(7_000_000.0, 0.0, 0.0);
+                }
+
+                @Override
+                public Vector3 velocityAt(Instant instant) {
+                    return new Vector3(0.0, 0.0, 0.0);
+                }
+            };
+            OrbitStateProvider targetOrbit = new OrbitStateProvider() {
+                @Override
+                public Vector3 positionAt(Instant instant) {
+                    return new Vector3(7_000_000.0,
+                            1_000_000.0 + secondsSince(start, instant) * 1_000.0, 0.0);
+                }
+
+                @Override
+                public Vector3 velocityAt(Instant instant) {
+                    return new Vector3(0.0, 1_000.0, 0.0);
+                }
+            };
             VisibilityPlanningService service = new VisibilityPlanningService(executor, 10);
 
             List<VisibilityPairResult> results = service.plan(
@@ -58,8 +98,9 @@ class VisibilityPlanningServiceTest {
     void recordsIlluminationDetailsForEveryVisiblePairArc() {
         ExecutorService executor = Executors.newSingleThreadExecutor();
         try {
-            OrbitStateProvider observerOrbit = instant -> new Vector3(7_000_000.0, 0.0, 0.0);
-            OrbitStateProvider targetOrbit = instant -> new Vector3(7_000_000.0, 1_000_000.0, 0.0);
+            Vector3 velocity = new Vector3(0.0, 7_500.0, 0.0);
+            OrbitStateProvider observerOrbit = orbitAt(new Vector3(7_000_000.0, 0.0, 0.0), velocity);
+            OrbitStateProvider targetOrbit = orbitAt(new Vector3(7_000_000.0, 1_000_000.0, 0.0), velocity);
             VisibilityPlanningService service = new VisibilityPlanningService(executor, 10);
 
             List<VisibilityPairResult> results = service.plan(
@@ -84,8 +125,9 @@ class VisibilityPlanningServiceTest {
     void calculatesPairWindowsInParallelAndSortsResults() {
         ExecutorService executor = Executors.newFixedThreadPool(2);
         try {
-            OrbitStateProvider observerOrbit = instant -> new Vector3(7_000_000.0, 0.0, 0.0);
-            OrbitStateProvider targetOrbit = instant -> new Vector3(7_000_000.0, 1_000_000.0, 0.0);
+            Vector3 velocity = new Vector3(0.0, 7_500.0, 0.0);
+            OrbitStateProvider observerOrbit = orbitAt(new Vector3(7_000_000.0, 0.0, 0.0), velocity);
+            OrbitStateProvider targetOrbit = orbitAt(new Vector3(7_000_000.0, 1_000_000.0, 0.0), velocity);
             VisibilityPlanningService service = new VisibilityPlanningService(executor, 10);
 
             List<VisibilityPairResult> results = service.plan(
@@ -112,8 +154,9 @@ class VisibilityPlanningServiceTest {
     void processesAllCatalogPairsInBatchesInsteadOfRejectingTheTotal() {
         ExecutorService executor = Executors.newFixedThreadPool(2);
         try {
-            OrbitStateProvider observerOrbit = instant -> new Vector3(7_000_000.0, 0.0, 0.0);
-            OrbitStateProvider targetOrbit = instant -> new Vector3(7_000_000.0, 1_000_000.0, 0.0);
+            Vector3 velocity = new Vector3(0.0, 7_500.0, 0.0);
+            OrbitStateProvider observerOrbit = orbitAt(new Vector3(7_000_000.0, 0.0, 0.0), velocity);
+            OrbitStateProvider targetOrbit = orbitAt(new Vector3(7_000_000.0, 1_000_000.0, 0.0), velocity);
             VisibilityPlanningService service = new VisibilityPlanningService(executor, 1);
 
             List<VisibilityPairResult> results = service.plan(
@@ -143,10 +186,19 @@ class VisibilityPlanningServiceTest {
         ExecutorService executor = Executors.newSingleThreadExecutor();
         try {
             Instant start = Instant.parse("2026-01-01T00:00:00Z");
-            OrbitStateProvider observerOrbit = instant -> new Vector3(7_000_000.0, 0.0, 0.0);
-            OrbitStateProvider healthyTargetOrbit = instant -> new Vector3(7_000_000.0, 1_000_000.0, 0.0);
-            OrbitStateProvider failingTargetOrbit = instant -> {
-                throw new IllegalStateException("synthetic propagation failure");
+            Vector3 velocity = new Vector3(0.0, 7_500.0, 0.0);
+            OrbitStateProvider observerOrbit = orbitAt(new Vector3(7_000_000.0, 0.0, 0.0), velocity);
+            OrbitStateProvider healthyTargetOrbit = orbitAt(new Vector3(7_000_000.0, 1_000_000.0, 0.0), velocity);
+            OrbitStateProvider failingTargetOrbit = new OrbitStateProvider() {
+                @Override
+                public Vector3 positionAt(Instant instant) {
+                    throw new IllegalStateException("synthetic propagation failure");
+                }
+
+                @Override
+                public Vector3 velocityAt(Instant instant) {
+                    throw new IllegalStateException("synthetic propagation failure");
+                }
             };
             VisibilityPlanningService service = new VisibilityPlanningService(executor, 2);
 
@@ -176,11 +228,20 @@ class VisibilityPlanningServiceTest {
         ExecutorService executor = Executors.newSingleThreadExecutor();
         try {
             AtomicInteger observerStateCalls = new AtomicInteger();
-            OrbitStateProvider observerOrbit = instant -> {
-                observerStateCalls.incrementAndGet();
-                return new Vector3(7_000_000.0, 0.0, 0.0);
+            OrbitStateProvider observerOrbit = new OrbitStateProvider() {
+                @Override
+                public Vector3 positionAt(Instant instant) {
+                    observerStateCalls.incrementAndGet();
+                    return new Vector3(7_000_000.0, 0.0, 0.0);
+                }
+
+                @Override
+                public Vector3 velocityAt(Instant instant) {
+                    return new Vector3(0.0, 7_500.0, 0.0);
+                }
             };
-            OrbitStateProvider targetOrbit = instant -> new Vector3(7_000_000.0, 1_000_000.0, 0.0);
+            OrbitStateProvider targetOrbit = orbitAt(new Vector3(7_000_000.0, 1_000_000.0, 0.0),
+                    new Vector3(0.0, 7_500.0, 0.0));
             VisibilityPlanningService service = new VisibilityPlanningService(executor, 1, 10);
 
             List<VisibilityPairResult> results = service.plan(
@@ -192,7 +253,8 @@ class VisibilityPlanningServiceTest {
                     Instant.parse("2026-01-01T00:00:02Z"), 1.0, 1.0);
 
             assertThat(results).hasSize(2);
-            assertThat(observerStateCalls).hasValue(5);
+            // A1/T33 矢量法后不再有 ±1 秒差分查询：0/1/2 秒三个采样位置各外推一次，双目标共享缓存。
+            assertThat(observerStateCalls).hasValue(3);
         } finally {
             executor.shutdownNow();
         }

@@ -19,6 +19,7 @@ import java.util.Map;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -211,8 +212,18 @@ class BallisticOrbitBindingTest {
         }
     }
 
+    /**
+     * 两解析模型速度为显式解析速度并保持查询口径（改动方案 A1/T33 重写）：
+     * 旧断言“速度逐位等于 ±1 秒中心差分”随默认差分一并退役。本测试在冻结 CSV 各行上断言
+     * ①速度不再逐位复现中心差分（旧默认路径必然逐位复现）；
+     * ②帧/时标口径校验（错误 utcOffset、错误 frame）保持原异常。
+     * “解析速度 = 位置公式精确导数”的独立对照（小步长差分、活力公式、漂移项差分）由
+     * {@link InstantaneousVelocityContractTest} 在无量化噪声的干净时刻覆盖——本测试的
+     * 冻结时刻为 ~8.3e8 秒量级，±0.01 秒差分受 double 时间量化噪声（ulp≈1.2e-7 秒）支配，
+     * 无法作为导数对照参考。
+     */
     @Test
-    void 两解析模型速度明确为中心差分并保持查询口径() throws Exception {
+    void 两解析模型速度为显式解析速度并保持查询口径() throws Exception {
         List<String> lines = rows("satellite-position.csv");
         for (String line : lines.subList(1, lines.size())) {
             String[] row = line.split(",");
@@ -221,19 +232,25 @@ class BallisticOrbitBindingTest {
             }
             OrbitPropagationTool tool = BallisticOrbitPropagation.bind(definition(row));
             double time = number(row, 10);
-            Vector3 expected = tool.positionAt(OrbitTime.legacyJ2000(time + 1, ORIGINAL_UTC_OFFSET_SEC),
+            Vector3 central = tool.positionAt(OrbitTime.legacyJ2000(time + 1, ORIGINAL_UTC_OFFSET_SEC),
                     OrbitDefinition.Frame.J2000)
                     .subtract(tool.positionAt(OrbitTime.legacyJ2000(time - 1, ORIGINAL_UTC_OFFSET_SEC),
                             OrbitDefinition.Frame.J2000)).scale(0.5);
             Vector3 actual = tool.velocityAt(queryTime(row), OrbitDefinition.Frame.J2000);
-            bits(expected.getX(), actual.getX());
-            bits(expected.getY(), actual.getY());
-            bits(expected.getZ(), actual.getZ());
+            // ①旧默认路径逐位复现中心差分；显式解析速度必须取而代之。
+            assertFalse(sameBits(central, actual), "解析速度不得逐位等于 ±1 秒中心差分（模型 " + row[1] + "）");
             assertThrows(IllegalArgumentException.class, () -> tool.positionAt(
                     OrbitTime.legacyJ2000(time, ORIGINAL_UTC_OFFSET_SEC + 1), OrbitDefinition.Frame.J2000));
             assertThrows(IllegalArgumentException.class, () -> tool.positionAt(queryTime(row),
                     OrbitDefinition.Frame.TEME));
         }
+    }
+
+    /** 三分量逐位全同判定；A1/T33 后解析速度不得与中心差分逐位全同。 */
+    private static boolean sameBits(Vector3 a, Vector3 b) {
+        return Double.doubleToRawLongBits(a.getX()) == Double.doubleToRawLongBits(b.getX())
+                && Double.doubleToRawLongBits(a.getY()) == Double.doubleToRawLongBits(b.getY())
+                && Double.doubleToRawLongBits(a.getZ()) == Double.doubleToRawLongBits(b.getZ());
     }
 
     @Test

@@ -157,11 +157,22 @@ final class BallisticVisibilityGeometry {
      * 其既有“TEME 与 ECEF 仅差绕 Z 轴自转、二次型不变”的论证同样覆盖 EME2000：EME2000 与 TEME
      * 均为地心惯性系，极轴差只使模型椭球姿态相差岁差/极移量级，对本影边界的影响与 A3 已记账的
      * 模型口径漂移同阶，不影响豁免判定；A3 换球面三态模型后按新模型统一处理。</p>
+     *
+     * <p>速度口径（改动方案 A1/T33）：视线角速度按矢量法判定，相对速度 = 目标惯性速度 −
+     * 观测星惯性速度，二者必须同处 EME2000 且为显式瞬时速度（观测星=传播器解析/积分速度，
+     * 目标=弹道轨迹速度列或相邻点差分）；不再传入“上一采样视线”，本项也不再有首点自动放行。</p>
+     *
+     * @param satellite 观测星 EME2000 位置（米）
+     * @param velocity 观测星 EME2000 显式瞬时速度（米/秒）
+     * @param target 目标 EME2000 位置（米）
+     * @param targetVelocity 目标 EME2000 惯性速度（米/秒），来源见 BallisticLaunchSearch 速度矩阵
+     * @param constraint 当前载荷的有效约束
+     * @param absoluteJ2000Sec 绝对旧 J2000 秒
      */
     static boolean isStandardTargetObservable(Vector3 satellite,
             com.runisys.orbit.spacevisibility.domain.geometry.Vector3 velocity, Vector3 target,
-            PayloadConstraint constraint, double absoluteJ2000Sec,
-            com.runisys.orbit.spacevisibility.domain.geometry.Vector3 previousLos, double elapsedSec) {
+            com.runisys.orbit.spacevisibility.domain.geometry.Vector3 targetVelocity,
+            PayloadConstraint constraint, double absoluteJ2000Sec) {
         // 太阳方向只取一次，同时供太阳回避夹角与观测星本影判定使用（DE405 方向按 UTC 整秒缓存，
         // 本影判定只是椭球二次型求交，不引入额外星历查询）。
         com.runisys.orbit.spacevisibility.domain.geometry.Vector3 sunDirection =
@@ -169,8 +180,8 @@ final class BallisticVisibilityGeometry {
         // 观测星处于本影 → 豁免（sunAvoidanceApplies=false）；光照 → 照常执行；T35 三态落地后半影自动归入照常执行。
         boolean sunAvoidanceApplies = SolarGeometry.illumination(toDomainVector(satellite), sunDirection)
                 != IlluminationState.UMBRA;
-        return PayloadConstraintMath.isVisible(toDomainVector(satellite), velocity, toDomainVector(target), constraint,
-                previousLos, elapsedSec, hasLineOfSightWgs84Ellipsoid(satellite, target, absoluteJ2000Sec),
+        return PayloadConstraintMath.isVisible(toDomainVector(satellite), velocity, toDomainVector(target),
+                targetVelocity, constraint, hasLineOfSightWgs84Ellipsoid(satellite, target, absoluteJ2000Sec),
                 sunDirection, sunAvoidanceApplies);
     }
 

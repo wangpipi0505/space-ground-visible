@@ -1033,6 +1033,13 @@ public final class OrbitCalculator {
         public String launchTimeUtc;
         public String payloadType;
         public VisibilityConstraintSummary visibilityConstraint;
+        /**
+         * 标准载荷判定使用的目标惯性速度来源标注（改动方案 A1/T33）：
+         * “轨迹速度列”=弹道 ECEF 速度列经与位置同刻的 ECI 旋转加自转项；“相邻点差分”=速度列
+         * 缺失/全零时按相邻采样点差分（方案允许并要求标注的回退口径）；混合及缺失样本在标注中
+         * 显式说明。非标准载荷请求（无 visibilityConstraint）保持 null，不进入 JSON。
+         */
+        public String targetVelocitySource;
         public double launchTimeJ2000Sec;
         public double sourceReferenceEpochSec = Double.NaN;
         public long offsetSecond;
@@ -1820,7 +1827,8 @@ public final class OrbitCalculator {
         return result;
     }
 
-    private static Vector3 ecefToEci(double xEcef, double yEcef, double zEcef, double tSec) {
+    /** 包内共享：供速度列的 ECEF→ECI 同刻旋转复用位置链（改动方案 A1/T33）。 */
+    static Vector3 ecefToEci(double xEcef, double yEcef, double zEcef, double tSec) {
         return ecefToEciPos(new Vector3(xEcef, yEcef, zEcef), tSec);
     }
 
@@ -1863,14 +1871,16 @@ public final class OrbitCalculator {
      * 原时刻旋转后的WGS84遮挡，与共用LVLH/距离/速率主体组合。
      * 太阳回避按观测星地影状态执行（文档对齐改动方案 A2，T32 起）：观测星处于本影（SolarGeometry
      * 二态 UMBRA）时豁免太阳回避，光照照常执行，T35 三态落地后半影自动归入照常执行；豁免主体是
-     * 观测星，与目标地影无关，旧语义不设运行时开关。相邻LOS历史由每次独立扫描提供，单位米与秒。
+     * 观测星，与目标地影无关，旧语义不设运行时开关。
+     * 改动方案 A1/T33：视线角速度为矢量法 ω=|r×v|/|r|²，观测星与目标速度均为显式瞬时惯性速度，
+     * 相对速度=目标−观测星；不再传入相邻LOS历史，无首点自动放行。
      */
     public static boolean isStandardTargetObservable(Vector3 satellite,
             com.runisys.orbit.spacevisibility.domain.geometry.Vector3 velocity, Vector3 target,
-            PayloadConstraint constraint, double absoluteJ2000Sec,
-            com.runisys.orbit.spacevisibility.domain.geometry.Vector3 previousLos, double elapsedSec) {
-        return BallisticVisibilityGeometry.isStandardTargetObservable(satellite, velocity, target, constraint,
-                absoluteJ2000Sec, previousLos, elapsedSec);
+            com.runisys.orbit.spacevisibility.domain.geometry.Vector3 targetVelocity,
+            PayloadConstraint constraint, double absoluteJ2000Sec) {
+        return BallisticVisibilityGeometry.isStandardTargetObservable(satellite, velocity, target, targetVelocity,
+                constraint, absoluteJ2000Sec);
     }
 
     static void validateOrbit(OrbitElements elements) {

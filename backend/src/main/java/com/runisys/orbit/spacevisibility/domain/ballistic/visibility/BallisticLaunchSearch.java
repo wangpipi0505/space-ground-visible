@@ -689,9 +689,12 @@ final class BallisticLaunchSearch {
 
         com.runisys.orbit.spacevisibility.domain.orbit.OrbitPropagationTool[] standardTools =
                 new com.runisys.orbit.spacevisibility.domain.orbit.OrbitPropagationTool[satellites.size()];
-        com.runisys.orbit.spacevisibility.domain.geometry.Vector3[] previousLos =
-                new com.runisys.orbit.spacevisibility.domain.geometry.Vector3[satellites.size()];
-        double[] previousTimes = new double[satellites.size()];
+        // 改动方案 A1/T33 速度来源矩阵（导弹行）：目标惯性速度按样本预计算——优先采用轨迹速度列
+        // （ECEF 速度列经与位置同刻的 ECI 旋转并叠加地球自转 ω×r 项，保证与
+        // ballisticPointToEciAtTime 的发射偏移重旋转严格同系同刻）；速度列缺失/全零时按相邻采样
+        // 点差分（中心差分，端点单侧），并把来源标注到结果元数据 targetVelocitySource；
+        // 单样本无参考点可差分时速度为 null，该样本按“速度缺失判不可见”处理。
+        TargetVelocitySeries targetVelocities = targetVelocitySeries(samples, launchJ2000Sec);
         boolean standardRequest = hasStandardPayloads(satellites);
 
         for (int i = 0; i < satellites.size(); i++) {
@@ -735,15 +738,21 @@ final class BallisticLaunchSearch {
         if (standardRequest) {
             calc.visibilityConstraint = VisibilityConstraintSummary.fromConfig(payloadsBySatellite.get(0).get(0).sensorConfig);
             calc.payloadType = calc.visibilityConstraint.payloadType;
+            // 速度来源标注随标准载荷结果输出，弹道载荷判定链可追溯目标速度出处（A1/T33）。
+            calc.targetVelocitySource = targetVelocities.sourceLabel();
             if (phaseCalc != null) {
                 phaseCalc.visibilityConstraint = calc.visibilityConstraint;
                 phaseCalc.payloadType = calc.payloadType;
+                phaseCalc.targetVelocitySource = calc.targetVelocitySource;
             }
         }
 
-        for (BallisticPoint point : samples) {
+        for (int sampleIndex = 0; sampleIndex < samples.size(); sampleIndex++) {
+            BallisticPoint point = samples.get(sampleIndex);
             double absoluteTime = launchJ2000Sec + point.tSec;
             Vector3 target = ballisticPointToEciAtTime(point, absoluteTime);
+            com.runisys.orbit.spacevisibility.domain.geometry.Vector3 targetVelocity =
+                    targetVelocities.velocities[sampleIndex];
             double[] cachedGeo = null;
             FlightPhase currentPhase = (computePhase && targetPhaseConfig != null)
                     ? TargetPhaseVisibility.classifyPhase(targetPhaseConfig, point.tSec)
@@ -755,8 +764,6 @@ final class BallisticLaunchSearch {
                 List<SatellitePayloadConfig> payloads = payloadsBySatellite.get(i);
                 com.runisys.orbit.spacevisibility.domain.geometry.Vector3 standardVelocity = standardTools[i] == null ? null
                         : standardTools[i].velocityAt(OrbitTime.legacyJ2000(absoluteTime, utcOffsetSec), OrbitDefinition.Frame.J2000);
-                com.runisys.orbit.spacevisibility.domain.geometry.Vector3 currentLos = standardTools[i] == null ? null
-                        : toDomainVector(target.subtract(satellite));
                 for (int payloadIndex = 0; payloadIndex < payloads.size(); payloadIndex++) {
                     SatellitePayloadConfig payload = payloads.get(payloadIndex);
                     SensorVisibilityConfig payloadConfig = payload.sensorConfig;
@@ -764,8 +771,8 @@ final class BallisticLaunchSearch {
                     boolean wasVisible = run.getState() != null;
                     boolean visible = payloadConfig.standardConstraint == null
                             ? isTargetObservableFromSatelliteStable(satellite, target, payloadConfig, absoluteTime, wasVisible)
-                            : isStandardTargetObservable(satellite, standardVelocity, target, payloadConfig.standardConstraint,
-                                    absoluteTime, previousLos[i], point.tSec - previousTimes[i]);
+                            : isStandardTargetObservable(satellite, standardVelocity, target, targetVelocity,
+                                    payloadConfig.standardConstraint, absoluteTime);
                     SampledStateRuns.Segment<Boolean> completed = run.accept(
                             visible ? Boolean.TRUE : null, Double.doubleToRawLongBits(point.tSec));
 
@@ -864,9 +871,6 @@ final class BallisticLaunchSearch {
                         }
                     }
                 }
-                // 每目标/星/偏移拥有独立历史；不可见点也更新，速率用实际相邻采样秒。
-                previousLos[i] = currentLos;
-                previousTimes[i] = point.tSec;
             }
         }
 
@@ -875,6 +879,130 @@ final class BallisticLaunchSearch {
             flushOpenArcs(satellites.size(), phaseRuns, phaseCurrent, phaseCalc);
         }
         return new OffsetCalculationPair(calc, phaseCalc);
+    }
+
+    /** 一次发射偏移的目标惯性速度序列：逐样本速度与来源统计（改动方案 A1/T33 速度来源矩阵）。 */
+    private static final class TargetVelocitySeries {
+        /** 逐样本目标 ECI 惯性速度；无速度列且无参考点可差分的样本为 null（该样本判不可见）。 */
+        private final com.runisys.orbit.spacevisibility.domain.geometry.Vector3[] velocities;
+        private final boolean anyFromColumns;
+        private final boolean anyFromDifference;
+        private final boolean anyMissing;
+
+        private TargetVelocitySeries(com.runisys.orbit.spacevisibility.domain.geometry.Vector3[] velocities,
+                                     boolean anyFromColumns, boolean anyFromDifference, boolean anyMissing) {
+            this.velocities = velocities;
+            this.anyFromColumns = anyFromColumns;
+            this.anyFromDifference = anyFromDifference;
+            this.anyMissing = anyMissing;
+        }
+
+        /** 结果元数据中的速度来源标注：区分轨迹速度列、相邻点差分与缺失样本。 */
+        private String sourceLabel() {
+            if (!anyFromColumns && !anyFromDifference) {
+                return "速度缺失";
+            }
+            StringBuilder label = new StringBuilder();
+            if (anyFromColumns) {
+                label.append("轨迹速度列");
+            }
+            if (anyFromDifference) {
+                if (label.length() > 0) {
+                    label.append('+');
+                }
+                label.append("相邻点差分");
+            }
+            if (anyMissing) {
+                label.append("(部分样本无速度参考)");
+            }
+            return label.toString();
+        }
+    }
+
+    /**
+     * 预计算一次发射偏移内全部样本的目标惯性速度（米/秒，EME2000 口径）。
+     *
+     * <p>逐样本规则：轨迹 ECEF 速度列有限且不全为零 → 采用速度列，经与位置同刻的 ECEF→ECI
+     * 旋转并叠加地球自转 ω×r 项；否则该样本用相邻采样点差分（中心差分，端点单侧）；
+     * 仅一个样本时无法差分，速度记 null。差分参考点位置与主循环完全一致——都按本次发射偏移
+     * 的绝对时刻重旋转到 ECI，保证位置、速度同系同刻。</p>
+     */
+    private static TargetVelocitySeries targetVelocitySeries(List<BallisticPoint> samples, double launchJ2000Sec) {
+        int count = samples.size();
+        com.runisys.orbit.spacevisibility.domain.geometry.Vector3[] velocities =
+                new com.runisys.orbit.spacevisibility.domain.geometry.Vector3[count];
+        boolean anyColumns = false;
+        boolean anyDifference = false;
+        boolean anyMissing = false;
+        for (int index = 0; index < count; index++) {
+            BallisticPoint point = samples.get(index);
+            double absoluteTime = launchJ2000Sec + point.tSec;
+            com.runisys.orbit.spacevisibility.domain.geometry.Vector3 fromColumns =
+                    velocityFromTrajectoryColumns(point, absoluteTime);
+            if (fromColumns != null) {
+                velocities[index] = fromColumns;
+                anyColumns = true;
+                continue;
+            }
+            com.runisys.orbit.spacevisibility.domain.geometry.Vector3 fromDifference =
+                    differenceVelocity(samples, index, launchJ2000Sec);
+            if (fromDifference != null) {
+                velocities[index] = fromDifference;
+                anyDifference = true;
+            } else {
+                velocities[index] = null;
+                anyMissing = true;
+            }
+        }
+        return new TargetVelocitySeries(velocities, anyColumns, anyDifference, anyMissing);
+    }
+
+    /**
+     * 轨迹速度列来源：ECEF 速度三分量都有限且不全为零时，用与 {@code ballisticPointToEciAtTime}
+     * 相同的 ecefToEci 旋转变换速度向量到 ECI，再叠加地球自转 ω_earth×r_eci 项。
+     *
+     * <p>速度列描述目标相对地固系的真实运动，发射偏移改变绝对时刻后位置已按新时刻重旋转，
+     * 速度必须经同一时刻的旋转与自转项重映射：v_eci(t) = R(t)·v_ecef + ω×r_eci(t)。
+     * 在零发射偏移处该结果与轨迹文件的 ECI 速度列物理等价；任何偏移下都与参与判定的位置
+     * 严格同系同刻。速度列全零视为缺列，返回 null 走点差分。</p>
+     */
+    private static com.runisys.orbit.spacevisibility.domain.geometry.Vector3 velocityFromTrajectoryColumns(
+            BallisticPoint point, double absoluteTime) {
+        if (!Double.isFinite(point.ecefVx) || !Double.isFinite(point.ecefVy) || !Double.isFinite(point.ecefVz)
+                || (point.ecefVx == 0.0 && point.ecefVy == 0.0 && point.ecefVz == 0.0)) {
+            return null;
+        }
+        Vector3 rotated = ecefToEci(point.ecefVx, point.ecefVy, point.ecefVz, absoluteTime);
+        Vector3 position = ballisticPointToEciAtTime(point, absoluteTime);
+        return new com.runisys.orbit.spacevisibility.domain.geometry.Vector3(
+                rotated.x - EARTH_ROTATION_RATE_RAD_S * position.y,
+                rotated.y + EARTH_ROTATION_RATE_RAD_S * position.x,
+                rotated.z);
+    }
+
+    /**
+     * 相邻采样点差分速度（改动方案 A1 允许的缺列回退，来源标注为“相邻点差分”）：
+     * 内部样本中心差分，首点前向、末点后向；差分窗口内的相邻样本时间跨度必须为正。
+     */
+    private static com.runisys.orbit.spacevisibility.domain.geometry.Vector3 differenceVelocity(
+            List<BallisticPoint> samples, int index, double launchJ2000Sec) {
+        boolean hasPrevious = index > 0;
+        boolean hasNext = index < samples.size() - 1;
+        if (!hasPrevious && !hasNext) {
+            return null;
+        }
+        BallisticPoint before = samples.get(hasPrevious ? index - 1 : index);
+        BallisticPoint after = samples.get(hasNext ? index + 1 : index);
+        double span = after.tSec - before.tSec;
+        if (!(span > 0.0)) {
+            return null;
+        }
+        Vector3 beforeEci = ballisticPointToEciAtTime(before, launchJ2000Sec + before.tSec);
+        Vector3 afterEci = ballisticPointToEciAtTime(after, launchJ2000Sec + after.tSec);
+        return new com.runisys.orbit.spacevisibility.domain.geometry.Vector3(
+                (afterEci.x - beforeEci.x) / span,
+                (afterEci.y - beforeEci.y) / span,
+                (afterEci.z - beforeEci.z) / span);
     }
 
     /**

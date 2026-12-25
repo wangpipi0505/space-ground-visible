@@ -6,6 +6,7 @@ import com.runisys.orbit.spacevisibility.domain.payload.PayloadConstraint;
 import com.runisys.orbit.spacevisibility.domain.payload.PayloadType;
 import com.runisys.orbit.spacevisibility.domain.space.geometry.GroundStationCoordinate;
 import com.runisys.orbit.spacevisibility.domain.space.geometry.GroundStationGeometry;
+import com.runisys.orbit.spacevisibility.domain.space.geometry.TemeEarthFixedFrames;
 import com.runisys.orbit.spacevisibility.domain.space.illumination.SolarGeometry;
 import com.runisys.orbit.spacevisibility.domain.space.visibility.PayloadVisibilityEvaluator;
 import com.runisys.orbit.spacevisibility.domain.space.visibility.VisibilitySample;
@@ -163,7 +164,7 @@ public final class DownlinkPlanner {
      * @param start 规划开始时刻
      * @param end 规划结束时刻
      * @param coarseStepSec 粗选扫描步长（秒）
-     * @param fineStepSec 精选边界步长（秒），同时作为相邻视线角速度的采样间隔
+     * @param fineStepSec 精选边界步长（秒）
      * @param minElevationDeg 站点最低仰角（度）
      * @param maxElevationDeg 站点最高仰角（度），小于等于零时不限制
      * @param preGuardSec 前保护时长（秒）
@@ -270,7 +271,7 @@ public final class DownlinkPlanner {
      * @param minElevationDeg 最低仰角（度）
      * @param maxElevationDeg 最高仰角（度）
      * @param illuminationRequirement 卫星光照约束
-     * @param fineStepSec 精选采样间隔，用于计算相邻视线角速度
+     * @param fineStepSec 精选采样间隔（T33 起视线角速度为矢量法，本参数不再用于速率差分）
      * @param groundPayload 可选的 GROUND profile
      * @return 是否可用于候选下传窗口
      */
@@ -293,7 +294,7 @@ public final class DownlinkPlanner {
         if (groundPayload == null) {
             return illuminationRequirement.matches(SolarGeometry.illumination(position, instant, sunAngularRadiusDeg));
         }
-        VisibilitySample sample = evaluateGroundPayload(satellite, station, instant, fineStepSec, groundPayload,
+        VisibilitySample sample = evaluateGroundPayload(satellite, station, instant, groundPayload,
                 sunAngularRadiusDeg);
         return sample.isGeometryVisible() && illuminationRequirement.matches(sample.getObserverIllumination());
     }
@@ -301,26 +302,22 @@ public final class DownlinkPlanner {
     /**
      * 在与轨道一致的 TEME 参考系中构造“卫星观察地面站”的采样几何。
      *
-     * <p>相邻时刻的视线向量由同一地面站在两个惯性时刻的位置分别计算，既保留地球自转，
-     * 也使 {@link PayloadVisibilityEvaluator} 的角速度限制与目标观测窗口共用同一套定义。</p>
+     * <p>改动方案 A1/T33：视线角速度按矢量法判定，地面目标速度取
+     * {@link TemeEarthFixedFrames#earthFixedPointVelocityTeme} 的 ω_earth×r 显式惯性速度
+     * （地固固定点 ECEF 速度为零，惯性速度全部来自与站点位置映射同一 GMST 常数的地球自转），
+     * 不再构造“相邻时刻视线差分”；相对速度 = 站点惯性速度 − 卫星惯性速度，由
+     * {@link PayloadVisibilityEvaluator} 与目标观测窗口共用同一套定义。</p>
      */
     private static VisibilitySample evaluateGroundPayload(OrbitStateProvider satellite,
                                                           GroundStationCoordinate station,
                                                           Instant instant,
-                                                          double fineStepSec,
                                                           PayloadConstraint groundPayload,
                                                           double sunAngularRadiusDeg) {
         Vector3 stationEci = stationEci(station, instant);
-        Vector3 previousLineOfSight = null;
-        if (fineStepSec > 0.0) {
-            long elapsedNanos = Math.round(fineStepSec * 1_000_000_000.0);
-            Instant previousInstant = instant.minusNanos(elapsedNanos);
-            previousLineOfSight = stationEci(station, previousInstant)
-                    .subtract(satellite.positionAt(previousInstant));
-        }
+        Vector3 stationVelocity = TemeEarthFixedFrames.earthFixedPointVelocityTeme(stationEci);
         return PayloadVisibilityEvaluator.evaluate(
-                satellite.positionAt(instant), satellite.velocityAt(instant), stationEci,
-                groundPayload, instant, previousLineOfSight, fineStepSec, sunAngularRadiusDeg);
+                satellite.positionAt(instant), satellite.velocityAt(instant), stationEci, stationVelocity,
+                groundPayload, instant, sunAngularRadiusDeg);
     }
 
     /**

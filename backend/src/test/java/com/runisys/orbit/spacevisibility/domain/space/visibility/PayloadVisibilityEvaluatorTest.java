@@ -16,20 +16,24 @@ class PayloadVisibilityEvaluatorTest {
     /** 观测星固定在 (7000km, 0, 0)，速度沿 +Y：LVLH 参考系 R=+X，T=+Y，N=+Z。 */
     private static final Vector3 OBSERVER = new Vector3(7_000_000.0, 0.0, 0.0);
     private static final Vector3 OBSERVER_VELOCITY = new Vector3(0.0, 7_500.0, 0.0);
+    /** 默认与观测星同速的目标：相对速度为零、视线角速度为零，供不关注速率条件的场景复用。 */
+    private static final Vector3 CO_MOVING_TARGET_VELOCITY = OBSERVER_VELOCITY;
 
-    /** 验证一次采样同时返回既有几何可见性和观测星、目标的精确光照状态。 */
+    /** 验证一次采样同时返回既有几何可见性和观测星、目标的精确光照状态；速率取矢量法瞬时值。 */
     @Test
     void evaluatesGeometryAndBothIlluminationStatesAtOneSample() {
         VisibilitySample sample = PayloadVisibilityEvaluator.evaluate(
                 OBSERVER, OBSERVER_VELOCITY,
                 new Vector3(7_000_000.0, 1_000_000.0, 0.0),
+                CO_MOVING_TARGET_VELOCITY,
                 PayloadConstraint.space(0.0, 2_000_000.0, null, null, null, null, 0.0, 0.0, null),
-                INSTANT, null, 1.0);
+                INSTANT);
 
         assertThat(sample.isGeometryVisible()).isTrue();
         assertThat(sample.getObserverIllumination()).isNotNull();
         assertThat(sample.getTargetIllumination()).isNotNull();
         assertThat(sample.getLineOfSightRateDegPerSec()).isEqualTo(0.0);
+        assertThat(sample.getRejectionReason()).isNull();
     }
 
     @Test
@@ -39,10 +43,9 @@ class PayloadVisibilityEvaluatorTest {
         boolean visible = PayloadVisibilityEvaluator.isVisible(
                 OBSERVER, OBSERVER_VELOCITY,
                 new Vector3(6_500_000.0, 0.0, 0.0),
+                new Vector3(0.0, 7_500.0, 0.0),
                 constraint,
-                INSTANT,
-                null,
-                1.0);
+                INSTANT);
 
         assertThat(visible).isTrue();
     }
@@ -59,10 +62,9 @@ class PayloadVisibilityEvaluatorTest {
         boolean visible = PayloadVisibilityEvaluator.isVisible(
                 OBSERVER, OBSERVER_VELOCITY,
                 new Vector3(6_500_000.0, 0.0, 0.0),
+                new Vector3(0.0, 7_500.0, 0.0),
                 constraint,
-                INSTANT,
-                null,
-                1.0);
+                INSTANT);
 
         assertThat(constraint.isLegacyGroundCone()).isFalse();
         assertThat(visible).isTrue();
@@ -77,10 +79,9 @@ class PayloadVisibilityEvaluatorTest {
         boolean visible = PayloadVisibilityEvaluator.isVisible(
                 OBSERVER, OBSERVER_VELOCITY,
                 new Vector3(7_000_000.0, 100_000.0, 0.0),
+                CO_MOVING_TARGET_VELOCITY,
                 constraint,
-                INSTANT,
-                null,
-                1.0);
+                INSTANT);
 
         assertThat(visible).isFalse();
     }
@@ -94,11 +95,13 @@ class PayloadVisibilityEvaluatorTest {
         boolean alongTrackVisible = PayloadVisibilityEvaluator.isVisible(
                 OBSERVER, OBSERVER_VELOCITY,
                 new Vector3(7_000_000.0, 1_000_000.0, 0.0),
-                constraint, INSTANT, null, 1.0);
+                CO_MOVING_TARGET_VELOCITY,
+                constraint, INSTANT);
         boolean orbitNormalVisible = PayloadVisibilityEvaluator.isVisible(
                 OBSERVER, OBSERVER_VELOCITY,
                 new Vector3(7_000_000.0, 0.0, 1_000_000.0),
-                constraint, INSTANT, null, 1.0);
+                CO_MOVING_TARGET_VELOCITY,
+                constraint, INSTANT);
 
         assertThat(alongTrackVisible).isFalse();
         assertThat(orbitNormalVisible).isTrue();
@@ -113,15 +116,18 @@ class PayloadVisibilityEvaluatorTest {
         boolean horizontalVisible = PayloadVisibilityEvaluator.isVisible(
                 OBSERVER, OBSERVER_VELOCITY,
                 new Vector3(7_000_000.0, 1_000_000.0, 0.0),
-                constraint, INSTANT, null, 1.0);
+                CO_MOVING_TARGET_VELOCITY,
+                constraint, INSTANT);
         boolean zenithVisible = PayloadVisibilityEvaluator.isVisible(
                 OBSERVER, OBSERVER_VELOCITY,
                 new Vector3(8_000_000.0, 0.0, 0.0),
-                constraint, INSTANT, null, 1.0);
+                CO_MOVING_TARGET_VELOCITY,
+                constraint, INSTANT);
         boolean elevatedVisible = PayloadVisibilityEvaluator.isVisible(
                 OBSERVER, OBSERVER_VELOCITY,
                 new Vector3(7_700_000.0, 700_000.0, 0.0),
-                constraint, INSTANT, null, 1.0);
+                CO_MOVING_TARGET_VELOCITY,
+                constraint, INSTANT);
 
         assertThat(horizontalVisible).isFalse();
         assertThat(zenithVisible).isFalse();
@@ -139,25 +145,64 @@ class PayloadVisibilityEvaluatorTest {
                 null, null, null, null, 0.0, 0.0, null);
 
         assertThat(PayloadVisibilityEvaluator.isVisible(OBSERVER, OBSERVER_VELOCITY, target,
-                avoided, INSTANT, null, 1.0)).isFalse();
+                CO_MOVING_TARGET_VELOCITY, avoided, INSTANT)).isFalse();
         assertThat(PayloadVisibilityEvaluator.isVisible(OBSERVER, OBSERVER_VELOCITY, target,
-                notAvoided, INSTANT, null, 1.0)).isTrue();
+                CO_MOVING_TARGET_VELOCITY, notAvoided, INSTANT)).isTrue();
     }
 
+    /**
+     * 矢量法角速度上限判定（A1/T33）：视线沿 +Y（1e6 m），相对速度沿 −X 7500 m/s 时
+     * ω = |r×v|/|r|² = 7500/1e6 rad/s ≈ 0.4297°/s，超过 0.3°/s 上限判不可见；
+     * 采样不再依赖“上一视线”，首点同样受速率约束。
+     */
     @Test
-    void rejectsSpaceTargetWhenTrackingRateExceedsPayloadLimit() {
+    void rejectsSpaceTargetWhenVectorTrackingRateExceedsPayloadLimit() {
         PayloadConstraint constraint = PayloadConstraint.space(0.0, 2_000_000.0,
-                null, null, null, null, 1.0, 0.0, null);
+                null, null, null, null, 0.3, 0.0, null);
+        Vector3 target = new Vector3(7_000_000.0, 1_000_000.0, 0.0);
+        // 相对速度 (−7500,0,0)：与视线 +Y 垂直，ω = 7500/1e6 rad/s ≈ 0.4297°/s。
+        Vector3 fastTargetVelocity = OBSERVER_VELOCITY.add(new Vector3(-7_500.0, 0.0, 0.0));
 
-        VisibilitySample sample = PayloadVisibilityEvaluator.evaluate(
-                OBSERVER, OBSERVER_VELOCITY,
-                new Vector3(7_000_000.0, 1_000_000.0, 0.0),
-                constraint,
-                INSTANT,
-                new Vector3(1_000_000.0, 0.0, 0.0),
-                1.0);
+        VisibilitySample rejected = PayloadVisibilityEvaluator.evaluate(
+                OBSERVER, OBSERVER_VELOCITY, target, fastTargetVelocity, constraint, INSTANT);
+        assertThat(rejected.isGeometryVisible()).isFalse();
+        assertThat(rejected.getLineOfSightRateDegPerSec()).isCloseTo(0.4297, org.assertj.core.data.Offset.offset(1e-4));
+        assertThat(rejected.getRejectionReason()).isNull();
 
-        assertThat(sample.isGeometryVisible()).isFalse();
-        assertThat(sample.getLineOfSightRateDegPerSec()).isEqualTo(90.0);
+        // 同一几何放宽上限到 0.5°/s 即可见：拒绝只来自速率条件。
+        PayloadConstraint relaxed = PayloadConstraint.space(0.0, 2_000_000.0,
+                null, null, null, null, 0.5, 0.0, null);
+        VisibilitySample accepted = PayloadVisibilityEvaluator.evaluate(
+                OBSERVER, OBSERVER_VELOCITY, target, fastTargetVelocity, relaxed, INSTANT);
+        assertThat(accepted.isGeometryVisible()).isTrue();
+    }
+
+    /**
+     * 速度缺失或非有限（A1/T33 哨兵规则）：该样本判不可见，角速度记 0，
+     * 并在 rejectionReason 显式标注原因，不做除零放行或首点自动放行。
+     */
+    @Test
+    void rejectsSampleAndAnnotatesReasonWhenTargetVelocityMissingOrNonFinite() {
+        PayloadConstraint constraint = PayloadConstraint.space(0.0, 2_000_000.0,
+                null, null, null, null, 0.0, 0.0, null);
+        Vector3 target = new Vector3(7_000_000.0, 1_000_000.0, 0.0);
+
+        VisibilitySample missing = PayloadVisibilityEvaluator.evaluate(
+                OBSERVER, OBSERVER_VELOCITY, target, null, constraint, INSTANT);
+        assertThat(missing.isGeometryVisible()).isFalse();
+        assertThat(missing.getLineOfSightRateDegPerSec()).isEqualTo(0.0);
+        assertThat(missing.getRejectionReason()).contains("速度");
+
+        VisibilitySample nonFinite = PayloadVisibilityEvaluator.evaluate(
+                OBSERVER, OBSERVER_VELOCITY, target,
+                new Vector3(Double.NaN, 7_500.0, 0.0), constraint, INSTANT);
+        assertThat(nonFinite.isGeometryVisible()).isFalse();
+        assertThat(nonFinite.getRejectionReason()).contains("非有限");
+
+        // 观测星速度同样受该规则约束。
+        VisibilitySample observerInvalid = PayloadVisibilityEvaluator.evaluate(
+                OBSERVER, null, target, CO_MOVING_TARGET_VELOCITY, constraint, INSTANT);
+        assertThat(observerInvalid.isGeometryVisible()).isFalse();
+        assertThat(observerInvalid.getRejectionReason()).contains("观测星速度");
     }
 }

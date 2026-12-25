@@ -5,29 +5,29 @@ import java.time.Instant;
 
 /**
  * 执行单个采样时刻的观测判定。
- * 将轨道状态读取、观测星速度差分、相邻采样视线构造与载荷/光照判定隔离，窗口扫描只关心返回的可见状态。
+ * 将双方轨道状态读取（位置与显式瞬时速度）与载荷/光照判定隔离，窗口扫描只关心返回的可见状态。
+ * 改动方案 A1/T33：观测星与目标速度一律取 provider 的显式瞬时速度
+ * （TLE=SGP4 PV、六根数=积分状态速度经完整帧变换），不再做位置中心差分，
+ * 也不再构造“上一采样时刻视线”——矢量法视线角速度 ω=|r×v|/|r|² 每时刻可独立判定。
  */
 public final class ObservationSampleEvaluator {
 
     /**
-     * 读取观测星和目标星的轨道状态，以位置中心差分估计观测星速度，构造前一采样时刻的视线，
-     * 并委托领域载荷判定器生成采样结果。
+     * 读取观测星和目标星的轨道状态（位置与瞬时速度），并委托领域载荷判定器生成采样结果。
      *
      * @param observer 我方观测星及载荷约束
      * @param target 被观测空间目标
      * @param observerPositionCache 当前规划内的观测星位置缓存
+     * @param targetPositionCache 目标位置缓存（同一规划内复用，避免重复外推）
      * @param instant 当前采样时刻
-     * @param previousSampleElapsedSec 前一采样间隔，单位秒
-     * @return 当前时刻的几何可见性、视线角速度与双方光照状态
+     * @return 当前时刻的几何可见性、矢量法视线角速度与双方光照状态
      */
     public VisibilitySample evaluate(VisibilityObserver observer,
                               VisibilityTarget target,
                               OrbitPositionCache observerPositionCache,
                               OrbitPositionCache targetPositionCache,
-                              Instant instant,
-                              double previousSampleElapsedSec) {
+                              Instant instant) {
         return evaluate(observer, target, observerPositionCache, targetPositionCache, instant,
-                previousSampleElapsedSec,
                 com.runisys.orbit.spacevisibility.domain.space.illumination.SolarGeometry.DEFAULT_SUN_ANGULAR_RADIUS_DEG);
     }
 
@@ -37,17 +37,14 @@ public final class ObservationSampleEvaluator {
                               OrbitPositionCache observerPositionCache,
                               OrbitPositionCache targetPositionCache,
                               Instant instant,
-                              double previousSampleElapsedSec,
                               double sunAngularRadiusDeg) {
         Vector3 observerPosition = observerPositionCache.positionAt(observer.getOrbit(), instant);
         Vector3 targetPosition = targetPositionCache.positionAt(target.getOrbit(), instant);
-        Vector3 observerVelocity = observerPositionCache.positionAt(observer.getOrbit(), instant.plusSeconds(1))
-                .subtract(observerPositionCache.positionAt(observer.getOrbit(), instant.minusSeconds(1)))
-                .scale(0.5);
-        Instant previousInstant = instant.minusNanos(Math.round(previousSampleElapsedSec * 1_000_000_000.0));
-        Vector3 previousLineOfSight = targetPositionCache.positionAt(target.getOrbit(), previousInstant)
-                .subtract(observerPositionCache.positionAt(observer.getOrbit(), previousInstant));
+        // 双方速度均为 provider 显式瞬时速度（A1/T33）；provider 未实现显式速度时按接口契约抛出
+        // 不支持异常，绝不静默回落位置差分。相对速度与 ω 由 PayloadVisibilityEvaluator 统一计算。
+        Vector3 observerVelocity = observer.getOrbit().velocityAt(instant);
+        Vector3 targetVelocity = target.getOrbit().velocityAt(instant);
         return PayloadVisibilityEvaluator.evaluate(observerPosition, observerVelocity, targetPosition,
-                observer.getPayload(), instant, previousLineOfSight, previousSampleElapsedSec, sunAngularRadiusDeg);
+                targetVelocity, observer.getPayload(), instant, sunAngularRadiusDeg);
     }
 }

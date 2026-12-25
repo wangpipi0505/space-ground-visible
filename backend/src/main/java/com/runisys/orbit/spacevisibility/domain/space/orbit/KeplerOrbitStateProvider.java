@@ -24,9 +24,9 @@ import org.orekit.utils.Constants;
 import org.orekit.utils.PVCoordinates;
 
 /**
- * 原空间六根数传播器：EME2000中心引力加J2、固定步长RK4，TEME输出位置米。
+ * 原空间六根数传播器：EME2000中心引力加J2、固定步长RK4，TEME输出位置与显式瞬时速度。
  * 步长默认由配置取10秒；ThreadLocal积分历史、60秒锚点和8192上限保持。
- * 原速度由位置前后1秒差分取得，不能为抽取工具换成解析PV或跨线程共享积分历史。
+ * 速度与位置共用同一次积分状态（改动方案 A1/T33），跨线程共享积分历史仍然禁止。
  */
 public final class KeplerOrbitStateProvider implements OrbitStateProvider {
 
@@ -105,14 +105,56 @@ public final class KeplerOrbitStateProvider implements OrbitStateProvider {
      */
     @Override
     public Vector3 positionAt(Instant instant) {
+        return temePv(instant).position();
+    }
+
+    /**
+     * 返回指定时刻的 TEME 系显式瞬时速度（米/秒）。
+     *
+     * <p>改动方案 A1/T33：旧实现未覆盖 velocityAt，静默回落接口默认中心差分；现改为取数值
+     * 积分状态（RK4 在 EME2000 惯性系同时推进位置与速度）的速度分量，经
+     * {@link SpaceTimeFrames#eme2000ToTeme} 的 Orekit 完整 PV 变换（transformPVCoordinates，
+     * 同时变换位置与速度、含帧旋转项）转到 TEME 输出，与 {@link #positionAt} 共用同一次积分
+     * 状态、同一条帧链，位置与速度严格同系。中心差分口径保留在
+     * {@code OrbitStateProvider.centralDifferenceVelocityAt} 供测试对照，本方法不再使用差分。</p>
+     */
+    @Override
+    public Vector3 velocityAt(Instant instant) {
+        return temePv(instant).velocity();
+    }
+
+    /** 一次积分取回 EME2000 完整 PV 并经完整 PV 变换转 TEME（位置米、速度米/秒）。 */
+    private TemePv temePv(Instant instant) {
         if (instant == null) {
             throw new IllegalArgumentException("外推时刻不能为空");
         }
         AbsoluteDate date = SpaceTimeFrames.utcToAbsoluteDate(instant, utc);
         PVCoordinates coordinates = propagation.get().propagateTo(date).getPVCoordinates();
         PVCoordinates temeCoordinates = SpaceTimeFrames.eme2000ToTeme(coordinates, date, INERTIAL_FRAME, OUTPUT_FRAME);
-        return new Vector3(temeCoordinates.getPosition().getX(), temeCoordinates.getPosition().getY(),
-                temeCoordinates.getPosition().getZ());
+        return new TemePv(
+                new Vector3(temeCoordinates.getPosition().getX(), temeCoordinates.getPosition().getY(),
+                        temeCoordinates.getPosition().getZ()),
+                new Vector3(temeCoordinates.getVelocity().getX(), temeCoordinates.getVelocity().getY(),
+                        temeCoordinates.getVelocity().getZ()));
+    }
+
+    /** TEME 系位置/速度对；仅供本类内部共用一次积分与帧变换。 */
+    private static final class TemePv {
+        private final Vector3 position;
+        private final Vector3 velocity;
+
+        private TemePv(Vector3 position, Vector3 velocity) {
+            this.position = position;
+            this.velocity = velocity;
+        }
+
+        Vector3 position() {
+            return position;
+        }
+
+        Vector3 velocity() {
+            return velocity;
+        }
     }
 
     /** 创建只包含中心引力和 WGS84 J2 项的 RK4 数值传播器。 */

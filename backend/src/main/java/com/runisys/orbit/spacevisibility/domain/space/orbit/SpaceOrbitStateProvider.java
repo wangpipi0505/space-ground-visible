@@ -33,7 +33,7 @@ public final class SpaceOrbitStateProvider implements OrbitStateProvider {
 
             @Override
             public Vector3 velocityAt(OrbitTime time) {
-                // 委托原默认差分：先 t-1秒、后 t+1秒，不读取 Orekit 解析 PV 速度。
+                // 委托原 provider 的显式瞬时速度（T33 起 SGP4 PV / 积分状态速度，非差分）。
                 return original.velocityAt(time.instant());
             }
         });
@@ -111,7 +111,7 @@ public final class SpaceOrbitStateProvider implements OrbitStateProvider {
                 : tool.positionAt(OrbitTime.utc(instant), OrbitDefinition.Frame.TEME);
     }
 
-    /** 旧速度入口仅查询工具速度（米/秒），默认±1秒中心差分及错误路径继续由原 provider 执行。 */
+    /** 旧速度入口仅查询工具速度（米/秒）；T33 起为原 provider 的显式瞬时速度，错误路径仍由原 provider 执行。 */
     @Override
     public Vector3 velocityAt(Instant instant) {
         return instant == null ? original.velocityAt(null)

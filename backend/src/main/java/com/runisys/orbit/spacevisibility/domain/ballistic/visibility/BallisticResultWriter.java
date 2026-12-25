@@ -41,6 +41,10 @@ final class BallisticResultWriter {
         sb.append("    \"launchTimeUtc\": \"").append(jsonEscape(result.launchTimeUtc)).append("\",\n");
         sb.append("    \"launchTimeJ2000Sec\": ").append(formatJsonNumber(result.launchTimeJ2000Sec)).append(",\n");
         sb.append("    \"payloadType\": \"").append(jsonEscape(outputPayloadType(result))).append("\",\n");
+        // 目标惯性速度来源标注（改动方案 A1/T33）：仅标准载荷请求携带，历史/圆锥载荷结果保持旧 JSON 形状。
+        if (result.targetVelocitySource != null) {
+            sb.append("    \"targetVelocitySource\": \"").append(jsonEscape(result.targetVelocitySource)).append("\",\n");
+        }
         sb.append("    \"visibilityConstraint\": ");
         appendVisibilityConstraintJson(sb, outputVisibilityConstraint(result));
         sb.append(",\n");

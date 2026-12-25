@@ -14,7 +14,11 @@ import org.orekit.utils.PVCoordinates;
  * 基于 Orekit SGP4/SDP4 传播器的 TLE 轨道状态提供器。
  *
  * <p>传播器通过 {@link ThreadLocal} 为每个计算线程独立创建，避免下传与目标观测批量并行时
- * 共享可变传播状态；对外只输出 TEME 位置，速度由上层使用相邻位置差分估计，保证两类轨道模型口径一致。</p>
+ * 共享可变传播状态；对外输出 TEME 位置与 TEME 显式瞬时速度。速度自改动方案 A1/T33 起直接取自
+ * SGP4 完整 PV（{@link TLEPropagator#getPVCoordinates}），不再由上层做相邻位置差分——SGP4 原生
+ * 输出即为 TEME 系完整 PV，传播帧与接口输出帧相同，位置/速度天然同系，无需再经历帧变换；若未来
+ * 消费方需要 EME2000 口径，须经 Orekit 完整 PV 变换（同时变换位置与速度，含帧旋转项）显式转换，
+ * 禁止只旋转速度向量。</p>
  */
 public final class TleOrbitStateProvider implements OrbitStateProvider {
 
@@ -63,11 +67,54 @@ public final class TleOrbitStateProvider implements OrbitStateProvider {
     @Override
     /** 将 UTC 时刻传播到 TEME 坐标位置（米）。 */
     public Vector3 positionAt(Instant instant) {
+        return temePv(instant).position();
+    }
+
+    /**
+     * 返回 UTC 时刻的 TEME 系显式瞬时速度（米/秒），直接取自 SGP4 完整 PV。
+     *
+     * <p>改动方案 A1/T33：旧实现未覆盖 velocityAt，静默回落接口默认中心差分
+     * [position(t+1s)−position(t−1s)]/2；现改为读取传播器同一 PVCoordinates 的速度分量——
+     * SGP4/SDP4 在 TEME 系原生给出位置与速度，二者出自同一外推状态，与 {@link #positionAt}
+     * 天然同帧同时刻。中心差分口径保留在 {@code OrbitStateProvider.centralDifferenceVelocityAt}
+     * 供测试对照，本方法不再使用差分。</p>
+     */
+    @Override
+    public Vector3 velocityAt(Instant instant) {
+        return temePv(instant).velocity();
+    }
+
+    /** 一次 SGP4 传播取回 TEME 完整 PV（位置米、速度米/秒），位置与速度共用同一外推状态。 */
+    private TemePv temePv(Instant instant) {
         AbsoluteDate date = SpaceTimeFrames.utcToAbsoluteDate(instant, utc);
         PVCoordinates coordinates = propagator.get().getPVCoordinates(date);
-        return new Vector3(
-                coordinates.getPosition().getX(),
-                coordinates.getPosition().getY(),
-                coordinates.getPosition().getZ());
+        return new TemePv(
+                new Vector3(
+                        coordinates.getPosition().getX(),
+                        coordinates.getPosition().getY(),
+                        coordinates.getPosition().getZ()),
+                new Vector3(
+                        coordinates.getVelocity().getX(),
+                        coordinates.getVelocity().getY(),
+                        coordinates.getVelocity().getZ()));
+    }
+
+    /** TEME 系位置/速度对；仅供本类内部共用一次 PV 传播。 */
+    private static final class TemePv {
+        private final Vector3 position;
+        private final Vector3 velocity;
+
+        private TemePv(Vector3 position, Vector3 velocity) {
+            this.position = position;
+            this.velocity = velocity;
+        }
+
+        Vector3 position() {
+            return position;
+        }
+
+        Vector3 velocity() {
+            return velocity;
+        }
     }
 }

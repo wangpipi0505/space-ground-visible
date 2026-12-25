@@ -34,6 +34,31 @@ public final class TemeEarthFixedFrames {
                 ecef.getZ());
     }
 
+    /**
+     * 本类 GMST 公式的恒星时角速率（弧度/秒）：位置旋转链每天 360.98564736629°，
+     * 与 {@link #temeToEcef}/{@link #ecefToTeme} 使用的同一常数严格自洽。
+     */
+    public static double earthRotationRateRadPerSec() {
+        return Math.toRadians(360.98564736629 / 86_400.0);
+    }
+
+    /**
+     * 地固固定点（地面站、地面建筑）的 TEME 惯性速度：v = ω_earth × r（改动方案 A1 速度矩阵地面行）。
+     *
+     * <p>地固坐标固定的点其 ECEF 速度为零，惯性速度全部来自地球自转：
+     * r_teme(t) = R(θ(t))·r_ecef，求导得 v_teme = θ̇·(ẑ × r_teme)，θ̇ 即 {@link #earthRotationRateRadPerSec()}。
+     * 本方法实现“ω_earth×r_ecef 后显式转到惯性系”的同一物理量——输入的 r_teme 就是该转换的结果，
+     * 自转速率与位置映射共用同一 GMST 常数。输入必须是与目标地固坐标对应的同一 UTC 时刻的 TEME 位置；
+     * 视线角速度判定禁止改用相邻时刻位置差分替代本显式速度。</p>
+     *
+     * @param rTeme 地固固定点在同一 UTC 时刻的 TEME 位置（米）
+     * @return TEME 惯性速度（米/秒）
+     */
+    public static Vector3 earthFixedPointVelocityTeme(Vector3 rTeme) {
+        double rate = earthRotationRateRadPerSec();
+        return new Vector3(-rate * rTeme.getY(), rate * rTeme.getX(), 0.0);
+    }
+
     /** 原UTC近似GMST公式，使用Instant秒及纳秒，忽略DUT1与极移，不改用弹道GAST或Orekit EOP。 */
     private static double greenwichMeanSiderealAngleRad(Instant instant) {
         double julianDate = 2_440_587.5 + instant.getEpochSecond() / 86_400.0

@@ -10,6 +10,12 @@ package com.runisys.orbit.spacevisibility.domain.space.visibility;
  * 极值取自可见采样点（含粗选网格与精选边界），距离单位为公里，方位为 LVLH
  * 0° 沿飞行速度（0~360°），俯仰为 0° 当地水平面（-90~90°）。不可见采样点、
  * 缺失几何量的采样点不参与累计。</p>
+ *
+ * <p>“最大视线跟踪角速度”语义（改动方案 A1/T33 同步更新）：角速度为矢量法瞬时值
+ * ω = |r × v| / |r|²（度/秒，非负），r、v 为该采样时刻目标相对观测星的惯性位置与速度；
+ * 不再是“相邻采样视线夹角 ÷ 采样间隔”的差分估计。因此该统计量是各可见采样点
+ * 瞬时角速度的最大值，与采样步长无关；收敛对照（差分 vs 矢量）由退役的
+ * {@code PayloadConstraintMath.lineOfSightRate} 测试工具另行复现。</p>
  */
 public final class VisibilityPairStatistics {
 
@@ -78,7 +84,10 @@ public final class VisibilityPairStatistics {
         return maxElevationDeg;
     }
 
-    /** @return 可见采样点上的最大视线角速度（度/秒）。 */
+    /**
+     * @return 可见采样点上的最大视线角速度（度/秒）。
+     * A1/T33 起为矢量法瞬时角速度 ω=|r×v|/|r|² 的可见样本最大值，与采样步长无关。
+     */
     public double getMaxAngleRateDegPerSec() {
         return maxAngleRateDegPerSec;
     }

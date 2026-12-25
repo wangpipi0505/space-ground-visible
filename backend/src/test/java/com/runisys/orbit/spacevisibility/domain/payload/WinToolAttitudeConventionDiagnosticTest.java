@@ -110,13 +110,14 @@ class WinToolAttitudeConventionDiagnosticTest {
                 90.0, 270.0, -4.0, 60.0, 0.3, 90.0, 0.07);
         Vector3 observerPosition = A.provider.positionAt(DOCUMENT_WINDOW_START);
         Vector3 targetPosition = TARGET.positionAt(DOCUMENT_WINDOW_START);
-        Vector3 previousLineOfSight = TARGET.positionAt(DOCUMENT_WINDOW_START.minusSeconds(1))
-                .subtract(A.provider.positionAt(DOCUMENT_WINDOW_START.minusSeconds(1)));
+        // A1/T33 矢量法：双方速度取 provider 显式瞬时速度（TLE=SGP4 PV），不再构造上一时刻视线。
+        Vector3 observerVelocity = A.provider.velocityAt(DOCUMENT_WINDOW_START);
+        Vector3 targetVelocity = TARGET.velocityAt(DOCUMENT_WINDOW_START);
 
         assertThat(SolarGeometry.illumination(observerPosition, DOCUMENT_WINDOW_START))
                 .isEqualTo(IlluminationState.UMBRA);
-        assertThat(PayloadVisibilityEvaluator.isVisible(observerPosition, A.provider.velocityAt(DOCUMENT_WINDOW_START),
-                targetPosition, constraint, DOCUMENT_WINDOW_START, previousLineOfSight, 1.0)).isTrue();
+        assertThat(PayloadVisibilityEvaluator.isVisible(observerPosition, observerVelocity,
+                targetPosition, targetVelocity, constraint, DOCUMENT_WINDOW_START)).isTrue();
     }
 
     private static OrbitStateProvider orbit(String firstLine, String secondLine) {

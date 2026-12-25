@@ -72,7 +72,7 @@ class SpaceOrbitStateProviderTest {
         verifyHistory(kepler(3.5), actual, EPOCH);
     }
 
-    /** 用记录型原 provider 检查桥必须通过工具且保持仅位置、仅速度及±1秒前后顺序。 */
+    /** 用记录型原 provider 检查桥必须通过工具且速度只查询一次原实现（A1/T33 起为显式瞬时速度）。 */
     @Test
     void bridgeQueriesToolWithoutAddingVelocityOrChangingDifferenceOrder() {
         List<String> calls = new ArrayList<String>();
@@ -83,18 +83,30 @@ class SpaceOrbitStateProviderTest {
             }
             public Vector3 velocityAt(Instant time) {
                 calls.add("velocity:" + time);
-                return OrbitStateProvider.super.velocityAt(time);
+                return new Vector3(1.0, 2.0, 3.0);
             }
         };
         SpaceOrbitStateProvider bridge = new SpaceOrbitStateProvider(elements(10), original);
         bridge.positionAt(EPOCH);
         assertThat(calls).containsExactly("position:" + EPOCH);
         bridge.velocityAt(EPOCH);
-        assertThat(calls).containsExactly("position:" + EPOCH, "velocity:" + EPOCH,
-                "position:" + EPOCH.minusSeconds(1), "position:" + EPOCH.plusSeconds(1));
+        // 速度仅一次原查询：不再有 ±1 秒位置差分顺序。
+        assertThat(calls).containsExactly("position:" + EPOCH, "velocity:" + EPOCH);
         assertThatThrownBy(() -> bridge.tool().positionAt(OrbitTime.utc(EPOCH), OrbitDefinition.Frame.J2000))
                 .isInstanceOf(IllegalArgumentException.class).hasMessageContaining("坐标口径不匹配");
-        assertThat(calls).hasSize(4);
+        assertThat(calls).hasSize(2);
+    }
+
+    /** 未实现显式速度的 provider 按接口契约抛出不支持异常，中心差分只在显式命名工具中保留。 */
+    @Test
+    void velocityDefaultRejectsAndCentralDifferenceStaysExplicitTool() {
+        OrbitStateProvider positionOnly = instant -> new Vector3(instant.getEpochSecond(), 0, 0);
+        assertThatThrownBy(() -> positionOnly.velocityAt(EPOCH))
+                .isInstanceOf(UnsupportedOperationException.class)
+                .hasMessageContaining("显式瞬时速度");
+        // 显式命名的测试/兼容工具仍是 [t+1s − t−1s]/2，供收敛对照与历史口径复现。
+        Vector3 differenced = OrbitStateProvider.centralDifferenceVelocityAt(positionOnly, EPOCH);
+        assertThat(differenced.getX()).isEqualTo(1.0);
     }
 
     /** 旧原始参数入口先运行原构造器校验，不能被定义的步长/历元校验抢先替换异常。 */

@@ -63,20 +63,26 @@ public final class BallisticOrbitPropagation implements OrbitPropagationTool.Nat
     }
 
     /**
-     * 数值 J2 返回原 RK4 状态速度；解析二体和长期 J2 旧接口没有速度，新增工具明确
-     * 用位置 t+1秒减t-1秒后乘0.5的中心差分，不能称为旧解析速度契约。
+     * 三种弹道模型全部返回显式瞬时速度（米/秒），不再使用位置中心差分（改动方案 A1/T33）。
+     *
+     * <p>数值 J2 返回原 RK4 状态速度；解析二体返回偏近点角 E(t) 处的解析速度（与位置同一旋转链）；
+     * 解析 J2 长期返回其位置公式对时间的精确导数——三个长期漂移角（升交点 Ω̇、近地点幅角 ω̇、
+     * 平近点角 Ṁ）的漂移项一并计入，禁止只对速度向量做静态旋转。中心差分口径保留在
+     * {@code OrbitStateProvider.centralDifferenceVelocityAt} 供测试对照，本方法不再使用差分。</p>
      */
     @Override
     public Vector3 velocityAt(OrbitTime time) {
-        if (elements.model == OrbitDefinition.Model.J2_NUMERICAL) {
-            return propagateJ2Numerical(elements, time.legacySeconds(), elements.epoch.legacySeconds()).velocity;
+        double seconds = time.legacySeconds();
+        if (elements.model == OrbitDefinition.Model.J2_SECULAR) {
+            return j2SecularVelocity(elements, seconds, elements.epoch.legacySeconds());
         }
-        Vector3 after = positionAt(OrbitTime.legacyJ2000(time.legacySeconds() + 1.0, elements.utcOffsetSec));
-        Vector3 before = positionAt(OrbitTime.legacyJ2000(time.legacySeconds() - 1.0, elements.utcOffsetSec));
-        return after.subtract(before).scale(0.5);
+        if (elements.model == OrbitDefinition.Model.J2_NUMERICAL) {
+            return propagateJ2Numerical(elements, seconds, elements.epoch.legacySeconds()).velocity;
+        }
+        return propagateTwoBodyState(elements, seconds, elements.epoch.legacySeconds()).velocity;
     }
 
-    /** 数值模型一次积分返回完整状态；解析模型仍按上述明确差分约定提供速度。 */
+    /** 数值模型一次积分返回完整状态；解析模型同样一次求根同时给出位置与解析速度。 */
     @Override
     public OrbitState stateAt(OrbitTime time, OrbitDefinition.Frame frame) {
         if (elements.model == OrbitDefinition.Model.J2_NUMERICAL) {
@@ -99,6 +105,17 @@ public final class BallisticOrbitPropagation implements OrbitPropagationTool.Nat
 
     /** 原二体开普勒位置；dt 直接由旧 double 相减，保留平近点角归一化和迭代顺序。 */
     private static Vector3 propagateTwoBody(OrbitDefinition.Elements elements, double tSec, double epochSec) {
+        return propagateTwoBodyState(elements, tSec, epochSec).position;
+    }
+
+    /**
+     * 原二体开普勒完整状态：同一偏近点角 E(t) 经同一 PQW→J2000 旋转链给出位置与解析速度。
+     *
+     * <p>速度为位置公式对时间的精确导数（改动方案 A1/T33 显式瞬时速度）：x/y PQW 分量及其
+     * 导数 (−a·sinE, a·√(1−e²)·cosE) 同乘 Ė = n/(1−e·cosE) 后经同一旋转矩阵变换，
+     * 与 {@code elementsToState} 的历元速度公式完全一致，仅把平近点角换成 t 时刻外推值。</p>
+     */
+    private static StateVector propagateTwoBodyState(OrbitDefinition.Elements elements, double tSec, double epochSec) {
         validateOrbit(elements);
         double dt = tSec - epochSec;
 
@@ -112,9 +129,18 @@ public final class BallisticOrbitPropagation implements OrbitPropagationTool.Nat
         double meanAnomaly = normalizeRadians(meanAnomaly0 + meanMotion * dt);
         double eccentricAnomaly = solveKepler(meanAnomaly, e);
 
+        double sqrtOneMinusE2 = Math.sqrt(1.0 - e * e);
         double xPqw = a * (Math.cos(eccentricAnomaly) - e);
-        double yPqw = a * Math.sqrt(1.0 - e * e) * Math.sin(eccentricAnomaly);
-        return pqwToEci(xPqw, yPqw, 0.0, raan, inclination, argumentOfPerigee);
+        double yPqw = a * sqrtOneMinusE2 * Math.sin(eccentricAnomaly);
+        Vector3 position = pqwToEci(xPqw, yPqw, 0.0, raan, inclination, argumentOfPerigee);
+
+        // Ė = n/(1−e·cosE)：平近点角对时间的导数经开普勒方程链式求导到偏近点角。
+        double denom = 1.0 - e * Math.cos(eccentricAnomaly);
+        double eccentricRate = meanMotion / denom;
+        double vxPqw = -a * Math.sin(eccentricAnomaly) * eccentricRate;
+        double vyPqw = a * sqrtOneMinusE2 * Math.cos(eccentricAnomaly) * eccentricRate;
+        Vector3 velocity = pqwToEci(vxPqw, vyPqw, 0.0, raan, inclination, argumentOfPerigee);
+        return new StateVector(position, velocity);
     }
 
     /** 原 J2 长期项位置；升交点、近地点及平近点角三个长期角速度逐式保留。 */
@@ -145,6 +171,66 @@ public final class BallisticOrbitPropagation implements OrbitPropagationTool.Nat
         double xPqw = a * (Math.cos(eccentricAnomaly) - e);
         double yPqw = a * Math.sqrt(1.0 - e * e) * Math.sin(eccentricAnomaly);
         return pqwToEci(xPqw, yPqw, 0.0, raan, inclination, argumentOfPerigee);
+    }
+
+    /**
+     * 解析 J2 长期模型的显式瞬时速度：位置公式 r(t) = R3(Ω(t))·R1(i)·R3(ω(t))·r_pqw(E(t))
+     * 对时间的精确导数（改动方案 A1/T33）。
+     *
+     * <p>链式求导共三项：①偏近点角变化 r_pqw 对 E 的导数乘 Ė = Ṁ/(1−e·cosE)；②近地点幅角
+     * 漂移 ω̇ 使轨道平面内坐标以 ω̇ 绕平面法向旋转，贡献 ω̇·(ẑ×r_平面内)；③升交点漂移 Ω̇ 使整个
+     * 轨道面绕地心惯性 Z 轴旋转，贡献 Ω̇·(ẑ_eci×r_eci)。三项漂移率与位置公式共用同一组
+     * J2 长期角速度，缺任何一项都不是该模型的真实速度；静态旋转速度向量（忽略 Ω̇/ω̇ 项）
+     * 是 A1 明令禁止的做法。</p>
+     */
+    private static Vector3 j2SecularVelocity(OrbitDefinition.Elements elements, double tSec, double epochSec) {
+        validateOrbit(elements);
+        double dt = tSec - epochSec;
+
+        double a = elements.semiMajorAxisM;
+        double e = elements.eccentricity;
+        double inclination = radians(elements.inclinationDeg);
+        double argumentOfPerigee0 = radians(elements.argumentOfPerigeeDeg);
+        double meanAnomaly0 = normalizeRadians(radians(elements.meanAnomalyDeg));
+
+        double p = a * (1.0 - e * e);
+        double n = Math.sqrt(EARTH_GRAVITATIONAL_PARAMETER / (a * a * a));
+        double factor = EARTH_J2 * Math.pow(EARTH_EQUATORIAL_RADIUS_M / p, 2);
+        double cosI = Math.cos(inclination);
+        double raanRate = j2SecularRaanRateRadPerSec(a, e, elements.inclinationDeg);
+        double argumentRate = 0.75 * factor * n * (5.0 * cosI * cosI - 1.0);
+        double meanRate = n + 0.75 * factor * n * Math.sqrt(1.0 - e * e) * (3.0 * cosI * cosI - 1.0);
+
+        double raan = radians(elements.raanDeg) + raanRate * dt;
+        double argumentOfPerigee = argumentOfPerigee0 + argumentRate * dt;
+        double meanAnomaly = normalizeRadians(meanAnomaly0 + meanRate * dt);
+        double eccentricAnomaly = solveKepler(meanAnomaly, e);
+
+        double sqrtOneMinusE2 = Math.sqrt(1.0 - e * e);
+        double xPqw = a * (Math.cos(eccentricAnomaly) - e);
+        double yPqw = a * sqrtOneMinusE2 * Math.sin(eccentricAnomaly);
+
+        // ①偏近点角变化：r_pqw 对 E 求导后乘 Ė（Ṁ 经开普勒方程链式求导）。
+        double denom = 1.0 - e * Math.cos(eccentricAnomaly);
+        double eccentricRate = meanRate / denom;
+        double dxE = -a * Math.sin(eccentricAnomaly) * eccentricRate;
+        double dyE = a * sqrtOneMinusE2 * Math.cos(eccentricAnomaly) * eccentricRate;
+
+        // ②近地点幅角漂移：先旋转到近地点系（R3(ω)），平面内绕法向的 ω̇ 旋转贡献 ω̇·(ẑ×r)。
+        double cosW = Math.cos(argumentOfPerigee);
+        double sinW = Math.sin(argumentOfPerigee);
+        double xInPlane = cosW * xPqw - sinW * yPqw;
+        double yInPlane = sinW * xPqw + cosW * yPqw;
+        double vxInPlane = cosW * dxE - sinW * dyE - argumentRate * yInPlane;
+        double vyInPlane = sinW * dxE + cosW * dyE + argumentRate * xInPlane;
+
+        // ③升交点漂移：平面内合速度经 R3(Ω)·R1(i) 转到惯性系，再叠加 Ω̇·(ẑ_eci×r_eci)。
+        Vector3 velocityPlaneEci = pqwToEci(vxInPlane, vyInPlane, 0.0, raan, inclination, 0.0);
+        Vector3 position = pqwToEci(xPqw, yPqw, 0.0, raan, inclination, argumentOfPerigee);
+        return new Vector3(
+                velocityPlaneEci.getX() - raanRate * position.getY(),
+                velocityPlaneEci.getY() + raanRate * position.getX(),
+                velocityPlaneEci.getZ());
     }
 
     /** 原 J2 升交点长期变化率，单位弧度/秒；兼容入口也委托这一公式。 */

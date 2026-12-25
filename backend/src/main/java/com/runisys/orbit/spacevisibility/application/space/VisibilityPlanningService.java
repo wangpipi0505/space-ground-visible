@@ -336,7 +336,7 @@ public final class VisibilityPlanningService {
         List<StateInterval<IlluminationSignature>> intervals = TimeWindowScanner.scanStates(
                 start, end, coarseStepSec, fineStepSec, scanMinEventSec, instant -> {
             VisibilitySample sample = observationSampleEvaluator.evaluate(observer, target, observerPositionCache,
-                    targetPositionCache, instant, fineStepSec, sunAngularRadiusDeg);
+                    targetPositionCache, instant, sunAngularRadiusDeg);
             if (!sample.isGeometryVisible() || !illuminationConstraint.allows(sample.getObserverIllumination(),
                     sample.getTargetIllumination())) {
                 return null;

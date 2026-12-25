@@ -26,7 +26,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * <p>几何构造：观测星沿生产太阳方向（T31 起 {@code sunDirectionEci} 为 DE405/EME2000）
  * 放到背日侧 7000 km（超出 WGS84 长半轴，朝阳射线被椭球截断 → 本影），或镜像到朝阳侧
  * 7000 km（背向地球 → 光照）；目标取观测星沿太阳方向前移 1000 米，视线与太阳方向夹角
- * 恒为 0°，必然落入任何正的太阳回避半角锥；载荷距离不限、姿态窗口不限、首点速率放行、
+ * 恒为 0°，必然落入任何正的太阳回避半角锥；载荷距离不限、姿态窗口不限、目标速度取与
+ * 观测星相同的向量（A1/T33 矢量法：相对速度为零、角速度为零，速率条件不参与）、
  * 视线无地球遮挡，唯一可能拒绝样本的条件就是太阳回避——断言结果直接反映豁免政策。</p>
  *
  * <p>豁免主体=观测星的归因设计：两用例的视线几何完全相同（同长度、同指向），唯一差别是
@@ -36,7 +37,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class BallisticUmbraSunAvoidanceExemptionTest {
     private static final double TIME = OrbitCalculator.utcToJ2000Sec("2026/07/01 10:00:00.000");
 
-    /** 距离不限（0=不限）、姿态窗口不限、速率首点放行，仅保留太阳回避半角一个生效条件的载荷约束。 */
+    /** 距离不限（0=不限）、姿态窗口不限、目标与观测星同速（角速度零），仅保留太阳回避半角一个生效条件。 */
     private static PayloadConstraint constraint(double sunAvoidHalfAngleDeg) {
         return StandardPayloads.create(PayloadType.GROUND, 0.0, 0.0, null, null, null, null, 0.0,
                 sunAvoidHalfAngleDeg, null);
@@ -59,10 +60,10 @@ class BallisticUmbraSunAvoidanceExemptionTest {
         assertEquals(IlluminationState.UMBRA, SolarGeometry.illumination(domain(satellite), domain(sun)),
                 "几何前提：背日侧观测星应处于本影（二态模型）");
         // 太阳回避半角 10°：视线与太阳夹角 0° < 10°，T32 前恒拒绝，A2 本影豁免后必须可见。
-        assertTrue(isStandardTargetObservable(satellite, velocity, target, constraint(10.0), TIME, null, 1),
+        assertTrue(isStandardTargetObservable(satellite, velocity, target, velocity, constraint(10.0), TIME),
                 "本影豁免：观测星在地影内且视线在太阳回避锥内应判可见");
         // 对照：太阳回避关闭（0）时同样可见，证明可见并非其它条件意外放行。
-        assertTrue(isStandardTargetObservable(satellite, velocity, target, constraint(0.0), TIME, null, 1),
+        assertTrue(isStandardTargetObservable(satellite, velocity, target, velocity, constraint(0.0), TIME),
                 "对照：太阳回避关闭时可见");
     }
 
@@ -76,10 +77,10 @@ class BallisticUmbraSunAvoidanceExemptionTest {
         assertEquals(IlluminationState.SUNLIT, SolarGeometry.illumination(domain(satellite), domain(sun)),
                 "几何前提：朝阳侧观测星应为光照（二态模型）");
         // 光照照常执行太阳回避：夹角 0° < 10° → 拒绝；T35 三态后半影按同一“非本影即执行”分支拒绝。
-        assertFalse(isStandardTargetObservable(satellite, velocity, target, constraint(10.0), TIME, null, 1),
+        assertFalse(isStandardTargetObservable(satellite, velocity, target, velocity, constraint(10.0), TIME),
                 "光照不豁免：阳照侧同几何仍应因太阳回避拒绝");
         // 对照：太阳回避关闭（0）时可见，排除其它条件误拒。
-        assertTrue(isStandardTargetObservable(satellite, velocity, target, constraint(0.0), TIME, null, 1),
+        assertTrue(isStandardTargetObservable(satellite, velocity, target, velocity, constraint(0.0), TIME),
                 "对照：太阳回避关闭时可见");
     }
 }
