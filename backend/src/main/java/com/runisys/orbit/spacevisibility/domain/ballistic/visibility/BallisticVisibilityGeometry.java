@@ -3,6 +3,7 @@ package com.runisys.orbit.spacevisibility.domain.ballistic.visibility;
 import com.runisys.orbit.spacevisibility.domain.geometry.GeometryMath;
 import com.runisys.orbit.spacevisibility.domain.payload.PayloadConstraint;
 import com.runisys.orbit.spacevisibility.domain.payload.PayloadConstraintMath;
+import com.runisys.orbit.spacevisibility.domain.space.illumination.IlluminationState;
 import com.runisys.orbit.spacevisibility.domain.space.illumination.SolarGeometry;
 import com.runisys.orbit.spacevisibility.domain.time.LegacyJ2000Time;
 
@@ -99,7 +100,9 @@ final class BallisticVisibilityGeometry {
         }
 
         // 太阳规避角对所有载荷类型（含对地监视/跟踪）生效，仅当 sunExclusionAngleDeg 设为0才关闭；
-        // 若对地载荷按业务不应做太阳规避，会因此漏窗口，需确认是否为设计意图。
+        // 政策已由改动方案 A2 明确：太阳回避保护的是观测相机免受直射，对地载荷同样执行。观测星
+        // 本影豁免已在标准载荷入口 isStandardTargetObservable 按观测星地影状态落地；本入口属
+        // 历史 legacy 天底锥角兼容路径（不做清单第4项只读兼容），行为保持不变，不接入豁免。
         if (isPositiveFinite(config.sunExclusionAngleDeg) && sunDirectionEci != null) {
             double sunAngle = degrees(angleBetween(lineOfSight, sunDirectionEci));
             if (sunAngle < config.sunExclusionAngleDeg - tolerance) {
@@ -136,13 +139,39 @@ final class BallisticVisibilityGeometry {
         }
     }
 
+    /**
+     * 标准弹道载荷判定入口；对地口径太阳回避按观测星地影状态豁免（文档对齐改动方案 A2，T32 落地）。
+     *
+     * <p>豁免政策（文档 1.2.2/1.2.3 注“卫星如果在地影区域则不需要考虑太阳规避角”）：太阳回避保护
+     * 的是观测相机免受太阳直射，判定主体是观测星（红方卫星）自身的地影状态，与目标是否处于
+     * 地影无关；观测星处于本影（{@link SolarGeometry#illumination} 现有二态模型输出
+     * {@link IlluminationState#UMBRA}）时豁免太阳回避，光照照常执行。当前二态模型没有半影状态；
+     * A3/T35 升级球面三态后半影按保守原则归入“照常执行”（半影仍有部分太阳直射），本方法按
+     * “非 UMBRA 即生效”书写，届时自动扩展，豁免逻辑与归因不变。旧语义（恒回避）不设运行时开关，
+     * 语义一次切换；旧口径窗口由保留的旧黄金基准与探针复现，不双口径并存。</p>
+     *
+     * <p>帧一致性：观测星位置、目标位置与太阳方向同处 EME2000——弹道位置经 LegacyJ2000Frames 的
+     * IAU1976 岁差/简化 IAU1980 章动/GAST 链定义在 EME2000 口径，T31 起 {@link #sunDirectionEci}
+     * 已输出 DE405/EME2000 太阳方向，视线与太阳夹角、观测星与背日射线的几何均在同一系内计算，
+     * 无跨帧混用。{@link SolarGeometry#illumination} 的 WGS84 椭球二次型绕地轴（Z 轴）旋转对称，
+     * 其既有“TEME 与 ECEF 仅差绕 Z 轴自转、二次型不变”的论证同样覆盖 EME2000：EME2000 与 TEME
+     * 均为地心惯性系，极轴差只使模型椭球姿态相差岁差/极移量级，对本影边界的影响与 A3 已记账的
+     * 模型口径漂移同阶，不影响豁免判定；A3 换球面三态模型后按新模型统一处理。</p>
+     */
     static boolean isStandardTargetObservable(Vector3 satellite,
             com.runisys.orbit.spacevisibility.domain.geometry.Vector3 velocity, Vector3 target,
             PayloadConstraint constraint, double absoluteJ2000Sec,
             com.runisys.orbit.spacevisibility.domain.geometry.Vector3 previousLos, double elapsedSec) {
+        // 太阳方向只取一次，同时供太阳回避夹角与观测星本影判定使用（DE405 方向按 UTC 整秒缓存，
+        // 本影判定只是椭球二次型求交，不引入额外星历查询）。
+        com.runisys.orbit.spacevisibility.domain.geometry.Vector3 sunDirection =
+                toDomainVector(sunDirectionEci(absoluteJ2000Sec));
+        // 观测星处于本影 → 豁免（sunAvoidanceApplies=false）；光照 → 照常执行；T35 三态落地后半影自动归入照常执行。
+        boolean sunAvoidanceApplies = SolarGeometry.illumination(toDomainVector(satellite), sunDirection)
+                != IlluminationState.UMBRA;
         return PayloadConstraintMath.isVisible(toDomainVector(satellite), velocity, toDomainVector(target), constraint,
                 previousLos, elapsedSec, hasLineOfSightWgs84Ellipsoid(satellite, target, absoluteJ2000Sec),
-                toDomainVector(sunDirectionEci(absoluteJ2000Sec)), true);
+                sunDirection, sunAvoidanceApplies);
     }
 
     static SensorVisibilityConfig normalizeSensorConfig(SensorVisibilityConfig sensorConfig,

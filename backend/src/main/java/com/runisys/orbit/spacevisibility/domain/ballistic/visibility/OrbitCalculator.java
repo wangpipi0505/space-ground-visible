@@ -1861,7 +1861,9 @@ public final class OrbitCalculator {
     /**
      * 标准弹道载荷：DE405 J2000 太阳（T31 起经 SolarGeometry 统一来源，原解析式退役为对照）、
      * 原时刻旋转后的WGS84遮挡，与共用LVLH/距离/速率主体组合。
-     * 弹道始终回避太阳，不借用空间本影豁免。相邻LOS历史由每次独立扫描提供，单位米与秒。
+     * 太阳回避按观测星地影状态执行（文档对齐改动方案 A2，T32 起）：观测星处于本影（SolarGeometry
+     * 二态 UMBRA）时豁免太阳回避，光照照常执行，T35 三态落地后半影自动归入照常执行；豁免主体是
+     * 观测星，与目标地影无关，旧语义不设运行时开关。相邻LOS历史由每次独立扫描提供，单位米与秒。
      */
     public static boolean isStandardTargetObservable(Vector3 satellite,
             com.runisys.orbit.spacevisibility.domain.geometry.Vector3 velocity, Vector3 target,

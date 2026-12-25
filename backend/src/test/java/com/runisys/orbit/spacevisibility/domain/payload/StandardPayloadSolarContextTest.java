@@ -17,7 +17,7 @@ class StandardPayloadSolarContextTest {
     private PayloadConstraint constraint(double sun) {
         return StandardPayloads.create(PayloadType.SPACE,0.0,0.0,null,null,null,null,0.0,sun,null);
     }
-    @Test void 空间本影豁免而弹道背日侧仍回避太阳() throws Exception {
+    @Test void 空间本影豁免且弹道本影亦豁免太阳回避() throws Exception {
         Instant instant=Instant.parse("2026-07-01T10:00:00Z");
         Vector3 spaceSun=SolarGeometry.sunDirectionTeme(instant);
         Vector3 observer=spaceSun.scale(-7000000);
@@ -34,7 +34,9 @@ class StandardPayloadSolarContextTest {
         OrbitCalculator.Vector3 sun=(OrbitCalculator.Vector3)sunMethod.invoke(null,time);
         OrbitCalculator.Vector3 sat=sun.scale(-7000000), end=sat.add(sun.scale(1000));
         Vector3 v=new Vector3(sun.y,-sun.x,0).scale(7500);
+        // A2 起（T32）：弹道口径同样按观测星本影豁免太阳回避——观测星位于 DE405/EME2000 背日侧
+        // 本影（朝阳射线被 WGS84 椭球遮挡），视线虽在太阳回避锥内也不再拒绝；T32 前此处恒拒绝。
         assertTrue(OrbitCalculator.isStandardTargetObservable(sat,v,end,constraint(0),time,null,1));
-        assertFalse(OrbitCalculator.isStandardTargetObservable(sat,v,end,constraint(10),time,null,1));
+        assertTrue(OrbitCalculator.isStandardTargetObservable(sat,v,end,constraint(10),time,null,1));
     }
 }

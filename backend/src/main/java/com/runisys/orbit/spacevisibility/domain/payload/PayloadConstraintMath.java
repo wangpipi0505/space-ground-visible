@@ -25,7 +25,7 @@ public final class PayloadConstraintMath {
         return previous == null || elapsedSec <= 0.0 || rate <= constraint.getAngleRateDegPerSec();
     }
 
-    /** 太阳角等于半角允许；0关闭。空间本影可豁免，弹道始终传true，不能混用政策。 */
+    /** 太阳角等于半角允许；0关闭。sunAvoidanceApplies 由调用方按观测星本影状态传入（空间与弹道口径自 T32 起一致：本影豁免、非本影执行）。 */
     public static boolean outsideSunAvoidance(Vector3 los, Vector3 sunDirection,
             PayloadConstraint constraint, boolean sunAvoidanceApplies) {
         return !(constraint.getSunAvoidHalfAngleDeg() > 0.0 && sunAvoidanceApplies
@@ -34,7 +34,8 @@ public final class PayloadConstraintMath {
 
     /**
      * 在调用方原几何/太阳上下文内判定标准载荷；无圆锥映射或启动角速度判定。
-     * 弹道只用此入口，不调用携带空间历表/圆柱影的完整evaluate。
+     * 弹道只用此入口，不调用空间完整evaluate；太阳回避是否生效由调用方按观测星本影状态
+     * 算好后经 sunAvoidanceApplies 传入（本类不选光照模型）。
      */
     public static boolean isVisible(Vector3 observer, Vector3 velocity, Vector3 target,
             PayloadConstraint constraint, Vector3 previous, double elapsedSec,
