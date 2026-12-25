@@ -340,8 +340,12 @@ public final class SolarGeometry {
      *
      * <p>默认加载器会从数据目录自动挑选 DE440，本方法通过精确文件名注册太阳、太阳系质心和
      * 地月质心三类加载器，保证 Sun 的参考系链也完全来自同一份 DE405 文件。</p>
+     *
+     * <p>M1 起改为公开：高保真外推档位需要经 {@link CelestialBodyFactory#getSun()} 与
+     * {@link CelestialBodyFactory#getMoon()} 取 DE405 日月第三体，必须先经本方法装载唯一
+     * 星历句柄，避免 Orekit 默认 DE440 被误选。</p>
      */
-    private static synchronized void ensureDe405Handles() {
+    public static synchronized void ensureDe405Handles() {
         if (de405Sun != null && temeFrame != null) {
             return;
         }

@@ -6,6 +6,8 @@ import com.runisys.orbit.spacevisibility.application.space.VisibilityCheckServic
 import com.runisys.orbit.spacevisibility.application.space.VisibilityCheckService.ResolvedTarget;
 import com.runisys.orbit.spacevisibility.application.space.VisibilityCheckService.TemeState;
 import com.runisys.orbit.spacevisibility.application.space.contract.VisibilityWindowsRequest.WindowsRequest;
+import com.runisys.orbit.spacevisibility.domain.space.orbit.HighFidelityEphemerisMetadata;
+import com.runisys.orbit.spacevisibility.domain.space.orbit.HighFidelityOrbitStateProvider;
 import com.runisys.orbit.spacevisibility.domain.space.visibility.OrbitPositionCache;
 import com.runisys.orbit.spacevisibility.domain.space.visibility.PayloadVisibilityEvaluator;
 import com.runisys.orbit.spacevisibility.domain.space.visibility.VisibilitySample;
@@ -98,7 +100,7 @@ public class VisibilityWindowsService {
                 || request.targets == null || request.targets.isEmpty()) {
             throw new IllegalArgumentException("satellites 和 targets 均须至少包含一个对象");
         }
-        List<ResolvedSatellite> satellites = checkService.resolveSatellites(request.satellites);
+        List<ResolvedSatellite> satellites = checkService.resolveSatellites(request.satellites, propagationMode);
         List<ResolvedTarget> targets = checkService.resolveTargets(request.targets);
         precheckMissileCoverage(targets, start, end);
 
@@ -108,7 +110,11 @@ public class VisibilityWindowsService {
             OrbitPositionCache observerCache = new OrbitPositionCache(observerOrbitCacheSize);
             rows.add(scanSatellite(satellite, targets, observerCache, start, end, coarseStepSec, fineStepSec));
         }
-        return new Computation(propagationMode, start, end, coarseStepSec, fineStepSec, rows);
+        // M1：高保真档位附带力模型/数据溯源元数据与天气新鲜度提示；其余档位不输出该对象
+        PropagationDetails propagationDetails =
+                OrbitStateProviderFactory.PROPAGATION_MODE_HIGH_FIDELITY.equals(propagationMode)
+                        ? buildPropagationDetails(start) : null;
+        return new Computation(propagationMode, propagationDetails, start, end, coarseStepSec, fineStepSec, rows);
     }
 
     // ========== 输入解析：时间、步长与外推档位 ==========
@@ -187,17 +193,20 @@ public class VisibilityWindowsService {
     }
 
     /**
-     * 外推档位解析（B4 元数据口径）：缺省/空白回填 J2_RK4，大小写不敏感；
-     * 其余取值显式拒绝——二体/高保真档位属独立里程碑 M1 未接入，不得静默按 J2 RK4 计算。
+     * 外推档位解析（B4 元数据口径）：缺省/空白回填 J2_RK4，大小写不敏感；M1 解禁
+     * TWO_BODY/HIGH_FIDELITY，未知取值仍显式拒绝，不静默降级。归一化规则单点在工厂。
      */
     private static String resolvePropagationMode(WindowsRequest request) {
-        String mode = request.propagationMode == null || request.propagationMode.trim().isEmpty()
-                ? PROPAGATION_MODE_J2_RK4 : request.propagationMode.trim().toUpperCase(Locale.ROOT);
-        if (!PROPAGATION_MODE_J2_RK4.equals(mode)) {
-            throw new IllegalArgumentException("外推档位 propagationMode 当前仅支持 J2_RK4"
-                    + "（TLE 口径恒为 SGP4/SDP4 与档位无关；二体/高保真档位属独立里程碑，暂未接入）");
-        }
-        return mode;
+        return OrbitStateProviderFactory.normalizePropagationMode(request.propagationMode);
+    }
+
+    /** 高保真档位的力模型与数据溯源元数据构建（含针对计算开始时刻的天气新鲜度提示）。 */
+    private static PropagationDetails buildPropagationDetails(Instant start) {
+        HighFidelityEphemerisMetadata metadata = HighFidelityOrbitStateProvider.metadata();
+        List<String> warnings = HighFidelityOrbitStateProvider.weatherWarningsFor(start);
+        return new PropagationDetails(metadata.getGravityFieldId(), metadata.getGravityFileName(),
+                metadata.getSpaceWeatherFileName(), metadata.getSpaceWeatherLastObservedUtc(),
+                metadata.getSpaceWeatherLastDailyPredictedUtc(), metadata.getForceModelDefaults(), warnings);
     }
 
     /**
@@ -310,10 +319,36 @@ public class VisibilityWindowsService {
 
     // ========== 输出模型 ==========
 
+    /** 高保真档位的力模型与数据溯源元数据（M1，仅 HIGH_FIDELITY 输出）。 */
+    public static final class PropagationDetails {
+        public final String gravityFieldId;
+        public final String gravityFileName;
+        public final String spaceWeatherFileName;
+        public final String spaceWeatherLastObservedUtc;
+        public final String spaceWeatherLastDailyPredictedUtc;
+        public final String forceModelDefaults;
+        /** 空间天气新鲜度提示；可为空列表。 */
+        public final List<String> weatherWarnings;
+
+        PropagationDetails(String gravityFieldId, String gravityFileName, String spaceWeatherFileName,
+                           String spaceWeatherLastObservedUtc, String spaceWeatherLastDailyPredictedUtc,
+                           String forceModelDefaults, List<String> weatherWarnings) {
+            this.gravityFieldId = gravityFieldId;
+            this.gravityFileName = gravityFileName;
+            this.spaceWeatherFileName = spaceWeatherFileName;
+            this.spaceWeatherLastObservedUtc = spaceWeatherLastObservedUtc;
+            this.spaceWeatherLastDailyPredictedUtc = spaceWeatherLastDailyPredictedUtc;
+            this.forceModelDefaults = forceModelDefaults;
+            this.weatherWarnings = weatherWarnings;
+        }
+    }
+
     /** 一次窗口计算的完整结果：生效元数据回显 + 逐卫星行头与详情行。 */
     public static final class Computation {
         /** 生效的外推档位（缺省请求也返回 J2_RK4，B4 元数据口径）。 */
         public final String propagationMode;
+        /** 高保真档位的力模型/数据溯源元数据；其余档位为 null（不输出）。 */
+        public final PropagationDetails propagationDetails;
         /** 计算时段（时长输入时 endTimeUtc 为推算值）。 */
         public final Instant startTimeUtc;
         public final Instant endTimeUtc;
@@ -323,9 +358,11 @@ public class VisibilityWindowsService {
         /** 行头卫星列表，顺序与请求卫星顺序一致；零窗口卫星同样输出（targetCount=0）。 */
         public final List<SatelliteWindows> satellites;
 
-        Computation(String propagationMode, Instant startTimeUtc, Instant endTimeUtc,
-                    double coarseStepSec, double fineStepSec, List<SatelliteWindows> satellites) {
+        Computation(String propagationMode, PropagationDetails propagationDetails, Instant startTimeUtc,
+                    Instant endTimeUtc, double coarseStepSec, double fineStepSec,
+                    List<SatelliteWindows> satellites) {
             this.propagationMode = propagationMode;
+            this.propagationDetails = propagationDetails;
             this.startTimeUtc = startTimeUtc;
             this.endTimeUtc = endTimeUtc;
             this.coarseStepSec = coarseStepSec;

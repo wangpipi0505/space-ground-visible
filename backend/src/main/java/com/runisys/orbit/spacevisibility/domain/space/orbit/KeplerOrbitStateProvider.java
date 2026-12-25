@@ -205,6 +205,26 @@ public final class KeplerOrbitStateProvider implements OrbitStateProvider {
     }
 
     /** 校验六根数和数值积分参数，避免无效轨道进入高开销的窗口扫描。 */
+    /**
+     * 历元六根数共享校验（M1：二体/高保真档位与缺省 J2 RK4 档位复用同一校验语义）。
+     * 消息沿用既有文案，保证旧用例断言与 HTTP 400 文案不变。
+     */
+    static void validateElements(double semiMajorAxisM,
+                                 double eccentricity,
+                                 double inclinationDeg,
+                                 double raanDeg,
+                                 double argumentOfPerigeeDeg,
+                                 double meanAnomalyDeg,
+                                 Instant epoch) {
+        if (!Double.isFinite(semiMajorAxisM) || semiMajorAxisM <= 0.0
+                || !Double.isFinite(eccentricity) || eccentricity < 0.0 || eccentricity >= 1.0
+                || !Double.isFinite(inclinationDeg) || !Double.isFinite(raanDeg)
+                || !Double.isFinite(argumentOfPerigeeDeg) || !Double.isFinite(meanAnomalyDeg)
+                || epoch == null) {
+            throw new IllegalArgumentException("六根数轨道或RK4积分步长无效");
+        }
+    }
+
     private static void validate(double semiMajorAxisM,
                                  double eccentricity,
                                  double inclinationDeg,
@@ -213,11 +233,9 @@ public final class KeplerOrbitStateProvider implements OrbitStateProvider {
                                  double meanAnomalyDeg,
                                  Instant epoch,
                                  double integrationStepSec) {
-        if (!Double.isFinite(semiMajorAxisM) || semiMajorAxisM <= 0.0
-                || !Double.isFinite(eccentricity) || eccentricity < 0.0 || eccentricity >= 1.0
-                || !Double.isFinite(inclinationDeg) || !Double.isFinite(raanDeg)
-                || !Double.isFinite(argumentOfPerigeeDeg) || !Double.isFinite(meanAnomalyDeg)
-                || epoch == null || !Double.isFinite(integrationStepSec) || integrationStepSec <= 0.0) {
+        validateElements(semiMajorAxisM, eccentricity, inclinationDeg, raanDeg, argumentOfPerigeeDeg,
+                meanAnomalyDeg, epoch);
+        if (!Double.isFinite(integrationStepSec) || integrationStepSec <= 0.0) {
             throw new IllegalArgumentException("六根数轨道或RK4积分步长无效");
         }
     }

@@ -152,6 +152,18 @@ describe('T38 目标可见窗口计算独立页面', () => {
     wrapper.destroy()
   })
 
+  /** M1：外推档位三档可选（J2_RK4 缺省 / TWO_BODY / HIGH_FIDELITY），选项在页面上可见。 */
+  it('外推档位选项：三档可选', async () => {
+    const wrapper = mount(TargetVisibilityWindowsView)
+    const optionValues = wrapper
+      .findAllComponents({ name: 'ElOption' })
+      .map((option) => option.props('value'))
+    expect(optionValues).toContain('J2_RK4')
+    expect(optionValues).toContain('TWO_BODY')
+    expect(optionValues).toContain('HIGH_FIDELITY')
+    wrapper.destroy()
+  })
+
   /** 窗口结果渲染：行头卫星列表（名称/目标数量/总时长）与行展开详情表（目标/载荷类型/起止/时长）。 */
   it('窗口结果渲染：行头卫星列表与行展开详情表', async () => {
     vi.mocked(postApi).mockResolvedValue({

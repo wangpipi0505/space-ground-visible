@@ -96,7 +96,8 @@ public class VisibilityCheckService {
             throw new IllegalArgumentException("satellites 和 targets 均须至少包含一个对象");
         }
         java.time.Instant instant = request.simulationTimeUtc;
-        List<ResolvedSatellite> satellites = resolveSatellites(request.satellites);
+        List<ResolvedSatellite> satellites = resolveSatellites(request.satellites,
+                OrbitStateProviderFactory.PROPAGATION_MODE_J2_RK4);
         List<ResolvedTarget> targets = resolveTargets(request.targets);
 
         // 仿真时刻只算一次：观测星/空间目标逐个外推，导弹/地面目标按各自口径转入 TEME。
@@ -128,6 +129,16 @@ public class VisibilityCheckService {
      * 保证 2.1 与 2.5 的输入模型完全同源，只有可见性放宽、零行为变化。
      */
     List<ResolvedSatellite> resolveSatellites(List<CheckSatellite> items) {
+        // 2.5 无档位输入参数（方案 B1 未定义），缺省 J2 RK4
+        return resolveSatellites(items, OrbitStateProviderFactory.PROPAGATION_MODE_J2_RK4);
+    }
+
+    /**
+     * 带外推档位的红方卫星解析（M1）：propagationMode 仅作用于 SIX_ELEMENTS 源
+     * （J2_RK4 缺省 / TWO_BODY / HIGH_FIDELITY）；TLE 源恒 SGP4/SDP4，档位参数被忽略。
+     */
+    List<ResolvedSatellite> resolveSatellites(List<CheckSatellite> items, String propagationMode) {
+        String normalizedMode = OrbitStateProviderFactory.normalizePropagationMode(propagationMode);
         Set<String> usedIds = new HashSet<>();
         List<ResolvedSatellite> satellites = new ArrayList<>();
         for (int index = 0; index < items.size(); index++) {
@@ -138,7 +149,7 @@ public class VisibilityCheckService {
             String id = identity(item.satelliteId, "观测卫星须提供 satelliteId", usedIds);
             String name = SpaceWindowInputResolver.name(item.name, null, id);
             OrbitStateProvider provider = orbitProvider(item.propMode, item.elements, item.tle,
-                    PROP_MODE_SIX_ELEMENTS, "红方卫星 " + id);
+                    PROP_MODE_SIX_ELEMENTS, "红方卫星 " + id, normalizedMode);
             satellites.add(new ResolvedSatellite(id, name, provider, resolvePayloads(id, item.payloads)));
         }
         return satellites;
@@ -197,7 +208,8 @@ public class VisibilityCheckService {
                 case TARGET_TYPE_SATELLITE:
                     targets.add(new SpaceTarget(id, name,
                             orbitProvider(item.propMode, item.elements, item.tle, PROP_MODE_TLE,
-                                    "蓝方目标 " + id)));
+                                    "蓝方目标 " + id,
+                                    OrbitStateProviderFactory.PROPAGATION_MODE_J2_RK4)));
                     break;
                 case TARGET_TYPE_MISSILE:
                     targets.add(new MissileTarget(id, name, missilePoints(id, item.trajectoryPath),
@@ -221,7 +233,8 @@ public class VisibilityCheckService {
      * TLE 校验位/编号一致性与六根数数值校验与既有搜索入口完全同口径。
      */
     private OrbitStateProvider orbitProvider(String propModeRaw, SpaceWindowInput.Orbit elements,
-                                             SpaceWindowInput.Orbit tle, String defaultMode, String label) {
+                                             SpaceWindowInput.Orbit tle, String defaultMode, String label,
+                                             String propagationMode) {
         String propMode = propModeRaw == null || propModeRaw.trim().isEmpty()
                 ? defaultMode : propModeRaw.trim().toUpperCase(Locale.ROOT);
         if (!PROP_MODE_SIX_ELEMENTS.equals(propMode) && !PROP_MODE_TLE.equals(propMode)) {
@@ -248,7 +261,7 @@ public class VisibilityCheckService {
             orbit.meanAnomalyDeg = elements.meanAnomalyDeg;
             orbit.epochUtc = elements.epochUtc;
         }
-        return orbitFactory.fromSatellite(inputResolver.inlineOrbit(orbit));
+        return orbitFactory.fromSatellite(inputResolver.inlineOrbit(orbit), propagationMode);
     }
 
     // ========== 导弹目标 ==========

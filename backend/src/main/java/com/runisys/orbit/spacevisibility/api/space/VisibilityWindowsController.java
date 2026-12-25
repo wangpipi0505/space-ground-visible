@@ -49,6 +49,21 @@ public class VisibilityWindowsController {
         ObjectNode response = JsonNodeFactory.instance.objectNode();
         // B4 元数据口径：propagationMode 为向后兼容的格式扩展，缺省请求也返回默认档位。
         response.put("propagationMode", computation.propagationMode);
+        // M1：高保真档位附带力模型/数据溯源元数据与天气新鲜度提示；其余档位不输出该对象。
+        if (computation.propagationDetails != null) {
+            com.fasterxml.jackson.databind.node.ObjectNode details = response.putObject("propagationDetails");
+            details.put("gravityFieldId", computation.propagationDetails.gravityFieldId);
+            details.put("gravityFileName", computation.propagationDetails.gravityFileName);
+            details.put("spaceWeatherFileName", computation.propagationDetails.spaceWeatherFileName);
+            details.put("spaceWeatherLastObservedUtc", computation.propagationDetails.spaceWeatherLastObservedUtc);
+            details.put("spaceWeatherLastDailyPredictedUtc",
+                    computation.propagationDetails.spaceWeatherLastDailyPredictedUtc);
+            details.put("forceModelDefaults", computation.propagationDetails.forceModelDefaults);
+            com.fasterxml.jackson.databind.node.ArrayNode warnings = details.putArray("weatherWarnings");
+            for (String warning : computation.propagationDetails.weatherWarnings) {
+                warnings.add(warning);
+            }
+        }
         // 时间回显保持 ISO-8601 UTC（Instant.toString 原样保留输入精度；时长输入回显推算结束时刻）。
         response.put("startTimeUtc", computation.startTimeUtc.toString());
         response.put("endTimeUtc", computation.endTimeUtc.toString());

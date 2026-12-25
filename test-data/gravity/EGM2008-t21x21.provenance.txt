@@ -1,0 +1,31 @@
+EGM2008 截断文件溯源说明（M1 高保真档位数据引入）
+================================================================
+
+运行时文件
+  backend/orekit-data/Potential/EGM2008-t21x21.gfc
+  SHA-256    44eefccb4cfe43681e2b2a27e8d3c95b192d6b6da0af75b5895b9fe0947594ba
+  大小       27,586 字节（251 条 gfc 系数行，L<=M<=21）
+  内容       EGM2008 引力位系数截断到 21 阶，头部 max_degree 已改写为 21，
+             并插入 5 行 # 溯源注释（源 URL 与源文件 SHA-256）。
+
+源文件
+  来源       ICGEM（GFZ）官方分发：EGM2008（Pavlis et al. 2012, doi:10.1029/2011JB008916）
+  下载 URL   https://icgem.gfz.de/getmodel/gfc/c50128797a9cb62e936337c890e4425f03f0461d7329b09a8cc8561504465340/EGM2008.gfc
+  下载日期   2026-12-25
+  源文件大小 252,140,870 字节（全阶 2190，不整体入库——体积原因）
+  源文件SHA-256 ab5b524da073e63b5bdceb7ca47a0de07a26dd44a1c5798f39fc98dc80af70fd
+
+派生过程（可复现）
+  工具       test-data/gravity/truncate_icgem_to_max_degree.py（入库）
+  命令       python truncate_icgem_to_max_degree.py EGM2008.gfc EGM2008-t21x21.gfc 21 <源URL> <源SHA256>
+  复现       任一方可从源 URL 重新下载源文件（SHA-256 应为上值），运行脚本得到逐字节一致的派生文件。
+
+许可与使用
+  EGM2008 为美国国家地理空间情报局（NGA）发布的产品，属公共领域（public domain）；
+  ICGEM（GFZ）作为国际重力场模型服务分发。本项目以 21x21 截断形式用于 M1 高保真
+  外推档位的引力场力模型（HolmesFeatherstoneAttractionModel），阶数为内部常量，
+  不暴露用户配置（用户 2026-12-25 决策）。
+
+更新策略
+  阶数与文件按方案冻结为 21x21；如需更高阶，重新下载源文件并调整截断参数，
+  同步更新本说明与结果元数据（HighFidelityEphemerisMetadata）中的引力场标识。

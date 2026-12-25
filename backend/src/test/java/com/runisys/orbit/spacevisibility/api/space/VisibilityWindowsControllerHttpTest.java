@@ -230,15 +230,26 @@ class VisibilityWindowsControllerHttpTest {
         lowercase.put("propagationMode", "j2_rk4");
         fillMinimalInput(lowercase);
         assertEquals("J2_RK4", postJson(URL, lowercase).path("propagationMode").asText());
-        // 未接入档位：显式拒绝并说明 M1 边界，不得静默按 J2 RK4 计算。
+        // M1：二体档位解禁——合法并回显；窗口级档位差异由 V7 探针量化，本用例固定契约回显。
         ObjectNode twoBody = baseWindowRequest(START, 60.0);
         twoBody.put("propagationMode", "TWO_BODY");
         fillMinimalInput(twoBody);
-        postExpect400(twoBody, "外推档位 propagationMode 当前仅支持 J2_RK4");
+        assertEquals("TWO_BODY", postJson(URL, twoBody).path("propagationMode").asText());
+        // M1：高保真档位解禁——回显档位并附带力模型/数据溯源元数据与天气新鲜度提示。
+        ObjectNode highFidelity = baseWindowRequest(START, 60.0);
+        highFidelity.put("propagationMode", "HIGH_FIDELITY");
+        fillMinimalInput(highFidelity);
+        JsonNode highFidelityResponse = postJson(URL, highFidelity);
+        assertEquals("HIGH_FIDELITY", highFidelityResponse.path("propagationMode").asText());
+        assertTrue(highFidelityResponse.path("propagationDetails").path("gravityFieldId").asText()
+                .contains("EGM2008"));
+        assertTrue(highFidelityResponse.path("propagationDetails").path("forceModelDefaults").asText()
+                .contains("Cd=2.2"));
+        // 未知档位：显式拒绝不静默降级（消息随 M1 更新为三档枚举）。
         ObjectNode unknown = baseWindowRequest(START, 60.0);
         unknown.put("propagationMode", "HPOP");
         fillMinimalInput(unknown);
-        postExpect400(unknown, "外推档位 propagationMode 当前仅支持 J2_RK4");
+        postExpect400(unknown, "外推档位 propagationMode 仅支持 J2_RK4、TWO_BODY、HIGH_FIDELITY");
         // 扫描步长：非默认值合法并回显（粗选 30/精选 5）。
         ObjectNode steps = baseWindowRequest(START, 60.0);
         steps.put("coarseStepSec", 30.0).put("fineStepSec", 5.0);

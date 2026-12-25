@@ -1,7 +1,9 @@
 package com.runisys.orbit.spacevisibility.application.space;
 
 import com.runisys.orbit.spacevisibility.domain.geometry.Vector3;
+import com.runisys.orbit.spacevisibility.domain.space.orbit.HighFidelityOrbitStateProvider;
 import com.runisys.orbit.spacevisibility.domain.space.orbit.KeplerOrbitStateProvider;
+import com.runisys.orbit.spacevisibility.domain.space.orbit.TwoBodyOrbitStateProvider;
 import com.runisys.orbit.spacevisibility.domain.orbit.OrbitDefinition;
 import com.runisys.orbit.spacevisibility.domain.orbit.OrbitStateProvider;
 import com.runisys.orbit.spacevisibility.domain.space.orbit.SpaceOrbitStateProvider;
@@ -139,5 +141,23 @@ class OrbitStateProviderFactoryTest {
         entity.setMeanAnomaly(BigDecimal.valueOf(40));
         entity.setEpochTime(LocalDateTime.parse("2026-07-01T10:00:00.123456789"));
         return entity;
+    }
+
+    /** M1：propagationMode 路由——缺省/显式 J2_RK4 走既有实现，TWO_BODY/HIGH_FIDELITY 走新档位，未知拒绝。 */
+    @Test
+    void propagationModeRoutingSelectsProviderImplementation() {
+        OrbitStateProviderFactory factory = new OrbitStateProviderFactory(10);
+        SatelliteEntity satellite = satellite();
+        assertThat(factory.fromSatellite(satellite, OrbitStateProviderFactory.PROPAGATION_MODE_TWO_BODY))
+                .isInstanceOf(TwoBodyOrbitStateProvider.class);
+        assertThat(factory.fromSatellite(satellite, OrbitStateProviderFactory.PROPAGATION_MODE_HIGH_FIDELITY))
+                .isInstanceOf(HighFidelityOrbitStateProvider.class);
+        assertThat(factory.fromSatellite(satellite, "j2_rk4")).isInstanceOf(SpaceOrbitStateProvider.class);
+        // 缺省：不带档位的既有入口仍走 J2 RK4（B4：既有请求行为不变）
+        assertThat(factory.fromSatellite(satellite)).isInstanceOf(SpaceOrbitStateProvider.class);
+        assertThatThrownBy(() -> factory.fromSatellite(satellite, "HPOP"))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("外推档位 propagationMode 仅支持 J2_RK4、TWO_BODY、HIGH_FIDELITY"
+                        + "（TLE 口径恒为 SGP4/SDP4，与档位无关）");
     }
 }

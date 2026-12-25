@@ -1,9 +1,12 @@
 package com.runisys.orbit.spacevisibility.application.space;
 
 import com.runisys.orbit.spacevisibility.domain.orbit.OrbitStateProvider;
+import com.runisys.orbit.spacevisibility.domain.space.orbit.HighFidelityOrbitStateProvider;
 import com.runisys.orbit.spacevisibility.domain.space.orbit.SpaceOrbitStateProvider;
+import com.runisys.orbit.spacevisibility.domain.space.orbit.TwoBodyOrbitStateProvider;
 import com.runisys.orbit.spacevisibility.infrastructure.space.persistence.entity.SatelliteEntity;
 import com.runisys.orbit.spacevisibility.infrastructure.space.persistence.entity.TargetEntity;
+import java.time.Instant;
 import java.time.ZoneOffset;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -15,6 +18,11 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class OrbitStateProviderFactory {
+
+    /** 外推档位常量（M1）：缺省 J2 RK4；二体/高保真为 2.1 显式可选档位，TLE 口径与档位无关。 */
+    public static final String PROPAGATION_MODE_J2_RK4 = "J2_RK4";
+    public static final String PROPAGATION_MODE_TWO_BODY = "TWO_BODY";
+    public static final String PROPAGATION_MODE_HIGH_FIDELITY = "HIGH_FIDELITY";
 
     /** 原应用 RK4 配置步长，秒；默认10秒，合法性继续由原传播器校验。 */
     private final double keplerRk4StepSec;
@@ -31,9 +39,37 @@ public class OrbitStateProviderFactory {
      * @return 对应轨道外推器
      */
     public OrbitStateProvider fromSatellite(SatelliteEntity entity) {
+        return fromSatellite(entity, PROPAGATION_MODE_J2_RK4);
+    }
+
+    /**
+     * 带外推档位的卫星转换（M1）：TLE_SGP4 与档位无关（恒 SGP4/SDP4，档位参数忽略）；
+     * KEPLER_6 按 propagationMode 路由——J2_RK4（缺省）/ TWO_BODY / HIGH_FIDELITY。
+     *
+     * @param entity 我方卫星持久化实体
+     * @param propagationMode 外推档位（已归一化或原始文本，归一化幂等）
+     * @return 对应轨道外推器
+     */
+    public OrbitStateProvider fromSatellite(SatelliteEntity entity, String propagationMode) {
         return create(entity.getModelType(), entity.getFirstOrbit(), entity.getSecondOrbit(),
                 entity.getSemiMajorAxis(), entity.getEccentricity(), entity.getInclination(),
-                entity.getRaan(), entity.getArgumentOfPerigee(), entity.getMeanAnomaly(), entity.getEpochTime());
+                entity.getRaan(), entity.getArgumentOfPerigee(), entity.getMeanAnomaly(), entity.getEpochTime(),
+                normalizePropagationMode(propagationMode));
+    }
+
+    /**
+     * 外推档位归一化：缺省/空白回填 J2_RK4，大小写不敏感；未知取值显式拒绝，不静默降级
+     * （M1 解禁 TWO_BODY/HIGH_FIDELITY，T38 冻结的字段名与缺省值不变）。
+     */
+    public static String normalizePropagationMode(String raw) {
+        String mode = raw == null || raw.trim().isEmpty()
+                ? PROPAGATION_MODE_J2_RK4 : raw.trim().toUpperCase(java.util.Locale.ROOT);
+        if (!PROPAGATION_MODE_J2_RK4.equals(mode) && !PROPAGATION_MODE_TWO_BODY.equals(mode)
+                && !PROPAGATION_MODE_HIGH_FIDELITY.equals(mode)) {
+            throw new IllegalArgumentException("外推档位 propagationMode 仅支持 J2_RK4、TWO_BODY、HIGH_FIDELITY"
+                    + "（TLE 口径恒为 SGP4/SDP4，与档位无关）");
+        }
+        return mode;
     }
 
     /**
@@ -43,9 +79,11 @@ public class OrbitStateProviderFactory {
      * @return 对应轨道外推器
      */
     public OrbitStateProvider fromTarget(TargetEntity entity) {
+        // 规划/目录口径（2.4 等）不做档位参数扩展：恒按缺省 J2 RK4（B4 规则）
         return create(entity.getModelType(), entity.getFirstOrbit(), entity.getSecondOrbit(),
                 entity.getSemiMajorAxis(), entity.getEccentricity(), entity.getInclination(),
-                entity.getRaan(), entity.getArgumentOfPerigee(), entity.getMeanAnomaly(), entity.getEpochTime());
+                entity.getRaan(), entity.getArgumentOfPerigee(), entity.getMeanAnomaly(), entity.getEpochTime(),
+                PROPAGATION_MODE_J2_RK4);
     }
 
     /**
@@ -72,7 +110,8 @@ public class OrbitStateProviderFactory {
                                       java.math.BigDecimal raan,
                                       java.math.BigDecimal argumentOfPerigee,
                                       java.math.BigDecimal meanAnomaly,
-                                      java.time.LocalDateTime epochTime) {
+                                      java.time.LocalDateTime epochTime,
+        String propagationMode) {
         if ("TLE_SGP4".equalsIgnoreCase(modelType)) {
             return SpaceOrbitStateProvider.fromTle(firstOrbit, secondOrbit);
         }
@@ -81,9 +120,20 @@ public class OrbitStateProviderFactory {
                 || epochTime == null) {
             throw new IllegalArgumentException("轨道模型或轨道参数无效");
         }
-        return SpaceOrbitStateProvider.fromElements(
-                semiMajorAxis.doubleValue(), eccentricity.doubleValue(), inclination.doubleValue(),
-                raan.doubleValue(), argumentOfPerigee.doubleValue(), meanAnomaly.doubleValue(),
-                epochTime.toInstant(ZoneOffset.UTC), keplerRk4StepSec);
+        Instant epochInstant = epochTime.toInstant(ZoneOffset.UTC);
+        double a = semiMajorAxis.doubleValue();
+        double e = eccentricity.doubleValue();
+        double i = inclination.doubleValue();
+        double raanValue = raan.doubleValue();
+        double argp = argumentOfPerigee.doubleValue();
+        double ma = meanAnomaly.doubleValue();
+        // M1 档位路由：缺省 J2 RK4 保持既有实现；二体/高保真为显式可选档位
+        if (PROPAGATION_MODE_TWO_BODY.equals(propagationMode)) {
+            return new TwoBodyOrbitStateProvider(a, e, i, raanValue, argp, ma, epochInstant);
+        }
+        if (PROPAGATION_MODE_HIGH_FIDELITY.equals(propagationMode)) {
+            return new HighFidelityOrbitStateProvider(a, e, i, raanValue, argp, ma, epochInstant);
+        }
+        return SpaceOrbitStateProvider.fromElements(a, e, i, raanValue, argp, ma, epochInstant, keplerRk4StepSec);
     }
 }

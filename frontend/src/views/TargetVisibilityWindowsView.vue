@@ -437,6 +437,8 @@ function conditionText(condition) {
                 <el-form-item label="外推档位（缺省 J2 RK4）">
                   <el-select v-model="form.propagationMode" data-test="propagation-mode">
                     <el-option label="J2 RK4（缺省）" value="J2_RK4" />
+                    <el-option label="二体解析（M1）" value="TWO_BODY" />
+                    <el-option label="高保真数值积分（M1）" value="HIGH_FIDELITY" />
                   </el-select>
                 </el-form-item>
               </el-form>
