@@ -966,7 +966,8 @@ final class BallisticLaunchSearch {
      * 在零发射偏移处该结果与轨迹文件的 ECI 速度列物理等价；任何偏移下都与参与判定的位置
      * 严格同系同刻。速度列全零视为缺列，返回 null 走点差分。</p>
      */
-    private static com.runisys.orbit.spacevisibility.domain.geometry.Vector3 velocityFromTrajectoryColumns(
+    /** 包内可见：单时刻弹道状态查询（B1/T36 {@code BallisticInstantState}）复用同一速度列口径。 */
+    static com.runisys.orbit.spacevisibility.domain.geometry.Vector3 velocityFromTrajectoryColumns(
             BallisticPoint point, double absoluteTime) {
         if (!Double.isFinite(point.ecefVx) || !Double.isFinite(point.ecefVy) || !Double.isFinite(point.ecefVz)
                 || (point.ecefVx == 0.0 && point.ecefVy == 0.0 && point.ecefVz == 0.0)) {
@@ -984,7 +985,8 @@ final class BallisticLaunchSearch {
      * 相邻采样点差分速度（改动方案 A1 允许的缺列回退，来源标注为“相邻点差分”）：
      * 内部样本中心差分，首点前向、末点后向；差分窗口内的相邻样本时间跨度必须为正。
      */
-    private static com.runisys.orbit.spacevisibility.domain.geometry.Vector3 differenceVelocity(
+    /** 包内可见：单时刻弹道状态查询（B1/T36 {@code BallisticInstantState}）复用同一差分口径。 */
+    static com.runisys.orbit.spacevisibility.domain.geometry.Vector3 differenceVelocity(
             List<BallisticPoint> samples, int index, double launchJ2000Sec) {
         boolean hasPrevious = index > 0;
         boolean hasNext = index < samples.size() - 1;

@@ -123,13 +123,15 @@ public final class SpaceWindowInputResolver {
         return id;
     }
 
-    private static String name(String value, String alternative, String fallback) {
+    /** 包内可见：2.5 单时刻验证服务（B1/T36）复用同一身份回填规则，不改变行为。 */
+    static String name(String value, String alternative, String fallback) {
         if (value != null && !value.trim().isEmpty()) return value.trim();
         return alternative == null || alternative.trim().isEmpty() ? fallback : alternative.trim();
     }
 
     /** 复用原空间轨道工厂校验，目录已有的 TLE 与六根数传播模型继续使用原参数和积分步长。 */
-    private SatelliteEntity inlineOrbit(SpaceWindowInput.Orbit orbit) {
+    /** 包内可见：2.5 单时刻验证服务（B1/T36）按 propMode 构造内联轨道后复用同一校验与历元回填。 */
+    SatelliteEntity inlineOrbit(SpaceWindowInput.Orbit orbit) {
         SatelliteEntity row = new SatelliteEntity();
         row.setModelType(orbit.modelType);
         if ("TLE_SGP4".equals(orbit.modelType)) {
@@ -187,7 +189,8 @@ public final class SpaceWindowInputResolver {
                 90.0, 270.0, -4.0, 60.0, 0.3, 90.0, 0.07);
     }
 
-    private static PayloadConstraint standardPayload(SpaceWindowInput.Payload payload) {
+    /** 包内可见：2.5 单时刻验证服务（B1/T36）复用同一标准载荷校验与公里转米口径。 */
+    static PayloadConstraint standardPayload(SpaceWindowInput.Payload payload) {
         String configuredType = name(payload.getPayloadType(), null, "SPACE").toUpperCase(Locale.ROOT);
         PayloadType type;
         try {
