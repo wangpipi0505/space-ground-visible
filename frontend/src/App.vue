@@ -26,6 +26,7 @@ const {
   addObservationConstraint,
   belongOptions,
   changeSatellitePage,
+  currentMomentCheckState,
   customWindowRange,
   downlinkForm,
   downlinkPlan,
@@ -41,6 +42,7 @@ const {
   queryTargets,
   queryTaskSatellites,
   removeObservationConstraint,
+  runCurrentMomentVisibilityCheck,
   runDownlinkPlan,
   runVisibilityPlan,
   cancelVisibilityTaskPlan,
@@ -238,10 +240,12 @@ onMounted(() => {
           :task="visibilityTask"
           :task-running="visibilityTaskRunning"
           :task-progress-percent="visibilityTaskProgressPercent"
+          :moment-check="currentMomentCheckState"
           :format-time="formatTime"
           :format-duration="formatDuration"
           @plan="runVisibilityPlan"
           @cancelTask="cancelVisibilityTaskPlan"
+          @check="runCurrentMomentVisibilityCheck"
         />
           </section>
         </section>

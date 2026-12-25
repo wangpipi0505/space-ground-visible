@@ -38,12 +38,39 @@ function baseProps(overrides = {}) {
     task: null,
     taskRunning: false,
     taskProgressPercent: 0,
+    // B2/T37 当前时刻验证状态包：默认仿真未开始，按钮禁用且无结果。
+    momentCheck: { stopTime: '', disabled: true, loading: false, stale: false, result: null, error: '' },
     formatTime: (time) => time,
     formatDuration: (durationSec) => `${durationSec} 秒`,
     ...overrides,
   }
 }
 describe('VisibilityPlanningStep', () => {
+  /** B2/T37：当前时刻验证块随状态渲染，点击按钮向工作台透发 check 事件。 */
+  it('renders the current moment check block and forwards its check event', async () => {
+    const wrapper = mount(VisibilityPlanningStep, {
+      props: baseProps({
+        momentCheck: {
+          stopTime: '2026-08-12T00:10:00.000Z',
+          disabled: false,
+          loading: false,
+          stale: false,
+          result: null,
+          error: '',
+        },
+      }),
+      global: { plugins: [ElementUI] },
+    })
+    expect(wrapper.find('[data-test="current-moment-check"]').exists()).toBe(true)
+    expect(wrapper.get('[data-test="current-moment-stop-time"]').text()).toContain('2026-08-12T00:10:00.000Z')
+    const disabledBlock = mount(VisibilityPlanningStep, {
+      props: baseProps(),
+      global: { plugins: [ElementUI] },
+    })
+    expect(disabledBlock.get('[data-test="current-moment-check-button"]').attributes('disabled')).toBeDefined()
+    await wrapper.get('[data-test="current-moment-check-button"]').trigger('click')
+    expect(wrapper.emitted('check')).toHaveLength(1)
+  })
   it('A19 点击实际目标复选框保持折叠组展开状态', async () => {
     const wrapper = mount(VisibilityPlanningStep, {
       props: baseProps({

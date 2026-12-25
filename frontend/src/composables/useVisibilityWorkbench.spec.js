@@ -471,4 +471,394 @@ describe('useVisibilityWorkbench', () => {
     expect(workbench.visibilityTaskRunning.value).toBe(true)
     vi.clearAllTimers()
   })
+  /** B2/T37：仿真未开始或停止时刻为空时，验证调用被直接拒绝且不发起任何请求。 */
+  it('仿真未开始时验证调用被直接拒绝', async () => {
+    const workbench = useVisibilityWorkbench()
+    expect(workbench.currentMomentCheckState.value.disabled).toBe(true)
+    await workbench.runCurrentMomentVisibilityCheck()
+    expect(vi.mocked(postApi)).not.toHaveBeenCalled()
+    expect(workbench.currentMomentCheckState.value.error).toBe('')
+    expect(workbench.currentMomentCheckState.value.result).toBeNull()
+  })
+  /** B2/T37 停止时刻契约：仿真启动清空、同步规划正常结束写入结果面板最后显示时刻。 */
+  it('同步规划成功写入停止时刻且运行中保持禁用', async () => {
+    const workbench = useVisibilityWorkbench()
+    expect(workbench.simulationStopTimeUtc.value).toBe('')
+    expect(workbench.currentMomentCheckState.value.disabled).toBe(true)
+    await preparePlanning(workbench)
+    workbench.visibilityPlanMode.value = 'sync'
+    vi.mocked(postApi).mockResolvedValueOnce({ results: [] })
+    const planning = workbench.runVisibilityPlan()
+    // 仿真启动即清空且运行中禁用；请求进行中按钮不可用。
+    expect(workbench.simulationStopTimeUtc.value).toBe('')
+    expect(workbench.currentMomentCheckState.value.disabled).toBe(true)
+    await planning
+    expect(workbench.simulationStopTimeUtc.value).toBe('2026-08-12T00:10:00.000Z')
+    expect(workbench.currentMomentCheckState.value.disabled).toBe(false)
+  })
+  /** B2/T37 停止时刻契约：后台任务自然结束写入；重新规划先清空，失败不写入。 */
+  it('后台任务自然结束写入停止时刻且重新规划先清空', async () => {
+    vi.mocked(getApi).mockImplementation((path) => {
+      const responses = {
+        '/satellites/1/payload-profiles': configuredPayload,
+        '/visibility/tasks/task-1': { taskId: 'task-1', status: 'RUNNING', totalPairs: 1, completedPairs: 0 },
+      }
+      return Promise.resolve(responses[path])
+    })
+    const workbench = useVisibilityWorkbench()
+    await preparePlanning(workbench)
+    workbench.visibilityPlanMode.value = 'task'
+    vi.mocked(postApi).mockResolvedValueOnce({ taskId: 'task-1' })
+    await workbench.runVisibilityPlan()
+    await vi.advanceTimersByTimeAsync(0)
+    // 任务运行中：停止时刻为空，按钮禁用。
+    expect(workbench.simulationStopTimeUtc.value).toBe('')
+    expect(workbench.currentMomentCheckState.value.disabled).toBe(true)
+    vi.mocked(getApi).mockImplementation((path) => {
+      const responses = {
+        '/satellites/1/payload-profiles': configuredPayload,
+        '/visibility/tasks/task-1': { taskId: 'task-1', status: 'SUCCEEDED', totalPairs: 1, completedPairs: 1 },
+        '/visibility/tasks/task-1/result': { results: [] },
+      }
+      return Promise.resolve(responses[path])
+    })
+    await vi.advanceTimersByTimeAsync(2000)
+    expect(workbench.visibilityPlan.value).toEqual({ results: [] })
+    expect(workbench.simulationStopTimeUtc.value).toBe('2026-08-12T00:10:00.000Z')
+    expect(workbench.currentMomentCheckState.value.disabled).toBe(false)
+    // 重新提交后台任务：仿真启动清空停止时刻与验证状态；提交失败后仍为空。
+    vi.mocked(postApi).mockRejectedValueOnce(new Error('后台任务提交失败'))
+    await workbench.runVisibilityPlan()
+    expect(workbench.simulationStopTimeUtc.value).toBe('')
+    expect(workbench.currentMomentCheckState.value.disabled).toBe(true)
+    expect(workbench.currentMomentCheckState.value.result).toBeNull()
+  })
+  /**
+   * B2/T37 请求构造：2.5 请求与结果面板共用同一停止时刻；红方卫星按目录模型
+   * 内联（TLE_SGP4 两行根数 + 已保存活动载荷十字段），蓝方目标按规划目标集合内联
+   * （KEPLER_6 六根数，实体无后缀历元按 UTC 补 Z）。
+   */
+  it('单时刻验证按同一次仿真停止时刻构造B1请求', async () => {
+    const workbench = useVisibilityWorkbench()
+    await preparePlanning(workbench, [2])
+    workbench.visibilityPlanMode.value = 'sync'
+    vi.mocked(postApi).mockResolvedValueOnce({ results: [] })
+    await workbench.runVisibilityPlan()
+    vi.mocked(getApi).mockImplementation((path) => {
+      const responses = {
+        '/satellites/1/payload-profiles': configuredPayload,
+        '/satellites': [
+          {
+            id: 1,
+            name: '观测卫星一号',
+            modelType: 'TLE_SGP4',
+            firstOrbit: '1 25544U 98067A   21275.51782528  .00016717  00000-0  10271-3 0  9990',
+            secondOrbit: '2 25544  51.6416 247.4627 0006703 130.5362 325.0288 15.72125391307848',
+          },
+        ],
+      }
+      return Promise.resolve(responses[path])
+    })
+    const targetQueryPayloads = []
+    const checkPayloads = []
+    vi.mocked(postApi).mockImplementation(async (path, payload) => {
+      if (path === '/targets/query') {
+        targetQueryPayloads.push(payload)
+        return {
+          targets: [
+            {
+              id: 2,
+              name: '目标二',
+              modelType: 'KEPLER_6',
+              semiMajorAxis: 7278137,
+              eccentricity: 0,
+              inclination: 50,
+              raan: 30,
+              argumentOfPerigee: 30,
+              meanAnomaly: 0,
+              epochTime: '2026-07-01T10:00:00',
+            },
+          ],
+        }
+      }
+      if (path === '/visibility-check') {
+        checkPayloads.push(payload)
+        return { simulationTimeUtc: payload.simulationTimeUtc, results: [{ satelliteName: '观测卫星一号' }] }
+      }
+      throw new Error(`意外请求路径 ${path}`)
+    })
+    await workbench.runCurrentMomentVisibilityCheck()
+    expect(targetQueryPayloads).toEqual([{ targetIds: [2], pageNumber: 1, pageSize: 1 }])
+    expect(checkPayloads).toHaveLength(1)
+    expect(checkPayloads[0]).toEqual({
+      simulationTimeUtc: '2026-08-12T00:10:00.000Z',
+      satellites: [
+        {
+          satelliteId: '1',
+          name: '观测卫星一号',
+          propMode: 'TLE',
+          tle: {
+            line1: '1 25544U 98067A   21275.51782528  .00016717  00000-0  10271-3 0  9990',
+            line2: '2 25544  51.6416 247.4627 0006703 130.5362 325.0288 15.72125391307848',
+          },
+          payloads: [
+            {
+              payloadType: 'SPACE',
+              minDistanceKm: 1000,
+              maxDistanceKm: 4000,
+              azimuthMinDeg: 90,
+              azimuthMaxDeg: 270,
+              elevationMinDeg: -4,
+              elevationMaxDeg: 60,
+              angleRateDegPerSec: 0.3,
+              sunAvoidHalfAngleDeg: 90,
+              startupAngleRateDegPerSec: 0.07,
+            },
+          ],
+        },
+      ],
+      targets: [
+        {
+          targetId: '2',
+          name: '目标二',
+          type: 'SATELLITE',
+          propMode: 'SIX_ELEMENTS',
+          elements: {
+            semiMajorAxisM: 7278137,
+            eccentricity: 0,
+            inclinationDeg: 50,
+            raanDeg: 30,
+            argumentOfPerigeeDeg: 30,
+            meanAnomalyDeg: 0,
+            epochUtc: '2026-07-01T10:00:00Z',
+          },
+        },
+      ],
+    })
+    expect(workbench.currentMomentCheckState.value.result).toEqual({
+      simulationTimeUtc: '2026-08-12T00:10:00.000Z',
+      results: [{ satelliteName: '观测卫星一号' }],
+    })
+    expect(workbench.currentMomentCheckState.value.stale).toBe(false)
+    expect(workbench.currentMomentCheckState.value.error).toBe('')
+  })
+  /** 目录卫星为 KEPLER_6 时按六根数内联，分钟精度历元补秒与 Z；未知模型阻断。 */
+  it('KEPLER_6卫星按六根数内联且未知模型阻断验证', async () => {
+    const workbench = useVisibilityWorkbench()
+    await preparePlanning(workbench, [2])
+    workbench.visibilityPlanMode.value = 'sync'
+    vi.mocked(postApi).mockResolvedValueOnce({ results: [] })
+    await workbench.runVisibilityPlan()
+    vi.mocked(getApi).mockImplementation((path) => {
+      const responses = {
+        '/satellites/1/payload-profiles': configuredPayload,
+        '/satellites': [
+          {
+            id: 1,
+            name: '观测卫星一号',
+            modelType: 'KEPLER_6',
+            semiMajorAxis: 7078137,
+            eccentricity: 0,
+            inclination: 50,
+            raan: 0,
+            argumentOfPerigee: 30,
+            meanAnomaly: 0,
+            epochTime: '2026-07-01T10:00',
+          },
+        ],
+      }
+      return Promise.resolve(responses[path])
+    })
+    // 第一次：未知模型目标阻断，不发起 2.5 请求。
+    vi.mocked(postApi).mockImplementation(async (path) => {
+      if (path === '/targets/query') {
+        return { targets: [{ id: 2, name: '目标二', modelType: 'UNKNOWN_MODEL' }] }
+      }
+      if (path === '/visibility-check') throw new Error('不应发起 2.5 请求')
+      throw new Error(`意外请求路径 ${path}`)
+    })
+    await workbench.runCurrentMomentVisibilityCheck()
+    expect(workbench.currentMomentCheckState.value.error).toContain('缺少可用轨道表示')
+    expect(workbench.currentMomentCheckState.value.error).toContain('目标二')
+    // 第二次：KEPLER_6 卫星与目标按六根数内联，分钟精度历元补 :00Z。
+    vi.mocked(postApi).mockImplementation(async (path, payload) => {
+      if (path === '/targets/query') {
+        return {
+          targets: [
+            {
+              id: 2,
+              name: '目标二',
+              modelType: 'KEPLER_6',
+              semiMajorAxis: 7278137,
+              eccentricity: 0,
+              inclination: 50,
+              raan: 30,
+              argumentOfPerigee: 30,
+              meanAnomaly: 0,
+              epochTime: '2026-07-01T10:00:00',
+            },
+          ],
+        }
+      }
+      if (path === '/visibility-check') return { simulationTimeUtc: payload.simulationTimeUtc, results: [] }
+      throw new Error(`意外请求路径 ${path}`)
+    })
+    await workbench.runCurrentMomentVisibilityCheck()
+    expect(workbench.currentMomentCheckState.value.error).toBe('')
+    const checkCall = vi
+      .mocked(postApi)
+      .mock.calls.filter(([path]) => path === '/visibility-check')
+      .at(-1)
+    expect(checkCall[1].satellites[0]).toMatchObject({
+      satelliteId: '1',
+      propMode: 'SIX_ELEMENTS',
+      elements: { semiMajorAxisM: 7078137, epochUtc: '2026-07-01T10:00:00Z' },
+    })
+  })
+  /** B2/T37 失败分支：2.5 接口失败保留旧结果并展示错误提示。 */
+  it('单时刻验证失败保留旧结果并展示错误提示', async () => {
+    const workbench = useVisibilityWorkbench()
+    await preparePlanning(workbench, [2])
+    workbench.visibilityPlanMode.value = 'sync'
+    vi.mocked(postApi).mockResolvedValueOnce({ results: [] })
+    await workbench.runVisibilityPlan()
+    const targetEntity = {
+      id: 2,
+      name: '目标二',
+      modelType: 'TLE_SGP4',
+      firstOrbit: '1 25544U 98067A   21275.51782528  .00016717  00000-0  10271-3 0  9990',
+      secondOrbit: '2 25544  51.6416 247.4627 0006703 130.5362 325.0288 15.72125391307848',
+    }
+    vi.mocked(getApi).mockImplementation((path) => {
+      const responses = {
+        '/satellites/1/payload-profiles': configuredPayload,
+        '/satellites': [{ id: 1, name: '观测卫星一号', modelType: 'TLE_SGP4', firstOrbit: targetEntity.firstOrbit, secondOrbit: targetEntity.secondOrbit }],
+      }
+      return Promise.resolve(responses[path])
+    })
+    vi.mocked(postApi).mockImplementation(async (path, payload) => {
+      if (path === '/targets/query') return { targets: [targetEntity] }
+      if (path === '/visibility-check') return { simulationTimeUtc: payload.simulationTimeUtc, results: [] }
+      throw new Error(`意外请求路径 ${path}`)
+    })
+    await workbench.runCurrentMomentVisibilityCheck()
+    const previousResult = workbench.currentMomentCheckState.value.result
+    expect(previousResult).not.toBeNull()
+    // 接口失败：旧结果保留，错误提示展示，加载态结束。
+    vi.mocked(postApi).mockImplementation(async (path) => {
+      if (path === '/targets/query') return { targets: [targetEntity] }
+      if (path === '/visibility-check') throw new Error('仿真时刻不在弹道轨迹时间覆盖范围内')
+      throw new Error(`意外请求路径 ${path}`)
+    })
+    await workbench.runCurrentMomentVisibilityCheck()
+    expect(workbench.currentMomentCheckState.value.error).toBe('仿真时刻不在弹道轨迹时间覆盖范围内')
+    expect(workbench.currentMomentCheckState.value.result).toEqual(previousResult)
+    expect(workbench.currentMomentCheckState.value.loading).toBe(false)
+  })
+  /** B2/T37：规划目标实体缺失（分页拉取不到）时阻断验证，绝不静默缩小验证范围。 */
+  it('规划目标实体缺失时阻断验证且不调用2.5接口', async () => {
+    const workbench = useVisibilityWorkbench()
+    await preparePlanning(workbench, [2])
+    workbench.visibilityPlanMode.value = 'sync'
+    vi.mocked(postApi).mockResolvedValueOnce({ results: [] })
+    await workbench.runVisibilityPlan()
+    vi.mocked(getApi).mockImplementation((path) => {
+      const responses = {
+        '/satellites/1/payload-profiles': configuredPayload,
+        '/satellites': [{ id: 1, name: '观测卫星一号', modelType: 'TLE_SGP4', firstOrbit: '1 X', secondOrbit: '2 X' }],
+      }
+      return Promise.resolve(responses[path])
+    })
+    vi.mocked(postApi).mockImplementation(async (path) => {
+      if (path === '/targets/query') return { targets: [] }
+      if (path === '/visibility-check') throw new Error('不应发起 2.5 请求')
+      throw new Error(`意外请求路径 ${path}`)
+    })
+    await workbench.runCurrentMomentVisibilityCheck()
+    expect(workbench.currentMomentCheckState.value.error).toContain('缺少可用轨道表示')
+    expect(
+      vi.mocked(postApi).mock.calls.filter(([path]) => path === '/visibility-check'),
+    ).toHaveLength(0)
+  })
+  /** B2/T37：历史锥角载荷无法内联为标准十字段，阻断验证并提示重新保存。 */
+  it('历史锥角载荷阻断验证并提示重新保存', async () => {
+    vi.mocked(getApi).mockImplementation((path) => {
+      const responses = {
+        '/satellites/1/payload-profiles': {
+          activePayloadType: 'GROUND',
+          profiles: [
+            {
+              payloadType: 'GROUND',
+              legacyGroundProfile: true,
+              sensorFullConeAngleDeg: 57.5,
+              maxDetectRangeKm: 3500,
+              sunExclusionAngleDeg: 45,
+            },
+          ],
+        },
+      }
+      return Promise.resolve(responses[path])
+    })
+    const workbench = useVisibilityWorkbench()
+    await preparePlanning(workbench, [2])
+    workbench.visibilityPlanMode.value = 'sync'
+    vi.mocked(postApi).mockResolvedValueOnce({ results: [] })
+    await workbench.runVisibilityPlan()
+    vi.mocked(getApi).mockImplementation((path) => {
+      const responses = {
+        '/satellites': [{ id: 1, name: '观测卫星一号', modelType: 'TLE_SGP4', firstOrbit: '1 X', secondOrbit: '2 X' }],
+      }
+      return Promise.resolve(responses[path])
+    })
+    vi.mocked(postApi).mockImplementation(async (path) => {
+      if (path === '/targets/query') {
+        return { targets: [{ id: 2, name: '目标二', modelType: 'TLE_SGP4', firstOrbit: '1 X', secondOrbit: '2 X' }] }
+      }
+      if (path === '/visibility-check') throw new Error('不应发起 2.5 请求')
+      throw new Error(`意外请求路径 ${path}`)
+    })
+    await workbench.runCurrentMomentVisibilityCheck()
+    expect(workbench.currentMomentCheckState.value.error).toContain('历史锥角配置')
+    expect(
+      vi.mocked(postApi).mock.calls.filter(([path]) => path === '/visibility-check'),
+    ).toHaveLength(0)
+  })
+  /** B2/T37 已过期契约：请求参数或已保存载荷配置变更后旧结果标记过期，重验成功后清除。 */
+  it('验证后参数或载荷配置变更标记已过期并要求重验', async () => {
+    const workbench = useVisibilityWorkbench()
+    await preparePlanning(workbench, [2])
+    workbench.visibilityPlanMode.value = 'sync'
+    vi.mocked(postApi).mockResolvedValueOnce({ results: [] })
+    await workbench.runVisibilityPlan()
+    vi.mocked(getApi).mockImplementation((path) => {
+      const responses = {
+        '/satellites/1/payload-profiles': configuredPayload,
+        '/satellites': [{ id: 1, name: '观测卫星一号', modelType: 'TLE_SGP4', firstOrbit: '1 X', secondOrbit: '2 X' }],
+      }
+      return Promise.resolve(responses[path])
+    })
+    vi.mocked(postApi).mockImplementation(async (path, payload) => {
+      if (path === '/targets/query') {
+        return { targets: [{ id: 2, name: '目标二', modelType: 'TLE_SGP4', firstOrbit: '1 X', secondOrbit: '2 X' }] }
+      }
+      if (path === '/visibility-check') return { simulationTimeUtc: payload.simulationTimeUtc, results: [] }
+      throw new Error(`意外请求路径 ${path}`)
+    })
+    await workbench.runCurrentMomentVisibilityCheck()
+    expect(workbench.currentMomentCheckState.value.stale).toBe(false)
+    // 规划请求参数变化（粗选步长）→ 旧验证结果过期。
+    workbench.visibilityForm.coarseStepSec = 61
+    await vi.advanceTimersByTimeAsync(0)
+    expect(workbench.currentMomentCheckState.value.stale).toBe(true)
+    // 重新验证成功后过期标记清除。
+    await workbench.runCurrentMomentVisibilityCheck()
+    expect(workbench.currentMomentCheckState.value.stale).toBe(false)
+    // 已保存载荷配置变化（活动载荷类型切换）→ 再次过期。
+    workbench.satellitePayloadConfigurations.value = {
+      ...workbench.satellitePayloadConfigurations.value,
+      1: { ...workbench.satellitePayloadConfigurations.value[1], activePayloadType: 'GROUND' },
+    }
+    await vi.advanceTimersByTimeAsync(0)
+    expect(workbench.currentMomentCheckState.value.stale).toBe(true)
+  })
 })

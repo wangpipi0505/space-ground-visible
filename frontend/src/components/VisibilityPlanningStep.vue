@@ -13,6 +13,7 @@ import {
   toWinToolAzimuth,
 } from '../utils/winToolSummary'
 import { useSelectionConfirm } from '../composables/useSelectionConfirm'
+import CurrentMomentVisibilityCheck from './CurrentMomentVisibilityCheck.vue'
 const props = defineProps({
   satellites: { type: Array, required: true },
   selectedWindowLabel: { type: String, required: true },
@@ -26,10 +27,12 @@ const props = defineProps({
   task: { type: null, required: true },
   taskRunning: { type: Boolean, required: true },
   taskProgressPercent: { type: Number, required: true },
+  /** 2.5 当前时刻可见性验证状态包（B2/T37）：停止时刻/禁用/加载/过期/结果/失败提示。 */
+  momentCheck: { type: Object, required: true },
   formatTime: { type: Function, required: true },
   formatDuration: { type: Function, required: true },
 })
-const emit = defineEmits(['plan', 'update:mode', 'cancelTask'])
+const emit = defineEmits(['plan', 'update:mode', 'cancelTask', 'check'])
 /** 供自定义光照组合复选框使用的三种精确状态。 */
 const illuminationStates = [
   { value: 'SUNLIT', label: '阳照' },
@@ -338,6 +341,17 @@ watch([targetResultTargetId, combinationFilter, targetResultPageSize], () => {
         </div>
         <el-progress :percentage="taskProgressPercent" :status="task.status === 'FAILED' ? 'exception' : undefined" />
       </div>
+      <!-- 3.1 当前时刻可见性验证（B2/T37）：位于结果区顶部，仿真未开始/运行中/时刻为空时按钮禁用。 -->
+      <CurrentMomentVisibilityCheck
+        :stop-time="momentCheck.stopTime"
+        :disabled="momentCheck.disabled"
+        :loading="momentCheck.loading"
+        :stale="momentCheck.stale"
+        :result="momentCheck.result"
+        :error="momentCheck.error"
+        :format-time="formatTime"
+        @check="emit('check')"
+      />
       <div v-if="plan" class="result-section">
         <div class="result-block">
           <div class="result-block-title">观测时段列表</div>

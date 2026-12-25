@@ -8,6 +8,8 @@ import {
   getVisibilityTask,
   getVisibilityTaskResult,
 } from '../api/visibilityTasks'
+/** 既有 /targets/query 分页每页记录数上限（服务端 1..200），单时刻验证按该上限分批拉取目标实体。 */
+const TARGET_ENTITY_PAGE_SIZE = 200
 /** 后台规划任务状态轮询间隔（毫秒）。 */
 const VISIBILITY_TASK_POLL_INTERVAL_MS = 2000
 const DEFAULT_PAGE_SIZE = 50
@@ -89,6 +91,56 @@ function formatTime(time) {
 /** 将秒数格式化为便于比对的持续时间文本。 */
 function formatDuration(durationSec) {
   return `${durationSec.toFixed(3)} 秒`
+}
+/**
+ * 把目录实体的无后缀 UTC LocalDateTime 历元规范化为 2.5 接口要求的 ISO-8601 UTC。
+ * 后端 OrbitStateProviderFactory 对实体历元一律按 UTC 读取（epochTime.toInstant(ZoneOffset.UTC)），
+ * 补 Z 只是把该约定显式化，不做任何时区换算；无法识别的格式返回 null，由调用方按不可内联拦截。
+ */
+function entityEpochToUtcIso(epochTime) {
+  if (typeof epochTime !== 'string') return null
+  if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(epochTime)) return `${epochTime}:00Z`
+  if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?$/.test(epochTime)) return `${epochTime}Z`
+  return null
+}
+/**
+ * 把目录实体轨道转换为 2.5 单时刻验证（B1）的内联轨道表示，口径与后端
+ * OrbitStateProviderFactory 一致：TLE_SGP4 用两行根数原文，KEPLER_6 用六根数（米、度）。
+ * 模型未知或必要字段缺失时返回 null，调用方必须显式提示而不是静默缩小验证范围。
+ */
+function inlineOrbitFromEntity(entity) {
+  const modelType = String(entity?.modelType ?? '').trim().toUpperCase()
+  if (modelType === 'TLE_SGP4') {
+    if (!entity.firstOrbit || !entity.secondOrbit) return null
+    return { propMode: 'TLE', tle: { line1: entity.firstOrbit, line2: entity.secondOrbit } }
+  }
+  if (modelType === 'KEPLER_6') {
+    const epochUtc = entityEpochToUtcIso(entity.epochTime)
+    if (
+      entity.semiMajorAxis == null ||
+      entity.eccentricity == null ||
+      entity.inclination == null ||
+      entity.raan == null ||
+      entity.argumentOfPerigee == null ||
+      entity.meanAnomaly == null ||
+      !epochUtc
+    ) {
+      return null
+    }
+    return {
+      propMode: 'SIX_ELEMENTS',
+      elements: {
+        semiMajorAxisM: entity.semiMajorAxis,
+        eccentricity: entity.eccentricity,
+        inclinationDeg: entity.inclination,
+        raanDeg: entity.raan,
+        argumentOfPerigeeDeg: entity.argumentOfPerigee,
+        meanAnomalyDeg: entity.meanAnomaly,
+        epochUtc,
+      },
+    }
+  }
+  return null
 }
 /** 从统一接口异常或普通异常中提取可直接展示的错误信息。 */
 function failureMessage(error) {
@@ -176,6 +228,30 @@ export function useVisibilityWorkbench() {
   const visibilityTaskRunning = ref(false)
   let visibilityTaskTimer = null
   /**
+   * 结果面板所示同一次仿真（目标观测规划）的停止时刻，ISO-8601 UTC；空串表示尚未写入。
+   * 工作台没有独立仿真时钟，这里按 3.1 按钮契约新增该只读状态：
+   * 规划启动（含重新提交后台任务）时清空，同步规划成功或后台任务自然结束时
+   * 写入结果面板最后显示的时刻（计算窗口结束时刻，即结果面板所示同一次仿真的停止时刻）。
+   * 失败、取消等非正常结束不写入，按钮保持禁用；2.5 请求与结果面板共用该同一时刻。
+   */
+  const simulationStopTimeUtc = ref('')
+  /** 最近一次 2.5 单时刻验证响应：{ simulationTimeUtc, results: [...] }；null 表示尚未验证。 */
+  const currentMomentCheck = shallowRef(null)
+  /** 单时刻验证失败的中文提示；空串表示无失败。失败保留旧结果以便对照。 */
+  const currentMomentCheckError = ref('')
+  /**
+   * 单时刻验证"已过期"标记：验证完成后请求参数（观测窗口、步长、光照、组合约束、
+   * 任务卫星与目标集合等）或已保存载荷配置发生变化时置真，要求重新验证；
+   * 重新验证成功后清除。编辑中的载荷表单未保存前不参与计算，不触发该标记。
+   */
+  const currentMomentCheckStale = ref(false)
+  /**
+   * 卫星目录完整实体缓存（GET /satellites，含轨道模型与两行根数/六根数字段）。
+   * /satellites/page 摘要不含轨道字段，单时刻验证内联轨道必须读取完整实体；
+   * 工作台会话内取一次复用，避免每次点击全量拉取目录。
+   */
+  const satelliteEntityCache = shallowRef(null)
+  /**
    * 仅当真正的目录筛选条件变化时作废旧结果。下传窗口和“建议近似时长”都不是目标筛选条件，
    * 改动它们不能把已确认的目标集合清空，否则用户会误以为规划仍会使用页面显示的目标。
    */
@@ -262,6 +338,59 @@ export function useVisibilityWorkbench() {
     }
     return Math.min(100, Math.round((task.completedPairs / task.totalPairs) * 100))
   })
+  /** 规划仿真是否正在执行：同步请求进行中或后台任务仍在轮询；期间禁用单时刻验证按钮。 */
+  const visibilityPlanRunning = computed(
+    () =>
+      visibilityTaskRunning.value ||
+      pendingAction.value === 'plan-visibility' ||
+      pendingAction.value === 'plan-visibility-task',
+  )
+  /**
+   * 单时刻验证按钮禁用条件（3.1 契约）：仿真未开始或停止时刻为空（两者都表现为
+   * simulationStopTimeUtc 未写入）或仿真运行中。失败与取消不写入停止时刻，按钮保持禁用。
+   */
+  const currentMomentCheckDisabled = computed(() => visibilityPlanRunning.value || !simulationStopTimeUtc.value)
+  /**
+   * 单时刻验证状态包：停止时刻、按钮禁用、加载中、已过期、响应结果与失败提示。
+   * 统一传给展示组件，页面侧不直接写这些只读状态。
+   */
+  const currentMomentCheckState = computed(() => ({
+    stopTime: simulationStopTimeUtc.value,
+    disabled: currentMomentCheckDisabled.value,
+    loading: pendingAction.value === 'visibility-check',
+    stale: currentMomentCheckStale.value,
+    result: currentMomentCheck.value,
+    error: currentMomentCheckError.value,
+  }))
+  /**
+   * 单时刻验证的"已过期"监听：验证结果存在时，任何参与规划请求的参数或已保存载荷配置
+   * 发生变化都令旧结果失效。观测窗口只经 setObservationWindow/selectPlannedWindow 整体替换，
+   * 下传窗口的中间编辑不影响该标记；载荷编辑表单未保存前不在此列。
+   */
+  watch(
+    () => [
+      visibilityTimeRange.value,
+      selectedWindowLabel.value,
+      selectedWindowStartTime.value,
+      selectedWindowEndTime.value,
+      visibilityForm.coarseStepSec,
+      visibilityForm.fineStepSec,
+      visibilityForm.illuminationConstraint.mode,
+      visibilityForm.illuminationConstraint.observerStates,
+      visibilityForm.illuminationConstraint.targetStates,
+      visibilityForm.observationConstraints,
+      targetForm.maxApproximationDays,
+      selectedTaskSatelliteIds.value,
+      selectedTargetIds.value,
+      satellitePayloadConfigurations.value,
+    ],
+    () => {
+      if (currentMomentCheck.value) {
+        currentMomentCheckStale.value = true
+      }
+    },
+    { deep: true },
+  )
   /** 调用健康检查接口并更新服务状态标签。 */
   async function checkHealth() {
     serviceStatus.value = 'checking'
@@ -535,6 +664,25 @@ export function useVisibilityWorkbench() {
     }
     visibilityTaskRunning.value = false
   }
+  /**
+   * 仿真启动（开始规划或重新提交后台任务）时清空停止时刻与单时刻验证状态。
+   * 停止时刻只能对应结果面板所示的那一次仿真：新一轮开始后旧时刻与旧验证结果一并作废。
+   */
+  function resetCurrentMomentCheckState() {
+    simulationStopTimeUtc.value = ''
+    currentMomentCheck.value = null
+    currentMomentCheckError.value = ''
+    currentMomentCheckStale.value = false
+  }
+  /**
+   * 仿真正常完成（同步规划成功或后台任务自然结束）时，由仿真时钟写入最后显示时刻。
+   * 工作台的"最后显示时刻"即结果面板所示计算窗口的结束时刻（观测时段列表覆盖到该瞬间），
+   * 取 visibilityTimeRange 的终点并规范化为 ISO-8601 UTC；非法窗口写入空串使按钮保持禁用。
+   */
+  function writeSimulationStopTime() {
+    const endTime = visibilityTimeRange.value?.[1]
+    simulationStopTimeUtc.value = endTime instanceof Date ? endTime.toISOString() : ''
+  }
   /** 校验自选时间段是否被任意一条已选站星稳定下传窗口完整覆盖。 */
   async function validateCustomWindow() {
     if (!validateTimeRange(customWindowRange.value)) {
@@ -656,10 +804,14 @@ export function useVisibilityWorkbench() {
       return
     }
     resetVisibilityTask()
+    // 仿真启动：先清空上一轮停止时刻与单时刻验证结果，新一轮完成后才重新写入。
+    resetCurrentMomentCheckState()
     pendingAction.value = 'plan-visibility'
     try {
       const response = await postApi('/visibility/plan', visibilityPlanPayload())
       visibilityPlan.value = response
+      // 同步规划正常结束：写入结果面板最后显示时刻，供 2.5 单时刻验证按钮使用。
+      writeSimulationStopTime()
       ElMessage.success('目标观测规划完成。')
     } catch (error) {
       ElMessage.error(failureMessage(error))
@@ -673,6 +825,8 @@ export function useVisibilityWorkbench() {
       return
     }
     resetVisibilityTask()
+    // 仿真启动（含重新提交）：清空上一轮停止时刻与单时刻验证结果，任务自然结束才重新写入。
+    resetCurrentMomentCheckState()
     pendingAction.value = 'plan-visibility-task'
     try {
       const created = await createVisibilityTask(visibilityPlanPayload())
@@ -717,6 +871,8 @@ export function useVisibilityWorkbench() {
       const result = await getVisibilityTaskResult(task.taskId)
       if (visibilityTask.value?.taskId !== task.taskId) return
       visibilityPlan.value = result
+      // 后台任务自然结束：写入结果面板最后显示时刻，供 2.5 单时刻验证按钮使用。
+      writeSimulationStopTime()
       ElMessage.success('目标观测规划完成。')
       return
     }
@@ -744,6 +900,136 @@ export function useVisibilityWorkbench() {
       }
     } catch (error) {
       ElMessage.error(failureMessage(error))
+    }
+  }
+  /** 读取卫星目录完整实体（含轨道模型与两行根数/六根数）；会话内首次获取后缓存复用。 */
+  async function loadSatelliteEntities() {
+    if (satelliteEntityCache.value) {
+      return satelliteEntityCache.value
+    }
+    const entities = await getApi('/satellites')
+    satelliteEntityCache.value = Array.isArray(entities) ? entities : []
+    return satelliteEntityCache.value
+  }
+  /**
+   * 按既有 /targets/query 分批读取本次规划目标的完整实体（含轨道字段）。
+   * 规划输入是全量命中 ID，可能超出预览页与每页 200 上限，因此按上限分批回传 targetIds。
+   */
+  async function loadTargetEntities(targetIds) {
+    const entities = []
+    for (let start = 0; start < targetIds.length; start += TARGET_ENTITY_PAGE_SIZE) {
+      const batch = targetIds.slice(start, start + TARGET_ENTITY_PAGE_SIZE)
+      const response = await postApi('/targets/query', { targetIds: batch, pageNumber: 1, pageSize: batch.length })
+      entities.push(...(response?.targets ?? []))
+    }
+    return entities
+  }
+  /**
+   * 取任务卫星活动载荷的已保存配置（规划计算实际使用的口径）。
+   * 返回 undefined 表示未保存过配置，交给 2.5 接口按标准默认对空处理（与规划缺省口径一致）；
+   * 返回 null 表示历史锥角配置无法内联为标准十字段，调用方必须阻断并提示重新保存。
+   */
+  function savedActivePayload(satelliteId) {
+    const configuration = satellitePayloadConfigurations.value[satelliteId]
+    const activeType = configuration?.activePayloadType
+    const profile = (configuration?.profiles ?? []).find((item) => item.payloadType === activeType)
+    if (!profile) {
+      return undefined
+    }
+    if (profile.legacyGroundProfile) {
+      return null
+    }
+    return standardPayloadFields(profile)
+  }
+  /**
+   * 组装 2.5 单时刻验证（B1）请求。验证对象与结果面板所示同一次仿真完全一致：
+   * 红方卫星为本次任务卫星（活动载荷用已保存配置），蓝方目标为本次规划的目标集合；
+   * 仿真时刻为结果面板对应的仿真停止时刻，禁止使用系统或浏览器时间。
+   * 任一卫星/目标缺少可内联的轨道表示、或载荷为历史锥角配置时抛错阻断，绝不静默缩小验证范围。
+   */
+  function buildVisibilityCheckRequest(satelliteEntities, targetEntities) {
+    const requestSatellites = []
+    const unrepresentableSatellites = []
+    const legacyPayloadSatellites = []
+    for (const satellite of selectedTaskSatellites.value) {
+      const entity = satelliteEntities.find((item) => String(item.id) === String(satellite.id))
+      const orbit = inlineOrbitFromEntity(entity)
+      if (!orbit) {
+        unrepresentableSatellites.push(satellite.name)
+        continue
+      }
+      const payload = savedActivePayload(satellite.id)
+      if (payload === null) {
+        legacyPayloadSatellites.push(satellite.name)
+        continue
+      }
+      requestSatellites.push({
+        satelliteId: String(satellite.id),
+        name: satellite.name,
+        ...orbit,
+        ...(payload ? { payloads: [payload] } : {}),
+      })
+    }
+    const requestTargets = []
+    const unrepresentableTargets = []
+    for (const targetId of selectedTargetIds.value) {
+      const entity = targetEntities.find((item) => String(item.id) === String(targetId))
+      const orbit = inlineOrbitFromEntity(entity)
+      if (!orbit) {
+        unrepresentableTargets.push(entity?.name ?? String(targetId))
+        continue
+      }
+      requestTargets.push({
+        targetId: String(targetId),
+        name: entity.name ?? String(targetId),
+        type: 'SATELLITE',
+        ...orbit,
+      })
+    }
+    const problems = []
+    if (unrepresentableSatellites.length) {
+      problems.push(`以下任务卫星缺少可用轨道表示，无法构造验证请求：${unrepresentableSatellites.join('、')}`)
+    }
+    if (unrepresentableTargets.length) {
+      problems.push(`以下规划目标缺少可用轨道表示，无法构造验证请求：${unrepresentableTargets.join('、')}`)
+    }
+    if (legacyPayloadSatellites.length) {
+      problems.push(`以下任务卫星的载荷为历史锥角配置，请先在载荷面板重新保存后再验证：${legacyPayloadSatellites.join('、')}`)
+    }
+    if (problems.length || !requestSatellites.length || !requestTargets.length) {
+      throw new Error(problems.length ? problems.join('；') : '单时刻验证需要至少一颗任务卫星与一个规划目标')
+    }
+    return {
+      // 停止时刻与结果面板显示同一 ISO UTC 字符串；2.5 响应按输入时刻回显。
+      simulationTimeUtc: simulationStopTimeUtc.value,
+      satellites: requestSatellites,
+      targets: requestTargets,
+    }
+  }
+  /**
+   * 执行"验证当前时刻可见性"：以结果面板所示同一次仿真的停止时刻调用 2.5 接口，
+   * 按停止时刻与本次规划输入构造请求；失败时保留旧结果并展示错误提示。
+   */
+  async function runCurrentMomentVisibilityCheck() {
+    if (currentMomentCheckDisabled.value || pendingAction.value === 'visibility-check') {
+      return
+    }
+    pendingAction.value = 'visibility-check'
+    currentMomentCheckError.value = ''
+    try {
+      const [satelliteEntities, targetEntities] = await Promise.all([
+        loadSatelliteEntities(),
+        loadTargetEntities([...selectedTargetIds.value]),
+      ])
+      const request = buildVisibilityCheckRequest(satelliteEntities, targetEntities)
+      currentMomentCheck.value = await postApi('/visibility-check', request)
+      currentMomentCheckStale.value = false
+      ElMessage.success('当前时刻可见性验证完成。')
+    } catch (error) {
+      currentMomentCheckError.value = failureMessage(error)
+      ElMessage.error(`当前时刻可见性验证失败：${failureMessage(error)}`)
+    } finally {
+      pendingAction.value = ''
     }
   }
   /** 并行加载卫星目录首页、地面站、默认规划参数和目标 BELONG_ 数据字典。 */
@@ -791,6 +1077,7 @@ export function useVisibilityWorkbench() {
     cancelVisibilityTaskPlan,
     changeSatellitePage,
     checkHealth,
+    currentMomentCheckState,
     customWindowRange,
     defaultSettings,
     downlinkForm,
@@ -807,6 +1094,7 @@ export function useVisibilityWorkbench() {
     queryTargets,
     queryTaskSatellites,
     removeObservationConstraint,
+    runCurrentMomentVisibilityCheck,
     runDownlinkPlan,
     runVisibilityPlan,
     satelliteKeyword,
@@ -823,6 +1111,7 @@ export function useVisibilityWorkbench() {
     selectedWindowLabel,
     selectedWindowStartTime,
     selectedWindowEndTime,
+    simulationStopTimeUtc,
     serviceStatus,
     serviceStatusText,
     serviceStatusType,
