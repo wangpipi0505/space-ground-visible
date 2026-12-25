@@ -11,6 +11,7 @@ import BallisticFitView from './views/BallisticFitView.vue'
 import BallisticSimulationView from './views/BallisticSimulationView.vue'
 import BallisticRetimeView from './views/BallisticRetimeView.vue'
 import SpaceWindowSearchView from './views/SpaceWindowSearchView.vue'
+import TargetVisibilityWindowsView from './views/TargetVisibilityWindowsView.vue'
 import DownlinkPlanningStep from './components/DownlinkPlanningStep.vue'
 import ObservationConstraintPanel from './components/ObservationConstraintPanel.vue'
 import SatelliteStationLinkPanel from './components/SatelliteStationLinkPanel.vue'
@@ -88,6 +89,8 @@ const viewTitles = Object.freeze({
   workbench: '空间目标可见窗口规划',
   records: '任务结果记录',
   'space-window-search': '空间目标可见窗口计算',
+  /** 2.1 目标可见窗口计算独立页面（B3/T38 新增），与既有窗口页面并列。 */
+  'target-visibility-windows': '目标可见窗口计算',
   'ballistic-payloads': '弹道目标可见窗口计算',
   'ballistic-fit': '目标弹道拟合',
 })
@@ -256,6 +259,10 @@ onMounted(() => {
       </el-tab-pane>
       <el-tab-pane label="空间目标可见窗口计算" name="space-window-search" lazy>
         <SpaceWindowSearchView />
+      </el-tab-pane>
+      <!-- 2.1 目标可见窗口计算独立页面（B3/T38）：并列新增，既有页面与接口零改动。 -->
+      <el-tab-pane label="目标可见窗口计算" name="target-visibility-windows" lazy>
+        <TargetVisibilityWindowsView />
       </el-tab-pane>
       <el-tab-pane label="弹道目标可见窗口计算" name="ballistic-payloads" lazy>
         <BallisticPayloadConfigurationView :satellites="payloadSatelliteOptions" :generated-results="generatedBallisticResults" />

@@ -23,6 +23,7 @@ describe('App', () => {
         stubs: {
           TaskResultRecordsPanel: true,
           SpaceWindowSearchView: true,
+          TargetVisibilityWindowsView: true,
           BallisticPayloadConfigurationView: true,
           BallisticFitView: true,
           BallisticSimulationView: true,
@@ -35,6 +36,7 @@ describe('App', () => {
       'tab-workbench': '空间目标可见窗口规划',
       'tab-records': '任务结果记录',
       'tab-space-window-search': '空间目标可见窗口计算',
+      'tab-target-visibility-windows': '目标可见窗口计算',
       'tab-ballistic-payloads': '弹道目标可见窗口计算',
       'tab-ballistic-fit': '目标弹道拟合',
     }
@@ -45,13 +47,14 @@ describe('App', () => {
     }
     wrapper.destroy()
   })
-  it('空间窗口与弹道窗口同级，保留规划工作台及拟合子页', async () => {
+  it('空间窗口与目标可见窗口计算并列，弹道窗口同级，保留规划工作台及拟合子页', async () => {
     const wrapper = mount(App, { global: { plugins: [ElementUI] } })
     await flushPromises()
     expect(wrapper.findAll('.workspace-tabs > .el-tabs__header [role=tab]').map((tab) => tab.text())).toEqual([
       '规划工作台',
       '任务结果记录',
       '空间目标可见窗口计算',
+      '目标可见窗口计算',
       '弹道目标可见窗口计算',
       '目标弹道拟合',
     ])

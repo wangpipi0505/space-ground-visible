@@ -122,8 +122,12 @@ public class VisibilityCheckService {
 
     // ========== 红方卫星解析 ==========
 
-    /** 红方卫星解析：身份、外推器与载荷约束；缺省载荷使用标准默认对空配置。 */
-    private List<ResolvedSatellite> resolveSatellites(List<CheckSatellite> items) {
+    /**
+     * 红方卫星解析：身份、外推器与载荷约束；缺省载荷使用标准默认对空配置。
+     * 包内可见：2.1 目标可见窗口计算服务（B3/T38）复用同一解析与校验口径，
+     * 保证 2.1 与 2.5 的输入模型完全同源，只有可见性放宽、零行为变化。
+     */
+    List<ResolvedSatellite> resolveSatellites(List<CheckSatellite> items) {
         Set<String> usedIds = new HashSet<>();
         List<ResolvedSatellite> satellites = new ArrayList<>();
         for (int index = 0; index < items.size(); index++) {
@@ -173,8 +177,13 @@ public class VisibilityCheckService {
 
     // ========== 蓝方目标解析 ==========
 
-    /** 蓝方目标解析：按 type 分派到卫星/导弹/地面三类状态源。 */
-    private List<ResolvedTarget> resolveTargets(List<CheckTarget> items) {
+    /**
+     * 蓝方目标解析：按 type 分派到卫星/导弹/地面三类状态源。
+     * 包内可见：2.1 目标可见窗口计算服务（B3/T38）复用同一解析与校验口径（含导弹轨迹
+     * 文件机制与地面经纬高校验），只有可见性放宽、零行为变化；三类目标的状态源
+     * {@code stateAt(Instant)} 同时服务单时刻直查与窗口扫描逐时刻取状态。
+     */
+    List<ResolvedTarget> resolveTargets(List<CheckTarget> items) {
         Set<String> usedIds = new HashSet<>();
         List<ResolvedTarget> targets = new ArrayList<>();
         for (CheckTarget item : items) {
@@ -297,8 +306,11 @@ public class VisibilityCheckService {
 
     // ========== 单时刻状态 ==========
 
-    /** 空间外推器在仿真时刻的 TEME 状态（位置米、显式瞬时速度米/秒）。 */
-    private static TemeState temeState(OrbitStateProvider provider, java.time.Instant instant) {
+    /**
+     * 空间外推器在仿真时刻的 TEME 状态（位置米、显式瞬时速度米/秒）。
+     * 包内可见：2.1 目标可见窗口计算服务（B3/T38）扫描逐时刻取观测星状态复用同一入口。
+     */
+    static TemeState temeState(OrbitStateProvider provider, java.time.Instant instant) {
         return new TemeState(provider.positionAt(instant), provider.velocityAt(instant));
     }
 
@@ -345,8 +357,11 @@ public class VisibilityCheckService {
         }
     }
 
-    /** 蓝方目标状态源：单时刻 TEME 状态。 */
-    private abstract static class ResolvedTarget {
+    /**
+     * 蓝方目标状态源：单时刻 TEME 状态。包内可见：2.1 目标可见窗口计算服务（B3/T38）
+     * 窗口扫描逐时刻调用 {@code stateAt(Instant)} 取目标状态，与单时刻直查同一来源。
+     */
+    abstract static class ResolvedTarget {
         final String id;
         final String name;
         final String type;
@@ -360,8 +375,8 @@ public class VisibilityCheckService {
         abstract TemeState stateAt(java.time.Instant instant);
     }
 
-    /** 空间目标：与观测星同源的空间外推器。 */
-    private final class SpaceTarget extends ResolvedTarget {
+    /** 空间目标：与观测星同源的空间外推器（2.1 窗口扫描同样复用）。 */
+    static final class SpaceTarget extends ResolvedTarget {
         private final OrbitStateProvider provider;
 
         SpaceTarget(String id, String name, OrbitStateProvider provider) {
@@ -376,7 +391,7 @@ public class VisibilityCheckService {
     }
 
     /** 弹道导弹目标：轨迹点按发射时间归零后查询单时刻状态，再经 Orekit PV 变换转 TEME。 */
-    private final class MissileTarget extends ResolvedTarget {
+    static final class MissileTarget extends ResolvedTarget {
         private final List<OrbitCalculator.BallisticPoint> points;
         private final double launchJ2000Sec;
 
@@ -397,8 +412,8 @@ public class VisibilityCheckService {
         }
     }
 
-    /** 地面建筑目标：地固坐标按既有 GMST 链转入 TEME，速度为地球自转携带速度。 */
-    private static final class GroundTarget extends ResolvedTarget {
+    /** 地面建筑目标：地固坐标按既有 GMST 链转入 TEME，速度为地球自转携带速度（2.1 窗口扫描同样复用）。 */
+    static final class GroundTarget extends ResolvedTarget {
         private final GroundStationCoordinate coordinate;
 
         GroundTarget(String id, String name, GroundStationCoordinate coordinate) {
