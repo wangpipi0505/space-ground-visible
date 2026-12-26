@@ -13,7 +13,8 @@ import com.runisys.orbit.spacevisibility.domain.orbit.OrbitTime;
  * 时间为旧 UTC 日历 J2000 秒；坐标为原 J2000，位置米、速度米/秒。
  */
 public final class BallisticOrbitPropagation implements OrbitPropagationTool.NativePropagation {
-    private static final double EARTH_GRAVITATIONAL_PARAMETER = 3.986004418e14;
+    /** 弹道域原版 μ（决策点 3.1：保留原版常数；TwoBodyKeplerStateProvider 单源引用）。 */
+    static final double EARTH_GRAVITATIONAL_PARAMETER = 3.986004418e14;
     private static final double EARTH_EQUATORIAL_RADIUS_M = 6378137.0;
     private static final double EARTH_MEAN_RADIUS_M = 6371008.8;
     private static final double EARTH_J2 = 1.08262668e-3;
@@ -31,6 +32,10 @@ public final class BallisticOrbitPropagation implements OrbitPropagationTool.Nat
                 && elements.model != OrbitDefinition.Model.J2_NUMERICAL)) {
             throw new IllegalArgumentException("需要弹道三种模型的六根数定义");
         }
+        // D02 底座统一：二体档位切换为 Orekit 解析开普勒实现（对照基准 D01 S1-A，等价判据 1e-9 相对）
+        if (elements.model == OrbitDefinition.Model.TWO_BODY) {
+            return new OrbitPropagationTool(elements, new TwoBodyKeplerStateProvider(elements));
+        }
         return new OrbitPropagationTool(elements, new BallisticOrbitPropagation(elements));
     }
 
@@ -46,7 +51,8 @@ public final class BallisticOrbitPropagation implements OrbitPropagationTool.Nat
         if (elements.model == OrbitDefinition.Model.J2_NUMERICAL) {
             return propagateJ2Numerical(elements, tSec, epochSec).position;
         }
-        return propagateTwoBody(elements, tSec, epochSec);
+        // D02：二体档位已切换为 Orekit 解析开普勒实现（非有限时间由其内部 NaN 直通兼容）
+        return TwoBodyKeplerStateProvider.positionAtRawDt(elements, tSec - epochSec);
     }
 
     /** 只计算位置；旧窗口扫描不会为了工具状态额外调用速度。 */
@@ -56,10 +62,7 @@ public final class BallisticOrbitPropagation implements OrbitPropagationTool.Nat
         if (elements.model == OrbitDefinition.Model.J2_SECULAR) {
             return propagateJ2Secular(elements, seconds, elements.epoch.legacySeconds());
         }
-        if (elements.model == OrbitDefinition.Model.J2_NUMERICAL) {
-            return propagateJ2Numerical(elements, seconds, elements.epoch.legacySeconds()).position;
-        }
-        return propagateTwoBody(elements, seconds, elements.epoch.legacySeconds());
+        return propagateJ2Numerical(elements, seconds, elements.epoch.legacySeconds()).position;
     }
 
     /**
@@ -76,10 +79,7 @@ public final class BallisticOrbitPropagation implements OrbitPropagationTool.Nat
         if (elements.model == OrbitDefinition.Model.J2_SECULAR) {
             return j2SecularVelocity(elements, seconds, elements.epoch.legacySeconds());
         }
-        if (elements.model == OrbitDefinition.Model.J2_NUMERICAL) {
-            return propagateJ2Numerical(elements, seconds, elements.epoch.legacySeconds()).velocity;
-        }
-        return propagateTwoBodyState(elements, seconds, elements.epoch.legacySeconds()).velocity;
+        return propagateJ2Numerical(elements, seconds, elements.epoch.legacySeconds()).velocity;
     }
 
     /** 数值模型一次积分返回完整状态；解析模型同样一次求根同时给出位置与解析速度。 */
@@ -101,46 +101,6 @@ public final class BallisticOrbitPropagation implements OrbitPropagationTool.Nat
             this.position = position;
             this.velocity = velocity;
         }
-    }
-
-    /** 原二体开普勒位置；dt 直接由旧 double 相减，保留平近点角归一化和迭代顺序。 */
-    private static Vector3 propagateTwoBody(OrbitDefinition.Elements elements, double tSec, double epochSec) {
-        return propagateTwoBodyState(elements, tSec, epochSec).position;
-    }
-
-    /**
-     * 原二体开普勒完整状态：同一偏近点角 E(t) 经同一 PQW→J2000 旋转链给出位置与解析速度。
-     *
-     * <p>速度为位置公式对时间的精确导数（改动方案 A1/T33 显式瞬时速度）：x/y PQW 分量及其
-     * 导数 (−a·sinE, a·√(1−e²)·cosE) 同乘 Ė = n/(1−e·cosE) 后经同一旋转矩阵变换，
-     * 与 {@code elementsToState} 的历元速度公式完全一致，仅把平近点角换成 t 时刻外推值。</p>
-     */
-    private static StateVector propagateTwoBodyState(OrbitDefinition.Elements elements, double tSec, double epochSec) {
-        validateOrbit(elements);
-        double dt = tSec - epochSec;
-
-        double a = elements.semiMajorAxisM;
-        double e = elements.eccentricity;
-        double inclination = radians(elements.inclinationDeg);
-        double raan = radians(elements.raanDeg);
-        double argumentOfPerigee = radians(elements.argumentOfPerigeeDeg);
-        double meanAnomaly0 = normalizeRadians(radians(elements.meanAnomalyDeg));
-        double meanMotion = Math.sqrt(EARTH_GRAVITATIONAL_PARAMETER / (a * a * a));
-        double meanAnomaly = normalizeRadians(meanAnomaly0 + meanMotion * dt);
-        double eccentricAnomaly = solveKepler(meanAnomaly, e);
-
-        double sqrtOneMinusE2 = Math.sqrt(1.0 - e * e);
-        double xPqw = a * (Math.cos(eccentricAnomaly) - e);
-        double yPqw = a * sqrtOneMinusE2 * Math.sin(eccentricAnomaly);
-        Vector3 position = pqwToEci(xPqw, yPqw, 0.0, raan, inclination, argumentOfPerigee);
-
-        // Ė = n/(1−e·cosE)：平近点角对时间的导数经开普勒方程链式求导到偏近点角。
-        double denom = 1.0 - e * Math.cos(eccentricAnomaly);
-        double eccentricRate = meanMotion / denom;
-        double vxPqw = -a * Math.sin(eccentricAnomaly) * eccentricRate;
-        double vyPqw = a * sqrtOneMinusE2 * Math.cos(eccentricAnomaly) * eccentricRate;
-        Vector3 velocity = pqwToEci(vxPqw, vyPqw, 0.0, raan, inclination, argumentOfPerigee);
-        return new StateVector(position, velocity);
     }
 
     /** 原 J2 长期项位置；升交点、近地点及平近点角三个长期角速度逐式保留。 */
@@ -385,7 +345,7 @@ public final class BallisticOrbitPropagation implements OrbitPropagationTool.Nat
     }
 
     /** 沿用原根数合法性及错误文本，不增加有限数校验或改写业务边界。 */
-    private static void validateOrbit(OrbitDefinition.Elements elements) {
+    static void validateOrbit(OrbitDefinition.Elements elements) {
         if (elements == null) {
             throw new IllegalArgumentException("卫星六根数不能为空。");
         }
