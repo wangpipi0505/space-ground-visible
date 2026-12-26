@@ -142,6 +142,24 @@ describe('T38 目标可见窗口计算独立页面', () => {
       semiMajorAxisM: 7278137, eccentricity: 0, inclinationDeg: 0,
       raanDeg: 0, argumentOfPerigeeDeg: 0, meanAnomalyDeg: 0, epochUtc: '2026-07-01T08:00:00Z',
     })
+    // STK06 缺陷1 回归：红方卫星显式提交标准双载荷（对空与后端缺省逐字段一致，
+    // 对地为标准默认对地），缺省单对空口径在地面/对地几何场景会必然 0 行。
+    expect(payload.satellites[0].payloads).toEqual([
+      expect.objectContaining({
+        payloadId: 'RED-1-SPACE', payloadName: '对空载荷', payloadType: 'SPACE',
+        minDistanceKm: 1000, maxDistanceKm: 4000,
+        azimuthMinDeg: 90, azimuthMaxDeg: 270,
+        elevationMinDeg: -4, elevationMaxDeg: 60,
+        angleRateDegPerSec: 0.3, sunAvoidHalfAngleDeg: 90, startupAngleRateDegPerSec: 0.07,
+      }),
+      expect.objectContaining({
+        payloadId: 'RED-1-GROUND', payloadName: '对地载荷', payloadType: 'GROUND',
+        minDistanceKm: 1000, maxDistanceKm: 4000,
+        azimuthMinDeg: null, azimuthMaxDeg: null,
+        elevationMinDeg: -91, elevationMaxDeg: 0,
+        angleRateDegPerSec: 1, sunAvoidHalfAngleDeg: 45, startupAngleRateDegPerSec: null,
+      }),
+    ])
     expect(payload.targets).toHaveLength(2)
     expect(payload.targets[0].propMode).toBe('TLE')
     expect(payload.targets[0].tle).toEqual({ line1: TLE_LINE1, line2: TLE_LINE2 })

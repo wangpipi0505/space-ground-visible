@@ -36,6 +36,8 @@ final class BallisticTrajectoryReader {
     private static final class BallisticParseState {
         boolean epochParsed;
         double referenceEpochSec = Double.NaN;
+        /** 请求局部时区偏移（STK06 缺陷3）：随本次解析显式携带，不读全局可变字段。 */
+        double utcOffsetSec;
     }
 
     static List<BallisticPoint> parseBallisticCsv(Path filePath) throws IOException {
@@ -45,15 +47,26 @@ final class BallisticTrajectoryReader {
     }
 
     static ParsedBallisticCsv parseBallisticCsvWithReference(Path filePath) throws IOException {
+        // 旧入口读取全局偏移字段，仅为既有直接 Java 调用保留（由调用方串行管理）；
+        // Web 请求路径走带 utcOffsetSec 参数的重载（STK06 缺陷3）。
+        return parseBallisticCsvWithReference(filePath, utcOffsetSec);
+    }
+
+    /**
+     * 带请求局部时区偏移的解析入口（STK06 缺陷3，2026-12-27）：偏移量由调用方显式传入
+     * 并随解析状态贯穿全部时间换算，并发解析互不干扰；新 UTC 分列格式（applyConfiguredOffset=false）
+     * 与旧格式的换算公式不变，偏移为 0 时数值逐位一致。
+     */
+    static ParsedBallisticCsv parseBallisticCsvWithReference(Path filePath, double utcOffsetSec) throws IOException {
         if (filePath == null) {
             throw new IllegalArgumentException("弹道文件路径不能为空。");
         }
         if (isExcelFile(filePath)) {
-            return parseBallisticExcelWithReference(filePath);
+            return parseBallisticExcelWithReference(filePath, utcOffsetSec);
         }
         BufferedReader reader = Files.newBufferedReader(filePath, StandardCharsets.UTF_8);
         try {
-            return parseBallisticCsvWithReference(reader);
+            return parseBallisticCsvWithReference(reader, utcOffsetSec);
         } finally {
             reader.close();
         }
@@ -69,10 +82,16 @@ final class BallisticTrajectoryReader {
     }
 
     static ParsedBallisticCsv parseBallisticCsvWithReference(InputStream inputStream) throws IOException {
+        // 旧入口读取全局偏移字段，仅为既有直接 Java 调用保留；Web 请求路径走带参重载。
+        return parseBallisticCsvWithReference(inputStream, utcOffsetSec);
+    }
+
+    /** 带请求局部时区偏移的输入流解析入口（STK06 缺陷3）。 */
+    static ParsedBallisticCsv parseBallisticCsvWithReference(InputStream inputStream, double utcOffsetSec) throws IOException {
         if (inputStream == null) {
             throw new IllegalArgumentException("弹道CSV输入流不能为空。");
         }
-        return parseBallisticCsvWithReference(new InputStreamReader(inputStream, StandardCharsets.UTF_8));
+        return parseBallisticCsvWithReference(new InputStreamReader(inputStream, StandardCharsets.UTF_8), utcOffsetSec);
     }
 
     static List<BallisticPoint> parseBallisticCsv(Reader sourceReader) throws IOException {
@@ -82,6 +101,12 @@ final class BallisticTrajectoryReader {
     }
 
     static ParsedBallisticCsv parseBallisticCsvWithReference(Reader sourceReader) throws IOException {
+        // 旧入口读取全局偏移字段，仅为既有直接 Java 调用保留；Web 请求路径走带参重载。
+        return parseBallisticCsvWithReference(sourceReader, utcOffsetSec);
+    }
+
+    /** 带请求局部时区偏移的字符流解析入口（STK06 缺陷3）。 */
+    static ParsedBallisticCsv parseBallisticCsvWithReference(Reader sourceReader, double utcOffsetSec) throws IOException {
         if (sourceReader == null) {
             throw new IllegalArgumentException("弹道CSV字符流不能为空。");
         }
@@ -90,6 +115,7 @@ final class BallisticTrajectoryReader {
                 : new BufferedReader(sourceReader);
         List<BallisticPoint> points = new ArrayList<BallisticPoint>();
         BallisticParseState state = new BallisticParseState();
+        state.utcOffsetSec = utcOffsetSec;
         String rawLine;
         while ((rawLine = reader.readLine()) != null) {
             String line = rawLine.trim();
@@ -127,7 +153,7 @@ final class BallisticTrajectoryReader {
         return new ParsedBallisticCsv(points, sourceReference);
     }
 
-    private static ParsedBallisticCsv parseBallisticExcelWithReference(Path excelPath) throws IOException {
+    private static ParsedBallisticCsv parseBallisticExcelWithReference(Path excelPath, double utcOffsetSec) throws IOException {
         InputStream input = Files.newInputStream(excelPath);
         Workbook workbook = null;
         try {
@@ -144,7 +170,7 @@ final class BallisticTrajectoryReader {
                     csvLines.add(line);
                 }
             }
-            return parseBallisticCsvWithReference(new java.io.StringReader(joinLines(csvLines)));
+            return parseBallisticCsvWithReference(new java.io.StringReader(joinLines(csvLines)), utcOffsetSec);
         } catch (IllegalArgumentException ex) {
             throw ex;
         } catch (Exception ex) {
@@ -231,7 +257,8 @@ final class BallisticTrajectoryReader {
         int hour = Integer.parseInt(parts[3]);
         int minute = Integer.parseInt(parts[4]);
         double second = parseDouble(parts[5]);
-        double absoluteUtcSec = utcPartsToJ2000Sec(year, month, day, hour, minute, second, false);
+        // 新 UTC 分列格式不叠加时区偏移；offset 走请求局部 state（STK06 缺陷3），保持原 false 分支语义。
+        double absoluteUtcSec = utcPartsToJ2000Sec(year, month, day, hour, minute, second, false, state.utcOffsetSec);
         if (!state.epochParsed) {
             state.referenceEpochSec = absoluteUtcSec;
             state.epochParsed = true;
@@ -261,7 +288,8 @@ final class BallisticTrajectoryReader {
 
     private static BallisticPoint parseLegacyBallistic(String[] parts, BallisticParseState state) {
         if (!state.epochParsed) {
-            state.referenceEpochSec = utcToJ2000Sec(parts[1].trim());
+            // 旧格式的日历字符串解析叠加请求局部时区偏移（STK06 缺陷3），不再读全局 utcOffsetSec。
+            state.referenceEpochSec = utcToJ2000Sec(parts[1].trim(), state.utcOffsetSec);
             state.epochParsed = true;
         }
         BallisticPoint point = new BallisticPoint();
@@ -286,7 +314,13 @@ final class BallisticTrajectoryReader {
     }
 
     static double parseBallisticEpochSec(Path filePath) throws IOException {
-        return parseBallisticCsvWithReference(filePath).referenceEpochSec;
+        // 旧入口读取全局偏移字段，仅为既有直接 Java 调用保留；Web 请求路径走带参重载。
+        return parseBallisticEpochSec(filePath, utcOffsetSec);
+    }
+
+    /** 带请求局部时区偏移的历元读取（STK06 缺陷3）。 */
+    static double parseBallisticEpochSec(Path filePath, double utcOffsetSec) throws IOException {
+        return parseBallisticCsvWithReference(filePath, utcOffsetSec).referenceEpochSec;
     }
 
     static double parseBallisticEpochSec(InputStream inputStream) throws IOException {
@@ -297,6 +331,12 @@ final class BallisticTrajectoryReader {
     }
 
     static double parseBallisticEpochSec(Reader sourceReader) throws IOException {
+        // 旧入口读取全局偏移字段，仅为既有直接 Java 调用保留；Web 请求路径走带参重载。
+        return parseBallisticEpochSec(sourceReader, utcOffsetSec);
+    }
+
+    /** 带请求局部时区偏移的字符流历元读取（STK06 缺陷3）。 */
+    static double parseBallisticEpochSec(Reader sourceReader, double utcOffsetSec) throws IOException {
         if (sourceReader == null) {
             throw new IllegalArgumentException("弹道CSV字符流不能为空。");
         }
@@ -327,19 +367,19 @@ final class BallisticTrajectoryReader {
                     int hour = Integer.parseInt(splitParts[3]);
                     int minute = Integer.parseInt(splitParts[4]);
                     double second = parseDouble(splitParts[5]);
-                    return utcPartsToJ2000Sec(year, month, day, hour, minute, second, false);
+                    return utcPartsToJ2000Sec(year, month, day, hour, minute, second, false, utcOffsetSec);
                 }
             }
             String[] parts = line.split(",");
             if (parts.length >= 2) {
-                return utcToJ2000Sec(parts[1].trim());
+                return utcToJ2000Sec(parts[1].trim(), utcOffsetSec);
             }
         }
         return 0.0;
     }
 
     private static double utcPartsToJ2000Sec(int year, int month, int day, int hour, int minute, double second,
-            boolean applyConfiguredOffset) {
+            boolean applyConfiguredOffset, double utcOffsetSec) {
         return LegacyJ2000Time.utcPartsToJ2000Sec(year, month, day, hour, minute, second, applyConfiguredOffset, utcOffsetSec);
     }
 

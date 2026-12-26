@@ -44,6 +44,16 @@ public final class TrajectoryFileResolver {
     }
 
     /**
+     * 地址加载与领域解析的组合入口（请求局部时区偏移口径，STK06 缺陷3）：
+     * 偏移量由调用方显式传入，解析不写 referenceEpochSec 全局字段、不读全局 utcOffsetSec，
+     * Web 并发请求互不干扰；解析结果与无偏移口径逐位一致。
+     */
+    public static OrbitCalculator.ParsedBallisticCsv parseBallisticCsvWithReference(String location,
+            double utcOffsetSec) throws IOException {
+        return OrbitCalculator.parseBallisticCsvWithReference(resolveToLocalFile(location), utcOffsetSec);
+    }
+
+    /**
      * 判断位置字符串是否为远程地址（http://、https://、minio://，前缀大小写不敏感）。
      */
     public static boolean isRemoteLocation(String location) {

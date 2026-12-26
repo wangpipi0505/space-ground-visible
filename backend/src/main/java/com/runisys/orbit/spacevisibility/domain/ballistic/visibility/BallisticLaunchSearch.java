@@ -150,7 +150,7 @@ final class BallisticLaunchSearch {
             long numCalculations, List<OrbitElements> satellites, List<BallisticPoint> ballisticPoints,
             double sensorFovDeg, OrbitModel orbitModel, double targetSampleStepSec, double sourceReferenceEpochSec,
             int trajectoryPointOutput, SensorVisibilityConfig sensorConfig, TargetPhaseConfig targetPhaseConfig,
-            ProgressCallback progressCallback) {
+            double utcOffsetSec, ProgressCallback progressCallback) {
         validateSearchInputsV2(stepSizeSec, numCalculations, satellites, ballisticPoints, sensorFovDeg);
         return searchLaunchOffsetsV2Internal(
                 baseLaunchJ2000Sec,
@@ -167,15 +167,22 @@ final class BallisticLaunchSearch {
                 includeTrajectoryPoints(trajectoryPointOutput),
                 targetPhaseConfig,
                 new CachedSatellitePositionProvider(satellites.size()),
+                utcOffsetSec,
                 progressCallback);
     }
 
+    /**
+     * 单目标搜索主体。utcOffsetSec 为请求局部时区偏移（STK06 缺陷3，2026-12-27）：
+     * 贯穿发射时间格式化、卫星传播时间基准与太阳方向计算，不再读取全局可变字段；
+     * Web 的 UTC 约定偏移恒为 0，单线程数值与旧口径逐位一致。
+     */
     private static LaunchSearchResultV2 searchLaunchOffsetsV2Internal(double baseLaunchJ2000Sec,
             long startOffsetSec, long stepSizeSec, long numCalculations, List<OrbitElements> satellites,
             List<BallisticPoint> ballisticPoints, double sensorFovDeg, OrbitModel orbitModel,
             double targetSampleStepSec, double sourceReferenceEpochSec, SensorVisibilityConfig sensorConfig,
             boolean includeTrajectoryPoints, TargetPhaseConfig targetPhaseConfig,
-            SatellitePositionProvider satellitePositionProvider, ProgressCallback progressCallback) {
+            SatellitePositionProvider satellitePositionProvider, double utcOffsetSec,
+            ProgressCallback progressCallback) {
         OrbitModel activeModel = orbitModel == null ? OrbitModel.TWO_BODY : orbitModel;
         boolean computePhase = targetPhaseConfig != null;
 
@@ -184,7 +191,7 @@ final class BallisticLaunchSearch {
         int offsetCount = checkedCalculationCount(numCalculations);
         OffsetCalculationPair[] indexedPairs = new OffsetCalculationPair[offsetCount];
         LaunchOffsetCalcResult best = null;
-        String baseLaunchUtc = j2000ToUtcMillis(baseLaunchJ2000Sec);
+        String baseLaunchUtc = j2000ToUtcMillis(baseLaunchJ2000Sec, utcOffsetSec);
 
         runOffsetSearch(
                 -1,
@@ -205,6 +212,7 @@ final class BallisticLaunchSearch {
                 targetPhaseConfig,
                 satellitePositionProvider,
                 indexedPairs,
+                utcOffsetSec,
                 progressCallback);
 
         List<LaunchOffsetCalcResult> allResults = new ArrayList<LaunchOffsetCalcResult>(offsetCount);
@@ -229,17 +237,22 @@ final class BallisticLaunchSearch {
         return new LaunchSearchResultV2(
                 allResults,
                 best,
-                j2000ToUtcMillis(sourceReferenceEpochSec),
+                j2000ToUtcMillis(sourceReferenceEpochSec, utcOffsetSec),
                 hasStandardPayloads(satellites) ? firstVisibilityConstraint(allResults, best)
                         : VisibilityConstraintSummary.fromConfig(sensorConfig),
                 phaseAllResults,
                 phaseBest);
     }
 
+    /**
+     * 多目标搜索主体。utcOffsetSec 为请求局部时区偏移（STK06 缺陷3，2026-12-27）：
+     * 贯穿发射时间格式化、卫星传播时间基准与太阳方向计算，不再读取全局可变字段；
+     * Web 的 UTC 约定偏移恒为 0，单线程数值与旧口径逐位一致。
+     */
     static LaunchSearchResultV2 searchMultiple(List<BallisticTargetInput> targets, long startOffsetSec,
             long stepSizeSec, long numCalculations, List<OrbitElements> satellites, double sensorFovDeg,
             OrbitModel orbitModel, double targetSampleStepSec, int trajectoryPointOutput,
-            SensorVisibilityConfig sensorConfig, ProgressCallback progressCallback, BallisticCsvLoader loader) throws IOException {
+            SensorVisibilityConfig sensorConfig, double utcOffsetSec, ProgressCallback progressCallback, BallisticCsvLoader loader) throws IOException {
         validateMultiTargetInputs(targets);
         validateSearchInputsV2(stepSizeSec, numCalculations, satellites, java.util.Collections.<BallisticPoint>singletonList(new BallisticPoint()), sensorFovDeg);
         OrbitModel activeModel = orbitModel == null ? OrbitModel.TWO_BODY : orbitModel;
@@ -259,11 +272,11 @@ final class BallisticLaunchSearch {
             List<BallisticPoint> points = parsed.points;
             double sourceReference = parsed.referenceEpochSec;
             String baseLaunchUtc = isBlank(input.baseLaunchUtc)
-                    ? j2000ToUtcMillis(sourceReference)
+                    ? j2000ToUtcMillis(sourceReference, utcOffsetSec)
                     : input.baseLaunchUtc.trim();
             double baseLaunchJ2000 = isBlank(input.baseLaunchUtc)
                     ? sourceReference
-                    : utcToJ2000Sec(input.baseLaunchUtc.trim());
+                    : utcToJ2000Sec(input.baseLaunchUtc.trim(), utcOffsetSec);
             if (firstReferenceUtc == null) {
                 firstReferenceUtc = parsed.referenceUtc;
             }
@@ -307,7 +320,8 @@ final class BallisticLaunchSearch {
                             includeTrajectoryPoints,
                             computePhase,
                             target.input.phaseConfig,
-                            sharedProvider);
+                            sharedProvider,
+                            utcOffsetSec);
                     completed++;
                     if (progressCallback != null) {
                         progressCallback.onProgress(completed, totalProgress);
@@ -347,7 +361,8 @@ final class BallisticLaunchSearch {
                                         includeTrajectoryPoints,
                                         computePhase,
                                         target.input.phaseConfig,
-                                        sharedProvider);
+                                        sharedProvider,
+                                        utcOffsetSec);
                                 return new IndexedLaunchOffsetCalc(ti, oi, pair);
                             }
                         });
@@ -444,7 +459,8 @@ final class BallisticLaunchSearch {
             final boolean includeTrajectoryPoints, final boolean computePhase,
             final TargetPhaseConfig targetPhaseConfig,
             final SatellitePositionProvider satellitePositionProvider,
-            final OffsetCalculationPair[] results, final ProgressCallback progressCallback) {
+            final OffsetCalculationPair[] results, final double utcOffsetSec,
+            final ProgressCallback progressCallback) {
         int threadCount = recommendedSearchThreadCount(offsetCount);
         final String targetId = target == null ? "TGT-001" : target.input.targetId;
         final String targetName = target == null ? "TGT-001" : target.input.targetName;
@@ -470,7 +486,8 @@ final class BallisticLaunchSearch {
                         includeTrajectoryPoints,
                         computePhase,
                         targetPhaseConfig,
-                        satellitePositionProvider);
+                        satellitePositionProvider,
+                        utcOffsetSec);
                 if (progressCallback != null) {
                     progressCallback.onProgress(offsetIndex + 1L, offsetCount);
                 }
@@ -505,7 +522,8 @@ final class BallisticLaunchSearch {
                                 includeTrajectoryPoints,
                                 computePhase,
                                 targetPhaseConfig,
-                                satellitePositionProvider);
+                                satellitePositionProvider,
+                                utcOffsetSec);
                         return new IndexedLaunchOffsetCalc(targetIndex, oi, pair);
                     }
                 });
@@ -534,10 +552,10 @@ final class BallisticLaunchSearch {
             long stepSizeSec, List<OrbitElements> satellites, List<BallisticPoint> samples, double sensorFovDeg,
             OrbitModel activeModel, double sourceReferenceEpochSec, SensorVisibilityConfig sensorConfig,
             boolean includeTrajectoryPoints, boolean computePhase, TargetPhaseConfig targetPhaseConfig,
-            SatellitePositionProvider satellitePositionProvider) {
+            SatellitePositionProvider satellitePositionProvider, double utcOffsetSec) {
         long offsetSec = startOffsetSec + (long) offsetIndex * stepSizeSec;
         double launchJ2000 = baseLaunchJ2000Sec + offsetSec;
-        String launchUtc = j2000ToUtcMillis(launchJ2000);
+        String launchUtc = j2000ToUtcMillis(launchJ2000, utcOffsetSec);
         OffsetCalculationPair pair = analyzeLaunchOffsetV2(
                 launchJ2000,
                 offsetSec,
@@ -551,7 +569,8 @@ final class BallisticLaunchSearch {
                 includeTrajectoryPoints,
                 computePhase,
                 targetPhaseConfig,
-                satellitePositionProvider);
+                satellitePositionProvider,
+                utcOffsetSec);
         String normalizedId = isBlank(targetId) ? "TGT-001" : targetId;
         String normalizedName = isBlank(targetName) ? normalizedId : targetName;
         decorateCalculationTarget(
@@ -659,13 +678,16 @@ final class BallisticLaunchSearch {
      *
      * @param computePhase 是否需要并列产出阶段约束结果；由调用方按“请求内是否存在配置了阶段参数的目标”决定
      * @param targetPhaseConfig 当前目标的阶段与最低海拔高度配置；为 null 表示该目标未配置，不做过滤
+     * @param utcOffsetSec 请求局部时区偏移（STK06 缺陷3，2026-12-27）：显式传参替代读取
+     *        OrbitCalculator.utcOffsetSec 全局可变字段，正常 UTC 流程为 0，数值逐位一致；
+     *        方法体内同名简单名一律指本参数（遮蔽静态导入字段），卫星传播与太阳方向均使用它
      * @return 原结果与阶段结果对；{@code computePhase} 为 false 时阶段结果为 null
      */
     private static OffsetCalculationPair analyzeLaunchOffsetV2(double launchJ2000Sec, long offsetSec,
             String launchUtc, List<OrbitElements> satellites, List<BallisticPoint> samples, double sensorFovDeg,
             OrbitModel orbitModel, double sourceReferenceEpochSec, SensorVisibilityConfig sensorConfig,
             boolean includeTrajectoryPoints, boolean computePhase, TargetPhaseConfig targetPhaseConfig,
-            SatellitePositionProvider satellitePositionProvider) {
+            SatellitePositionProvider satellitePositionProvider, double utcOffsetSec) {
         LaunchOffsetCalcResult calc = createBaseOffsetResult(launchJ2000Sec, offsetSec, launchUtc,
                 sourceReferenceEpochSec, sensorConfig);
         LaunchOffsetCalcResult phaseCalc = computePhase
@@ -770,9 +792,10 @@ final class BallisticLaunchSearch {
                     SampledStateRuns<Boolean> run = payloadRuns.get(i).get(payloadIndex);
                     boolean wasVisible = run.getState() != null;
                     boolean visible = payloadConfig.standardConstraint == null
-                            ? isTargetObservableFromSatelliteStable(satellite, target, payloadConfig, absoluteTime, wasVisible)
+                            ? isTargetObservableFromSatelliteStable(satellite, target, payloadConfig, absoluteTime,
+                                    wasVisible, utcOffsetSec)
                             : isStandardTargetObservable(satellite, standardVelocity, target, targetVelocity,
-                                    payloadConfig.standardConstraint, absoluteTime);
+                                    payloadConfig.standardConstraint, absoluteTime, utcOffsetSec);
                     SampledStateRuns.Segment<Boolean> completed = run.accept(
                             visible ? Boolean.TRUE : null, Double.doubleToRawLongBits(point.tSec));
 
@@ -829,7 +852,8 @@ final class BallisticLaunchSearch {
                             boolean geomForPhase = (payloadConfig.standardConstraint != null || phaseWasVisible == wasVisible)
                                     ? visible
                                     : isTargetObservableFromSatelliteStable(
-                                            satellite, target, payloadConfig, absoluteTime, phaseWasVisible);
+                                            satellite, target, payloadConfig, absoluteTime, phaseWasVisible,
+                                            utcOffsetSec);
                             if (geomForPhase) {
                                 // 海拔门槛与相机阶段规则是“与”关系：几何可见后再比较 WGS84 海拔与 minimumAltitudeM。
                                 if (cachedGeo == null) {

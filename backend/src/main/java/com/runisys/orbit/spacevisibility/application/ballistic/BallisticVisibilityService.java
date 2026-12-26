@@ -36,13 +36,17 @@ public class BallisticVisibilityService {
 
     /**
      * 按原控制器顺序转换、加载与搜索；每份源数据携带自身参考历元，绝不写静态 referenceEpochSec。
-     * utcOffsetSec按HTTP的UTC约定置零；直接Java调用若主动改写该兼容字段，需避免与Web计算并发。
+     * STK06 缺陷3（2026-12-27）：Web 请求链路不再读写 OrbitCalculator 的全局可变字段
+     * utcOffsetSec/referenceEpochSec——UTC 偏移按 HTTP 约定恒为 0，随本次请求显式传参贯穿
+     * 解析、传播与判定，并发请求之间无互扰（此前⑥与②并发曾出现一次 HTTP 500）；
+     * 单线程数值结果与修复前逐位一致。
      * @param request 应用输入视图，单位、缺省值及别名由输入适配器保留
      * @return 原 V2 结果，由控制器调用 writeJsonTo 流式输出
      * @throws IOException 原源文件读取错误，控制器保持原 500 语义
      */
     public OrbitCalculator.LaunchSearchResultV2 search(BallisticVisibilityInput request) throws IOException {
-        OrbitCalculator.utcOffsetSec = 0.0;
+        // HTTP 输入一律为真 UTC 字面量，请求局部时区偏移恒为 0（不再写入全局 utcOffsetSec）。
+        final double requestUtcOffsetSec = 0.0;
 
         // 1. 解析卫星列表（空则用默认星座）
         List<OrbitCalculator.OrbitElements> satellites = request.getSatellites().isEmpty()
@@ -62,7 +66,7 @@ public class BallisticVisibilityService {
                     request.getTargetSampleStepSec(),
                     request.getTrajectoryPointOutput(),
                     request.toSensorVisibilityConfig(),
-                    null, loader);
+                    requestUtcOffsetSec, null, loader);
         } else {
             // 2. 兼容旧单目标输入：先校验空路径，再校验可选阶段参数与解析弹道文件（支持CSV和Excel）
             String singlePath = request.getBallisticCsvPath();
@@ -74,16 +78,16 @@ public class BallisticVisibilityService {
                     loader.load(singlePath);
             List<OrbitCalculator.BallisticPoint> ballisticPoints = parsedBallistic.points;
 
-            // 3. 确定基准发射时间
+            // 3. 确定基准发射时间（请求局部偏移口径，不读全局 utcOffsetSec）
             String utcInput = request.getBaseLaunchUtc();
             double baseLaunchJ2000;
             if (utcInput != null && !utcInput.trim().isEmpty()) {
-                baseLaunchJ2000 = OrbitCalculator.utcToJ2000Sec(utcInput.trim());
+                baseLaunchJ2000 = OrbitCalculator.utcToJ2000Sec(utcInput.trim(), requestUtcOffsetSec);
             } else {
                 baseLaunchJ2000 = parsedBallistic.referenceEpochSec;
             }
 
-            // 4. 执行单目标搜索
+            // 4. 执行单目标搜索（请求局部偏移口径）
             result = OrbitCalculator.searchLaunchOffsetsV2(
                     baseLaunchJ2000,
                     request.getStartOffsetSec(),
@@ -98,6 +102,7 @@ public class BallisticVisibilityService {
                     request.getTrajectoryPointOutput(),
                     request.toSensorVisibilityConfig(),
                     singlePhaseConfig,
+                    requestUtcOffsetSec,
                     null);
         }
 
@@ -123,7 +128,8 @@ public class BallisticVisibilityService {
         e.raanDeg = 120.0;
         e.argumentOfPerigeeDeg = 270.0;
         e.meanAnomalyDeg = meanAnomalyDeg;
-        e.epochSec = OrbitCalculator.getDefaultSatelliteEpochSec();
+        // 默认星座历元同样走请求局部偏移口径（HTTP 的 UTC 约定为 0），不读全局 utcOffsetSec。
+        e.epochSec = OrbitCalculator.getDefaultSatelliteEpochSec(0.0);
         return e;
     }
 

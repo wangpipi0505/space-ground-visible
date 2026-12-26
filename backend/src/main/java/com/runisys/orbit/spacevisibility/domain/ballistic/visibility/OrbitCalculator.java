@@ -49,10 +49,13 @@ public final class OrbitCalculator {
     /**
      * 弹道文件的参考历元（J2000绝对秒），由 parseBallisticCsv() 自动从首行 YYYY/MM/dd/HH/mm/ss.SSS 解析。
      * 用于将弹道相对时间(tSec)映射到绝对时间轴，以及为卫星轨道传播提供时间基准。
-     * 警告：这是全局可变状态，parseBallisticCsv() 解析文件时会副作用改写它；
+     * 警告：这是全局可变状态，仅兼容入口 parseBallisticCsv(Path/InputStream/Reader) 解析文件时会
+     * 副作用改写它（Web 请求路径一律走 parseBallisticCsvWithReference，不写该字段）；
      * 旧版（非V2）可见性路径直接读取该全局量叠加绝对时间，连续解析多个弹道文件或
      * 多目标计算时存在历元串扰风险；V2 路径（多目标扫描）已改为每个目标单独保存
      * sourceReferenceEpochSec 传入 analyzeOffset，不受此影响。
+     * STK06 缺陷3（2026-12-27）：Web 请求链路（⑤单时刻验证/⑥弹道窗口搜索）已全部改为
+     * 携带独立历元或显式传参，不再读写本字段；本字段仅为既有直接 Java 调用保留。
      */
     public static double referenceEpochSec = 0.0;
 
@@ -61,8 +64,11 @@ public final class OrbitCalculator {
      * 默认0表示文件中 YYYY/MM/dd/HH/mm/ss.SSS 为真正UTC时间。
      * 如果历史文件中标注为UTC的时间实为北京时间(UTC+8)，可在界面中设置为-28800。
      * utcToJ2000Sec/j2000ToUtc 在转换时会自动叠加此偏移。
-     * 警告：同为全局可变状态；api/OrbitVisibilityController 每个 HTTP 请求都会强制写 0，
-     * Main.java/StkValidationExportTool 也会改写，同一 JVM 内多入口/并发请求会互相影响。
+     * 警告：同为全局可变状态；同一 JVM 内多入口/并发请求会互相影响。
+     * STK06 缺陷3（2026-12-27）：Web 请求链路已全部改为显式传参（HTTP 的 UTC 约定偏移恒为 0），
+     * BallisticVisibilityService 不再每请求改写本字段；带 utcOffset 参数的 utcToJ2000Sec/
+     * j2000ToUtcMillis/getDefaultSatelliteEpochSec/searchLaunchOffsetsV2/isStandardTargetObservable
+     * 重载供请求局部口径使用，本字段仅为既有直接 Java 调用保留（由调用方串行管理）。
      */
     public static double utcOffsetSec = 0.0;
 
@@ -76,6 +82,15 @@ public final class OrbitCalculator {
     /** 卫星默认历元时刻的J2000秒值，由 DEFAULT_SATELLITE_EPOCH_UTC 经 utcToJ2000Sec 计算。 */
     public static double getDefaultSatelliteEpochSec() {
         return utcToJ2000Sec(DEFAULT_SATELLITE_EPOCH_UTC);
+    }
+
+    /**
+     * 卫星默认历元时刻的J2000秒值（请求局部时区偏移口径，STK06 缺陷3）：
+     * 偏移量由调用方显式传入，不读取全局 {@link #utcOffsetSec}，Web 并发请求之间无互扰；
+     * 数值换算与无参口径完全一致（正常 UTC 流程偏移为 0，结果逐位相同）。
+     */
+    public static double getDefaultSatelliteEpochSec(double utcOffset) {
+        return LegacyJ2000Time.utcToJ2000Sec(DEFAULT_SATELLITE_EPOCH_UTC, utcOffset);
     }
 
     private static final double EARTH_FLATTENING = 1.0 / 298.257223563;
@@ -1306,9 +1321,27 @@ public final class OrbitCalculator {
             double targetSampleStepSec, double sourceReferenceEpochSec, int trajectoryPointOutput,
             SensorVisibilityConfig sensorConfig, TargetPhaseConfig targetPhaseConfig,
             ProgressCallback progressCallback) {
+        return searchLaunchOffsetsV2(baseLaunchJ2000Sec, startOffsetSec, stepSizeSec, numCalculations,
+                satellites, ballisticPoints, sensorFovDeg, orbitModel, targetSampleStepSec,
+                sourceReferenceEpochSec, trajectoryPointOutput, sensorConfig, targetPhaseConfig,
+                utcOffsetSec, progressCallback);
+    }
+
+    /**
+     * 单目标 V2 搜索（请求局部时区偏移口径，STK06 缺陷3）：utcOffsetSec 由调用方显式传入
+     * （Web 的 UTC 约定恒为 0），搜索链路不再读取全局可变字段，并发请求之间无互扰；
+     * 传播与判定几何与无偏移参数口径完全一致，单线程数值结果逐位不变。
+     */
+    public static LaunchSearchResultV2 searchLaunchOffsetsV2(double baseLaunchJ2000Sec, long startOffsetSec,
+            long stepSizeSec, long numCalculations, List<OrbitElements> satellites,
+            List<BallisticPoint> ballisticPoints, double sensorFovDeg, OrbitModel orbitModel,
+            double targetSampleStepSec, double sourceReferenceEpochSec, int trajectoryPointOutput,
+            SensorVisibilityConfig sensorConfig, TargetPhaseConfig targetPhaseConfig, double utcOffsetSec,
+            ProgressCallback progressCallback) {
         return BallisticLaunchSearch.searchSingle(baseLaunchJ2000Sec, startOffsetSec, stepSizeSec, numCalculations,
                 satellites, ballisticPoints, sensorFovDeg, orbitModel, targetSampleStepSec,
-                sourceReferenceEpochSec, trajectoryPointOutput, sensorConfig, targetPhaseConfig, progressCallback);
+                sourceReferenceEpochSec, trajectoryPointOutput, sensorConfig, targetPhaseConfig, utcOffsetSec,
+                progressCallback);
     }
 
     /**
@@ -1330,9 +1363,25 @@ public final class OrbitCalculator {
             long startOffsetSec, long stepSizeSec, long numCalculations, List<OrbitElements> satellites,
             double sensorFovDeg, OrbitModel orbitModel, double targetSampleStepSec, int trajectoryPointOutput,
             SensorVisibilityConfig sensorConfig, ProgressCallback progressCallback, BallisticCsvLoader loader) throws IOException {
+        return searchLaunchOffsetsV2(targets, startOffsetSec, stepSizeSec, numCalculations, satellites,
+                sensorFovDeg, orbitModel, targetSampleStepSec, trajectoryPointOutput, sensorConfig,
+                utcOffsetSec, progressCallback, loader);
+    }
+
+    /**
+     * 多目标 V2 搜索（请求局部时区偏移口径，STK06 缺陷3）：utcOffsetSec 由调用方显式传入
+     * （Web 的 UTC 约定恒为 0），每个目标的源历元仍由 loader 独立返回，搜索链路不再读取
+     * 全局可变字段，并发请求之间无互扰；传播与判定几何与无偏移参数口径完全一致，
+     * 单线程数值结果逐位不变。
+     */
+    public static LaunchSearchResultV2 searchLaunchOffsetsV2(List<BallisticTargetInput> targets,
+            long startOffsetSec, long stepSizeSec, long numCalculations, List<OrbitElements> satellites,
+            double sensorFovDeg, OrbitModel orbitModel, double targetSampleStepSec, int trajectoryPointOutput,
+            SensorVisibilityConfig sensorConfig, double utcOffsetSec, ProgressCallback progressCallback,
+            BallisticCsvLoader loader) throws IOException {
         return BallisticLaunchSearch.searchMultiple(targets, startOffsetSec, stepSizeSec, numCalculations,
                 satellites, sensorFovDeg, orbitModel, targetSampleStepSec, trajectoryPointOutput, sensorConfig,
-                progressCallback, loader);
+                utcOffsetSec, progressCallback, loader);
     }
 
     public static List<Track> generateSatelliteTracks(List<OrbitElements> satellites, double durationSec,
@@ -1411,6 +1460,15 @@ public final class OrbitCalculator {
 
     public static ParsedBallisticCsv parseBallisticCsvWithReference(Path filePath) throws IOException {
         return BallisticTrajectoryReader.parseBallisticCsvWithReference(filePath);
+    }
+
+    /**
+     * 带请求局部时区偏移的弹道解析（STK06 缺陷3）：偏移量由调用方显式传入，不写
+     * referenceEpochSec 全局字段、不读全局 utcOffsetSec，Web 并发解析互不干扰；
+     * 解析结果与无偏移口径逐位一致。
+     */
+    public static ParsedBallisticCsv parseBallisticCsvWithReference(Path filePath, double utcOffset) throws IOException {
+        return BallisticTrajectoryReader.parseBallisticCsvWithReference(filePath, utcOffset);
     }
 
     /**
@@ -1632,6 +1690,15 @@ public final class OrbitCalculator {
     }
 
     /**
+     * UTC时间字符串 → J2000绝对秒数（请求局部时区偏移口径，STK06 缺陷3）：
+     * 偏移量由调用方显式传入，不读取全局 {@link #utcOffsetSec}，Web 并发请求之间无互扰；
+     * 换算公式与无参口径完全一致。
+     */
+    public static double utcToJ2000Sec(String utcTime, double utcOffset) {
+        return LegacyJ2000Time.utcToJ2000Sec(utcTime, utcOffset);
+    }
+
+    /**
      * J2000绝对秒数 → UTC时间字符串（yyyy/MM/dd HH:mm:ss）。
      * 为兼容旧数据，会反向补偿 utcOffsetSec；新版UTC数据该值保持0。
      */
@@ -1642,6 +1709,15 @@ public final class OrbitCalculator {
     /** 兼容原毫秒UTC格式，显式传递旧公开偏移字段到纯领域转换主体。 */
     public static String j2000ToUtcMillis(double j2000Sec) {
         return LegacyJ2000Time.j2000ToUtcMillis(j2000Sec, utcOffsetSec);
+    }
+
+    /**
+     * J2000绝对秒数 → 毫秒UTC字符串（请求局部时区偏移口径，STK06 缺陷3）：
+     * 偏移量由调用方显式传入，不读取全局 {@link #utcOffsetSec}，Web 并发请求之间无互扰；
+     * 格式与无参口径完全一致。
+     */
+    public static String j2000ToUtcMillis(double j2000Sec, double utcOffset) {
+        return LegacyJ2000Time.j2000ToUtcMillis(j2000Sec, utcOffset);
     }
 
     public static BallisticPoint sampleBallisticAtAbsoluteTime(List<BallisticPoint> ballisticPoints,
@@ -1882,6 +1958,19 @@ public final class OrbitCalculator {
             PayloadConstraint constraint, double absoluteJ2000Sec) {
         return BallisticVisibilityGeometry.isStandardTargetObservable(satellite, velocity, target, targetVelocity,
                 constraint, absoluteJ2000Sec);
+    }
+
+    /**
+     * 标准弹道载荷可见性判定（请求局部时区偏移口径，STK06 缺陷3）：
+     * 太阳方向/地影判定使用调用方显式传入的 utcOffsetSec，不读取全局可变字段；
+     * 判定几何与无参口径完全一致（正常 UTC 流程偏移为 0，结果逐位相同）。
+     */
+    public static boolean isStandardTargetObservable(Vector3 satellite,
+            com.runisys.orbit.spacevisibility.domain.geometry.Vector3 velocity, Vector3 target,
+            com.runisys.orbit.spacevisibility.domain.geometry.Vector3 targetVelocity,
+            PayloadConstraint constraint, double absoluteJ2000Sec, double utcOffsetSec) {
+        return BallisticVisibilityGeometry.isStandardTargetObservable(satellite, velocity, target, targetVelocity,
+                constraint, absoluteJ2000Sec, utcOffsetSec);
     }
 
     static void validateOrbit(OrbitElements elements) {

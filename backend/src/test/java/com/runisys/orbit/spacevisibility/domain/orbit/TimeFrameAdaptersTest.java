@@ -208,10 +208,14 @@ class TimeFrameAdaptersTest {
                 bits(expected, LegacyJ2000Time.utcPartsToJ2000Sec(2026, 7, 1, 10, 0, 0.125, false, offset));
                 bits(expected + offset, LegacyJ2000Time.utcToJ2000Sec("2026/07/01 10:00:00.125", offset));
             }
+            // STK06 缺陷3（2026-12-27）：Reader 日历换算签名增加请求局部 utcOffsetSec 尾参，
+            // 解析随 BallisticParseState 显式携带偏移、不再读全局字段。守卫同步升级为
+            // applyConfiguredOffset=false 时叠加被污染的全局值 54321.125 也不生效——
+            // CSV 分列路径既不读旧全局，也不叠加任何显式偏移。
             java.lang.reflect.Method csvTime = Class.forName("com.runisys.orbit.spacevisibility.domain.ballistic.visibility.BallisticTrajectoryReader").getDeclaredMethod("utcPartsToJ2000Sec",
-                    int.class, int.class, int.class, int.class, int.class, double.class, boolean.class);
+                    int.class, int.class, int.class, int.class, int.class, double.class, boolean.class, double.class);
             csvTime.setAccessible(true);
-            bits(expected, (Double) csvTime.invoke(null, 2026, 7, 1, 10, 0, 0.125, false));
+            bits(expected, (Double) csvTime.invoke(null, 2026, 7, 1, 10, 0, 0.125, false, 54321.125));
             bits(54321.125, OrbitCalculator.utcOffsetSec);
         } finally {
             OrbitCalculator.utcOffsetSec = previousOffset;

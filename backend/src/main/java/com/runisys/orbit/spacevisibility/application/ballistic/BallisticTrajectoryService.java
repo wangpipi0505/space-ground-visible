@@ -26,22 +26,31 @@ public class BallisticTrajectoryService {
      * 解析完成后临时下载立即关闭；上传文件租约覆盖完整解析。
      * sourceLocation 保留调用方原逻辑 URI，未来 sourceCsvPath/csvPath 回显不能替换成下载临时路径。
      */
+    /**
+     * STK06 缺陷3（2026-12-27）：解析走带请求局部时区偏移的重载（HTTP 的 UTC 约定恒为 0），
+     * 不读写 OrbitCalculator 的全局可变字段 utcOffsetSec/referenceEpochSec，并发解析互不干扰，
+     * 数值逐位一致。
+     */
     public ParsedTrajectory parse(String sourceLocation) throws IOException {
         if (sourceLocation == null || sourceLocation.trim().isEmpty()) {
             throw new IllegalArgumentException("弹道文件位置不能为空");
         }
+        // HTTP 输入一律为真 UTC 字面量，请求局部时区偏移恒为 0。
+        final double requestUtcOffsetSec = 0.0;
         if (TrajectoryFileResolver.isRemoteLocation(sourceLocation)) {
             try (BallisticFileStorage.TemporaryWorkspace workspace = storage.temporaryWorkspace();
                  TrajectoryFileResolver.ResolvedFile file = TrajectoryFileResolver.resolveScoped(
                          sourceLocation, workspace.directory, config.maxBytes)) {
-                return new ParsedTrajectory(sourceLocation, OrbitCalculator.parseBallisticCsvWithReference(file.path));
+                return new ParsedTrajectory(sourceLocation,
+                        OrbitCalculator.parseBallisticCsvWithReference(file.path, requestUtcOffsetSec));
             }
         }
         try (BallisticFileStorage.Lease lease = storage.acquirePath(sourceLocation);
              TrajectoryFileResolver.ResolvedFile file = TrajectoryFileResolver.resolveScoped(
                      sourceLocation, config.temp, config.maxBytes)) {
             return new ParsedTrajectory(sourceLocation,
-                    OrbitCalculator.parseBallisticCsvWithReference(lease == null ? file.path : lease.path));
+                    OrbitCalculator.parseBallisticCsvWithReference(lease == null ? file.path : lease.path,
+                            requestUtcOffsetSec));
         }
     }
 

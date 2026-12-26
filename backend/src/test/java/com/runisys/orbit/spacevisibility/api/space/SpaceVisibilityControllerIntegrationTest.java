@@ -531,13 +531,80 @@ class SpaceVisibilityControllerIntegrationTest {
                 .andExpect(jsonPath("$.startupAngleRateDegPerSec").doesNotExist());
     }
 
+    /**
+     * STK06 缺陷2 修复后的“建链未就绪拒绝”回归：所选时段起点早于建链就绪时刻
+     * （弧起点+前保护）时应拒绝。卫星 1 的过顶弧起点约在 11:55:20（相对站 ST-001 的
+     * 10° 仰角边界），12:00:00 位于弧中段；原用例在此场景配 preGuardSec=1 断言恒 false，
+     * 正是缺陷2“preGuardSec&gt;0 时任意子范围恒不满足”的表现（弧早已开始、链路实际就绪）。
+     * 修复后语义：前保护相对完整弧计算就绪时刻，所选起点晚于就绪时刻的弧中段子范围应满足；
+     * 因此本用例改用 preGuardSec=360 构造真正的“所选起点早于就绪时刻”场景并断言拒绝。
+     */
     @Test
-    void rejectsCustomPeriodWhenGuardOnlyLeavesPartialLink() throws Exception {
+    void rejectsCustomPeriodStartingBeforeLinkReadiness() throws Exception {
         mockMvc.perform(post("/api/v1/space/downlink/validate-window")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"startTime\":\"2000-01-01T12:00:00Z\",\"endTime\":\"2000-01-01T12:00:05Z\",\"coarseStepSec\":1,\"fineStepSec\":1,\"satelliteIds\":[1],\"preGuardSec\":1,\"postGuardSec\":0,\"allowedGapSec\":0,\"stations\":[{\"stationId\":\"ST-001\"}],\"links\":[{\"satelliteId\":1,\"stationId\":\"ST-001\"}]}"))
+                        .content("{\"startTime\":\"2000-01-01T12:00:00Z\",\"endTime\":\"2000-01-01T12:00:05Z\",\"coarseStepSec\":1,\"fineStepSec\":1,\"satelliteIds\":[1],\"preGuardSec\":360,\"postGuardSec\":0,\"allowedGapSec\":0,\"stations\":[{\"stationId\":\"ST-001\"}],\"links\":[{\"satelliteId\":1,\"stationId\":\"ST-001\"}]}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.satisfied").value(false));
+    }
+
+    /**
+     * STK06 缺陷2 回归（2026-12-27，STK03 findings#4 登记）：validate-window 的覆盖判定回答
+     * “所选子范围是否完整落在某个覆盖窗内”，preGuard/postGuard 只影响覆盖窗区间本身，
+     * 不参与包含判定。修复前扫描时段与所选时段相同，可见弧先被所选时段裁剪、再被 +preGuard
+     * 起点推移，覆盖窗起点恒为“所选起点+preGuard”，preGuardSec&gt;0 时任意子范围恒 false。
+     * 矩阵：preGuard=0/300 两口径 × 窗内/窗外/跨界（跨保护后窗口边界）三例。
+     */
+    @Test
+    void validatesSelectedSubRangeAgainstGuardAdjustedCoverageWindow() throws Exception {
+        SatelliteEntity satellite = satelliteMapper.selectById(1L);
+        relocateStationDirectlyBelowSatellite(satellite, Instant.parse("2000-01-01T12:00:00Z"));
+
+        // 先按 preGuard=0 在宽时段上规划，取得完整可见弧边界（时段宽于弧，边界不被请求时段裁剪）。
+        String planResponse = mockMvc.perform(post("/api/v1/space/downlink/plan")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"startTime\":\"2000-01-01T11:50:00Z\",\"endTime\":\"2000-01-01T12:10:00Z\","
+                                + "\"coarseStepSec\":1,\"fineStepSec\":1,\"preGuardSec\":0,\"postGuardSec\":0,"
+                                + "\"allowedGapSec\":0,\"satelliteIds\":[1],"
+                                + "\"stations\":[{\"stationId\":\"ST-001\",\"minElevationDeg\":10,\"maxElevationDeg\":90}],"
+                                + "\"links\":[{\"satelliteId\":1,\"stationId\":\"ST-001\"}]}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.coverageWindows.length()").value(1))
+                .andReturn().getResponse().getContentAsString();
+        JsonNode coverage = new ObjectMapper().readTree(planResponse).path("coverageWindows").get(0);
+        Instant arcStart = Instant.parse(coverage.path("startTime").asText());
+        Instant arcEnd = Instant.parse(coverage.path("endTime").asText());
+        // 赤道 7000km 轨道过顶弧长数百秒，确保窗内偏移样例不越过弧边界。
+        org.junit.jupiter.api.Assertions.assertTrue(arcEnd.getEpochSecond() - arcStart.getEpochSecond() > 420,
+                "过顶弧长应大于 420 秒，实际=" + (arcEnd.getEpochSecond() - arcStart.getEpochSecond()));
+
+        // preGuard=0：窗内子范围（完整落在未推移覆盖窗内）→ 满足。
+        validateWindowSatisfied(arcStart.plusSeconds(30), arcEnd.minusSeconds(30), 0, true);
+        // preGuard=0：跨界（起点早于覆盖窗起点）→ 不满足。
+        validateWindowSatisfied(arcStart.minusSeconds(5), arcStart.plusSeconds(100), 0, false);
+        // preGuard=0：窗外（时段完全不在任何覆盖窗内）→ 不满足。
+        validateWindowSatisfied(Instant.parse("2000-01-01T13:30:00Z"), Instant.parse("2000-01-01T13:30:02Z"), 0, false);
+
+        // preGuard=300：窗内子范围（完整落在“弧起点+300”推移后的覆盖窗内）→ 修复前恒 false，修复后应满足。
+        validateWindowSatisfied(arcStart.plusSeconds(310), arcEnd.minusSeconds(30), 300, true);
+        // preGuard=300：跨界（起点早于“弧起点+300”的建链就绪时刻）→ 不满足。
+        validateWindowSatisfied(arcStart.plusSeconds(150), arcStart.plusSeconds(400), 300, false);
+        // preGuard=300：窗外 → 不满足。
+        validateWindowSatisfied(Instant.parse("2000-01-01T13:30:00Z"), Instant.parse("2000-01-01T13:30:02Z"), 300, false);
+    }
+
+    /** 提交 validate-window 并断言覆盖判定；preGuard 只应影响覆盖窗区间本身，不影响包含判定。 */
+    private void validateWindowSatisfied(Instant start, Instant end, long preGuardSec, boolean expected)
+            throws Exception {
+        mockMvc.perform(post("/api/v1/space/downlink/validate-window")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"startTime\":\"" + start + "\",\"endTime\":\"" + end + "\","
+                                + "\"coarseStepSec\":1,\"fineStepSec\":1,\"preGuardSec\":" + preGuardSec
+                                + ",\"postGuardSec\":0,\"allowedGapSec\":0,\"satelliteIds\":[1],"
+                                + "\"stations\":[{\"stationId\":\"ST-001\",\"minElevationDeg\":10,\"maxElevationDeg\":90}],"
+                                + "\"links\":[{\"satelliteId\":1,\"stationId\":\"ST-001\"}]}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.satisfied").value(expected));
     }
 
     @Test

@@ -62,14 +62,31 @@ final class BallisticVisibilityGeometry {
                 && hasLineOfSightWgs84Ellipsoid(satellite, target, absoluteJ2000Sec);
     }
 
+    /**
+     * 旧口径稳定判定入口（保留全局时区偏移读取）：未显式传入请求局部 utcOffsetSec 的
+     * 既有 Java 调用走本重载，行为与 STK06 缺陷3 修复前逐位一致。
+     * Web 请求路径（STK06 缺陷3）一律走带 utcOffsetSec 参数的重载，不再读全局可变状态。
+     */
     static boolean isTargetObservableFromSatelliteStable(Vector3 satellite, Vector3 target,
             SensorVisibilityConfig sensorConfig, double absoluteJ2000Sec, boolean alreadyInArc) {
+        return isTargetObservableFromSatelliteStable(satellite, target, sensorConfig, absoluteJ2000Sec,
+                alreadyInArc, OrbitCalculator.utcOffsetSec);
+    }
+
+    /**
+     * 请求局部时区偏移口径的稳定判定入口（STK06 缺陷3）：太阳方向计算使用调用方显式传入的
+     * utcOffsetSec，不再读取 {@link OrbitCalculator#utcOffsetSec} 全局可变字段，
+     * 并发请求之间无互扰；判定几何与旧口径完全一致，单线程数值逐位不变。
+     */
+    static boolean isTargetObservableFromSatelliteStable(Vector3 satellite, Vector3 target,
+            SensorVisibilityConfig sensorConfig, double absoluteJ2000Sec, boolean alreadyInArc,
+            double utcOffsetSec) {
         return isTargetObservableFromSatellite(
                 satellite,
                 target,
                 sensorConfig,
                 absoluteJ2000Sec,
-                sunDirectionEci(absoluteJ2000Sec),
+                sunDirectionEci(absoluteJ2000Sec, utcOffsetSec),
                 alreadyInArc);
     }
 
@@ -172,13 +189,30 @@ final class BallisticVisibilityGeometry {
      * @param constraint 当前载荷的有效约束
      * @param absoluteJ2000Sec 绝对旧 J2000 秒
      */
+    /**
+     * 标准载荷判定旧入口（保留全局时区偏移读取）：既有 Java 调用走本重载，行为与
+     * STK06 缺陷3 修复前逐位一致；Web 请求路径走带 utcOffsetSec 参数的重载。
+     */
     static boolean isStandardTargetObservable(Vector3 satellite,
             com.runisys.orbit.spacevisibility.domain.geometry.Vector3 velocity, Vector3 target,
             com.runisys.orbit.spacevisibility.domain.geometry.Vector3 targetVelocity,
             PayloadConstraint constraint, double absoluteJ2000Sec) {
+        return isStandardTargetObservable(satellite, velocity, target, targetVelocity, constraint,
+                absoluteJ2000Sec, OrbitCalculator.utcOffsetSec);
+    }
+
+    /**
+     * 请求局部时区偏移口径的标准载荷判定入口（STK06 缺陷3）：太阳方向与地影判定使用
+     * 调用方显式传入的 utcOffsetSec，不再读取全局可变字段，并发请求之间无互扰；
+     * 判定几何与旧口径完全一致，单线程数值逐位不变。
+     */
+    static boolean isStandardTargetObservable(Vector3 satellite,
+            com.runisys.orbit.spacevisibility.domain.geometry.Vector3 velocity, Vector3 target,
+            com.runisys.orbit.spacevisibility.domain.geometry.Vector3 targetVelocity,
+            PayloadConstraint constraint, double absoluteJ2000Sec, double utcOffsetSec) {
         // 太阳方向只取一次，同时供太阳回避夹角与观测星地影判定使用（DE405 方向按 UTC 整秒缓存）。
         com.runisys.orbit.spacevisibility.domain.geometry.Vector3 sunDirection =
-                toDomainVector(sunDirectionEci(absoluteJ2000Sec));
+                toDomainVector(sunDirectionEci(absoluteJ2000Sec, utcOffsetSec));
         // A3/T35 球面三态：观测星处于本影（UMBRA）→ 豁免（sunAvoidanceApplies=false）；
         // 半影与光照（含 β≤γ 环食区的 SUNLIT 归类）→ 照常执行太阳回避。豁免主体与 T32 一致，
         // 仍按“非 UMBRA 即生效”比较，三态输出自动扩展，无需改接线。
@@ -213,15 +247,27 @@ final class BallisticVisibilityGeometry {
      *
      * <p>T31（2026-12-25）起生产方向统一来自 {@link SolarGeometry#sunDirectionJ2000(Instant)}
      * 的 JPL DE405 星历：时间链以旧 UTC 日历零点 2000-01-01T12:00:00Z（非 Orekit J2000 TT）
-     * 为起点，先扣除 {@link OrbitCalculator#utcOffsetSec}（正常 UTC 流程该值为 0）再经
-     * {@link LegacyJ2000Time#j2000ToInstant(double, double)} 转 UTC Instant；DE405 数据缺失时
-     * 直接失败，不做解析式降级。原解析公式为当日分点口径，相对 EME2000 位置存在岁差级
-     * 帧错位，已退役为 {@link #legacyAnalyticSunDirectionEci(double)} 对照实现。</p>
+     * 为起点，先扣除时区偏移再经 {@link LegacyJ2000Time#j2000ToInstant(double, double)} 转
+     * UTC Instant；DE405 数据缺失时直接失败，不做解析式降级。原解析公式为当日分点口径，
+     * 相对 EME2000 位置存在岁差级帧错位，已退役为
+     * {@link #legacyAnalyticSunDirectionEci(double)} 对照实现。</p>
+     *
+     * <p>STK06 缺陷3：本单参重载保留给未显式传偏移的既有 Java 调用（读取全局
+     * {@link OrbitCalculator#utcOffsetSec}，由调用方串行管理）；Web 请求路径一律走带
+     * utcOffsetSec 参数的重载，不读全局可变状态。</p>
      */
     static Vector3 sunDirectionEci(double absoluteJ2000Sec) {
+        return sunDirectionEci(absoluteJ2000Sec, OrbitCalculator.utcOffsetSec);
+    }
+
+    /**
+     * 请求局部时区偏移口径的太阳方向（STK06 缺陷3）：偏移量由调用方显式传入，
+     * 正常 UTC 流程为 0，计算链路与单参口径逐位一致。
+     */
+    static Vector3 sunDirectionEci(double absoluteJ2000Sec, double utcOffsetSec) {
         com.runisys.orbit.spacevisibility.domain.geometry.Vector3 direction =
                 SolarGeometry.sunDirectionJ2000(
-                        LegacyJ2000Time.j2000ToInstant(absoluteJ2000Sec, OrbitCalculator.utcOffsetSec));
+                        LegacyJ2000Time.j2000ToInstant(absoluteJ2000Sec, utcOffsetSec));
         return new Vector3(direction.getX(), direction.getY(), direction.getZ());
     }
 

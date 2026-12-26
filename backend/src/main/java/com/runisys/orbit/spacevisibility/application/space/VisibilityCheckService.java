@@ -266,13 +266,19 @@ public class VisibilityCheckService {
 
     // ========== 导弹目标 ==========
 
-    /** 解析导弹轨迹文件：与既有弹道窗口接口同机制（服务器路径或 http(s)/minio 直链）。 */
+    /**
+     * 解析导弹轨迹文件：与既有弹道窗口接口同机制（服务器路径或 http(s)/minio 直链）。
+     * STK06 缺陷3（2026-12-27）：改走带请求局部时区偏移的 WithReference 入口——旧
+     * parseBallisticCsv 兼容入口会副作用改写 OrbitCalculator.referenceEpochSec 全局字段，
+     * 与⑥弹道窗口等并发请求互扰；本服务只消费相对时间点列，改用独立历元解析后自身
+     * 行为不变，也不再污染全局状态。HTTP 的 UTC 约定偏移恒为 0。
+     */
     private List<OrbitCalculator.BallisticPoint> missilePoints(String id, String trajectoryPath) {
         if (trajectoryPath == null || trajectoryPath.trim().isEmpty()) {
             throw new IllegalArgumentException("导弹目标 " + id + "：须提供轨迹文件位置 trajectoryPath");
         }
         try {
-            return TrajectoryFileResolver.parseBallisticCsv(trajectoryPath);
+            return TrajectoryFileResolver.parseBallisticCsvWithReference(trajectoryPath, 0.0).points;
         } catch (IOException exception) {
             // 轨迹位置是本接口的显式输入参数：读不到文件按参数错误返回 400 并携带原始原因。
             throw new IllegalArgumentException("导弹目标 " + id + "：弹道轨迹文件不可读：" + exception.getMessage(),

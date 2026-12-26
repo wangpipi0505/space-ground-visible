@@ -17,11 +17,24 @@ export default { name: 'TargetVisibilityWindowsView' }
  *
  * <p>轨道校验复用 utils/spaceOrbitInput（与既有空间窗口页面同一套字段与中文文案），
  * 轨迹上传复用既有弹道文件服务（201 引用 serverPath 后按 2.1 契约提交 trajectoryPath）。
- * 载荷按 2.1 后端缺省口径处理（标准默认对空配置），本页不提供载荷编辑入口。</p>
+ * 载荷不提供编辑入口：提交时为每颗红方卫星显式附带"标准默认对空 + 标准默认对地"双载荷
+ * （参数与共用编辑器默认值 utils/standardPayload 逐字段一致）。
+ * STK06 缺陷1 修复（2026-12-27，STK03 findings#3 登记）：此前请求不带 payloads，后端对
+ * 缺省口径只回填一枚"标准默认对空"载荷（距离 1000~4000 km、方位 (90,270]、俯仰 [-4,60]），
+ * 实测在 STK03-B3 同参场景（D-SAT 六根数 × 地面点乌鲁木齐 + 蓝方 TLE 星，
+ * 2026-12-22 00:00~02:00 J2_RK4）对全部目标均无可见窗，页面结果 0 行，与显式双载荷的
+ * 同参 API 请求（14 窗）对照后被误登记为"提交的 targets 数组为空"；经 playwright 抓取
+ * 实际请求体证实 targets 提交完整（2 目标），0 行的真实根因是缺省单对空载荷口径过窄
+ * （俯仰 [-4,60] 为 0 窗主因，方位窗次之，均为缺省标准值而非缺陷参数）。
+ * 修复语义：页面显式提交标准双载荷——对空载荷参数与后端缺省 defaultSpacePayload 逐字段
+ * 相同（不改变既有对空口径），对地载荷为标准默认对地（俯仰 [-91,0] 等），使地面建筑与
+ * 对地几何可见场景不再因缺对地载荷而必然 0 行；2.1 契约不变（payloads 为合法请求字段），
+ * 本页仍不提供载荷编辑入口，单时刻验证次入口复用同一载荷口径。</p>
  */
 import { computed, reactive, ref, shallowRef } from 'vue'
 import { postApi } from '../api/client'
 import { uploadBallisticFile } from '../api/ballisticFiles'
+import { createDefaultPayload } from '../utils/standardPayload'
 import { emptySpaceOrbit, spaceOrbitFields, validateSpaceOrbit } from '../utils/spaceOrbitInput'
 
 /** 计算模式：windows=目标可见窗口计算（2.1 主入口）；instant=单时刻验证（2.5 次入口）。 */
@@ -156,11 +169,27 @@ function toPropModeOrbit(orbit, label) {
   }
 }
 
+/**
+ * STK06 缺陷1 修复：红方卫星的标准双载荷请求体。
+ * 参数取共用编辑器的标准默认值（utils/standardPayload 的 createDefaultPayload）：
+ * 对空载荷与 2.1 后端缺省 defaultSpacePayload 逐字段一致（距离 1000~4000 km、
+ * 方位 (90,270]、俯仰 [-4,60]、ω 0.3、太阳 90°、启动 0.07），对地载荷为标准默认对地
+ * （距离 1000~4000 km、方位不限、俯仰 [-91,0]、ω 1、太阳 45°）。载荷 ID 沿用后端
+ * 缺省命名规则 `<satelliteId>-SPACE/-GROUND`，载荷名与后端缺省回填一致（对空/对地载荷）。
+ */
+function standardPayloadsRequest(satelliteId) {
+  return [
+    { payloadId: `${satelliteId}-SPACE`, payloadName: '对空载荷', ...createDefaultPayload('SPACE') },
+    { payloadId: `${satelliteId}-GROUND`, payloadName: '对地载荷', ...createDefaultPayload('GROUND') },
+  ]
+}
+
 function buildSatellitesRequest() {
   if (!satelliteEntries.value.length) throw new Error('请至少添加一颗红方卫星')
   return satelliteEntries.value.map((entry) => {
     const orbit = toPropModeOrbit(entry.orbit, `红方卫星 ${entry.satelliteId}`)
     return { satelliteId: entry.satelliteId, name: entry.name, propMode: orbit.propMode,
+      payloads: standardPayloadsRequest(entry.satelliteId),
       ...(orbit.propMode === 'TLE' ? { tle: orbit.tle } : { elements: orbit.elements }) }
   })
 }

@@ -206,15 +206,70 @@ public class PlanningFacadeService {
     /**
      * 计算下传窗口并验证所给起止时段是否被任一已选站星窗口完整覆盖。
      *
+     * <p>STK06 缺陷2 修复（2026-12-27，STK03 findings#4 登记）：覆盖判定回答“所选子范围
+     * 是否完整落在某个覆盖窗内”。此前扫描时段与所选时段相同，可见弧先被所选时段裁剪，
+     * WindowNormalizer 再把 preGuard 起点推移应用在裁剪后的弧上，覆盖窗起点恒为
+     * “所选起点 + preGuard”，晚于所选起点，导致 preGuardSec&gt;0 时任意子范围恒 satisfied=false。
+     * 修复语义：preGuard/postGuard 只影响覆盖窗区间本身（建链就绪时刻相对完整可见弧计算），
+     * 不参与包含判定——实现上将扫描时段按保护时长外扩（向上取整到粗选步长整数倍，
+     * 粗采样网格与原时段对齐，不改变既有窗口边界数值基准），包含判定仍用原始所选时段。</p>
+     *
      * @param request 自选时段及其下传约束
      * @return 覆盖是否满足的判定和完整规划结果
      */
     public SpacePlanningModels.WindowValidationResponse validateWindow(SpacePlanningModels.DownlinkPlanRequest request) {
-        SpacePlanningModels.DownlinkPlanResponse plan = planDownlink(request);
+        double preGuardSec = valueOr(request.getPreGuardSec(), defaultPreGuardSec);
+        double postGuardSec = valueOr(request.getPostGuardSec(), defaultPostGuardSec);
+        SpacePlanningModels.DownlinkPlanRequest scanRequest =
+                withGuardExpandedScanRange(request, preGuardSec, postGuardSec);
+        SpacePlanningModels.DownlinkPlanResponse plan = planDownlink(scanRequest);
         boolean satisfied = DownlinkWindowValidator.isSatisfied(plan, request.getStartTime(), request.getEndTime());
-        LOGGER.info("下传时段校验完成：时段={}~{}，覆盖满足={}",
-                request.getStartTime(), request.getEndTime(), satisfied);
+        LOGGER.info("下传时段校验完成：时段={}~{}，外扩扫描时段={}~{}，覆盖满足={}",
+                request.getStartTime(), request.getEndTime(), scanRequest.getStartTime(), scanRequest.getEndTime(),
+                satisfied);
         return new SpacePlanningModels.WindowValidationResponse(satisfied, plan);
+    }
+
+    /**
+     * 复制下传校验请求并把扫描时段按前/后保护时长外扩，使可见弧在保护推移前保持完整。
+     * 外扩量向上取整到粗选步长的整数倍：粗采样点相对原时段保持对齐，既有窗口边界数值不变，
+     * 只有此前被所选时段裁掉的弧头/弧尾进入扫描范围；保护为 0 时不外扩，保持 preGuard=0
+     * 的既有口径与既有证据一致。所选时段为 null 时返回原请求，让 planDownlink 保持原参数错误文案。
+     */
+    private SpacePlanningModels.DownlinkPlanRequest withGuardExpandedScanRange(
+            SpacePlanningModels.DownlinkPlanRequest request, double preGuardSec, double postGuardSec) {
+        if (request.getStartTime() == null || request.getEndTime() == null
+                || (preGuardSec <= 0.0 && postGuardSec <= 0.0)) {
+            return request;
+        }
+        SpacePlanningModels.DownlinkPlanRequest scanRequest = new SpacePlanningModels.DownlinkPlanRequest();
+        scanRequest.setStartTime(request.getStartTime().minusNanos(
+                guardExpansionNanos(preGuardSec, request.getCoarseStepSec())));
+        scanRequest.setEndTime(request.getEndTime().plusNanos(
+                guardExpansionNanos(postGuardSec, request.getCoarseStepSec())));
+        scanRequest.setCoarseStepSec(request.getCoarseStepSec());
+        scanRequest.setFineStepSec(request.getFineStepSec());
+        scanRequest.setPreGuardSec(request.getPreGuardSec());
+        scanRequest.setPostGuardSec(request.getPostGuardSec());
+        scanRequest.setAllowedGapSec(request.getAllowedGapSec());
+        scanRequest.setSatelliteIllumination(request.getSatelliteIllumination());
+        scanRequest.setSatelliteIds(request.getSatelliteIds());
+        scanRequest.setStations(request.getStations());
+        scanRequest.setLinks(request.getLinks());
+        return scanRequest;
+    }
+
+    /**
+     * 保护时长向上取整到粗选步长整数倍并换算为纳秒；粗步长非法时按 1 秒兜底，
+     * 保证外扩不小于保护时长，覆盖窗起点不会晚于所选时段起点。
+     */
+    private long guardExpansionNanos(double guardSec, double coarseStepSec) {
+        if (guardSec <= 0.0) {
+            return 0L;
+        }
+        double step = Double.isFinite(coarseStepSec) && coarseStepSec > 0.0 ? coarseStepSec : 1.0;
+        double expansionSec = Math.ceil(guardSec / step) * step;
+        return (long) Math.ceil(expansionSec * 1_000_000_000.0);
     }
 
     /**
