@@ -1,0 +1,133 @@
+﻿{
+    "scenarioSaved":  false,
+    "constraintsReadback":  [
+                                {
+                                    "constraints":  "item0(): EnableMin= Min= EnableMax= Max= Angle=; item1(): EnableMin=True Min=500 EnableMax=True Max=12000 Angle=; item2(): EnableMin=True Min=-60 EnableMax=True Max=60 Angle=; item3(): EnableMin=False Min=0 EnableMax=True Max=0.3 Angle=; item4(): EnableMin= Min= EnableMax= Max= Angle=30",
+                                    "object":  "DSAT_BSPACE"
+                                },
+                                {
+                                    "constraints":  "item0(): EnableMin= Min= EnableMax= Max= Angle=; item1(): EnableMin=True Min=500 EnableMax=True Max=12000 Angle=; item2(): EnableMin=True Min=-60 EnableMax=True Max=60 Angle=; item3(): EnableMin=False Min=0 EnableMax=True Max=0.3 Angle=; item4(): EnableMin= Min= EnableMax= Max= Angle=30",
+                                    "object":  "A0176_BSPACE"
+                                },
+                                {
+                                    "constraints":  "item0(): EnableMin= Min= EnableMax= Max= Angle=; item1(): EnableMin=True Min=500 EnableMax=True Max=12000 Angle=; item2(): EnableMin=True Min=-60 EnableMax=True Max=60 Angle=; item3(): EnableMin=False Min=0 EnableMax=True Max=0.3 Angle=; item4(): EnableMin= Min= EnableMax= Max= Angle=30",
+                                    "object":  "A0174_BSPACE"
+                                },
+                                {
+                                    "constraints":  "item0(): EnableMin= Min= EnableMax= Max= Angle=; item1(): EnableMin=True Min=11 EnableMax=True Max=31 Angle=; item2(): EnableMin= Min= EnableMax= Max= Angle=45",
+                                    "object":  "A0176_DCONE"
+                                },
+                                {
+                                    "constraints":  "item0(): EnableMin= Min= EnableMax= Max= Angle=",
+                                    "object":  "CARBSAR_COPY"
+                                }
+                            ],
+    "pairs":  [
+                  {
+                      "windows":  0,
+                      "carrier":  "MIS_URUMQI_EPH0",
+                      "intervals":  [
+
+                                    ],
+                      "file":  "STK09_BMISSILE_DSAT_BSPACE__MISSILE_URUMQI.txt",
+                      "totalSec":  0,
+                      "observer":  "DSAT_BSPACE",
+                      "target":  "MISSILE_URUMQI",
+                      "computeMs":  68
+                  },
+                  {
+                      "windows":  0,
+                      "carrier":  "MIS_URUMQI_EPH0",
+                      "intervals":  [
+
+                                    ],
+                      "file":  "STK09_BMISSILE_A0176_BSPACE__MISSILE_URUMQI.txt",
+                      "totalSec":  0,
+                      "observer":  "A0176_BSPACE",
+                      "target":  "MISSILE_URUMQI",
+                      "computeMs":  34
+                  },
+                  {
+                      "windows":  0,
+                      "carrier":  "MIS_URUMQI_EPH0",
+                      "intervals":  [
+
+                                    ],
+                      "file":  "STK09_BMISSILE_A0174_BSPACE__MISSILE_URUMQI.txt",
+                      "totalSec":  0,
+                      "observer":  "A0174_BSPACE",
+                      "target":  "MISSILE_URUMQI",
+                      "computeMs":  28
+                  },
+                  {
+                      "windows":  0,
+                      "carrier":  "MIS_HONOLULU_EPH0",
+                      "intervals":  [
+
+                                    ],
+                      "file":  "STK09_BMISSILE_DSAT_BSPACE__MISSILE_HONOLULU.txt",
+                      "totalSec":  0,
+                      "observer":  "DSAT_BSPACE",
+                      "target":  "MISSILE_HONOLULU",
+                      "computeMs":  22
+                  },
+                  {
+                      "windows":  0,
+                      "carrier":  "MIS_HONOLULU_EPH0",
+                      "intervals":  [
+
+                                    ],
+                      "file":  "STK09_BMISSILE_A0176_BSPACE__MISSILE_HONOLULU.txt",
+                      "totalSec":  0,
+                      "observer":  "A0176_BSPACE",
+                      "target":  "MISSILE_HONOLULU",
+                      "computeMs":  23
+                  },
+                  {
+                      "windows":  0,
+                      "carrier":  "MIS_HONOLULU_EPH0",
+                      "intervals":  [
+
+                                    ],
+                      "file":  "STK09_BMISSILE_A0174_BSPACE__MISSILE_HONOLULU.txt",
+                      "totalSec":  0,
+                      "observer":  "A0174_BSPACE",
+                      "target":  "MISSILE_HONOLULU",
+                      "computeMs":  27
+                  }
+              ],
+    "sanity":  {
+                   "dconeOffset0Windows":  0,
+                   "dconeOffset0Expected":  0,
+                   "bbluePositiveControlExpected":  5,
+                   "bbluePositiveControlWindows":  5,
+                   "bbluePositiveControlIvs":  [
+                                                   [
+                                                       "22 Dec 2026 00:00:00.000",
+                                                       "22 Dec 2026 00:01:38.670"
+                                                   ],
+                                                   [
+                                                       "22 Dec 2026 00:35:11.944",
+                                                       "22 Dec 2026 00:42:19.368"
+                                                   ],
+                                                   [
+                                                       "22 Dec 2026 00:45:21.158",
+                                                       "22 Dec 2026 00:52:28.701"
+                                                   ],
+                                                   [
+                                                       "22 Dec 2026 01:25:41.820",
+                                                       "22 Dec 2026 01:32:50.216"
+                                                   ],
+                                                   [
+                                                       "22 Dec 2026 01:35:55.157",
+                                                       "22 Dec 2026 01:42:57.420"
+                                                   ]
+                                               ]
+               },
+    "pairsTotal":  6,
+    "runCompletedUtc":  "2026-12-26T19:26:05Z",
+    "offsetMode":  "offset-0 for both missiles (launch 2026-12-22T00:00:00Z, no T+500 shift)",
+    "loadedFrom":  "stk-save/scenario-2-ground.sc",
+    "windowsTotal":  0,
+    "runVersion":  "STK09 v9-method real-ephemeris re-run (stk.v.5.0 + DistanceUnit Kilometers; satellite StkExternal carriers; DP unit check x=-4355.672929 km passed for MIS_URUMQI_EPH0 and MIS_HONOLULU_EPH0; STK04 BMISSILE exports were Rocket-propagator no-data, superseded by this run)"
+}

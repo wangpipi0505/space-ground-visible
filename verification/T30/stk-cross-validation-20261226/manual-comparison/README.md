@@ -106,12 +106,12 @@ key 规范：取 `对比数据.csv` 的“对ID”列（目录内唯一），经
 | 70 | `C-5-ST-CN-002` | C | OBJECT H(id5) × ST-CN-002 | OB_H_A2 × ST_TAIYUAN | 7 | 7 | 0.9977 |
 | 71 | `C-5-ST-CN-003` | C | OBJECT H(id5) × ST-CN-003 | OB_H_A2 × ST_XIAN | 7 | 7 | 0.9982 |
 | 72 | `C-5-ST-CN-007` | C | OBJECT H(id5) × ST-CN-007 | OB_H_A2 × ST_SANYA | 5 | 5 | 0.9985 |
-| 73 | `B-MISSILE_URUMQI-D-SAT` | BMISSILE | D-SAT × M-URUMQI | DSAT_BSPACE × MISSILE_URUMQI | 0 | 0 | 1.0 |
-| 74 | `B-MISSILE_URUMQI-A0176` | BMISSILE | A0176 × M-URUMQI | A0176_BSPACE × MISSILE_URUMQI | 0 | 0 | 1.0 |
-| 75 | `B-MISSILE_URUMQI-A0174` | BMISSILE | A0174 × M-URUMQI | A0174_BSPACE × MISSILE_URUMQI | 0 | 0 | 1.0 |
-| 76 | `B-MISSILE_HONOLULU-D-SAT` | BMISSILE | D-SAT × M-HONOLULU | DSAT_BSPACE × MISSILE_HONOLULU | 0 | 0 | 1.0 |
-| 77 | `B-MISSILE_HONOLULU-A0176` | BMISSILE | A0176 × M-HONOLULU | A0176_BSPACE × MISSILE_HONOLULU | 0 | 0 | 1.0 |
-| 78 | `B-MISSILE_HONOLULU-A0174` | BMISSILE | A0174 × M-HONOLULU | A0174_BSPACE × MISSILE_HONOLULU | 0 | 0 | 1.0 |
+| 73 | `B-MISSILE_URUMQI-D-SAT` | BMISSILE | D-SAT × M-URUMQI | DSAT_BSPACE × MISSILE_URUMQI（STK09 复跑后结果） | 0 | 0 | 1.0 |
+| 74 | `B-MISSILE_URUMQI-A0176` | BMISSILE | A0176 × M-URUMQI | A0176_BSPACE × MISSILE_URUMQI（STK09 复跑后结果） | 0 | 0 | 1.0 |
+| 75 | `B-MISSILE_URUMQI-A0174` | BMISSILE | A0174 × M-URUMQI | A0174_BSPACE × MISSILE_URUMQI（STK09 复跑后结果） | 0 | 0 | 1.0 |
+| 76 | `B-MISSILE_HONOLULU-D-SAT` | BMISSILE | D-SAT × M-HONOLULU | DSAT_BSPACE × MISSILE_HONOLULU（STK09 复跑后结果） | 0 | 0 | 1.0 |
+| 77 | `B-MISSILE_HONOLULU-A0176` | BMISSILE | A0176 × M-HONOLULU | A0176_BSPACE × MISSILE_HONOLULU（STK09 复跑后结果） | 0 | 0 | 1.0 |
+| 78 | `B-MISSILE_HONOLULU-A0174` | BMISSILE | A0174 × M-HONOLULU | A0174_BSPACE × MISSILE_HONOLULU（STK09 复跑后结果） | 0 | 0 | 1.0 |
 | 79 | `B-blue-D-SAT` | BBLUE | D-SAT × BLUE-2397(CARBSAR) | DSAT_BSPACE × CARBSAR_COPY | 7 | 5 | 0.9881 |
 | 80 | `B-gnd-D-SAT` | BGPOINT | D-SAT × G-URUMQI | DSAT_BGROUND × G_URUMQI | 1 | 1 | 0.9137 |
 | 81 | `B-blue-A0176` | BBLUE | A0176 × BLUE-2397(CARBSAR) | A0176_BSPACE × CARBSAR_COPY | 0 | 0 | 1.0 |
@@ -150,6 +150,8 @@ key 规范：取 `对比数据.csv` 的“对ID”列（目录内唯一），经
 - **诚实性登记**：STK03/04/05 的 12 对导弹 Access（BMISSILE 6 + DCONE 6）STK 侧导弹对象未装载弹道星历（Rocket 传播器，`STK07-offset-compare.md` §2），证据力降级为“两侧同 0”；DCONE offset-0 已由 v9 真星历复算补强（仍 0 窗），BMISSILE 6 对复跑列为遗留。
 
 ## ⑤ 生成与自查
+
+> **STK09 变更登记（2026-12-27）**：6 个 BMISSILE 键（总表 73~78 行）的 `<key>.stk.txt` 已由 STK09 真星历复跑导出（`results/stk/STK09_BMISSILE_*.txt`，v9 装载+单位校验，窗数仍为 0，头部 RunVersion/CarrierObject/TargetEphem 更新）替换，原 STK04 生成版保留为 `<key>.stk.rocket.txt` 备查；其余 85 键三件套未改动。归因与证据链见 `../STK09-bmissile-compare.md`。
 
 - 生成命令：`python -I scripts/stk08_build_manual_pack.py`（在交付目录内运行）。
 - 脚本内置断言：CSV 92 行（90 进包 + 2 chain）；90 个 STK导出文件存在且文件内窗数=STK原始窗数列；每键抽取窗数=软件窗数列、时长和=软件总时长s（±0.01s）；91 键 × 3 文件齐全且 `.stk.txt` 逐字节一致；DCONE_T500 软件侧恰 1 窗（00:33:14~00:36:11，177 s）、STK 头 Windows=0。

@@ -1,0 +1,16 @@
+STK09 Control Access Interval Export (STK 11 COM object model, ComputedAccessIntervalTimes)
+RunVersion   : STK09 StkExternal-target positive control. Sun-ablation superset of the 5-window baseline; validates observer access machinery in-session.
+ScenarioFile : stk-save/scenario-2-ground.sc (loaded unmodified, never saved)
+Group        : CTRL_SUNABLATE
+Pair         : DSAT_BSPACE -> CARBSAR_COPY
+CarrierObject: CARBSAR_COPY(scene SGP4)
+Constraints  : Range Min 500 / Max 12000 km; ElevationAngle Min -60 / Max 60 deg; AngularRate Max 0.3 deg/s (EnableMin=false); LOSSunExclusion 30 deg
+ComputedUtc  : 2026-12-26T19:17:25Z
+Windows      : 5
+TotalSec     : 1804.296
+  001  22 Dec 2026 00:00:00.000 -> 22 Dec 2026 00:01:38.670  98.67s
+  002  22 Dec 2026 00:35:11.944 -> 22 Dec 2026 00:42:19.368  427.424s
+  003  22 Dec 2026 00:45:21.158 -> 22 Dec 2026 00:52:28.701  427.543s
+  004  22 Dec 2026 01:25:41.820 -> 22 Dec 2026 01:32:50.216  428.396s
+  005  22 Dec 2026 01:35:55.157 -> 22 Dec 2026 01:42:57.420  422.263s
+

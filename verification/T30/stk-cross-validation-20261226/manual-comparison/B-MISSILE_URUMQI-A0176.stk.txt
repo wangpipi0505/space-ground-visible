@@ -1,10 +1,13 @@
-STK04 Access Interval Export (STK 11 COM object model, ComputedAccessIntervalTimes)
-ScenarioFile : stk-save/scenario-2-ground.sc
+STK09 Access Interval Export (STK 11 COM object model, ComputedAccessIntervalTimes)
+RunVersion   : STK09 real-ephemeris re-run, v9 method (stk.v.5.0 + DistanceUnit Kilometers, data rows unchanged from STK03 .e; DP first-row unit check x=-4355.672929 km passed; supersedes STK04 BMISSILE exports whose missile targets were Rocket propagators with no ephemeris data, see STK07-offset-compare.md section 2)
+ScenarioFile : stk-save/scenario-2-ground.sc (loaded unmodified, never saved)
 Group        : BMISSILE
 Pair         : A0176_BSPACE -> MISSILE_URUMQI
+CarrierObject: MIS_URUMQI_EPH0 (satellite object carrying the ballistic .e J2000 rows; geometrically identical target for Access)
+TargetEphem  : missile-urumqi-clean50.e (offset-0, ScenarioEpoch 22 Dec 2026 00:00:00, coverage 00:00:00~00:15:00 UTC, 9001 rows)
 Constraints  : Range Min 500 / Max 12000 km; ElevationAngle Min -60 / Max 60 deg; AngularRate Max 0.3 deg/s (EnableMin=false); LOSSunExclusion 30 deg
-ComputedUtc  : 2026-12-26T16:18:13Z
-ComputeMs    : 30
+ComputedUtc  : 2026-12-26T19:25:50Z
+ComputeMs    : 34
 Windows      : 0
 TotalSec     : 0
 
