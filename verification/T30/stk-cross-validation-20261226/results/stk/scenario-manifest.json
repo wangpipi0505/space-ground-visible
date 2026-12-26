@@ -1,0 +1,137 @@
+{
+  "generatedBy": "STK03 2026-12-26",
+  "bundles": {
+    "loadNote": "STK 11 分体保存：.sc 仅含场景级定义，对象定义在同名目录伴随文件（.sa/.f/.mi/.sa3 等）。STK04/05 必须从 results/stk/stk-save/ 目录整体加载（Load Scenario 指向该 .sc），不得单独复制 .sc。",
+    "scenario1": {
+      "file": "results/stk/stk-save/scenario-1-space.sc",
+      "periodUtc": ["2026-12-27T00:00:00", "2026-12-28T00:00:00"],
+      "objects": {
+        "ourSatellitesA2": ["OB_B_A2", "OB_A_A2", "CZ8A_RB_A2", "OB_H_A2", "OB_G_A2"],
+        "ourSatelliteA1": ["OB_B_A1"],
+        "targets": ["TGT_ELECTRON_KICK_STAGE_R_B_2", "TGT_SOYUZ_MS_29_151", "TGT_COSMOS_2609_1209", "TGT_SL_4_R_B_1210", "TGT_CARBSAR_2397", "TGT_COSMOS_970_DEB_4436", "TGT_COSMOS_970_DEB_4447", "TGT_AAC_AIS_SAT3_8639", "TGT_AAC_HSI_SAT2_10019", "TGT_ONEWEB_0552_10539"],
+        "facilities": ["ST_KASHI", "ST_TAIYUAN", "ST_XIAN", "ST_SANYA"]
+      },
+      "targetCatalogIds": [2, 151, 4436, 4447, 10539, 2397, 8639, 10019, 1209, 1210],
+      "facilityCatalogIds": ["ST-CN-001", "ST-CN-002", "ST-CN-003", "ST-CN-007"]
+    },
+    "scenario2": {
+      "file": "results/stk/stk-save/scenario-2-ground.sc",
+      "periodUtc": ["2026-12-22T00:00:00", "2026-12-22T02:00:00"],
+      "objects": {
+        "redSatVariants": ["DSAT_BSPACE", "DSAT_BGROUND", "DSAT_DCONE", "A0176_BSPACE", "A0176_BGROUND", "A0176_DCONE", "A0174_BSPACE", "A0174_BGROUND", "A0174_DCONE"],
+        "blueStarCopy": ["CARBSAR_COPY"],
+        "groundPoint": ["G_URUMQI"],
+        "stations": ["ST_KASHI", "ST_TAIYUAN", "ST_XIAN", "ST_SANYA"],
+        "missiles": ["MISSILE_URUMQI", "MISSILE_HONOLULU"]
+      },
+      "missileEphemeris": {
+        "MISSILE_URUMQI": "results/stk/missile-urumqi.e",
+        "MISSILE_HONOLULU": "results/stk/missile-honolulu.e",
+        "source": "verification/T30/stk-accuracy-20261222/ballistic-input/*.csv ECI(J2000) 列，m->km，0.1s 采样，t=0 对应 2026-12-22T00:00:00Z",
+        "format": "stk.v.4.3 BEGIN Ephemeris，DistanceUnit Kilometers，CoordinateSystem J2000，Lagrange 5"
+      }
+    }
+  },
+  "accessPairs": {
+    "scenario1": {
+      "A2_unified": {
+        "observer": ["OB_B_A2", "OB_A_A2", "CZ8A_RB_A2", "OB_H_A2", "OB_G_A2"],
+        "targets": 10,
+        "count": 50,
+        "constraints": "Range Min 500 / Max 12000 km；ElevationAngle Min -60 / Max 60 deg；AngularRate Max 0.3 deg/s（EnableMin=false）；LOSSunExclusion Angle 30 deg",
+        "softwareRequest": "①统一约束（minDistanceKm 500, maxDistanceKm 12000, elevationMinDeg -60, elevationMaxDeg 60, angleRateDegPerSec 0.3, sunAvoidHalfAngleDeg 30, azimuth null）"
+      },
+      "A1_catalog": {
+        "observer": ["OB_B_A1"],
+        "targets": 10,
+        "count": 10,
+        "constraints": "Range Min 1000 / Max 4000 km；ElevationAngle Min -4 / Max 60；AngularRate Max 0.3；LOSSunExclusion 90",
+        "softwareRequest": "①目录约束口径（satellite 1 目录保存配置）",
+        "deviation": "D-az：软件方位窗 (90,270]（LVLH，0=速度方向）在 STK 无原生等价约束，未在 .sc 表达；STK 结果为方位超集。方位过滤按方案 §3 备选交由 STK05 对比脚本后处理（以窗口逐点 LVLH 方位复验），或按超集统计边界差异并登记"
+      },
+      "C_downlink": {
+        "observer": ["CZ8A_RB_A2", "OB_B_A2", "OB_H_A2"],
+        "facilities": 4,
+        "count": 12,
+        "constraints": "Facility ElevationAngle Min 5 / Max 90 deg（对应软件请求 minElevationDeg=10 的半角换算 5°，maxElevationDeg=90 闭上限不换算）",
+        "softwareRequest": "③下传规划 minElevationDeg=10/maxElevationDeg=90/preGuardSec=300/postGuardSec=0/allowedGapSec=0/satelliteIllumination=ANY",
+        "note": "对比时 STK 窗起点需 +300s preGuard 对齐软件窗口"
+      }
+    },
+    "scenario2": {
+      "B_missile": {
+        "observer": ["DSAT_BSPACE", "A0176_BSPACE", "A0174_BSPACE"],
+        "targets": ["MISSILE_URUMQI", "MISSILE_HONOLULU"],
+        "count": 6,
+        "constraints": "同 A2 统一约束",
+        "softwareRequest": "②B1（urumqi 00:00-15:00）/B2（honolulu 00:00-30:00），MISSILE trajectoryPath=ballistic-input CSV，launchTimeUtc=2026-12-22T00:00:00Z"
+      },
+      "B_blueStar": {
+        "observer": ["DSAT_BSPACE", "A0176_BSPACE", "A0174_BSPACE"],
+        "targets": ["CARBSAR_COPY"],
+        "count": 3,
+        "constraints": "同 A2 统一约束",
+        "softwareRequest": "②B3 蓝方星 CARBSAR（目录 TLE 内联）"
+      },
+      "B_groundPoint": {
+        "observer": ["DSAT_BGROUND", "A0176_BGROUND", "A0174_BGROUND"],
+        "targets": ["G_URUMQI"],
+        "count": 3,
+        "constraints": "Range Max 2500 km（min 不限）；ElevationAngle Min -85 / Max -10；AngularRate Max 0.5；LOSSunExclusion 20",
+        "softwareRequest": "②B3 GROUND 载荷 P-GROUND（maxDistanceKm 2500, elevation [-85,-10], angleRate 0.5, sunAvoid 20），地面点 87.58E/43.83N/800m",
+        "note": "G_URUMQI 与 4 站 Facility 为背景对象（站约束 Elev 5/90，见偏差）"
+      },
+      "D_ringCone": {
+        "observer": ["DSAT_DCONE", "A0176_DCONE", "A0174_DCONE"],
+        "targets": ["MISSILE_URUMQI", "MISSILE_HONOLULU"],
+        "count": 6,
+        "constraints": "ElevationAngle Min 11 / Max 31 deg（=方案 §3 换算式 elev=90°-θ，θ∈[59,79] 从天底量角）；LOSSunExclusion 45；Range 不限（maxDetectRange=0）",
+        "softwareRequest": "⑥对空监视环形锥（legacy 链 innerCone 59 / outerCone 79 / sunExclusion 45 / maxRange 0），发射偏移搜索 startOffsetSec=-500/stepSizeSec=10/numCalculations=101"
+      }
+    }
+  },
+  "stkImplementation": {
+    "constraintEnums": {
+      "eCstrRange": 34, "eCstrElevationAngle": 14, "eCstrAngularRate": 3, "eCstrLOSSunExclusion": 29,
+      "note": "AgEAccessConstraints 数值经 interop PIA 枚举核实（AGI.STKObjects.Interop.dll）"
+    },
+    "objectEnums": { "eSatellite": 18, "eFacility": 8, "eMissile": 13, "eSensor": 20 },
+    "sgp4Segments": "SGP4 由 TLE 数值字段重建（Segments.AddSeg + SSCNum/Epoch/Inc/RAAN/Ecc/ArgP/MA/MeanMotion/BStar 逐字段赋值）。原因：STK AddSegsFromFile/LoadMethod File 路线对本目录 TLE 文件 0 段解析（原因未查明，已登记）。字段解析见 results/stk/tle/values.json（Python 按 TLE 标准列切分，B* 按 0.mantissa×10^±exp 归一）。",
+    "sgp4Units": {
+      "MeanMotion": "STK 段属性输入单位为 deg/s（实测证据：传 14.3 被解析为 0.2497 rad/s = 14.3×π/180）。装载用 rev/day × 0.0041666667 (=2π/86400×180/π)",
+      "MeanMotionDot": "置 0。SGP4 传播不使用 ndot（Vallado SGP4/Orekit 同）；非 0 时 STK 段语义漂移导致 24h 窗口数失真（50 vs 30）",
+      "Epoch": "yyDDD.dddddd（TLE 历元字段原样）",
+      "BStar": "按 TLE 惯例 0.mantissa×10^±exp 归一（含本目录负值，与软件同源同值）"
+    },
+    "classicalElements": {
+      "scenario2": "ConvertTo(eOrbitStateClassical=1)，CoordinateSystemType=3(J2000)，SizeShapeType=4(SemimajorAxis km)，AscNodeRAAN=1，Location MeanAnomaly=2，历元与弹道历元 2026-12-22T00:00Z 对齐；传播器=默认 J2Perturbation",
+      "validation": "DSAT J2000 位置 |r|=7525.07 km @t0 与独立 Kepler 复算 7525.07 km 一致（RAAN/argp 曾互换已修正）"
+    },
+    "positions": "J2000 位置经 Cartesian Position DP（Group.Item(10)=J2000）抽查"
+  },
+  "validationEvidence": {
+    "scenario1": {
+      "reloadChildren": 20,
+      "accessCZ8A_x_CARBSAR_A2_24h": 50,
+      "firstWindow": "27 Dec 2026 00:00:57.968 -> 00:03:24.267",
+      "softwareArcSameHour": "①2026-12-27T00:00:59Z -> 00:03:25Z（146s）；STK 边界差 ≈1.0s（采样粒度内）",
+      "secondWindow": "00:42:43.421 -> 00:52:41.697 vs 软件 00:42:44 -> 00:52:42（差 ≈0.3-0.6s）"
+    },
+    "scenario2": {
+      "reloadChildren": 17,
+      "DSAT_BSPACE_x_CARBSAR_COPY_2h": 5,
+      "softwareB3Reference": "②D-SAT×CARBSAR 2h P-SPACE 7 窗（量级一致，边界/数目差留 STK04/05 对比）",
+      "DSAT_DCONE_x_MISSILE_URUMQI": 0,
+      "softwareExpectation": "方案 §5：D-SAT(Ω=120)×弹道预期两侧同 0 ✓"
+    }
+  },
+  "deviations": [
+    "D-az：A1 方位窗 (90,270] 未在 STK 表达（无原生约束；方案 §3 的矩形视场近似未实施，理由：矩形孔径边界形状差异与不表达同为已登记偏差，不表达+后处理过滤更忠实于软件语义）。STK 结果=方位超集，由 STK05 后处理",
+    "站仰角上限：软件库值 maxElevationDeg=91 在 STK Facility 约束超范围（API 限制 ±90°，实测 'Value 1.588250 rad invalid'），统一取 90（方案 §2.3 已按 90 口径执行）",
+    "SGP4 文件装载失效：AddSegsFromFile 与 LoadMethod(eFileLoad/eFileInsert) 对本目录 .tle 文件均 0 段（含纯数字 NORAD 号测试文件），改用段字段逐项装载（等价重建，字段全部来自同值 TLE 行）",
+    "MeanMotionDot=0：SGP4 标准不使用 ndot，与软件 SGP4 一致；非 0 装载导致 STK 24h 窗口数 50>无约束 30 的语义漂移，已弃用",
+    "SSC 显示号：目录 TLE 星号为字母编码（A0238 等），段 SSCNum 取其数字部分（0238），纯显示用途不影响 SGP4 传播",
+    "J2Perturbation（STK）vs 软件 KEPLER_6 J2 RK4/OREKIT：传播模型口径差按方案 D-prop 预期量化（T30 P3 量级 6~7s）",
+    "⑥发射偏移扫描规模受 60s 超时纪律限制：101 偏移全扫描改为代表偏移集（见 results/our/STK03-D-*.json 与测试报告偏差节）"
+  ]
+}

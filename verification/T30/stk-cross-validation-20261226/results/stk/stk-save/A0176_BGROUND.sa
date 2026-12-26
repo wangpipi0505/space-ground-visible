@@ -1,0 +1,1037 @@
+stk.v.11.0
+WrittenBy    STK_v11.2.0
+
+BEGIN Satellite
+
+Name		A0176_BGROUND
+
+BEGIN VehiclePath
+	CentralBody				Earth
+
+    BEGIN Interval
+
+         StartTime            22 Dec 2026 00:00:00.000000000
+         StopTime             22 Dec 2026 02:00:00.000000000
+
+    END Interval
+
+	StoreEphemeris				Yes
+	SmoothInterp				No
+
+    BEGIN TwoBody
+
+    EphemSmartEpoch
+	BEGIN	EVENT
+			Epoch	21 Dec 2026 22:54:58.137984000
+			EpochState	Explicit
+	END	EVENT
+
+    EphemSmartInterval
+	BEGIN	EVENTINTERVAL
+			EventInterval
+				BEGIN	EVENTINTERVAL
+					Type	EVENTINTERVAL_LINKTO
+					Name	AnalysisInterval
+					AbsolutePath	Scenario
+				END	EVENTINTERVAL
+			IntervalState	Implicit
+	END	EVENTINTERVAL
+
+    EphemEpoch           21 Dec 2026 22:54:58.137984000
+
+    StartTime            22 Dec 2026 00:00:00.000000000
+    StopTime             22 Dec 2026 02:00:00.000000000
+    UseScenTime          No
+    RadiusOfPerigee       7.52701156482124e+06
+    Inclination           6.47900129464429e+01
+    Eccentricity          6.63500000000090e-04
+    ArgOfPerigee          3.09090303171164e+02
+    RightAscension        2.92385298665698e+02
+    TrueAnomaly           5.10126796602251e+01
+    TimeStep             60.000000
+    OrbElemCoordSys      ICRF
+    PropagationCoordSys  ICRF
+    DisplayCoordType     4
+    DisplayCoordSys      J2000
+    EllipseType          Osculating
+    BEGIN DisplayFlags
+        SizeShapeType       SMAEcc
+        AscenNodeType       RightAscension
+        AnomalyType         MeanAnomaly
+        DelLType            L
+        DelGType            G
+        DelHType            H
+        EquiOrbType         SMA
+        FPAType             HorizontalFPA
+        MixFPAType          HorizontalFPA
+        GeodeticAltRad      Altitude
+    END DisplayFlags
+
+    END TwoBody
+
+BEGIN PassDefn
+
+    Break               Ascending
+    CoordSystem         Inertial
+    BreakType           Latitude
+    BreakAngle          0.000000000000e+00
+    PartialPassMethod   ByTime
+    DisplayFlag         Both
+    FirstPass           1
+    FirstPath           1
+    RepeatCycle         1
+    MaintainPassNum     No
+    RangeFirstPass      1
+    RangeLastPass       2147483647
+    DisplayScheme       AllEphemeris
+    ScenarioEpoch       22 Dec 2026 00:00:00.000000
+    Periods
+        Rev 1 0 1 0 1 0 0 1 0 0 1
+          0.000000000000000e+00   2.601726881642303e+03   0.000000000000000e+00   9.761748413983337e+02
+        Rev 2 1 0 0 0 1 1 0 0 1 0
+          2.601726881642303e+03   7.200000000000000e+03   4.227164001790246e+03   0.000000000000000e+00
+    END Periods
+END PassDefn
+
+END VehiclePath
+
+BEGIN Ephemeris
+
+NumberOfEphemerisPoints 121
+
+ScenarioEpoch            22 Dec 2026 00:00:00.000000
+
+# Epoch in JDate format: 2461396.50000000000000
+# Epoch in YYDDD format:   26356.00000000000000
+
+
+InterpolationMethod     OnePt
+
+InterpolationSamplesM1      5
+
+CentralBody             Earth
+
+CoordinateSystem        ICRF 
+
+BlockingFactor          20
+
+# Time of first point: 22 Dec 2026 00:00:00.000000000 UTCG = 2461396.50000000000000 JDate = 26356.00000000000000 YYDDD
+
+EphemerisTimePosVel
+
+0.00000000000000e+00 -4.06299791847676e+06 4.92611422018701e+06 -3.99509197056484e+06 -6.94359094959936e+02 -4.90224892932252e+03 -5.32942896588653e+03
+6.00000000000000e+01 -4.09781634805539e+06 4.62387531905335e+06 -4.30797295245461e+06 -4.65926034928998e+02 -5.16956684111303e+03 -5.09701395386687e+03
+1.20000000000000e+02 -4.11887722552669e+06 4.30611275607602e+06 -4.60639080802811e+06 -2.35902307742283e+02 -5.41955883811987e+03 -4.84745902313880e+03
+1.80000000000000e+02 -4.12610825102364e+06 3.97389168692474e+06 -4.88934188163778e+06 -5.05998608452387e+00 -5.65138143548910e+03 -4.58159825237190e+03
+2.40000000000000e+02 -4.11948355519289e+06 3.62832607063696e+06 -5.15587423158031e+06 2.25825752058637e+02 -5.86425180419856e+03 -4.30032088656019e+03
+3.00000000000000e+02 -4.09902380742550e+06 3.27057494857960e+06 -5.40509085278796e+06 4.55979228119159e+02 -6.05745046000226e+03 -4.00456839635805e+03
+3.60000000000000e+02 -4.06479616756705e+06 2.90183856829114e+06 -5.63615271758417e+06 6.84626874112854e+02 -6.23032374354898e+03 -3.69533135582339e+03
+4.20000000000000e+02 -4.01691408098561e+06 2.52335436501296e+06 -5.84828162390324e+06 9.10999841397188e+02 -6.38228608248348e+03 -3.37364614852717e+03
+4.80000000000000e+02 -3.95553691740911e+06 2.13639281424929e+06 -6.04076284099163e+06 1.13433659811000e+03 -6.51282202703010e+03 -3.04059151265404e+03
+5.40000000000000e+02 -3.88086945447944e+06 1.74225316918400e+06 -6.21294754326498e+06 1.35388550635466e+03 -6.62148805128933e+03 -2.69728493635698e+03
+6.00000000000000e+02 -3.79316120750606e+06 1.34225909722494e+06 -6.36425502368933e+06 1.56890737020755e+03 -6.70791411324807e+03 -2.34487891523201e+03
+6.60000000000000e+02 -3.69270560743684e+06 9.37754230343325e+05 -6.49417467878376e+06 1.77867794566610e+03 -6.77180496731085e+03 -1.98455708434727e+03
+7.20000000000000e+02 -3.57983902959406e+06 5.30097644221519e+05 -6.60226775810439e+06 1.98249040373363e+03 -6.81294122399891e+03 -1.61753023778790e+03
+7.80000000000000e+02 -3.45493967624892e+06 1.20659281518087e+05 -6.68816887186146e+06 2.17965773794842e+03 -6.83118015233515e+03 -1.24503224916368e+03
+8.40000000000000e+02 -3.31842631662497e+06 -2.89184665198890e+05 -6.75158725114183e+06 2.36951510781146e+03 -6.82645622133143e+03 -8.68315906964718e+02
+9.00000000000000e+02 -3.17075688842860e+06 -6.98056395111969e+05 -6.79230775605438e+06 2.55142210974878e+03 -6.79878137791701e+03 -4.88648679040231e+02
+9.60000000000000e+02 -3.01242696550000e+06 -1.10458114953811e+06 -6.81019162798225e+06 2.72476496746056e+03 -6.74824505959026e+03 -1.07308420813689e+02
+1.02000000000000e+03 -2.84396809665968e+06 -1.50739185509190e+06 -6.80517698301201e+06 2.88895863375992e+03 -6.67501394103548e+03 2.74420957868657e+02
+1.08000000000000e+03 -2.66594602129107e+06 -1.90513374366751e+06 -6.77727904451030e+06 3.04344879628896e+03 -6.57933141491811e+03 6.55253852131520e+02
+1.14000000000000e+03 -2.47895876764701e+06 -2.29646893332127e+06 -6.72659011373156e+06 3.18771377981729e+03 -6.46151680805242e+03 1.03390733241362e+03
+1.20000000000000e+03 -2.28363464029550e+06 -2.68008095423733e+06 -6.65327927826168e+06 3.32126633817810e+03 -6.32196433511880e+03 1.40910551035801e+03
+1.26000000000000e+03 -2.08063010352510e+06 -3.05467920411941e+06 -6.55759185902788e+06 3.44365532927760e+03 -6.16114179309084e+03 1.77958388480103e+03
+1.32000000000000e+03 -1.87062756791265e+06 -3.41900331757058e+06 -6.43984859753235e+06 3.55446726702397e+03 -5.97958900050915e+03 2.14409365242641e+03
+1.38000000000000e+03 -1.65433308761159e+06 -3.77182743429990e+06 -6.30044458589083e+06 3.65332774446008e+03 -5.77791598670564e+03 2.50140596772988e+03
+1.44000000000000e+03 -1.43247397624875e+06 -4.11196435133019e+06 -6.13984794317474e+06 3.73990272284854e+03 -5.55680093703321e+03 2.85031613708187e+03
+1.50000000000000e+03 -1.20579634961771e+06 -4.43826954477202e+06 -5.95859824246247e+06 3.81389968194628e+03 -5.31698790108743e+03 3.18964773188196e+03
+1.56000000000000e+03 -9.75062603627755e+05 -4.74964504717598e+06 -5.75730469389773e+06 3.87506862721587e+03 -5.05928427181386e+03 3.51825660606690e+03
+1.62000000000000e+03 -7.41048836206336e+05 -5.04504316697498e+06 -5.53664408992801e+06 3.92320295025125e+03 -4.78455804427206e+03 3.83503480356567e+03
+1.68000000000000e+03 -5.04542222060425e+05 -5.32347003708053e+06 -5.29735851974880e+06 3.95814013924247e+03 -4.49373486367224e+03 4.13891434168639e+03
+1.74000000000000e+03 -2.66338349375497e+05 -5.58398898029792e+06 -5.04025286080679e+06 3.97976233686600e+03 -4.18779487310588e+03 4.42887085687145e+03
+1.80000000000000e+03 -2.72385276708496e+04 -5.82572367987392e+06 -4.76619205601467e+06 3.98799674356087e+03 -3.86776937215718e+03 4.70392709976546e+03
+1.86000000000000e+03 2.11952923865396e+05 -6.04786114418348e+06 -4.47609818609611e+06 3.98281586473384e+03 -3.53473729829969e+03 4.96315626710436e+03
+1.92000000000000e+03 4.50431398168277e+05 -6.24965445529652e+06 -4.17094734721130e+06 3.96423760102588e+03 -3.18982154365259e+03 5.20568515854975e+03
+1.98000000000000e+03 6.87394722787429e+05 -6.43042529193925e+06 -3.85176634470615e+06 3.93232518136494e+03 -2.83418512028717e+03 5.43069714725760e+03
+2.04000000000000e+03 9.22045873651770e+05 -6.58956621817280e+06 -3.51962921447958e+06 3.88718693912314e+03 -2.46902718783546e+03 5.63743495368157e+03
+2.10000000000000e+03 1.15359567071802e+06 -6.72654272995274e+06 -3.17565358407121e+06 3.82897593228711e+03 -2.09557895765555e+03 5.82520321286489e+03
+2.16000000000000e+03 1.38126544618566e+06 -6.84089505260150e+06 -2.82099688613286e+06 3.75788940913604e+03 -1.71509948825090e+03 5.99337082626653e+03
+2.22000000000000e+03 1.60428967606831e+06 -6.93223968311979e+06 -2.45685243745955e+06 3.67416812149924e+03 -1.32887138702084e+03 6.14137308999456e+03
+2.28000000000000e+03 1.82191856605234e+06 -7.00027067217704e+06 -2.08444539721848e+06 3.57809548823186e+03 -9.38196433736057e+02 6.26871359217622e+03
+2.34000000000000e+03 2.03342058274922e+06 -7.04476064155281e+06 -1.70502861842334e+06 3.46999661210060e+03 -5.44391141384351e+02 6.37496587307771e+03
+2.40000000000000e+03 2.23808492165501e+06 -7.06556153374539e+06 -1.31987840705858e+06 3.35023715380874e+03 -1.48782270218240e+02 6.45977484249127e+03
+2.46000000000000e+03 2.43522390337062e+06 -7.06260509141795e+06 -9.30290203558559e+05 3.21922206740819e+03 2.47297689044102e+02 6.52285794982882e+03
+2.52000000000000e+03 2.62417528990578e+06 -7.03590306531153e+06 -5.37574201593043e+05 3.07739420184504e+03 6.42515046857922e+02 6.56400610329585e+03
+2.58000000000000e+03 2.80430451318916e+06 -6.98554715021438e+06 -1.43050919299161e+05 2.92523277385999e+03 1.03553944533533e+03 6.58308433546127e+03
+2.64000000000000e+03 2.97500680823385e+06 -6.91170864953543e+06 2.51953261766685e+05 2.76325171791609e+03 1.42504837165170e+03 6.58003221348467e+03
+2.70000000000000e+03 3.13570924376079e+06 -6.81463786998058e+06 6.46110574608212e+05 2.59199791924999e+03 1.80973163859183e+03 6.55486399320684e+03
+2.76000000000000e+03 3.28587264346026e+06 -6.69466324877230e+06 1.03809634633118e+06 2.41204933653945e+03 2.18829581665171e+03 6.50766851724890e+03
+2.82000000000000e+03 3.42499339147256e+06 -6.55219021678035e+06 1.42659346391615e+06 2.22401302104618e+03 2.55946860237029e+03 6.43860885819440e+03
+2.88000000000000e+03 3.55260511609064e+06 -6.38769980184170e+06 1.81029681098210e+06 2.02852303942960e+03 2.92200310788213e+03 6.34792170884532e+03
+2.94000000000000e+03 3.66828024612847e+06 -6.20174697743778e+06 2.18791766044770e+06 1.82623830773135e+03 3.27468205705240e+03 6.23591652244064e+03
+3.00000000000000e+03 3.77163143485719e+06 -5.99495876276255e+06 2.55818800819646e+06 1.61784034430303e+03 3.61632187397887e+03 6.10297440660386e+03
+3.06000000000000e+03 3.86231284688514e+06 -5.76803208105435e+06 2.91986483310414e+06 1.40403094968910e+03 3.94577665011814e+03 5.94954677563797e+03
+3.12000000000000e+03 3.94002130384433e+06 -5.52173138387338e+06 3.27173426908818e+06 1.18552982168304e+03 4.26194197681146e+03 5.77615376661151e+03
+3.18000000000000e+03 4.00449728524502e+06 -5.25688604978374e+06 3.61261567519018e+06 9.63072113948288e+02 4.56375863054729e+03 5.58338242547308e+03
+3.24000000000000e+03 4.05552578136743e+06 -4.97438756664066e+06 3.94136559009908e+06 7.37405946735027e+02 4.85021609889820e+03 5.37188467019281e+03
+3.30000000000000e+03 4.09293699557505e+06 -4.67518650738863e+06 4.25688155796512e+06 5.09289878330688e+02 5.12035593570747e+03 5.14237503865379e+03
+3.36000000000000e+03 4.11660689395466e+06 -4.36028930994138e+06 4.55810581283823e+06 2.79490345956253e+02 5.37327493476947e+03 4.89562822970410e+03
+3.42000000000000e+03 4.12645760071234e+06 -4.03075487233947e+06 4.84402880958936e+06 4.87790848622089e+01 5.60812811194743e+03 4.63247644642747e+03
+3.48000000000000e+03 4.12245763828032e+06 -3.68769097496289e+06 5.11369258973475e+06 -1.82069465611222e+02 5.82413148639585e+03 4.35380655129732e+03
+3.54000000000000e+03 4.10462201161506e+06 -3.33225054211362e+06 5.36619397118032e+06 -4.12280760265300e+02 6.02056465230135e+03 4.06055704344290e+03
+3.60000000000000e+03 4.07301213669035e+06 -2.96562775577581e+06 5.60068755153289e+06 -6.41082741870694e+02 6.19677313332053e+03 3.75371486877751e+03
+3.66000000000000e+03 4.02773561370833e+06 -2.58905403480660e+06 5.81638851528454e+06 -8.67708421976085e+02 6.35217051267364e+03 3.43431207421548e+03
+3.72000000000000e+03 3.96894584606575e+06 -2.20379389321007e+06 6.01257523586309e+06 -1.09139844018722e+03 6.48624033264468e+03 3.10342231763729e+03
+3.78000000000000e+03 3.89684150661917e+06 -1.81114069149703e+06 6.18859166425322e+06 -1.31140359353879e+03 6.59853775804003e+03 2.76215724564998e+03
+3.84000000000000e+03 3.81166585329092e+06 -1.41241229543672e+06 6.34384949662603e+06 -1.52698732773880e+03 6.68869099896389e+03 2.41166275153340e+03
+3.90000000000000e+03 3.71370589654580e+06 -1.00894665676023e+06 6.47783011416759e+06 -1.73742818224686e+03 6.75640248907906e+03 2.05311512606136e+03
+3.96000000000000e+03 3.60329142174438e+06 -6.02097330581277e+05 6.59008628906591e+06 -1.94202218135125e+03 6.80144981633141e+03 1.68771711414194e+03
+4.02000000000000e+03 3.48079386984261e+06 -1.93228944457018e+05 6.68024365139939e+06 -2.14008516363545e+03 6.82368640392428e+03 1.31669389043169e+03
+4.08000000000000e+03 3.34662508035652e+06 2.16287365879887e+05 6.74800191246412e+06 -2.33095504246916e+03 6.82304194013212e+03 9.41288967247632e+02
+4.14000000000000e+03 3.20123590094482e+06 6.25078539025880e+05 6.79313584088071e+06 -2.51399399042332e+03 6.79952255633914e+03 5.62760048226525e+02
+4.20000000000000e+03 3.04511466838030e+06 1.03177417354253e+06 6.81549598863141e+06 -2.68859054078896e+03 6.75321075347617e+03 1.82374841266477e+02
+4.26000000000000e+03 2.87878556608062e+06 1.43501110165252e+06 6.81500916499163e+06 -2.85416159967708e+03 6.68426507780568e+03 -1.98593155669197e+02
+4.32000000000000e+03 2.70280686375191e+06 1.83343793600421e+06 6.79167865713522e+06 -3.01015436248870e+03 6.59291954776941e+03 -5.78868882300212e+02
+4.38000000000000e+03 2.51776904506093e+06 2.22571957463868e+06 6.74558419700730e+06 -3.15604812886936e+03 6.47948283436359e+03 -9.57179943775875e+02
+4.44000000000000e+03 2.32429282959504e+06 2.61054164946328e+06 6.67688167486967e+06 -3.29135601060070e+03 6.34433719824166e+03 -1.33226082493569e+03
+4.50000000000000e+03 2.12302709569139e+06 2.98661490374939e+06 6.58580260072999e+06 -3.41562652723087e+03 6.18793718746340e+03 -1.70285707770418e+03
+4.56000000000000e+03 1.91464671101794e+06 3.35267948442830e+06 6.47265331566460e+06 -3.52844508460554e+03 6.01080810051018e+03 -2.06772946838013e+03
+4.62000000000000e+03 1.69985027806837e+06 3.70750913525687e+06 6.33781395583439e+06 -3.62943533183026e+03 5.81354421986830e+03 -2.42565807175332e+03
+4.68000000000000e+03 1.47935780198948e+06 4.04991527726266e+06 6.18173717277086e+06 -3.71826039257295e+03 5.59680682214547e+03 -2.77544629918772e+03
+4.74000000000000e+03 1.25390828839386e+06 4.37875096325573e+06 6.00494661427449e+06 -3.79462396700013e+03 5.36132197132740e+03 -3.11592484804712e+03
+4.80000000000000e+03 1.02425727902125e+06 4.69291469360924e+06 5.80803517101681e+06 -3.85827130103348e+03 5.10787810240326e+03 -3.44595556010728e+03
+4.86000000000000e+03 7.91174333298747e+05 4.99135408096282e+06 5.59166299467060e+06 -3.90899002001065e+03 4.83732340318785e+03 -3.76443517689546e+03
+4.92000000000000e+03 5.55440464013095e+05 5.27306935198987e+06 5.35655529410585e+06 -3.94661082423876e+03 4.55056300274547e+03 -4.07029898022465e+03
+4.98000000000000e+03 3.17845535446565e+05 5.53711667489109e+06 5.10349991688344e+06 -3.97100804433665e+03 4.24855597537422e+03 -4.36252430654349e+03
+5.04000000000000e+03 7.91856324420087e+04 5.78261130182968e+06 4.83334472394914e+06 -3.98210005467466e+03 3.93231216963990e+03 -4.64013392410392e+03
+5.10000000000000e+03 -1.59739591048567e+05 6.00873051610882e+06 4.54699476607890e+06 -3.97984954363642e+03 3.60288887245406e+03 -4.90219926235592e+03
+5.16000000000000e+03 -3.98129575313174e+05 6.21471637450576e+06 4.24540927124872e+06 -3.96426363984545e+03 3.26138731867213e+03 -5.14784348341195e+03
+5.22000000000000e+03 -6.35185521469729e+05 6.39987823581972e+06 3.92959845269824e+06 -3.93539389392063e+03 2.90894905714228e+03 -5.37624438588172e+03
+5.28000000000000e+03 -8.70113052625643e+05 6.56359506735909e+06 3.60062014802473e+06 -3.89333611574629e+03 2.54675218456480e+03 -5.58663713186080e+03
+5.34000000000000e+03 -1.10212486094830e+06 6.70531752178766e+06 3.25957630018222e+06 -3.83823006766691e+03 2.17600745892349e+03 -5.77831678836296e+03
+5.40000000000000e+03 -1.33044333202465e+06 6.82456977746633e+06 2.90760929176733e+06 -3.77025901443943e+03 1.79795430462454e+03 -5.95064067501618e+03
+5.46000000000000e+03 -1.55430313795114e+06 6.92095113616564e+06 2.54589814444739e+06 -3.68964913120039e+03 1.41385672182329e+03 -6.10303051039507e+03
+5.52000000000000e+03 -1.77295379068291e+06 6.99413737278261e+06 2.17565459582746e+06 -3.59666877112725e+03 1.02499911273523e+03 -6.23497434993699e+03
+5.58000000000000e+03 -1.98566214728516e+06 7.04388183247226e+06 1.79811906645758e+06 -3.49162759489479e+03 6.32682038011967e+02 -6.34602830898613e+03
+5.64000000000000e+03 -2.19171485886749e+06 7.07001627139632e+06 1.41455653005136e+06 -3.37487556444574e+03 2.38217916516912e+02 -6.43581806512674e+03
+5.70000000000000e+03 -2.39042075514635e+06 7.07245143809882e+06 1.02625230031731e+06 -3.24680180401048e+03 -1.57073317944765e+02 -6.50404013460448e+03
+5.76000000000000e+03 -2.58111315676879e+06 7.05117739333738e+06 6.34507748097670e+05 -3.10783333172212e+03 -5.51868589199882e+02 -6.55046291829206e+03
+5.82000000000000e+03 -2.76315210774375e+06 7.00626356702778e+06 2.40635962761249e+05 -2.95843366557963e+03 -9.44846066691351e+02 -6.57492751333051e+03
+5.88000000000000e+03 -2.93592652056440e+06 6.93785855179740e+06 -1.54042627991123e+05 -2.79910130791242e+03 -1.33468955486320e+03 -6.57734828727102e+03
+5.94000000000000e+03 -3.09885622686616e+06 6.84618963348535e+06 -5.48204665581437e+05 -2.63036811289303e+03 -1.72009286985943e+03 -6.55771321225153e+03
+6.00000000000000e+03 -3.25139392674926e+06 6.73156205977459e+06 -9.40528280815502e+05 -2.45279754203032e+03 -2.09976418940930e+03 -6.51608395746743e+03
+6.06000000000000e+03 -3.39302703020202e+06 6.59435804898842e+06 -1.32969751241421e+06 -2.26698281295146e+03 -2.47243036177235e+03 -6.45259573893443e+03
+6.12000000000000e+03 -3.52327938439081e+06 6.43503554193095e+06 -1.71440670924100e+06 -2.07354494714668e+03 -2.83684115965688e+03 -6.36745692629301e+03
+6.18000000000000e+03 -3.64171288093324e+06 6.25412670049344e+06 -2.09336490165989e+06 -1.87313072270441e+03 -3.19177346510956e+03 -6.26094840716570e+03
+6.24000000000000e+03 -3.74792893764369e+06 6.05223615758560e+06 -2.46530012751150e+06 -1.66641053840508e+03 -3.53603537149926e+03 -6.13342271034958e+03
+6.30000000000000e+03 -3.84156984963169e+06 5.83003902377797e+06 -2.82896369829538e+06 -1.45407619586766e+03 -3.86847018888916e+03 -5.98530288990400e+03
+6.36000000000000e+03 -3.92232000504509e+06 5.58827865685844e+06 -3.18313439129338e+06 -1.23683860675280e+03 -4.18796033930602e+03 -5.81708117297674e+03
+6.42000000000000e+03 -3.98990696117878e+06 5.32776420130703e+06 -3.52662255356365e+06 -1.01542543231895e+03 -4.49343112867681e+03 -5.62931737499613e+03
+6.48000000000000e+03 -4.04410237711596e+06 5.04936790547840e+06 -3.85827410397542e+06 -7.90578662900702e+02 -4.78385438250963e+03 -5.42263708664269e+03
+6.54000000000000e+03 -4.08472279953078e+06 4.75402222504631e+06 -4.17697441974346e+06 -5.63052145131647e+02 -5.05825193275006e+03 -5.19772963779551e+03
+6.60000000000000e+03 -4.11163029875735e+06 4.44271672200688e+06 -4.48165209425589e+06 -3.33609064964397e+02 -5.31569894364427e+03 -4.95534584442619e+03
+6.66000000000000e+03 -4.12473295272003e+06 4.11649476925389e+06 -4.77128255337068e+06 -1.03019394747377e+02 -5.55532706488810e+03 -4.69629554518105e+03
+6.72000000000000e+03 -4.12398517682053e+06 3.77645007142867e+06 -5.04489151778339e+06 1.27942687199841e+02 -5.77632740083487e+03 -4.42144493514998e+03
+6.78000000000000e+03 -4.10938789838914e+06 3.42372301340424e+06 -5.30155829954075e+06 3.58501395915660e+02 -5.97795328507543e+03 -4.13171370506191e+03
+6.84000000000000e+03 -4.08098857482693e+06 3.05949684838769e+06 -5.54041892129106e+06 5.87881949305143e+02 -6.15952285028874e+03 -3.82807199487209e+03
+6.90000000000000e+03 -4.03888105509233e+06 2.68499373821173e+06 -5.76066904742169e+06 8.15313179005149e+02 -6.32042138389178e+03 -3.51153717140834e+03
+6.96000000000000e+03 -3.98320528471743e+06 2.30147065893500e+06 -5.96156671683401e+06 1.04003013371432e+03 -6.46010346069016e+03 -3.18317044042267e+03
+7.02000000000000e+03 -3.91414685507354e+06 1.91021518537731e+06 -6.14243486774693e+06 1.26127666605978e+03 -6.57809484444505e+03 -2.84407330404399e+03
+7.08000000000000e+03 -3.83193639814214e+06 1.51254116867852e+06 -6.30266364559853e+06 1.47830799406784e+03 -6.67399415102614e+03 -2.49538387524662e+03
+7.14000000000000e+03 -3.73684882858207e+06 1.10978432138627e+06 -6.44171248582975e+06 1.69039322833502e+03 -6.74747426661137e+03 -2.13827306153236e+03
+7.20000000000000e+03 -3.62920243541679e+06 7.03297724945182e+05 -6.55911196408286e+06 1.89681785605815e+03 -6.79828351522042e+03 -1.77394063056922e+03
+
+
+END Ephemeris
+
+BEGIN MassProperties
+
+	Mass           1.000000000000e+03
+	InertiaXX      4.500000000000e+03
+	InertiaYX      0.000000000000e+00
+	InertiaYY      4.500000000000e+03
+	InertiaZX      0.000000000000e+00
+	InertiaZY      0.000000000000e+00
+	InertiaZZ      4.500000000000e+03
+
+END MassProperties
+
+BEGIN Attitude
+
+     	ScenarioEpoch		 22 Dec 2026 00:00:00.000000
+
+      BEGIN Profile
+          Name			 ECIVVLH
+          UserNamed			 No
+          StartTime			 0.000000000000e+00
+          BEGIN ECIVVLH
+             	Azimuth		 0.000000000000e+00
+          END ECIVVLH
+      END Profile
+
+END Attitude
+
+BEGIN Swath
+
+    SwathType           ElevAngleEnvelope
+    ElevationAngle      0.000000000000e+00
+    HalfAngle           0.000000000000e+00
+    Distance            0.000000000000e+00
+    RepType             NoSwath
+
+END Swath
+
+BEGIN Eclipse
+
+    Sunlight                Off
+    SunlightLineStyle       0
+    SunlightLineWidth       3
+    SunlightMarkerStyle     15
+
+    Penumbra                Off
+    PenumbraLineStyle       0
+    PenumbraLineWidth       3
+    PenumbraMarkerStyle     15
+
+    Umbra                   Off
+    UmbraLineStyle          0
+    UmbraLineWidth          3
+    UmbraMarkerStyle        15
+
+    SunlightPenumbraLine    Off
+    PenumbraUmbraLine       Off
+
+    SunlightColor           #ffff00
+    PenumbraColor           #f0ffff
+    UmbraColor              #0000ff
+    UseCustomEclipseBodies  No
+
+END Eclipse
+
+BEGIN RealTimeDef
+
+	HistoryDuration     1.800000000000e+03
+	LookAheadDuration   1.800000000000e+03
+
+END RealTimeDef
+
+
+BEGIN Extensions
+    
+    BEGIN ClsApp
+		RangeConstraint         5000.000
+		ApoPeriPad              30000.000
+		OrbitPathPad            100000.000
+		TimeDistPad             30000.000
+		OutOfDate               2592000.000
+		MaxApoPeriStep          900.000
+		ApoPeriAngle            0.785
+		UseApogeePerigeeFilter  Yes
+		UsePathFilter           No
+		UseTimeFilter           Yes
+		UseOutOfDate            Yes
+		CreateSats              No
+		MaxSatsToCreate         500
+		UseModelScale           No
+		ModelScale              0.000
+		UseCrossRefDb           Yes
+		CollisionDB                     stkAllTLE.tce
+		CollisionCrossRefDB             stkAllTLE.sd
+		ShowLine                Yes
+		AnimHighlight           Yes
+		StaticHighlight         Yes
+		UseLaunchWindow                         No
+		LaunchWindowUseEntireTraj               Yes
+		LaunchWindowTrajMETStart                0.000
+		LaunchWindowTrajMETStop                 900.000
+		LaunchWindowStart                       0.000
+		LaunchWindowStop                        0.000
+		LaunchMETOffset                         0.000
+		LaunchWindowUseSecEphem                 No 
+		LaunchWindowUseScenFolderForSecEphem    Yes
+		LaunchWindowUsePrimEphem                No 
+		LaunchWindowUseScenFolderForPrimEphem   Yes
+    LaunchWindowIntervalPtr
+	BEGIN	EVENTINTERVAL
+			BEGIN Interval
+				Start	22 Dec 2026 00:00:00.000000000
+				Stop	22 Dec 2026 00:00:00.000000000
+			END Interval
+			IntervalState	Explicit
+	END	EVENTINTERVAL
+
+		LaunchWindowUsePrimMTO                  No 
+		GroupLaunches                           No 
+		LWTimeConvergence                       1.000e-03
+		LWRelValueConvergence                   1.000e-08
+		LWTSRTimeConvergence                    1.000e-04
+		LWTSRRelValueConvergence                1.000e-10
+		LaunchWindowStep                        300.000
+		MaxTSRStep                              180.000
+		MaxTSRRelMotion                         20.000
+		UseLaunchArea                           No 
+		LaunchAreaOrientation                   North
+		LaunchAreaAzimuth                       0.000
+		LaunchAreaXLimits                       -10000.000   10000.000
+		LaunchAreaYLimits                       -10000.000   10000.000
+		LaunchAreaNumXIntrPnts                  1
+		LaunchAreaNumYIntrPnts                  1
+		LaunchAreaAltReference                  Ellipsoid
+		TargetSameStop                          No 
+		SkipSurfaceMetric                       No 
+		LWAreaTSRRelValueConvergence            1.000e-10
+		AreaLaunchWindowStep                    300.000
+		AreaMaxTSRStep                          30.000
+		AreaMaxTSRRelMotion                     1.000
+		ShowLaunchArea                          No 
+		ShowBlackoutTracks                      No 
+		ShowClearedTracks                       No 
+		UseObjectForClearedColor                No 
+		BlackoutColor                           #ff0000
+		ClearedColor                             #ffffff
+		ShowTracksSegments                      No 
+		ShowMinRangeTracks                      No 
+		MinRangeTrackTimeStep                   0.500000
+		UsePrimStepForTracks                    Yes
+		GfxTracksTimeStep                       30.000
+		GfxAreaNumXIntrPnts                     1
+		GfxAreaNumYIntrPnts                     1
+		CreateLaunchMTO                         No 
+		CovarianceSigmaScale                    3.000
+		CovarianceMode                          None 
+    END ClsApp
+    
+    BEGIN ExternData
+    END ExternData
+    
+    BEGIN Lifetime
+        Semi_parameter       6.678137000000e+06
+        Eccentricity         0.000000000000e+00
+        Argument_Perigee     0.000000000000e+00
+        RA_Asc_Node          0.000000000000e+00
+        Inclination          4.974188368180e-01
+        UTC_Year             1997
+        UTC_Month            1
+        UTC_Day              1
+        UTC_Hour             0
+        UTC_Minute           0
+        UTC_Second           0.000000000000e+00
+        Limit_Type           OrbitCount
+        Duration_Limit       36525.000000
+        Rev_Count_Limit      99999
+        Revs_Calculation     10
+        Gaussian_Quadratures 1
+        Flux_Sigma_Level     0.000000
+        Gravity_Model_Flag   1
+        Reflection_Coef      1.000000000000e+00
+        Sun_Area             1.543000000000e+01
+        Mass                 -1.000000000000e+00
+        Drag_Coef            2.200000000000e+00
+        Drag_Area            1.365000000000e+01
+        Rotating_Atm_Flag    1
+        Osculating_Alt_Flag  1
+        Compute_Gamma_Flag   0
+        Initial_Time         0.000000000000e+00
+        Decay_Alt            6.500000000000e+04
+        Solar_Flux_Filename  SolFlx_CSSI.dat
+    END Lifetime
+    
+    BEGIN ADFFileData
+    END ADFFileData
+    
+    BEGIN AccessConstraints
+		LineOfSight   IncludeIntervals 
+		Range		Max  2.5000000000e+06   IncludeIntervals 
+		ElevationAngle		Min  -8.5000000000e+01    Max  -1.0000000000e+01   IncludeIntervals 
+		AngularRate		Max  5.0000000000e-01   IncludeIntervals 
+		LOSSunExclusion		2.0000000000e+01   IncludeIntervals 
+    END AccessConstraints
+    
+    BEGIN AttitudeSimulator
+	UseReferenceForAttitude  No
+	UseForAttitude  No
+	UsePctCmplt  Yes
+	PctCmpltDivisor  24
+	PctCmpltTitle  Attitude Simulation
+	UseAnimate  No
+	AnimateSampling  1.0000000000000000e+00
+	StartTime  22 Dec 2026 00:00:00.000000000
+	StopTime  22 Dec 2026 02:00:00.000000000
+	Step   0.0000000000000000e+00
+	InitialTime  22 Dec 2026 00:00:00.000000000
+    SmartEpochPtr
+	BEGIN	EVENT
+			Epoch	22 Dec 2026 00:00:00.000000000
+			EventEpoch
+				BEGIN	EVENT
+					Type	EVENT_LINKTO
+					Name	EphemerisStartTime
+				END	EVENT
+			EpochState	Implicit
+	END	EVENT
+
+    SmartIntervalPtr
+	BEGIN	EVENTINTERVAL
+			EventInterval
+				BEGIN	EVENTINTERVAL
+					Type	EVENTINTERVAL_LINKTO
+					Name	EphemerisTimeSpan
+				END	EVENTINTERVAL
+			IntervalState	Implicit
+	END	EVENTINTERVAL
+
+	BEGIN InitialAttitude
+		 0.0000000000000000e+00
+		 0.0000000000000000e+00
+		 0.0000000000000000e+00
+		 1.0000000000000000e+00
+	END InitialAttitude
+	Representation  0
+	Sequence  0
+	BEGIN InitialAngVel
+		 0.0000000000000000e+00
+		 0.0000000000000000e+00
+		 0.0000000000000000e+00
+	END InitialAngVel
+	BEGIN InitialMomentumBias
+		 0.0000000000000000e+00
+		 0.0000000000000000e+00
+		 0.0000000000000000e+00
+	END InitialMomentumBias
+	UseMomentumBias  No
+	BEGIN IntegratedSimulation
+		BEGIN Integrator
+			Type RK78
+			RelTol  1.0000000000000000e-03
+			AbsTol  9.9999999999999995e-07
+			MinStep  9.9999999999999995e-07
+			UseMinStep		No
+			MaxStep  1.0000000000000000e+01
+			UseMaxStep		No
+			NumIter 10
+			UseIter		No
+			UseStat		No
+		END Integrator
+		BEGIN Formulation
+		BEGIN EnvironmentData
+			UseApproxAlt    No
+			MeanFlux    150
+			DailyFlux    150
+			GeoMagIndex       3.0000000000000000
+			RefAlt       0.0000000000000000
+			ScaleAlt    8500.0000000000000000
+			RefDensity       1.2170000000000001
+			DensityModel  Exponential
+		END EnvironmentData
+			BEGIN InitList
+			END InitList
+			BEGIN UpdateList
+			END UpdateList
+			BEGIN PostList
+			END PostList
+			UseInitialUpdateStep  No
+			UseUpdateStep  No
+		END Formulation
+	END IntegratedSimulation
+    END AttitudeSimulator
+    
+    BEGIN ObjectCoverage
+    END ObjectCoverage
+    
+    BEGIN Desc
+    END Desc
+    
+    BEGIN RadarCrossSection
+<?xml version = "1.0" standalone = "yes"?>
+<VAR name = "STK_Radar_RCS_Extension">
+    <SCOPE Class = "RadarRCSExtension">
+        <VAR name = "Version">
+            <STRING>&quot;1.0.0 a&quot;</STRING>
+        </VAR>
+        <VAR name = "ComponentName">
+            <STRING>&quot;STK_Radar_RCS_Extension&quot;</STRING>
+        </VAR>
+        <VAR name = "Description">
+            <STRING>&quot;STK Radar RCS Extension&quot;</STRING>
+        </VAR>
+        <VAR name = "Type">
+            <STRING>&quot;STK Radar RCS Extension&quot;</STRING>
+        </VAR>
+        <VAR name = "UserComment">
+            <STRING>&quot;STK Radar RCS Extension&quot;</STRING>
+        </VAR>
+        <VAR name = "ReadOnly">
+            <BOOL>false</BOOL>
+        </VAR>
+        <VAR name = "Clonable">
+            <BOOL>true</BOOL>
+        </VAR>
+        <VAR name = "Category">
+            <STRING>&quot;&quot;</STRING>
+        </VAR>
+        <VAR name = "Inherit">
+            <BOOL>true</BOOL>
+        </VAR>
+    </SCOPE>
+</VAR>    END RadarCrossSection
+    
+    BEGIN RadarClutter
+<?xml version = "1.0" standalone = "yes"?>
+<VAR name = "STK_Radar_Clutter_Extension">
+    <SCOPE Class = "RadarClutterExtension">
+        <VAR name = "Version">
+            <STRING>&quot;1.0.0 a&quot;</STRING>
+        </VAR>
+        <VAR name = "ComponentName">
+            <STRING>&quot;STK_Radar_Clutter_Extension&quot;</STRING>
+        </VAR>
+        <VAR name = "Description">
+            <STRING>&quot;STK Radar Clutter Extension&quot;</STRING>
+        </VAR>
+        <VAR name = "Type">
+            <STRING>&quot;STK Radar Clutter Extension&quot;</STRING>
+        </VAR>
+        <VAR name = "UserComment">
+            <STRING>&quot;STK Radar Clutter Extension&quot;</STRING>
+        </VAR>
+        <VAR name = "ReadOnly">
+            <BOOL>false</BOOL>
+        </VAR>
+        <VAR name = "Clonable">
+            <BOOL>true</BOOL>
+        </VAR>
+        <VAR name = "Category">
+            <STRING>&quot;&quot;</STRING>
+        </VAR>
+        <VAR name = "Inherit">
+            <BOOL>true</BOOL>
+        </VAR>
+    </SCOPE>
+</VAR>    END RadarClutter
+    
+    BEGIN Ellipse
+        TimesTrackVehStartTime Yes
+    END Ellipse
+    
+    BEGIN Reference
+    END Reference
+    
+    BEGIN AcquisitionData
+    DataType                   IIRV9
+    CoordinateSystem           1
+    MassAtEpoch                1000.000000
+    IIRV_MessageID                  0
+    IIRV_MessageClass               10
+    IIRV_MessageOrigin              A
+    IIRV_MessageDestination         GSVL
+    IIRV_VectorType                 1
+    IIRV_VectorSource               1
+    IIRV_SupportID                  0
+    IIRV_VehicleIdentificationCode  1
+    IIRV_CounterStart               1
+    IIRV_Area                       0.000000
+    IIRV_DragCoefficient            2.000000
+    IIRV_SolarReflectivity          0.000000
+    IIRV_OriginRouteMsg             HJSC
+    IIRV9_MessageOrigin              A
+    IIRV9_MessageDestination         GSVL
+    IIRV9_VectorSource               1
+    IIRV9_IRON                       1
+    IIRV9_PerturbationCoeffType      0
+    IIRV9_DragCoefficient            2.000000
+    IIRV9_SRPCoefficient             1.000000
+    IIRV9_Area                       0.000000
+    IIRV9_OriginRouteMsg             HJSC
+    IIRV1_MessageDestination         GSVL
+    IIRV1_VectorType                 1
+    IIRV1_VectorSource               1
+    IIRV1_SupportID                  0
+    IIRV1_VehicleIdentificationCode  5
+    IIRV1_CounterStart               1
+    IIRV1_Area                       0.000000
+    IIRV1_DragCoefficient            2.000000
+    IIRV1_OriginRouteMsg             HJSC
+    EPV_MessageID                  1
+    EPV_MessageClass               10
+    EPV_MessageOrigin              A
+    EPV_MessageDestination         GSVL
+    EPV_VectorType                 1
+    EPV_VectorSource               1
+    EPV_SupportID                  0
+    EPV_VehicleIdentificationCode  1
+    EPV_CounterStart               1
+    NASA_MissionID                  eol
+    NASA_MessageID                  0
+    NASA_MessageClass               10
+    NASA_RoutIndicator              GSVL
+    NASA_VectorType                 1
+    NASA_VectorSource               1
+    NASA_Area                       0.000000
+    NASA_DragCoefficient            2.000000
+    NASA_SolarReflectivity          0.000000
+    NASA_OriginRouteMsg             0
+    END AcquisitionData
+    
+    BEGIN Identification
+    END Identification
+    
+    BEGIN Crdn
+    END Crdn
+    
+    BEGIN Graphics
+
+        BEGIN GenericGraphics
+            IntvlHideShowAll     Off
+            ShowPassLabel        Off
+            ShowPathLabel        Off
+            TransformTrajectory  On
+            MinGfxGndTrkTimeStep 0.000000000000e+00
+            MaxGfxGndTrkTimeStep 6.000000000000e+02
+            MinGfxOrbitTimeStep  0.000000000000e+00
+            MaxGfxOrbitTimeStep  6.000000000000e+02
+            ShowGlintPoint       Off
+            ShowGlintColor       #ffffff
+            ShowGlintStyle       2
+        END GenericGraphics
+
+        BEGIN AttributeData
+            ShowGfx          On
+            AttributeType    Basic
+            BEGIN DefaultAttributes
+                Show                 On
+                Inherit              On
+                ShowLabel            On
+                ShowGndTrack         On
+                ShowGndMarker        On
+                ShowOrbit            On
+                ShowOrbitMarker      On
+                ShowElsetNum         Off
+                ShowSpecialSwath     On
+                MarkerColor          #ff0000
+                GroundTrackColor     #ff0000
+                SwathColor           #ff0000
+                LabelColor           #ff0000
+                LineStyle            0
+                LineWidth            1.000000
+                MarkerStyle          15
+                FontStyle            0
+                SwathLineStyle       0
+                SpecSwathLineStyle   1
+            END DefaultAttributes
+
+            BEGIN CustomIntervalList
+                BEGIN DefaultAttributes
+                    Show                 On
+                    Inherit              On
+                    ShowLabel            On
+                    ShowGndTrack         On
+                    ShowGndMarker        On
+                    ShowOrbit            On
+                    ShowOrbitMarker      On
+                    ShowElsetNum         Off
+                    ShowSpecialSwath     On
+                    MarkerColor          #ff0000
+                    GroundTrackColor     #ff0000
+                    SwathColor           #ff0000
+                    LabelColor           #ff0000
+                    LineStyle            0
+                    LineWidth            1.000000
+                    MarkerStyle          4
+                    FontStyle            0
+                    SwathLineStyle       0
+                    SpecSwathLineStyle   1
+                END DefaultAttributes
+            END CustomIntervalList
+
+            BEGIN AccessIntervalsAttributes
+                BEGIN AttrDuringAccess
+                    Show                 On
+                    Inherit              On
+                    ShowLabel            On
+                    ShowGndTrack         On
+                    ShowGndMarker        On
+                    ShowOrbit            On
+                    ShowOrbitMarker      On
+                    ShowElsetNum         Off
+                    ShowSpecialSwath     On
+                    MarkerColor          #ff0000
+                    GroundTrackColor     #ff0000
+                    SwathColor           #ff0000
+                    LabelColor           #ff0000
+                    LineStyle            0
+                    LineWidth            1.000000
+                    MarkerStyle          4
+                    FontStyle            0
+                    SwathLineStyle       0
+                    SpecSwathLineStyle   1
+                END AttrDuringAccess
+                BEGIN AttrDuringNoAccess
+                    Show                 Off
+                    Inherit              On
+                    ShowLabel            On
+                    ShowGndTrack         On
+                    ShowGndMarker        On
+                    ShowOrbit            On
+                    ShowOrbitMarker      On
+                    ShowElsetNum         Off
+                    ShowSpecialSwath     On
+                    MarkerColor          #ffffff
+                    GroundTrackColor     #ffffff
+                    SwathColor           #ffffff
+                    LabelColor           #ffffff
+                    LineStyle            0
+                    LineWidth            1.000000
+                    MarkerStyle          4
+                    FontStyle            0
+                    SwathLineStyle       0
+                    SpecSwathLineStyle   1
+                END AttrDuringNoAccess
+            END AccessIntervalsAttributes
+
+            BEGIN TimeComponentIntervalsAttributes
+                BEGIN DefaultAttributes
+                    Show                 On
+                    Inherit              On
+                    ShowLabel            On
+                    ShowGndTrack         On
+                    ShowGndMarker        On
+                    ShowOrbit            On
+                    ShowOrbitMarker      On
+                    ShowElsetNum         Off
+                    ShowSpecialSwath     On
+                    MarkerColor          #ff0000
+                    GroundTrackColor     #ff0000
+                    SwathColor           #ff0000
+                    LabelColor           #ff0000
+                    LineStyle            0
+                    LineWidth            1.000000
+                    MarkerStyle          4
+                    FontStyle            0
+                    SwathLineStyle       0
+                    SpecSwathLineStyle   1
+                END DefaultAttributes
+            END TimeComponentIntervalsAttributes
+
+            BEGIN RealTimeAttributes
+                BEGIN HistoryAttr
+                    Show                 On
+                    Inherit              On
+                    ShowLabel            On
+                    ShowGndTrack         On
+                    ShowGndMarker        On
+                    ShowOrbit            On
+                    ShowOrbitMarker      On
+                    ShowElsetNum         Off
+                    ShowSpecialSwath     On
+                    MarkerColor          #00ff00
+                    GroundTrackColor     #00ff00
+                    SwathColor           #00ff00
+                    LabelColor           #00ff00
+                    LineStyle            0
+                    LineWidth            1.000000
+                    MarkerStyle          4
+                    FontStyle            0
+                    SwathLineStyle       0
+                    SpecSwathLineStyle   1
+                END HistoryAttr
+                BEGIN SplineAttr
+                    Show                 On
+                    Inherit              On
+                    ShowLabel            On
+                    ShowGndTrack         On
+                    ShowGndMarker        On
+                    ShowOrbit            On
+                    ShowOrbitMarker      On
+                    ShowElsetNum         Off
+                    ShowSpecialSwath     On
+                    MarkerColor          #ffff00
+                    GroundTrackColor     #ffff00
+                    SwathColor           #ffff00
+                    LabelColor           #ffff00
+                    LineStyle            0
+                    LineWidth            1.000000
+                    MarkerStyle          4
+                    FontStyle            0
+                    SwathLineStyle       0
+                    SpecSwathLineStyle   1
+                END SplineAttr
+                BEGIN LookAheadAttr
+                    Show                 On
+                    Inherit              On
+                    ShowLabel            On
+                    ShowGndTrack         On
+                    ShowGndMarker        On
+                    ShowOrbit            On
+                    ShowOrbitMarker      On
+                    ShowElsetNum         Off
+                    ShowSpecialSwath     On
+                    MarkerColor          #ffffff
+                    GroundTrackColor     #ffffff
+                    SwathColor           #ffffff
+                    LabelColor           #ffffff
+                    LineStyle            0
+                    LineWidth            1.000000
+                    MarkerStyle          4
+                    FontStyle            0
+                    SwathLineStyle       0
+                    SpecSwathLineStyle   1
+                END LookAheadAttr
+                BEGIN DropOutAttr
+                    Show                 On
+                    Inherit              On
+                    ShowLabel            On
+                    ShowGndTrack         On
+                    ShowGndMarker        On
+                    ShowOrbit            On
+                    ShowOrbitMarker      On
+                    ShowElsetNum         Off
+                    ShowSpecialSwath     On
+                    MarkerColor          #ff0000
+                    GroundTrackColor     #ff0000
+                    SwathColor           #ff0000
+                    LabelColor           #ff0000
+                    LineStyle            0
+                    LineWidth            1.000000
+                    MarkerStyle          4
+                    FontStyle            0
+                    SwathLineStyle       0
+                    SpecSwathLineStyle   1
+                END DropOutAttr
+            END RealTimeAttributes
+        END AttributeData
+
+        BEGIN LeadTrailData
+                GtLeadingType             OnePass
+                GtTrailingType            OnePass
+                OrbitLeadingType          OnePass
+                OrbitTrailingType         OnePass
+        END LeadTrailData
+            BEGIN SaaData
+               ShowSaa             Off
+               ShowSaaFill         Off
+               SaaFillTranslucency 0.700000
+               TrackSaa            On
+               SaaAltitude         500000.000000
+            END SaaData
+            Begin GroundTracks
+                Begin GroundTrack
+                    CentralBody  Earth
+                End GroundTrack
+            End GroundTracks
+        BEGIN EllipseSetGxData
+            BEGIN DefEllipseSetGx
+                ShowStatic     On
+                ShowDynamic    On
+                UseLastDynPos  Off
+                HoldLastDynPos Off
+                ShowName       Off
+                ShowMarker     On
+                MarkerStyle    0
+                LineStyle      0
+                LineWidth      1.000000
+            END DefEllipseSetGx
+        END EllipseSetGxData
+    END Graphics
+    
+    BEGIN ContourGfx
+	ShowContours      Off
+    END ContourGfx
+    
+    BEGIN Contours
+	ActiveContourType Radar Cross Section
+
+	BEGIN ContourSet Radar Cross Section
+		Altitude          0.000000e+00
+		ShowAtAltitude    Off
+		Projected         On
+		Relative          On
+		ShowLabels        Off
+		LineWidth         1.000000
+		DecimalDigits     1
+		ColorRamp         On
+		ColorRampStartColor   #ff0000
+		ColorRampEndColor     #0000ff
+		BEGIN ContourDefinition
+		BEGIN CntrAntAzEl
+			BEGIN AzElPattern
+				BEGIN AzElPatternDef
+					SetResolutionTogether 0
+					CoordinateSystem 0
+					NumAzPoints      360
+					AzimuthRes       1.002786
+					MinAzimuth       -180.000000
+					MaxAzimuth       180.000000
+					NumElPoints      90
+					ElevationRes     2.022472
+					MinElevation     0.000000
+					MaxElevation     180.000000
+				END AzElPatternDef
+			END AzElPattern
+		END CntrAntAzEl
+		BEGIN RCSContour
+			Frequency 2997924580.000000
+			ComputeType 0
+		END RCSContour
+		END ContourDefinition
+	END ContourSet
+    END Contours
+    
+    BEGIN VO
+    END VO
+    
+    BEGIN 3dVolume
+        ActiveVolumeType  Radar Cross Section
+
+        BEGIN VolumeSet Radar Cross Section
+            Scale 100.000000
+            NumericGainOffset 1.000000
+            Frequency 14500000000.000000
+            ShowAsWireframe 0
+				BEGIN AzElPatternDef
+					SetResolutionTogether 0
+					CoordinateSystem 0
+					NumAzPoints      50
+					AzimuthRes       7.346939
+					MinAzimuth       -180.000000
+					MaxAzimuth       180.000000
+					NumElPoints      50
+					ElevationRes     3.673469
+					MinElevation     0.000000
+					MaxElevation     180.000000
+				END AzElPatternDef
+        END VolumeSet
+        BEGIN VolumeGraphics
+            ShowContours    No
+            ShowVolume No
+        END VolumeGraphics
+    END 3dVolume
+    
+    BEGIN DIS
+
+		Begin Input
+
+
+		End Input
+
+
+		Begin Output
+
+			Enable                     Off
+			ForceID                    1
+			EntityID                   0:0:0
+			PriEntityType              0:0:0:0:0:0:0
+			AltEntityType              0:0:0:0:0:0:0
+			DistanceThresh             1.000000
+
+		End Output
+
+    END DIS
+
+END Extensions
+
+BEGIN SubObjects
+
+END SubObjects
+
+END Satellite
+
