@@ -1,0 +1,61 @@
+{
+ "startTimeUtc": "2026-12-22T00:00:00Z",
+ "endTimeUtc": "2026-12-22T00:30:00Z",
+ "coarseStepSec": 60,
+ "fineStepSec": 1,
+ "satellites": [
+  {
+   "satelliteId": "A0176",
+   "name": "A0176-T30解析六根数",
+   "elements": {
+    "modelType": "KEPLER_6",
+    "semiMajorAxisM": 7532009.05282779,
+    "eccentricity": 0.0006635,
+    "inclinationDeg": 64.79,
+    "raanDeg": 292.3853,
+    "argumentOfPerigeeDeg": 309.0903,
+    "meanAnomalyDeg": 50.9536,
+    "epochUtc": "2026-12-21T22:54:58.137984Z"
+   },
+   "payloads": [
+    {
+     "payloadId": "P-SPACE",
+     "payloadName": "对空统一约束",
+     "payloadType": "SPACE",
+     "minDistanceKm": 500,
+     "maxDistanceKm": 12000,
+     "azimuthMinDeg": null,
+     "azimuthMaxDeg": null,
+     "elevationMinDeg": -60,
+     "elevationMaxDeg": 60,
+     "angleRateDegPerSec": 1.0,
+     "sunAvoidHalfAngleDeg": 30,
+     "startupAngleRateDegPerSec": null
+    },
+    {
+     "payloadId": "P-GROUND",
+     "payloadName": "对地约束",
+     "payloadType": "GROUND",
+     "minDistanceKm": 0,
+     "maxDistanceKm": 2500,
+     "azimuthMinDeg": null,
+     "azimuthMaxDeg": null,
+     "elevationMinDeg": -85,
+     "elevationMaxDeg": -10,
+     "angleRateDegPerSec": 0.5,
+     "sunAvoidHalfAngleDeg": 20,
+     "startupAngleRateDegPerSec": null
+    }
+   ]
+  }
+ ],
+ "targets": [
+  {
+   "targetId": "M-HONOLULU",
+   "name": "弹道-北京至夏威夷",
+   "type": "MISSILE",
+   "trajectoryPath": "G:/5-YG/space-ground-visible/verification/T30/stk-accuracy-20261222/ballistic-input/beijing_to_honolulu.csv",
+   "launchTimeUtc": "2026-12-22T00:00:00Z"
+  }
+ ]
+}

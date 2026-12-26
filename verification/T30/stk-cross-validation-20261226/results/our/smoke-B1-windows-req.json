@@ -1,0 +1,69 @@
+{
+ "startTimeUtc": "2026-12-22T00:00:00Z",
+ "endTimeUtc": "2026-12-22T00:15:00Z",
+ "coarseStepSec": 60,
+ "fineStepSec": 1,
+ "satellites": [
+  {
+   "satelliteId": "D-SAT",
+   "name": "D-SAT六根数星",
+   "elements": {
+    "modelType": "KEPLER_6",
+    "semiMajorAxisM": 7530612,
+    "eccentricity": 0.00085,
+    "inclinationDeg": 64.8,
+    "raanDeg": 120,
+    "argumentOfPerigeeDeg": 270,
+    "meanAnomalyDeg": 30,
+    "epochUtc": "2026-12-22T00:00:00Z"
+   },
+   "payloads": [
+    {
+     "payloadId": "P-SPACE",
+     "payloadName": "对空统一约束",
+     "payloadType": "SPACE",
+     "minDistanceKm": 500,
+     "maxDistanceKm": 12000,
+     "azimuthMinDeg": null,
+     "azimuthMaxDeg": null,
+     "elevationMinDeg": -60,
+     "elevationMaxDeg": 60,
+     "angleRateDegPerSec": 0.3,
+     "sunAvoidHalfAngleDeg": 30,
+     "startupAngleRateDegPerSec": null
+    },
+    {
+     "payloadId": "P-GROUND",
+     "payloadName": "对地约束",
+     "payloadType": "GROUND",
+     "minDistanceKm": 0,
+     "maxDistanceKm": 2500,
+     "azimuthMinDeg": null,
+     "azimuthMaxDeg": null,
+     "elevationMinDeg": -85,
+     "elevationMaxDeg": -10,
+     "angleRateDegPerSec": 0.5,
+     "sunAvoidHalfAngleDeg": 20,
+     "startupAngleRateDegPerSec": null
+    }
+   ]
+  }
+ ],
+ "targets": [
+  {
+   "targetId": "M-URUMQI",
+   "name": "弹道-北京至乌鲁木齐",
+   "type": "MISSILE",
+   "trajectoryPath": "G:/5-YG/space-ground-visible/verification/T30/stk-accuracy-20261222/ballistic-input/beijing_to_urumqi.csv",
+   "launchTimeUtc": "2026-12-22T00:00:00Z"
+  },
+  {
+   "targetId": "G-URUMQI",
+   "name": "地面点-乌鲁木齐",
+   "type": "GROUND",
+   "longitudeDeg": 87.58,
+   "latitudeDeg": 43.83,
+   "heightM": 800
+  }
+ ]
+}
