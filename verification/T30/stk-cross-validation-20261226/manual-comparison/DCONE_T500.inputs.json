@@ -1,0 +1,113 @@
+{
+  "alignmentNotes": [
+    "窗数差 1（软件 1 / STK 0），无匹配窗、边界差 N/A；归因闭环：贴环形锥内边界临界窗 × 两侧系统性传播差 +0.48°~+0.51°（软件 KEPLER_6 J2 RK4 vs STK J2Perturbation Step 60 s，D-prop 同族），见 STK07-offset-compare.md §4",
+    "STK 侧 v9 装载方法：卫星对象承载 stk.v.5.0 + DistanceUnit Kilometers 的 .e（历元 +500 s，数据行与 offset-0 版逐行相同），DP 单位校验通过（STK07-offset-compare.md §2）"
+  ],
+  "analysisWindowUtc": {
+    "end": "2026-12-22T00:00:00.000Z",
+    "start": "2026-12-22T00:00:00.000Z",
+    "stkScenarioPeriodUtc": [
+      "2026-12-22T00:00:00.000Z",
+      "2026-12-22T02:00:00.000Z"
+    ],
+    "timeSystem": "UTC"
+  },
+  "commonInputs": {
+    "observer": {
+      "kind": "六根数卫星（KEPLER_6，J2_NUMERICAL）",
+      "name": "A0176",
+      "satelliteId": "A0176",
+      "stkObject": "A0176_DCONE"
+    },
+    "propagator": {
+      "software": "KEPLER_6 六根数 → J2_NUMERICAL（⑥链路 orbitModel=J2_NUMERICAL）",
+      "stk": "J2Perturbation（HPOP J2，Step 60 s）；DCONE_T500 目标为卫星对象承载外部 .e 星历（v9）"
+    },
+    "target": {
+      "baseLaunchUTC": "2026/12/22 00:00:00.000",
+      "csvPath": "G:/5-YG/space-ground-visible/verification/T30/stk-accuracy-20261222/ballistic-input/beijing_to_honolulu.csv",
+      "kind": "弹道目标（弹道 CSV 的 ECI J2000 轨迹）",
+      "launchUTC": "2026/12/22 00:08:20.000",
+      "name": "弹道-北京至夏威夷",
+      "stkEphemerisFile": "results/stk/missile-honolulu-t500-clean50.e",
+      "stkObject": "MIS_HONOLULU_T500_EPH",
+      "targetId": "M-HONOLULU"
+    }
+  },
+  "csvPath": "D",
+  "group": "DCONE_T500",
+  "key": "DCONE_T500",
+  "ourFile": "DCONE_T500.our.json",
+  "pairId": "DCONE_T500",
+  "references": [
+    "STK07-offset-compare.md",
+    "results/stk/STK07_DCONE_T500.txt",
+    "results/stk/missile-honolulu-t500-clean50.e",
+    "results/our/STK07-D-honolulu-t500-req.json",
+    "results/our/STK07-D-honolulu-t500-resp.json",
+    "results/stk/stk07-geom-probe.json",
+    "results/stk/stk07-t500-summary.json"
+  ],
+  "software": {
+    "constraint": {
+      "payload": {
+        "maxDetectRangeKm": 0,
+        "payloadId": "DSAT-AIR",
+        "payloadName": "对空监视",
+        "payloadType": "对空监视",
+        "sunExclusionAngleDeg": 45
+      },
+      "source": "results/our/STK03-D-*-req.json / STK07-D-honolulu-t500-req.json + 响应 visibilityConstraint 回显",
+      "visibilityConstraintEcho": {
+        "halfConeAngleDeg": null,
+        "innerConeAngleDeg": 59.0,
+        "maxDetectRangeKm": 0.0,
+        "outerConeAngleDeg": 79.0,
+        "payloadType": "对空监视",
+        "simpleConeHalfAngleDeg": null,
+        "sunExclusionAngleDeg": 45.0
+      }
+    },
+    "extraction": {
+      "launchTimeUtc": "2026/12/22 00:08:20.000",
+      "offsetSecond": 500,
+      "responseFile": "STK07-D-honolulu-t500-resp.json"
+    },
+    "interface": {
+      "endpoint": "POST /api/orbit/visibility/search",
+      "no": "⑥",
+      "page": "BallisticPayloadConfigurationView.vue"
+    },
+    "params": {
+      "note": "⑥弹道链无显式时间窗字段；本对取偏移扫描中 offset=500 档（发射 2026-12-22T00:08:20Z）",
+      "numCalculations": 11,
+      "orbitModel": "J2_NUMERICAL",
+      "startOffsetSec": -500,
+      "stepSizeSec": 100,
+      "targetSampleStepSec": 1.0
+    },
+    "requestFile": "results/our/STK07-D-honolulu-t500-req.json",
+    "requestWindowUtc": {
+      "end": "2026-12-22T00:00:00.000Z",
+      "start": "2026-12-22T00:00:00.000Z"
+    },
+    "responseFile": "results/our/STK07-D-honolulu-t500-resp.json"
+  },
+  "source": {
+    "csvRow": "对比数据.csv",
+    "generatedBy": "scripts/stk08_build_manual_pack.py"
+  },
+  "stk": {
+    "computedUtc": "2026-12-26T18:39:23Z",
+    "constraintReadback": "results/stk/stk04-constraints-sc2.json（运行时回读）",
+    "constraintsHeader": "ElevationAngle Min 11 / Max 31 deg (ring-cone band [59,79] deg from nadir via elev=90-theta); LOSSunExclusion 45 deg; Range unlimited",
+    "exportFile": "results/stk/STK07_DCONE_T500.txt",
+    "observerObject": "A0176_DCONE",
+    "pairHeader": "A0176_DCONE -> MIS_HONOLULU_T500_EPH (satellite object carrying the ballistic .e J2000 ephemeris rows; geometrically identical to a missile target)",
+    "scenarioFile": "results/stk/stk-save/scenario-2-ground.sc",
+    "targetObject": "MIS_HONOLULU_T500_EPH",
+    "v9Method": "卫星对象承载 stk.v.5.0 + DistanceUnit Kilometers 的 results/stk/missile-honolulu-t500-clean50.e（历元 +500 s，数据行与 offset-0 版逐行相同），DP 单位校验通过；场景 stk-save/scenario-2-ground.sc 加载不改（STK07-offset-compare.md §2）",
+    "windowsHeader": 0
+  },
+  "stkFile": "DCONE_T500.stk.txt"
+}

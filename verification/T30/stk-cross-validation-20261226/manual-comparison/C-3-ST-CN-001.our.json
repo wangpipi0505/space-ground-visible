@@ -1,0 +1,97 @@
+{
+  "constraintMode": "站仰角5/90（软件 minElevationDeg=10 半角换算）；STK 起点+300s 对齐 preGuard，终点不移",
+  "csvPath": "C",
+  "csvRemark": "",
+  "csvRow": {
+    "1:1匹配窗数": "7",
+    "STK窗数(移位后)": "7",
+    "平均|边界差|s": "0.712",
+    "最大边界差s": "1.066",
+    "窗数一致": "Y",
+    "软件总时长s": "3704.0",
+    "软件窗数": "7",
+    "重叠率IoU": "0.9978"
+  },
+  "detailDoc": "对比明细.md#C-3-ST-CN-001",
+  "extraction": {
+    "preGuardSec": 300
+  },
+  "group": "C",
+  "interface": {
+    "endpoint": "POST /api/v1/space/downlink/plan",
+    "no": "③",
+    "page": "规划工作台（DownlinkPlanningStep / SatelliteStationLinkPanel）"
+  },
+  "key": "C-3-ST-CN-001",
+  "observer": {
+    "softwareName": "CZ-8A R/B(id3)",
+    "stkObject": "CZ8A_RB_A2"
+  },
+  "pairId": "C-3-ST-CN-001",
+  "responseFile": "results/our/STK03-C-24h-resp.json",
+  "target": {
+    "name": "喀什",
+    "softwareId": "ST-CN-001",
+    "stkObject": "ST_KASHI"
+  },
+  "totalDurationSec": 3704.0,
+  "windowCount": 7,
+  "windows": [
+    {
+      "durationSec": 309.0,
+      "endEpochSec": 1798338980.0,
+      "endUtc": "2026-12-27T02:36:20.000Z",
+      "index": 1,
+      "startEpochSec": 1798338671.0,
+      "startUtc": "2026-12-27T02:31:11.000Z"
+    },
+    {
+      "durationSec": 601.0,
+      "endEpochSec": 1798345697.0,
+      "endUtc": "2026-12-27T04:28:17.000Z",
+      "index": 2,
+      "startEpochSec": 1798345096.0,
+      "startUtc": "2026-12-27T04:18:16.000Z"
+    },
+    {
+      "durationSec": 601.0,
+      "endEpochSec": 1798352342.0,
+      "endUtc": "2026-12-27T06:19:02.000Z",
+      "index": 3,
+      "startEpochSec": 1798351741.0,
+      "startUtc": "2026-12-27T06:09:01.000Z"
+    },
+    {
+      "durationSec": 591.0,
+      "endEpochSec": 1798359040.0,
+      "endUtc": "2026-12-27T08:10:40.000Z",
+      "index": 4,
+      "startEpochSec": 1798358449.0,
+      "startUtc": "2026-12-27T08:00:49.000Z"
+    },
+    {
+      "durationSec": 669.0,
+      "endEpochSec": 1798365775.0,
+      "endUtc": "2026-12-27T10:02:55.000Z",
+      "index": 5,
+      "startEpochSec": 1798365106.0,
+      "startUtc": "2026-12-27T09:51:46.000Z"
+    },
+    {
+      "durationSec": 669.0,
+      "endEpochSec": 1798372406.0,
+      "endUtc": "2026-12-27T11:53:26.000Z",
+      "index": 6,
+      "startEpochSec": 1798371737.0,
+      "startUtc": "2026-12-27T11:42:17.000Z"
+    },
+    {
+      "durationSec": 264.0,
+      "endEpochSec": 1798378760.0,
+      "endUtc": "2026-12-27T13:39:20.000Z",
+      "index": 7,
+      "startEpochSec": 1798378496.0,
+      "startUtc": "2026-12-27T13:34:56.000Z"
+    }
+  ]
+}

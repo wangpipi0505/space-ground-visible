@@ -1,0 +1,102 @@
+{
+  "alignmentNotes": [
+    "STK 侧仅偏移 0（.e 固定发射 2026-12-22T00:00Z）；软件 T+500 的一窗属 D-offset 偏差，单列为本包 DCONE_T500 条目（测试报告.md §8.2）",
+    "STK 环形锥以仰角带表达：ElevationAngle Min 11 / Max 31 deg = 天底角 θ∈[59,79]°（换算 elev=90°−θ，scenario-manifest.json D_ringCone.constraints）"
+  ],
+  "analysisWindowUtc": {
+    "end": "2026-12-22T00:00:00.000Z",
+    "start": "2026-12-22T00:00:00.000Z",
+    "stkScenarioPeriodUtc": [
+      "2026-12-22T00:00:00.000Z",
+      "2026-12-22T02:00:00.000Z"
+    ],
+    "timeSystem": "UTC"
+  },
+  "commonInputs": {
+    "observer": {
+      "kind": "六根数卫星（KEPLER_6，J2_NUMERICAL）",
+      "name": "A0176",
+      "satelliteId": "A0176",
+      "stkObject": "A0176_DCONE"
+    },
+    "propagator": {
+      "software": "KEPLER_6 六根数 → J2_NUMERICAL（⑥链路 orbitModel=J2_NUMERICAL）",
+      "stk": "J2Perturbation（HPOP J2，Step 60 s）；DCONE_T500 目标为卫星对象承载外部 .e 星历（v9）"
+    },
+    "target": {
+      "baseLaunchUTC": "2026/12/22 00:00:00.000",
+      "csvPath": "G:/5-YG/space-ground-visible/verification/T30/stk-accuracy-20261222/ballistic-input/beijing_to_honolulu.csv",
+      "kind": "弹道目标（弹道 CSV 的 ECI J2000 轨迹）",
+      "launchUTC": "2026/12/22 00:00:00.000",
+      "name": "弹道-北京至夏威夷",
+      "stkEphemerisFile": "results/stk/missile-honolulu.e",
+      "stkObject": "MISSILE_HONOLULU",
+      "targetId": "M-HONOLULU"
+    }
+  },
+  "csvPath": "D",
+  "group": "DCONE",
+  "key": "D-A0176-MISSILE_HONOLULU",
+  "ourFile": "D-A0176-MISSILE_HONOLULU.our.json",
+  "pairId": "D-A0176-MISSILE_HONOLULU",
+  "software": {
+    "constraint": {
+      "payload": {
+        "maxDetectRangeKm": 0,
+        "payloadId": "DSAT-AIR",
+        "payloadName": "对空监视",
+        "payloadType": "对空监视",
+        "sunExclusionAngleDeg": 45
+      },
+      "source": "results/our/STK03-D-*-req.json / STK07-D-honolulu-t500-req.json + 响应 visibilityConstraint 回显",
+      "visibilityConstraintEcho": {
+        "halfConeAngleDeg": null,
+        "innerConeAngleDeg": 59.0,
+        "maxDetectRangeKm": 0.0,
+        "outerConeAngleDeg": 79.0,
+        "payloadType": "对空监视",
+        "simpleConeHalfAngleDeg": null,
+        "sunExclusionAngleDeg": 45.0
+      }
+    },
+    "extraction": {
+      "launchTimeUtc": "2026/12/22 00:00:00.000",
+      "offsetSecond": 0,
+      "responseFile": "STK03-D-honolulu-resp.json"
+    },
+    "interface": {
+      "endpoint": "POST /api/orbit/visibility/search",
+      "no": "⑥",
+      "page": "BallisticPayloadConfigurationView.vue"
+    },
+    "params": {
+      "note": "⑥弹道链无显式时间窗字段，以 referenceUtc（发射基准）+ 弹道时长 + 偏移扫描为覆盖范围",
+      "numCalculations": 11,
+      "orbitModel": "J2_NUMERICAL",
+      "startOffsetSec": -500,
+      "stepSizeSec": 100,
+      "targetSampleStepSec": 1.0
+    },
+    "requestFile": "results/our/STK03-D-honolulu-req.json",
+    "requestWindowUtc": {
+      "end": "2026-12-22T00:00:00.000Z",
+      "start": "2026-12-22T00:00:00.000Z"
+    },
+    "responseFile": "results/our/STK03-D-honolulu-resp.json"
+  },
+  "source": {
+    "csvRow": "对比数据.csv",
+    "generatedBy": "scripts/stk08_build_manual_pack.py"
+  },
+  "stk": {
+    "computedUtc": "2026-12-26T16:18:12Z",
+    "constraintReadback": "results/stk/stk04-constraints-sc2.json（运行时回读）",
+    "constraintsHeader": "ElevationAngle Min 11 / Max 31 deg (ring-cone band [59,79] deg from nadir via elev=90-theta); LOSSunExclusion 45 deg; Range unlimited",
+    "exportFile": "results/stk/STK04_DCONE_A0176_DCONE__MISSILE_HONOLULU.txt",
+    "observerObject": "A0176_DCONE",
+    "pairHeader": "A0176_DCONE -> MISSILE_HONOLULU",
+    "scenarioFile": "results/stk/stk-save/scenario-2-ground.sc",
+    "targetObject": "MISSILE_HONOLULU"
+  },
+  "stkFile": "D-A0176-MISSILE_HONOLULU.stk.txt"
+}

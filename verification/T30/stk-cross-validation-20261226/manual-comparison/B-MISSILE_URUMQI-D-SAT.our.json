@@ -1,0 +1,40 @@
+{
+  "constraintMode": "统一约束（同 A2），弹道 .e 星历 launch 00:00",
+  "csvPath": "B",
+  "csvRemark": "",
+  "csvRow": {
+    "1:1匹配窗数": "0",
+    "STK窗数(移位后)": "0",
+    "平均|边界差|s": "",
+    "最大边界差s": "",
+    "窗数一致": "Y",
+    "软件总时长s": "0",
+    "软件窗数": "0",
+    "重叠率IoU": "1.0"
+  },
+  "detailDoc": "对比明细.md#B-MISSILE_URUMQI-D-SAT",
+  "extraction": {
+    "payloadFilter": "SPACE"
+  },
+  "group": "BMISSILE",
+  "interface": {
+    "endpoint": "POST /api/v1/space/visibility-windows",
+    "no": "②",
+    "page": "TargetVisibilityWindowsView.vue"
+  },
+  "key": "B-MISSILE_URUMQI-D-SAT",
+  "observer": {
+    "softwareName": "D-SAT",
+    "stkObject": "DSAT_BSPACE"
+  },
+  "pairId": "B-MISSILE_URUMQI-D-SAT",
+  "responseFile": "results/our/STK03-B1-3sat-resp.json",
+  "target": {
+    "name": "弹道-北京至乌鲁木齐",
+    "softwareId": "M-URUMQI",
+    "stkObject": "MISSILE_URUMQI"
+  },
+  "totalDurationSec": 0,
+  "windowCount": 0,
+  "windows": []
+}

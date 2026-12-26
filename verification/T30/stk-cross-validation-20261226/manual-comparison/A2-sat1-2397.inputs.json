@@ -1,0 +1,106 @@
+{
+  "alignmentNotes": [
+    "D-sun：两侧本影豁免语义差已登记（对比数据.csv A2 约束口径注、测试报告.md §4.3）",
+    "软件窗界为 1 s 采样整秒，STK 窗界为连续传播毫秒值；逐窗对照按 Δ=STK−软件 秒差读取"
+  ],
+  "analysisWindowUtc": {
+    "end": "2026-12-28T00:00:00.000Z",
+    "start": "2026-12-27T00:00:00.000Z",
+    "stkScenarioPeriodUtc": [
+      "2026-12-27T00:00:00.000Z",
+      "2026-12-28T00:00:00.000Z"
+    ],
+    "timeSystem": "UTC"
+  },
+  "commonInputs": {
+    "observer": {
+      "catalogId": 1,
+      "kind": "目录卫星（TLE_SGP4）+ 内联统一约束载荷",
+      "name": "OBJECT B",
+      "stkObject": "OB_B_A2",
+      "tle": {
+        "line1": "1 A0238U 26178B   26222.88891793  .00000041  00000-0  32242-4 0  9996",
+        "line2": "2 A0238  98.5515 297.1908 0013057 270.6124  89.3563 14.30958413   835",
+        "name": "OB_B",
+        "sourceFile": "results/stk/tle/OB_B.tle"
+      }
+    },
+    "propagator": {
+      "software": "目录 TLE → SGP4（Orekit 12.0）",
+      "stk": "场景对象 TLE → SGP4（STK 11，.sc 装载）"
+    },
+    "target": {
+      "catalogId": "2397",
+      "kind": "目录目标（TLE_SGP4）",
+      "name": "CARBSAR",
+      "stkObject": "TGT_CARBSAR_2397",
+      "tle": {
+        "line1": "1 67397U 26004AL  26222.95191653  .00003186  00000-0  15032-3 0  9999",
+        "line2": "2 67397  97.4569 221.4757 0007011 131.5707 228.6130 15.20168053 32081",
+        "name": "TGT_CARBSAR_2397",
+        "sourceFile": "results/stk/tle/TGT_CARBSAR_2397.tle"
+      }
+    }
+  },
+  "csvPath": "A",
+  "group": "A2",
+  "key": "A2-sat1-2397",
+  "ourFile": "A2-sat1-2397.our.json",
+  "pairId": "A2-sat1-2397",
+  "software": {
+    "constraint": {
+      "payload": {
+        "angleRateDegPerSec": 0.3,
+        "azimuthMaxDeg": null,
+        "azimuthMinDeg": null,
+        "elevationMaxDeg": 60,
+        "elevationMinDeg": -60,
+        "maxDistanceKm": 12000,
+        "minDistanceKm": 500,
+        "payloadId": "PAYLOAD-A2",
+        "payloadName": "对空统一约束",
+        "payloadType": "SPACE",
+        "startupAngleRateDegPerSec": null,
+        "sunAvoidHalfAngleDeg": 30
+      },
+      "source": "results/our/STK03-A2-satN-req.json satellites[0].payloads[0]"
+    },
+    "extraction": {
+      "offsetSecond": 0,
+      "payloadId": "PAYLOAD-A2"
+    },
+    "interface": {
+      "endpoint": "POST /api/v1/space/visibility/search",
+      "no": "①",
+      "page": "SpaceWindowSearchView.vue"
+    },
+    "params": {
+      "coarseStepSec": 60,
+      "fineStepSec": 1,
+      "numCalculations": 1,
+      "startOffsetSec": 0,
+      "stepSizeSec": 3600
+    },
+    "requestFile": "results/our/STK03-A2-sat1-req.json",
+    "requestWindowUtc": {
+      "end": "2026-12-28T00:00:00.000Z",
+      "start": "2026-12-27T00:00:00.000Z"
+    },
+    "responseFile": "results/our/STK03-A2-sat1-resp.json"
+  },
+  "source": {
+    "csvRow": "对比数据.csv",
+    "generatedBy": "scripts/stk08_build_manual_pack.py"
+  },
+  "stk": {
+    "computedUtc": "2026-12-26T16:16:32Z",
+    "constraintReadback": "results/stk/stk04-constraints-sc1.json（运行时回读）",
+    "constraintsHeader": "Range Min 500 / Max 12000 km; ElevationAngle Min -60 / Max 60 deg; AngularRate Max 0.3 deg/s (EnableMin=false); LOSSunExclusion 30 deg",
+    "exportFile": "results/stk/STK04_A2_OB_B_A2__TGT_CARBSAR_2397.txt",
+    "observerObject": "OB_B_A2",
+    "pairHeader": "OB_B_A2 -> TGT_CARBSAR_2397",
+    "scenarioFile": "results/stk/stk-save/scenario-1-space.sc",
+    "targetObject": "TGT_CARBSAR_2397"
+  },
+  "stkFile": "A2-sat1-2397.stk.txt"
+}

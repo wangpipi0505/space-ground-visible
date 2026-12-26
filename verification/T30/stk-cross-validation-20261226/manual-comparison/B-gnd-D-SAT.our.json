@@ -1,0 +1,49 @@
+{
+  "constraintMode": "对地约束 Range≤2500/俯仰[-85,-10]/ω<0.5/太阳20",
+  "csvPath": "B",
+  "csvRemark": "软件另有 P-SPACE×G-URUMQI 2 窗（俯仰[-60,60]宽口径），本轮 STK 未建该口径 Access 对",
+  "csvRow": {
+    "1:1匹配窗数": "1",
+    "STK窗数(移位后)": "1",
+    "平均|边界差|s": "6.564",
+    "最大边界差s": "6.564",
+    "窗数一致": "Y",
+    "软件总时长s": "112.0",
+    "软件窗数": "1",
+    "重叠率IoU": "0.9137"
+  },
+  "detailDoc": "对比明细.md#B-gnd-D-SAT",
+  "extraction": {
+    "payloadFilter": "GROUND"
+  },
+  "group": "BGPOINT",
+  "interface": {
+    "endpoint": "POST /api/v1/space/visibility-windows",
+    "no": "②",
+    "page": "TargetVisibilityWindowsView.vue"
+  },
+  "key": "B-gnd-D-SAT",
+  "observer": {
+    "softwareName": "D-SAT",
+    "stkObject": "DSAT_BGROUND"
+  },
+  "pairId": "B-gnd-D-SAT",
+  "responseFile": "results/our/STK03-B3-DSAT-resp.json",
+  "target": {
+    "name": "地面点-乌鲁木齐",
+    "softwareId": "G-URUMQI",
+    "stkObject": "G_URUMQI"
+  },
+  "totalDurationSec": 112.0,
+  "windowCount": 1,
+  "windows": [
+    {
+      "durationSec": 112.0,
+      "endEpochSec": 1797900059.0,
+      "endUtc": "2026-12-22T00:40:59.000Z",
+      "index": 1,
+      "startEpochSec": 1797899947.0,
+      "startUtc": "2026-12-22T00:39:07.000Z"
+    }
+  ]
+}

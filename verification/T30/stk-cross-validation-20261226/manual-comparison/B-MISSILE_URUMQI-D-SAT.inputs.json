@@ -1,0 +1,92 @@
+{
+  "alignmentNotes": [
+    "两侧同 0 窗（同 0 对照样本，测试报告.md §3）；STK 侧导弹对象保存为 Rocket 传播器、弹道 .e 未被持久化（STK07-offset-compare.md §2 铁证 build/MISSILE_URUMQI.mi），证据力降级为“两侧同 0”，建议按 v9 方法复跑（STK07-offset-compare.md §5.3 遗留）"
+  ],
+  "analysisWindowUtc": {
+    "end": "2026-12-22T00:15:00.000Z",
+    "start": "2026-12-22T00:00:00.000Z",
+    "stkScenarioPeriodUtc": [
+      "2026-12-22T00:00:00.000Z",
+      "2026-12-22T02:00:00.000Z"
+    ],
+    "timeSystem": "UTC"
+  },
+  "commonInputs": {
+    "observer": {
+      "kind": "六根数卫星（KEPLER_6，J2_RK4）",
+      "name": "D-SAT六根数星",
+      "satelliteId": "D-SAT",
+      "stkObject": "DSAT_BSPACE"
+    },
+    "propagator": {
+      "software": "KEPLER_6 六根数 → J2_RK4（Orekit 12.0，②链路 propagationMode=J2_RK4）",
+      "stk": "J2Perturbation（HPOP J2，Step 60 s，scenario-manifest/STK04 场景装载口径）"
+    },
+    "target": {
+      "csvPath": "G:/5-YG/space-ground-visible/verification/T30/stk-accuracy-20261222/ballistic-input/beijing_to_urumqi.csv",
+      "kind": "弹道目标（弹道 CSV 的 ECI J2000 轨迹）",
+      "launchTimeUtc": "2026-12-22T00:00:00Z",
+      "name": "弹道-北京至乌鲁木齐",
+      "stkEphemerisFile": "results/stk/missile-urumqi.e",
+      "stkObject": "MISSILE_URUMQI",
+      "targetId": "M-URUMQI"
+    }
+  },
+  "csvPath": "B",
+  "group": "BMISSILE",
+  "key": "B-MISSILE_URUMQI-D-SAT",
+  "ourFile": "B-MISSILE_URUMQI-D-SAT.our.json",
+  "pairId": "B-MISSILE_URUMQI-D-SAT",
+  "software": {
+    "constraint": {
+      "payload": {
+        "angleRateDegPerSec": 0.3,
+        "azimuthMaxDeg": null,
+        "azimuthMinDeg": null,
+        "elevationMaxDeg": 60,
+        "elevationMinDeg": -60,
+        "maxDistanceKm": 12000,
+        "minDistanceKm": 500,
+        "payloadId": "P-SPACE",
+        "payloadName": "对空统一约束",
+        "payloadType": "SPACE",
+        "startupAngleRateDegPerSec": null,
+        "sunAvoidHalfAngleDeg": 30
+      },
+      "source": "results/our/STK03-B*-req.json satellites[0].payloads[]"
+    },
+    "extraction": {
+      "payloadFilter": "SPACE"
+    },
+    "interface": {
+      "endpoint": "POST /api/v1/space/visibility-windows",
+      "no": "②",
+      "page": "TargetVisibilityWindowsView.vue"
+    },
+    "params": {
+      "coarseStepSec": 60,
+      "fineStepSec": 1
+    },
+    "requestFile": "results/our/STK03-B1-3sat-req.json",
+    "requestWindowUtc": {
+      "end": "2026-12-22T00:15:00.000Z",
+      "start": "2026-12-22T00:00:00.000Z"
+    },
+    "responseFile": "results/our/STK03-B1-3sat-resp.json"
+  },
+  "source": {
+    "csvRow": "对比数据.csv",
+    "generatedBy": "scripts/stk08_build_manual_pack.py"
+  },
+  "stk": {
+    "computedUtc": "2026-12-26T16:18:12Z",
+    "constraintReadback": "results/stk/stk04-constraints-sc2.json（运行时回读）",
+    "constraintsHeader": "Range Min 500 / Max 12000 km; ElevationAngle Min -60 / Max 60 deg; AngularRate Max 0.3 deg/s (EnableMin=false); LOSSunExclusion 30 deg",
+    "exportFile": "results/stk/STK04_BMISSILE_DSAT_BSPACE__MISSILE_URUMQI.txt",
+    "observerObject": "DSAT_BSPACE",
+    "pairHeader": "DSAT_BSPACE -> MISSILE_URUMQI",
+    "scenarioFile": "results/stk/stk-save/scenario-2-ground.sc",
+    "targetObject": "MISSILE_URUMQI"
+  },
+  "stkFile": "B-MISSILE_URUMQI-D-SAT.stk.txt"
+}

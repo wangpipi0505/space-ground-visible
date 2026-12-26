@@ -1,0 +1,97 @@
+{
+  "constraintMode": "统一约束（同 A2）",
+  "csvPath": "B",
+  "csvRemark": "软件另有 P-GROUND×蓝方星 4 窗，本轮 STK 未建该口径 Access 对（见报告待补）",
+  "csvRow": {
+    "1:1匹配窗数": "4",
+    "STK窗数(移位后)": "5",
+    "平均|边界差|s": "3.064",
+    "最大边界差s": "4.843",
+    "窗数一致": "N",
+    "软件总时长s": "1808.0",
+    "软件窗数": "7",
+    "重叠率IoU": "0.9881"
+  },
+  "detailDoc": "对比明细.md#B-blue-D-SAT",
+  "extraction": {
+    "payloadFilter": "SPACE"
+  },
+  "group": "BBLUE",
+  "interface": {
+    "endpoint": "POST /api/v1/space/visibility-windows",
+    "no": "②",
+    "page": "TargetVisibilityWindowsView.vue"
+  },
+  "key": "B-blue-D-SAT",
+  "observer": {
+    "softwareName": "D-SAT",
+    "stkObject": "DSAT_BSPACE"
+  },
+  "pairId": "B-blue-D-SAT",
+  "responseFile": "results/our/STK03-B3-DSAT-resp.json",
+  "target": {
+    "name": "蓝方星-CARBSAR",
+    "softwareId": "BLUE-2397(CARBSAR)",
+    "stkObject": "CARBSAR_COPY"
+  },
+  "totalDurationSec": 1808.0,
+  "windowCount": 7,
+  "windows": [
+    {
+      "durationSec": 99.0,
+      "endEpochSec": 1797897699.0,
+      "endUtc": "2026-12-22T00:01:39.000Z",
+      "index": 1,
+      "startEpochSec": 1797897600.0,
+      "startUtc": "2026-12-22T00:00:00.000Z"
+    },
+    {
+      "durationSec": 56.0,
+      "endEpochSec": 1797899768.0,
+      "endUtc": "2026-12-22T00:36:08.000Z",
+      "index": 2,
+      "startEpochSec": 1797899712.0,
+      "startUtc": "2026-12-22T00:35:12.000Z"
+    },
+    {
+      "durationSec": 14.0,
+      "endEpochSec": 1797899782.0,
+      "endUtc": "2026-12-22T00:36:22.000Z",
+      "index": 3,
+      "startEpochSec": 1797899768.0,
+      "startUtc": "2026-12-22T00:36:08.000Z"
+    },
+    {
+      "durationSec": 358.0,
+      "endEpochSec": 1797900140.0,
+      "endUtc": "2026-12-22T00:42:20.000Z",
+      "index": 4,
+      "startEpochSec": 1797899782.0,
+      "startUtc": "2026-12-22T00:36:22.000Z"
+    },
+    {
+      "durationSec": 430.0,
+      "endEpochSec": 1797900752.0,
+      "endUtc": "2026-12-22T00:52:32.000Z",
+      "index": 5,
+      "startEpochSec": 1797900322.0,
+      "startUtc": "2026-12-22T00:45:22.000Z"
+    },
+    {
+      "durationSec": 429.0,
+      "endEpochSec": 1797903174.0,
+      "endUtc": "2026-12-22T01:32:54.000Z",
+      "index": 6,
+      "startEpochSec": 1797902745.0,
+      "startUtc": "2026-12-22T01:25:45.000Z"
+    },
+    {
+      "durationSec": 422.0,
+      "endEpochSec": 1797903782.0,
+      "endUtc": "2026-12-22T01:43:02.000Z",
+      "index": 7,
+      "startEpochSec": 1797903360.0,
+      "startUtc": "2026-12-22T01:36:00.000Z"
+    }
+  ]
+}

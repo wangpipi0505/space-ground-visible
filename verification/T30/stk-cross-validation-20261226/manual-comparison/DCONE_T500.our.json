@@ -1,0 +1,42 @@
+{
+  "constraintMode": "⑥环形锥天底角 [59,79]°（STK 仰角 11/31）+ 太阳回避 45° + 距离不限；发射偏移 T+500",
+  "csvPath": "D",
+  "csvRemark": "STK07 产出：软件 T+500 一窗而 STK 0 窗（D-offset 待补项关闭，STK07-offset-compare.md）",
+  "csvRow": null,
+  "detailDoc": "STK07-offset-compare.md",
+  "extraction": {
+    "launchTimeUtc": "2026/12/22 00:08:20.000",
+    "offsetSecond": 500,
+    "responseFile": "STK07-D-honolulu-t500-resp.json"
+  },
+  "group": "DCONE",
+  "interface": {
+    "endpoint": "POST /api/orbit/visibility/search",
+    "no": "⑥",
+    "page": "BallisticPayloadConfigurationView.vue"
+  },
+  "key": "DCONE_T500",
+  "observer": {
+    "softwareName": "A0176",
+    "stkObject": "A0176_DCONE"
+  },
+  "pairId": "DCONE_T500",
+  "responseFile": "results/our/STK07-D-honolulu-t500-resp.json",
+  "target": {
+    "name": "弹道-北京至夏威夷（T+500 移位）",
+    "softwareId": "M-HONOLULU",
+    "stkObject": "MIS_HONOLULU_T500_EPH"
+  },
+  "totalDurationSec": 177.0,
+  "windowCount": 1,
+  "windows": [
+    {
+      "durationSec": 177.0,
+      "endEpochSec": 1797899771.0,
+      "endUtc": "2026-12-22T00:36:11.000Z",
+      "index": 1,
+      "startEpochSec": 1797899594.0,
+      "startUtc": "2026-12-22T00:33:14.000Z"
+    }
+  ]
+}

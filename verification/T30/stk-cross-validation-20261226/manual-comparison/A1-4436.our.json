@@ -1,0 +1,66 @@
+{
+  "constraintMode": "目录口径 Range1000-4000/俯仰[-4,60]/ω<0.3/太阳90/方位(90,270]",
+  "csvPath": "A",
+  "csvRemark": "STK 未表达方位窗（D-az），STK 为方位超集",
+  "csvRow": {
+    "1:1匹配窗数": "3",
+    "STK窗数(移位后)": "10",
+    "平均|边界差|s": "0.534",
+    "最大边界差s": "0.922",
+    "窗数一致": "N",
+    "软件总时长s": "202.0",
+    "软件窗数": "3",
+    "重叠率IoU": "0.3099"
+  },
+  "detailDoc": "对比明细.md#A1-4436",
+  "extraction": {
+    "offsetSecond": 0,
+    "payloadName": "对空载荷"
+  },
+  "group": "A1",
+  "interface": {
+    "endpoint": "POST /api/v1/space/visibility/search",
+    "no": "①",
+    "page": "SpaceWindowSearchView.vue"
+  },
+  "key": "A1-4436",
+  "observer": {
+    "softwareName": "sat1 OBJECT B",
+    "stkObject": "OB_B_A1"
+  },
+  "pairId": "A1-4436",
+  "responseFile": "results/our/STK03-A1-sat1-resp.json",
+  "target": {
+    "name": "COSMOS 970 DEB",
+    "softwareId": "4436",
+    "stkObject": "TGT_COSMOS_970_DEB_4436"
+  },
+  "totalDurationSec": 202.0,
+  "windowCount": 3,
+  "windows": [
+    {
+      "durationSec": 40.0,
+      "endEpochSec": 1798401906.0,
+      "endUtc": "2026-12-27T20:05:06.000Z",
+      "index": 1,
+      "startEpochSec": 1798401866.0,
+      "startUtc": "2026-12-27T20:04:26.000Z"
+    },
+    {
+      "durationSec": 81.0,
+      "endEpochSec": 1798408089.0,
+      "endUtc": "2026-12-27T21:48:09.000Z",
+      "index": 2,
+      "startEpochSec": 1798408008.0,
+      "startUtc": "2026-12-27T21:46:48.000Z"
+    },
+    {
+      "durationSec": 81.0,
+      "endEpochSec": 1798414255.0,
+      "endUtc": "2026-12-27T23:30:55.000Z",
+      "index": 3,
+      "startEpochSec": 1798414174.0,
+      "startUtc": "2026-12-27T23:29:34.000Z"
+    }
+  ]
+}

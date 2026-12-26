@@ -1,0 +1,74 @@
+{
+  "constraintMode": "统一约束 Range500-12000/俯仰[-60,60]/ω<0.3/太阳30（D-sun 本影豁免差）",
+  "csvPath": "A",
+  "csvRemark": "",
+  "csvRow": {
+    "1:1匹配窗数": "4",
+    "STK窗数(移位后)": "4",
+    "平均|边界差|s": "1.931",
+    "最大边界差s": "5.145",
+    "窗数一致": "Y",
+    "软件总时长s": "7034.0",
+    "软件窗数": "4",
+    "重叠率IoU": "0.9987"
+  },
+  "detailDoc": "对比明细.md#A2-sat1-8639",
+  "extraction": {
+    "offsetSecond": 0,
+    "payloadId": "PAYLOAD-A2"
+  },
+  "group": "A2",
+  "interface": {
+    "endpoint": "POST /api/v1/space/visibility/search",
+    "no": "①",
+    "page": "SpaceWindowSearchView.vue"
+  },
+  "key": "A2-sat1-8639",
+  "observer": {
+    "softwareName": "sat1 OB_B_A2",
+    "stkObject": "OB_B_A2"
+  },
+  "pairId": "A2-sat1-8639",
+  "responseFile": "results/our/STK03-A2-sat1-resp.json",
+  "target": {
+    "name": "AAC-AIS-SAT3",
+    "softwareId": "8639",
+    "stkObject": "TGT_AAC_AIS_SAT3_8639"
+  },
+  "totalDurationSec": 7034.0,
+  "windowCount": 4,
+  "windows": [
+    {
+      "durationSec": 401.0,
+      "endEpochSec": 1798406180.0,
+      "endUtc": "2026-12-27T21:16:20.000Z",
+      "index": 1,
+      "startEpochSec": 1798405779.0,
+      "startUtc": "2026-12-27T21:09:39.000Z"
+    },
+    {
+      "durationSec": 1615.0,
+      "endEpochSec": 1798409806.0,
+      "endUtc": "2026-12-27T22:16:46.000Z",
+      "index": 2,
+      "startEpochSec": 1798408191.0,
+      "startUtc": "2026-12-27T21:49:51.000Z"
+    },
+    {
+      "durationSec": 1365.0,
+      "endEpochSec": 1798412055.0,
+      "endUtc": "2026-12-27T22:54:15.000Z",
+      "index": 3,
+      "startEpochSec": 1798410690.0,
+      "startUtc": "2026-12-27T22:31:30.000Z"
+    },
+    {
+      "durationSec": 3653.0,
+      "endEpochSec": 1798416000.0,
+      "endUtc": "2026-12-28T00:00:00.000Z",
+      "index": 4,
+      "startEpochSec": 1798412347.0,
+      "startUtc": "2026-12-27T22:59:07.000Z"
+    }
+  ]
+}

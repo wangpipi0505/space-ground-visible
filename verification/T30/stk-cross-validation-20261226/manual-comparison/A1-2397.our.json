@@ -1,0 +1,42 @@
+{
+  "constraintMode": "目录口径 Range1000-4000/俯仰[-4,60]/ω<0.3/太阳90/方位(90,270]",
+  "csvPath": "A",
+  "csvRemark": "STK 未表达方位窗（D-az），STK 为方位超集",
+  "csvRow": {
+    "1:1匹配窗数": "0",
+    "STK窗数(移位后)": "0",
+    "平均|边界差|s": "",
+    "最大边界差s": "",
+    "窗数一致": "Y",
+    "软件总时长s": "0",
+    "软件窗数": "0",
+    "重叠率IoU": "1.0"
+  },
+  "detailDoc": "对比明细.md#A1-2397",
+  "extraction": {
+    "offsetSecond": 0,
+    "payloadName": "对空载荷",
+    "zeroWindowNote": "目标无可见弧：①响应仅回显有弧目标，本对 0 窗（与 CSV 软件窗数断言一致）"
+  },
+  "group": "A1",
+  "interface": {
+    "endpoint": "POST /api/v1/space/visibility/search",
+    "no": "①",
+    "page": "SpaceWindowSearchView.vue"
+  },
+  "key": "A1-2397",
+  "observer": {
+    "softwareName": "sat1 OBJECT B",
+    "stkObject": "OB_B_A1"
+  },
+  "pairId": "A1-2397",
+  "responseFile": "results/our/STK03-A1-sat1-resp.json",
+  "target": {
+    "name": "TGT_CARBSAR_2397",
+    "softwareId": "2397",
+    "stkObject": "TGT_CARBSAR_2397"
+  },
+  "totalDurationSec": 0,
+  "windowCount": 0,
+  "windows": []
+}

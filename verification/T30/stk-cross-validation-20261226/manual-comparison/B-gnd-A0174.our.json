@@ -1,0 +1,40 @@
+{
+  "constraintMode": "对地约束 Range≤2500/俯仰[-85,-10]/ω<0.5/太阳20",
+  "csvPath": "B",
+  "csvRemark": "软件另有 P-SPACE×G-URUMQI 0 窗（俯仰[-60,60]宽口径），本轮 STK 未建该口径 Access 对",
+  "csvRow": {
+    "1:1匹配窗数": "0",
+    "STK窗数(移位后)": "0",
+    "平均|边界差|s": "",
+    "最大边界差s": "",
+    "窗数一致": "Y",
+    "软件总时长s": "0",
+    "软件窗数": "0",
+    "重叠率IoU": "1.0"
+  },
+  "detailDoc": "对比明细.md#B-gnd-A0174",
+  "extraction": {
+    "payloadFilter": "GROUND"
+  },
+  "group": "BGPOINT",
+  "interface": {
+    "endpoint": "POST /api/v1/space/visibility-windows",
+    "no": "②",
+    "page": "TargetVisibilityWindowsView.vue"
+  },
+  "key": "B-gnd-A0174",
+  "observer": {
+    "softwareName": "A0174",
+    "stkObject": "A0174_BGROUND"
+  },
+  "pairId": "B-gnd-A0174",
+  "responseFile": "results/our/STK03-B3-A0174-resp.json",
+  "target": {
+    "name": "地面点-乌鲁木齐",
+    "softwareId": "G-URUMQI",
+    "stkObject": "G_URUMQI"
+  },
+  "totalDurationSec": 0,
+  "windowCount": 0,
+  "windows": []
+}

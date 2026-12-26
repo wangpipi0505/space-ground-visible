@@ -1,0 +1,73 @@
+{
+  "constraintMode": "站仰角5/90（软件 minElevationDeg=10 半角换算）；STK 起点+300s 对齐 preGuard，终点不移",
+  "csvPath": "C",
+  "csvRemark": "STK 原始 5 窗中 1 窗起点+300s 后退化（原始弧长<300s，软件 WindowNormalizer 同语义剔除）：05:21:50~05:21:47(-4s)",
+  "csvRow": {
+    "1:1匹配窗数": "4",
+    "STK窗数(移位后)": "4",
+    "平均|边界差|s": "0.607",
+    "最大边界差s": "1.004",
+    "窗数一致": "Y",
+    "软件总时长s": "1383.0",
+    "软件窗数": "4",
+    "重叠率IoU": "0.9975"
+  },
+  "detailDoc": "对比明细.md#C-1-ST-CN-002",
+  "extraction": {
+    "preGuardSec": 300
+  },
+  "group": "C",
+  "interface": {
+    "endpoint": "POST /api/v1/space/downlink/plan",
+    "no": "③",
+    "page": "规划工作台（DownlinkPlanningStep / SatelliteStationLinkPanel）"
+  },
+  "key": "C-1-ST-CN-002",
+  "observer": {
+    "softwareName": "OBJECT B(id1)",
+    "stkObject": "OB_B_A2"
+  },
+  "pairId": "C-1-ST-CN-002",
+  "responseFile": "results/our/STK03-C-24h-resp.json",
+  "target": {
+    "name": "太原",
+    "softwareId": "ST-CN-002",
+    "stkObject": "ST_TAIYUAN"
+  },
+  "totalDurationSec": 1383.0,
+  "windowCount": 4,
+  "windows": [
+    {
+      "durationSec": 211.0,
+      "endEpochSec": 1798337116.0,
+      "endUtc": "2026-12-27T02:05:16.000Z",
+      "index": 1,
+      "startEpochSec": 1798336905.0,
+      "startUtc": "2026-12-27T02:01:45.000Z"
+    },
+    {
+      "durationSec": 441.0,
+      "endEpochSec": 1798343223.0,
+      "endUtc": "2026-12-27T03:47:03.000Z",
+      "index": 2,
+      "startEpochSec": 1798342782.0,
+      "startUtc": "2026-12-27T03:39:42.000Z"
+    },
+    {
+      "durationSec": 288.0,
+      "endEpochSec": 1798377757.0,
+      "endUtc": "2026-12-27T13:22:37.000Z",
+      "index": 3,
+      "startEpochSec": 1798377469.0,
+      "startUtc": "2026-12-27T13:17:49.000Z"
+    },
+    {
+      "durationSec": 443.0,
+      "endEpochSec": 1798383775.0,
+      "endUtc": "2026-12-27T15:02:55.000Z",
+      "index": 4,
+      "startEpochSec": 1798383332.0,
+      "startUtc": "2026-12-27T14:55:32.000Z"
+    }
+  ]
+}

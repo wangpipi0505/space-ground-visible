@@ -1,0 +1,42 @@
+{
+  "constraintMode": "统一约束 Range500-12000/俯仰[-60,60]/ω<0.3/太阳30（D-sun 本影豁免差）",
+  "csvPath": "A",
+  "csvRemark": "",
+  "csvRow": {
+    "1:1匹配窗数": "0",
+    "STK窗数(移位后)": "0",
+    "平均|边界差|s": "",
+    "最大边界差s": "",
+    "窗数一致": "Y",
+    "软件总时长s": "0",
+    "软件窗数": "0",
+    "重叠率IoU": "1.0"
+  },
+  "detailDoc": "对比明细.md#A2-sat6-10539",
+  "extraction": {
+    "offsetSecond": 0,
+    "payloadId": "PAYLOAD-A2",
+    "zeroWindowNote": "目标无可见弧：①响应仅回显有弧目标，本对 0 窗（与 CSV 软件窗数断言一致）"
+  },
+  "group": "A2",
+  "interface": {
+    "endpoint": "POST /api/v1/space/visibility/search",
+    "no": "①",
+    "page": "SpaceWindowSearchView.vue"
+  },
+  "key": "A2-sat6-10539",
+  "observer": {
+    "softwareName": "sat6 OB_G_A2",
+    "stkObject": "OB_G_A2"
+  },
+  "pairId": "A2-sat6-10539",
+  "responseFile": "results/our/STK03-A2-sat6-resp.json",
+  "target": {
+    "name": "TGT_ONEWEB_0552_10539",
+    "softwareId": "10539",
+    "stkObject": "TGT_ONEWEB_0552_10539"
+  },
+  "totalDurationSec": 0,
+  "windowCount": 0,
+  "windows": []
+}

@@ -1,0 +1,106 @@
+{
+  "constraintMode": "统一约束 Range500-12000/俯仰[-60,60]/ω<0.3/太阳30（D-sun 本影豁免差）",
+  "csvPath": "A",
+  "csvRemark": "",
+  "csvRow": {
+    "1:1匹配窗数": "8",
+    "STK窗数(移位后)": "8",
+    "平均|边界差|s": "0.897",
+    "最大边界差s": "1.349",
+    "窗数一致": "Y",
+    "软件总时长s": "9594.0",
+    "软件窗数": "8",
+    "重叠率IoU": "0.9989"
+  },
+  "detailDoc": "对比明细.md#A2-sat2-151",
+  "extraction": {
+    "offsetSecond": 0,
+    "payloadId": "PAYLOAD-A2"
+  },
+  "group": "A2",
+  "interface": {
+    "endpoint": "POST /api/v1/space/visibility/search",
+    "no": "①",
+    "page": "SpaceWindowSearchView.vue"
+  },
+  "key": "A2-sat2-151",
+  "observer": {
+    "softwareName": "sat2 OB_A_A2",
+    "stkObject": "OB_A_A2"
+  },
+  "pairId": "A2-sat2-151",
+  "responseFile": "results/our/STK03-A2-sat2-resp.json",
+  "target": {
+    "name": "SOYUZ MS-29",
+    "softwareId": "151",
+    "stkObject": "TGT_SOYUZ_MS_29_151"
+  },
+  "totalDurationSec": 9594.0,
+  "windowCount": 8,
+  "windows": [
+    {
+      "durationSec": 355.0,
+      "endEpochSec": 1798329955.0,
+      "endUtc": "2026-12-27T00:05:55.000Z",
+      "index": 1,
+      "startEpochSec": 1798329600.0,
+      "startUtc": "2026-12-27T00:00:00.000Z"
+    },
+    {
+      "durationSec": 1085.0,
+      "endEpochSec": 1798331589.0,
+      "endUtc": "2026-12-27T00:33:09.000Z",
+      "index": 2,
+      "startEpochSec": 1798330504.0,
+      "startUtc": "2026-12-27T00:15:04.000Z"
+    },
+    {
+      "durationSec": 1038.0,
+      "endEpochSec": 1798332713.0,
+      "endUtc": "2026-12-27T00:51:53.000Z",
+      "index": 3,
+      "startEpochSec": 1798331675.0,
+      "startUtc": "2026-12-27T00:34:35.000Z"
+    },
+    {
+      "durationSec": 2041.0,
+      "endEpochSec": 1798335461.0,
+      "endUtc": "2026-12-27T01:37:41.000Z",
+      "index": 4,
+      "startEpochSec": 1798333420.0,
+      "startUtc": "2026-12-27T01:03:40.000Z"
+    },
+    {
+      "durationSec": 1765.0,
+      "endEpochSec": 1798338167.0,
+      "endUtc": "2026-12-27T02:22:47.000Z",
+      "index": 5,
+      "startEpochSec": 1798336402.0,
+      "startUtc": "2026-12-27T01:53:22.000Z"
+    },
+    {
+      "durationSec": 1507.0,
+      "endEpochSec": 1798340879.0,
+      "endUtc": "2026-12-27T03:07:59.000Z",
+      "index": 6,
+      "startEpochSec": 1798339372.0,
+      "startUtc": "2026-12-27T02:42:52.000Z"
+    },
+    {
+      "durationSec": 1117.0,
+      "endEpochSec": 1798343531.0,
+      "endUtc": "2026-12-27T03:52:11.000Z",
+      "index": 7,
+      "startEpochSec": 1798342414.0,
+      "startUtc": "2026-12-27T03:33:34.000Z"
+    },
+    {
+      "durationSec": 686.0,
+      "endEpochSec": 1798346158.0,
+      "endUtc": "2026-12-27T04:35:58.000Z",
+      "index": 8,
+      "startEpochSec": 1798345472.0,
+      "startUtc": "2026-12-27T04:24:32.000Z"
+    }
+  ]
+}

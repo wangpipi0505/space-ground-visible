@@ -1,0 +1,96 @@
+{
+  "alignmentNotes": [
+    "STK 窗起点需 +300 s（软件 preGuardSec=300）对齐后再与 .our.json 逐窗对照，终点不移（对比数据.csv C 行备注、scenario-manifest.json C_downlink.note）",
+    "STK Facility 仰角 Min 5 / Max 90 deg 为软件请求 minElevationDeg=10 的半角换算 5°（max 90 闭上限不换算，scenario-manifest.json C_downlink.constraints）"
+  ],
+  "analysisWindowUtc": {
+    "end": "2026-12-28T00:00:00.000Z",
+    "start": "2026-12-27T00:00:00.000Z",
+    "stkScenarioPeriodUtc": [
+      "2026-12-27T00:00:00.000Z",
+      "2026-12-28T00:00:00.000Z"
+    ],
+    "timeSystem": "UTC"
+  },
+  "commonInputs": {
+    "observer": {
+      "catalogId": 5,
+      "kind": "目录卫星（TLE_SGP4）",
+      "name": "OBJECT H",
+      "stkObject": "OB_H_A2",
+      "tle": {
+        "line1": "1 A0210U 26176H   26222.88739134 -.00000056  00000-0  12734-3 0  9994",
+        "line2": "2 A0210  49.9969  10.4821 0008186 265.5843  94.4100 13.42532646   883",
+        "name": "OB_H",
+        "sourceFile": "results/stk/tle/OB_H.tle"
+      }
+    },
+    "propagator": {
+      "software": "目录 TLE → SGP4（Orekit 12.0）",
+      "stk": "场景对象 TLE → SGP4（STK 11，.sc 装载）"
+    },
+    "target": {
+      "heightM": 800.0,
+      "kind": "地面站（Facility，WGS84）",
+      "latitudeDeg": 37.87,
+      "longitudeDeg": 112.55,
+      "name": "太原",
+      "sourceFile": "catalog/stk03-stations.json（GET /api/v1/space/stations 快照）",
+      "stationId": "ST-CN-002",
+      "stkObject": "ST_TAIYUAN"
+    }
+  },
+  "csvPath": "C",
+  "group": "C",
+  "key": "C-5-ST-CN-002",
+  "ourFile": "C-5-ST-CN-002.our.json",
+  "pairId": "C-5-ST-CN-002",
+  "software": {
+    "constraint": {
+      "allowedGapSec": 0,
+      "postGuardSec": 0,
+      "preGuardSec": 300,
+      "satelliteIllumination": "ANY",
+      "source": "results/our/STK03-C-24h-req.json",
+      "stationMaxElevationDeg": 90,
+      "stationMinElevationDeg": 10
+    },
+    "extraction": {
+      "preGuardSec": 300
+    },
+    "interface": {
+      "endpoint": "POST /api/v1/space/downlink/plan",
+      "no": "③",
+      "page": "规划工作台（DownlinkPlanningStep / SatelliteStationLinkPanel）"
+    },
+    "params": {
+      "allowedGapSec": 0,
+      "coarseStepSec": 60,
+      "fineStepSec": 1,
+      "postGuardSec": 0,
+      "preGuardSec": 300,
+      "satelliteIllumination": "ANY"
+    },
+    "requestFile": "results/our/STK03-C-24h-req.json",
+    "requestWindowUtc": {
+      "end": "2026-12-28T00:00:00.000Z",
+      "start": "2026-12-27T00:00:00.000Z"
+    },
+    "responseFile": "results/our/STK03-C-24h-resp.json"
+  },
+  "source": {
+    "csvRow": "对比数据.csv",
+    "generatedBy": "scripts/stk08_build_manual_pack.py"
+  },
+  "stk": {
+    "computedUtc": "2026-12-26T16:16:41Z",
+    "constraintReadback": "results/stk/stk04-constraints-sc1.json（运行时回读）",
+    "constraintsHeader": "Facility ElevationAngle Min 5 / Max 90 deg ONLY (observer-satellite A2 constraints removed in-session for C path; scenario not saved)",
+    "exportFile": "results/stk/STK04_C_OB_H_A2__ST_TAIYUAN.txt",
+    "observerObject": "OB_H_A2",
+    "pairHeader": "OB_H_A2 -> ST_TAIYUAN",
+    "scenarioFile": "results/stk/stk-save/scenario-1-space.sc",
+    "targetObject": "ST_TAIYUAN"
+  },
+  "stkFile": "C-5-ST-CN-002.stk.txt"
+}

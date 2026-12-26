@@ -1,0 +1,97 @@
+{
+  "constraintMode": "站仰角5/90（软件 minElevationDeg=10 半角换算）；STK 起点+300s 对齐 preGuard，终点不移",
+  "csvPath": "C",
+  "csvRemark": "",
+  "csvRow": {
+    "1:1匹配窗数": "7",
+    "STK窗数(移位后)": "7",
+    "平均|边界差|s": "0.711",
+    "最大边界差s": "1.035",
+    "窗数一致": "Y",
+    "软件总时长s": "4057.0",
+    "软件窗数": "7",
+    "重叠率IoU": "0.9982"
+  },
+  "detailDoc": "对比明细.md#C-5-ST-CN-003",
+  "extraction": {
+    "preGuardSec": 300
+  },
+  "group": "C",
+  "interface": {
+    "endpoint": "POST /api/v1/space/downlink/plan",
+    "no": "③",
+    "page": "规划工作台（DownlinkPlanningStep / SatelliteStationLinkPanel）"
+  },
+  "key": "C-5-ST-CN-003",
+  "observer": {
+    "softwareName": "OBJECT H(id5)",
+    "stkObject": "OB_H_A2"
+  },
+  "pairId": "C-5-ST-CN-003",
+  "responseFile": "results/our/STK03-C-24h-resp.json",
+  "target": {
+    "name": "西安",
+    "softwareId": "ST-CN-003",
+    "stkObject": "ST_XIAN"
+  },
+  "totalDurationSec": 4057.0,
+  "windowCount": 7,
+  "windows": [
+    {
+      "durationSec": 317.0,
+      "endEpochSec": 1798334362.0,
+      "endUtc": "2026-12-27T01:19:22.000Z",
+      "index": 1,
+      "startEpochSec": 1798334045.0,
+      "startUtc": "2026-12-27T01:14:05.000Z"
+    },
+    {
+      "durationSec": 694.0,
+      "endEpochSec": 1798341243.0,
+      "endUtc": "2026-12-27T03:14:03.000Z",
+      "index": 2,
+      "startEpochSec": 1798340549.0,
+      "startUtc": "2026-12-27T03:02:29.000Z"
+    },
+    {
+      "durationSec": 652.0,
+      "endEpochSec": 1798347995.0,
+      "endUtc": "2026-12-27T05:06:35.000Z",
+      "index": 3,
+      "startEpochSec": 1798347343.0,
+      "startUtc": "2026-12-27T04:55:43.000Z"
+    },
+    {
+      "durationSec": 545.0,
+      "endEpochSec": 1798354799.0,
+      "endUtc": "2026-12-27T06:59:59.000Z",
+      "index": 4,
+      "startEpochSec": 1798354254.0,
+      "startUtc": "2026-12-27T06:50:54.000Z"
+    },
+    {
+      "durationSec": 615.0,
+      "endEpochSec": 1798361707.0,
+      "endUtc": "2026-12-27T08:55:07.000Z",
+      "index": 5,
+      "startEpochSec": 1798361092.0,
+      "startUtc": "2026-12-27T08:44:52.000Z"
+    },
+    {
+      "durationSec": 710.0,
+      "endEpochSec": 1798368555.0,
+      "endUtc": "2026-12-27T10:49:15.000Z",
+      "index": 6,
+      "startEpochSec": 1798367845.0,
+      "startUtc": "2026-12-27T10:37:25.000Z"
+    },
+    {
+      "durationSec": 524.0,
+      "endEpochSec": 1798375176.0,
+      "endUtc": "2026-12-27T12:39:36.000Z",
+      "index": 7,
+      "startEpochSec": 1798374652.0,
+      "startUtc": "2026-12-27T12:30:52.000Z"
+    }
+  ]
+}

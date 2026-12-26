@@ -1,0 +1,81 @@
+{
+  "constraintMode": "站仰角5/90（软件 minElevationDeg=10 半角换算）；STK 起点+300s 对齐 preGuard，终点不移",
+  "csvPath": "C",
+  "csvRemark": "",
+  "csvRow": {
+    "1:1匹配窗数": "5",
+    "STK窗数(移位后)": "5",
+    "平均|边界差|s": "0.613",
+    "最大边界差s": "1.028",
+    "窗数一致": "Y",
+    "软件总时长s": "2715.0",
+    "软件窗数": "5",
+    "重叠率IoU": "0.9985"
+  },
+  "detailDoc": "对比明细.md#C-5-ST-CN-007",
+  "extraction": {
+    "preGuardSec": 300
+  },
+  "group": "C",
+  "interface": {
+    "endpoint": "POST /api/v1/space/downlink/plan",
+    "no": "③",
+    "page": "规划工作台（DownlinkPlanningStep / SatelliteStationLinkPanel）"
+  },
+  "key": "C-5-ST-CN-007",
+  "observer": {
+    "softwareName": "OBJECT H(id5)",
+    "stkObject": "OB_H_A2"
+  },
+  "pairId": "C-5-ST-CN-007",
+  "responseFile": "results/our/STK03-C-24h-resp.json",
+  "target": {
+    "name": "三亚",
+    "softwareId": "ST-CN-007",
+    "stkObject": "ST_SANYA"
+  },
+  "totalDurationSec": 2715.0,
+  "windowCount": 5,
+  "windows": [
+    {
+      "durationSec": 598.0,
+      "endEpochSec": 1798334250.0,
+      "endUtc": "2026-12-27T01:17:30.000Z",
+      "index": 1,
+      "startEpochSec": 1798333652.0,
+      "startUtc": "2026-12-27T01:07:32.000Z"
+    },
+    {
+      "durationSec": 665.0,
+      "endEpochSec": 1798341021.0,
+      "endUtc": "2026-12-27T03:10:21.000Z",
+      "index": 2,
+      "startEpochSec": 1798340356.0,
+      "startUtc": "2026-12-27T02:59:16.000Z"
+    },
+    {
+      "durationSec": 170.0,
+      "endEpochSec": 1798347610.0,
+      "endUtc": "2026-12-27T05:00:10.000Z",
+      "index": 3,
+      "startEpochSec": 1798347440.0,
+      "startUtc": "2026-12-27T04:57:20.000Z"
+    },
+    {
+      "durationSec": 605.0,
+      "endEpochSec": 1798368711.0,
+      "endUtc": "2026-12-27T10:51:51.000Z",
+      "index": 4,
+      "startEpochSec": 1798368106.0,
+      "startUtc": "2026-12-27T10:41:46.000Z"
+    },
+    {
+      "durationSec": 677.0,
+      "endEpochSec": 1798375503.0,
+      "endUtc": "2026-12-27T12:45:03.000Z",
+      "index": 5,
+      "startEpochSec": 1798374826.0,
+      "startUtc": "2026-12-27T12:33:46.000Z"
+    }
+  ]
+}

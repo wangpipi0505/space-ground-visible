@@ -1,0 +1,96 @@
+{
+  "alignmentNotes": [
+    "STK 窗起点需 +300 s（软件 preGuardSec=300）对齐后再与 .our.json 逐窗对照，终点不移（对比数据.csv C 行备注、scenario-manifest.json C_downlink.note）",
+    "STK Facility 仰角 Min 5 / Max 90 deg 为软件请求 minElevationDeg=10 的半角换算 5°（max 90 闭上限不换算，scenario-manifest.json C_downlink.constraints）"
+  ],
+  "analysisWindowUtc": {
+    "end": "2026-12-28T00:00:00.000Z",
+    "start": "2026-12-27T00:00:00.000Z",
+    "stkScenarioPeriodUtc": [
+      "2026-12-27T00:00:00.000Z",
+      "2026-12-28T00:00:00.000Z"
+    ],
+    "timeSystem": "UTC"
+  },
+  "commonInputs": {
+    "observer": {
+      "catalogId": 3,
+      "kind": "目录卫星（TLE_SGP4）",
+      "name": "CZ-8A R/B",
+      "stkObject": "CZ8A_RB_A2",
+      "tle": {
+        "line1": "1 A0212U 26176K   26222.84439980 -.00001459  00000-0 -14658-2 0  9993",
+        "line2": "2 A0212  49.9977   9.6253 0142937 273.3480  85.1067 13.67085576   892",
+        "name": "CZ8A_RB",
+        "sourceFile": "results/stk/tle/CZ8A_RB.tle"
+      }
+    },
+    "propagator": {
+      "software": "目录 TLE → SGP4（Orekit 12.0）",
+      "stk": "场景对象 TLE → SGP4（STK 11，.sc 装载）"
+    },
+    "target": {
+      "heightM": 400.0,
+      "kind": "地面站（Facility，WGS84）",
+      "latitudeDeg": 34.26,
+      "longitudeDeg": 108.94,
+      "name": "西安",
+      "sourceFile": "catalog/stk03-stations.json（GET /api/v1/space/stations 快照）",
+      "stationId": "ST-CN-003",
+      "stkObject": "ST_XIAN"
+    }
+  },
+  "csvPath": "C",
+  "group": "C",
+  "key": "C-3-ST-CN-003",
+  "ourFile": "C-3-ST-CN-003.our.json",
+  "pairId": "C-3-ST-CN-003",
+  "software": {
+    "constraint": {
+      "allowedGapSec": 0,
+      "postGuardSec": 0,
+      "preGuardSec": 300,
+      "satelliteIllumination": "ANY",
+      "source": "results/our/STK03-C-24h-req.json",
+      "stationMaxElevationDeg": 90,
+      "stationMinElevationDeg": 10
+    },
+    "extraction": {
+      "preGuardSec": 300
+    },
+    "interface": {
+      "endpoint": "POST /api/v1/space/downlink/plan",
+      "no": "③",
+      "page": "规划工作台（DownlinkPlanningStep / SatelliteStationLinkPanel）"
+    },
+    "params": {
+      "allowedGapSec": 0,
+      "coarseStepSec": 60,
+      "fineStepSec": 1,
+      "postGuardSec": 0,
+      "preGuardSec": 300,
+      "satelliteIllumination": "ANY"
+    },
+    "requestFile": "results/our/STK03-C-24h-req.json",
+    "requestWindowUtc": {
+      "end": "2026-12-28T00:00:00.000Z",
+      "start": "2026-12-27T00:00:00.000Z"
+    },
+    "responseFile": "results/our/STK03-C-24h-resp.json"
+  },
+  "source": {
+    "csvRow": "对比数据.csv",
+    "generatedBy": "scripts/stk08_build_manual_pack.py"
+  },
+  "stk": {
+    "computedUtc": "2026-12-26T16:16:41Z",
+    "constraintReadback": "results/stk/stk04-constraints-sc1.json（运行时回读）",
+    "constraintsHeader": "Facility ElevationAngle Min 5 / Max 90 deg ONLY (observer-satellite A2 constraints removed in-session for C path; scenario not saved)",
+    "exportFile": "results/stk/STK04_C_CZ8A_RB_A2__ST_XIAN.txt",
+    "observerObject": "CZ8A_RB_A2",
+    "pairHeader": "CZ8A_RB_A2 -> ST_XIAN",
+    "scenarioFile": "results/stk/stk-save/scenario-1-space.sc",
+    "targetObject": "ST_XIAN"
+  },
+  "stkFile": "C-3-ST-CN-003.stk.txt"
+}

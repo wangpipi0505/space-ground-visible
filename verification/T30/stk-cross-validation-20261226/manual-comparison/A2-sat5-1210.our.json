@@ -1,0 +1,106 @@
+{
+  "constraintMode": "统一约束 Range500-12000/俯仰[-60,60]/ω<0.3/太阳30（D-sun 本影豁免差）",
+  "csvPath": "A",
+  "csvRemark": "",
+  "csvRow": {
+    "1:1匹配窗数": "8",
+    "STK窗数(移位后)": "8",
+    "平均|边界差|s": "0.713",
+    "最大边界差s": "1.063",
+    "窗数一致": "Y",
+    "软件总时长s": "7646.0",
+    "软件窗数": "8",
+    "重叠率IoU": "0.9988"
+  },
+  "detailDoc": "对比明细.md#A2-sat5-1210",
+  "extraction": {
+    "offsetSecond": 0,
+    "payloadId": "PAYLOAD-A2"
+  },
+  "group": "A2",
+  "interface": {
+    "endpoint": "POST /api/v1/space/visibility/search",
+    "no": "①",
+    "page": "SpaceWindowSearchView.vue"
+  },
+  "key": "A2-sat5-1210",
+  "observer": {
+    "softwareName": "sat5 OB_H_A2",
+    "stkObject": "OB_H_A2"
+  },
+  "pairId": "A2-sat5-1210",
+  "responseFile": "results/our/STK03-A2-sat5-resp.json",
+  "target": {
+    "name": "SL-4 R/B",
+    "softwareId": "1210",
+    "stkObject": "TGT_SL_4_R_B_1210"
+  },
+  "totalDurationSec": 7646.0,
+  "windowCount": 8,
+  "windows": [
+    {
+      "durationSec": 49.0,
+      "endEpochSec": 1798329649.0,
+      "endUtc": "2026-12-27T00:00:49.000Z",
+      "index": 1,
+      "startEpochSec": 1798329600.0,
+      "startUtc": "2026-12-27T00:00:00.000Z"
+    },
+    {
+      "durationSec": 1165.0,
+      "endEpochSec": 1798332651.0,
+      "endUtc": "2026-12-27T00:50:51.000Z",
+      "index": 2,
+      "startEpochSec": 1798331486.0,
+      "startUtc": "2026-12-27T00:31:26.000Z"
+    },
+    {
+      "durationSec": 1251.0,
+      "endEpochSec": 1798369010.0,
+      "endUtc": "2026-12-27T10:56:50.000Z",
+      "index": 3,
+      "startEpochSec": 1798367759.0,
+      "startUtc": "2026-12-27T10:35:59.000Z"
+    },
+    {
+      "durationSec": 1673.0,
+      "endEpochSec": 1798372228.0,
+      "endUtc": "2026-12-27T11:50:28.000Z",
+      "index": 4,
+      "startEpochSec": 1798370555.0,
+      "startUtc": "2026-12-27T11:22:35.000Z"
+    },
+    {
+      "durationSec": 867.0,
+      "endEpochSec": 1798374274.0,
+      "endUtc": "2026-12-27T12:24:34.000Z",
+      "index": 5,
+      "startEpochSec": 1798373407.0,
+      "startUtc": "2026-12-27T12:10:07.000Z"
+    },
+    {
+      "durationSec": 1238.0,
+      "endEpochSec": 1798378151.0,
+      "endUtc": "2026-12-27T13:29:11.000Z",
+      "index": 6,
+      "startEpochSec": 1798376913.0,
+      "startUtc": "2026-12-27T13:08:33.000Z"
+    },
+    {
+      "durationSec": 1205.0,
+      "endEpochSec": 1798380923.0,
+      "endUtc": "2026-12-27T14:15:23.000Z",
+      "index": 7,
+      "startEpochSec": 1798379718.0,
+      "startUtc": "2026-12-27T13:55:18.000Z"
+    },
+    {
+      "durationSec": 198.0,
+      "endEpochSec": 1798413731.0,
+      "endUtc": "2026-12-27T23:22:11.000Z",
+      "index": 8,
+      "startEpochSec": 1798413533.0,
+      "startUtc": "2026-12-27T23:18:53.000Z"
+    }
+  ]
+}

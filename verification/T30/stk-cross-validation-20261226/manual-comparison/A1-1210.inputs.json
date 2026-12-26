@@ -1,0 +1,112 @@
+{
+  "alignmentNotes": [
+    "D-az：软件方位窗 (90,270]（LVLH，0°=速度方向）在 STK 无原生等价约束、未在场景表达，STK 结果为方位超集（scenario-manifest.json A1_catalog.deviation、对比明细.md A1 组注）",
+    "软件窗界为 1 s 采样整秒，STK 窗界为连续传播毫秒值；逐窗对照按 Δ=STK−软件 秒差读取"
+  ],
+  "analysisWindowUtc": {
+    "end": "2026-12-28T00:00:00.000Z",
+    "start": "2026-12-27T00:00:00.000Z",
+    "stkScenarioPeriodUtc": [
+      "2026-12-27T00:00:00.000Z",
+      "2026-12-28T00:00:00.000Z"
+    ],
+    "timeSystem": "UTC"
+  },
+  "commonInputs": {
+    "observer": {
+      "catalogId": 1,
+      "kind": "目录卫星（TLE_SGP4）",
+      "name": "OBJECT B",
+      "stkObject": "OB_B_A1",
+      "tle": {
+        "line1": "1 A0238U 26178B   26222.88891793  .00000041  00000-0  32242-4 0  9996",
+        "line2": "2 A0238  98.5515 297.1908 0013057 270.6124  89.3563 14.30958413   835",
+        "name": "OB_B",
+        "sourceFile": "results/stk/tle/OB_B.tle"
+      }
+    },
+    "propagator": {
+      "software": "目录 TLE → SGP4（Orekit 12.0）",
+      "stk": "场景对象 TLE → SGP4（STK 11，.sc 装载）"
+    },
+    "target": {
+      "catalogId": "1210",
+      "kind": "目录目标（TLE_SGP4）",
+      "name": "TGT_SL_4_R_B_1210",
+      "stkObject": "TGT_SL_4_R_B_1210",
+      "tle": {
+        "line1": "1 68753U 26083A   26222.89739245  .00002371  00000-0  99019-4 0  9994",
+        "line2": "2 68753  98.2793  19.7743 0063381  42.1715 318.4370 15.23031293 17655",
+        "name": "TGT_SL_4_R_B_1210",
+        "sourceFile": "results/stk/tle/TGT_SL_4_R_B_1210.tle"
+      }
+    }
+  },
+  "csvPath": "A",
+  "group": "A1",
+  "key": "A1-1210",
+  "ourFile": "A1-1210.our.json",
+  "pairId": "A1-1210",
+  "software": {
+    "constraint": {
+      "payload": {
+        "angleRate": 0.3,
+        "azimuth": [
+          90,
+          270
+        ],
+        "distance": [
+          1000,
+          4000
+        ],
+        "elevation": [
+          -4,
+          60
+        ],
+        "payloadType": "SPACE",
+        "requireTargetSunlit": false,
+        "startupAngleRate": 0.07,
+        "sunAvoidHalfAngle": 90
+      },
+      "source": "catalog/satellites-all.json id=1 payloadJson（目录保存配置）"
+    },
+    "extraction": {
+      "offsetSecond": 0,
+      "payloadName": "对空载荷",
+      "zeroWindowNote": "目标无可见弧：①响应仅回显有弧目标，本对 0 窗（与 CSV 软件窗数断言一致）"
+    },
+    "interface": {
+      "endpoint": "POST /api/v1/space/visibility/search",
+      "no": "①",
+      "page": "SpaceWindowSearchView.vue"
+    },
+    "params": {
+      "coarseStepSec": 60,
+      "fineStepSec": 1,
+      "numCalculations": 1,
+      "startOffsetSec": 0,
+      "stepSizeSec": 3600
+    },
+    "requestFile": "results/our/STK03-A1-sat1-req.json",
+    "requestWindowUtc": {
+      "end": "2026-12-28T00:00:00.000Z",
+      "start": "2026-12-27T00:00:00.000Z"
+    },
+    "responseFile": "results/our/STK03-A1-sat1-resp.json"
+  },
+  "source": {
+    "csvRow": "对比数据.csv",
+    "generatedBy": "scripts/stk08_build_manual_pack.py"
+  },
+  "stk": {
+    "computedUtc": "2026-12-26T16:16:35Z",
+    "constraintReadback": "results/stk/stk04-constraints-sc1.json（运行时回读）",
+    "constraintsHeader": "Range Min 1000 / Max 4000 km; ElevationAngle Min -4 / Max 60 deg; AngularRate Max 0.3 deg/s (EnableMin=false); LOSSunExclusion 90 deg",
+    "exportFile": "results/stk/STK04_A1_OB_B_A1__TGT_SL_4_R_B_1210.txt",
+    "observerObject": "OB_B_A1",
+    "pairHeader": "OB_B_A1 -> TGT_SL_4_R_B_1210",
+    "scenarioFile": "results/stk/stk-save/scenario-1-space.sc",
+    "targetObject": "TGT_SL_4_R_B_1210"
+  },
+  "stkFile": "A1-1210.stk.txt"
+}

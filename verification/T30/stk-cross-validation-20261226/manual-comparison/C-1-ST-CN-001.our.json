@@ -1,0 +1,73 @@
+{
+  "constraintMode": "站仰角5/90（软件 minElevationDeg=10 半角换算）；STK 起点+300s 对齐 preGuard，终点不移",
+  "csvPath": "C",
+  "csvRemark": "STK 原始 5 窗中 1 窗起点+300s 后退化（原始弧长<300s，软件 WindowNormalizer 同语义剔除）：15:02:43~15:02:23(-20s)",
+  "csvRow": {
+    "1:1匹配窗数": "4",
+    "STK窗数(移位后)": "4",
+    "平均|边界差|s": "0.544",
+    "最大边界差s": "0.835",
+    "窗数一致": "Y",
+    "软件总时长s": "1464.0",
+    "软件窗数": "4",
+    "重叠率IoU": "0.998"
+  },
+  "detailDoc": "对比明细.md#C-1-ST-CN-001",
+  "extraction": {
+    "preGuardSec": 300
+  },
+  "group": "C",
+  "interface": {
+    "endpoint": "POST /api/v1/space/downlink/plan",
+    "no": "③",
+    "page": "规划工作台（DownlinkPlanningStep / SatelliteStationLinkPanel）"
+  },
+  "key": "C-1-ST-CN-001",
+  "observer": {
+    "softwareName": "OBJECT B(id1)",
+    "stkObject": "OB_B_A2"
+  },
+  "pairId": "C-1-ST-CN-001",
+  "responseFile": "results/our/STK03-C-24h-resp.json",
+  "target": {
+    "name": "喀什",
+    "softwareId": "ST-CN-001",
+    "stkObject": "ST_KASHI"
+  },
+  "totalDurationSec": 1464.0,
+  "windowCount": 4,
+  "windows": [
+    {
+      "durationSec": 423.0,
+      "endEpochSec": 1798349261.0,
+      "endUtc": "2026-12-27T05:27:41.000Z",
+      "index": 1,
+      "startEpochSec": 1798348838.0,
+      "startUtc": "2026-12-27T05:20:38.000Z"
+    },
+    {
+      "durationSec": 328.0,
+      "endEpochSec": 1798355163.0,
+      "endUtc": "2026-12-27T07:06:03.000Z",
+      "index": 2,
+      "startEpochSec": 1798354835.0,
+      "startUtc": "2026-12-27T07:00:35.000Z"
+    },
+    {
+      "durationSec": 444.0,
+      "endEpochSec": 1798389877.0,
+      "endUtc": "2026-12-27T16:44:37.000Z",
+      "index": 3,
+      "startEpochSec": 1798389433.0,
+      "startUtc": "2026-12-27T16:37:13.000Z"
+    },
+    {
+      "durationSec": 269.0,
+      "endEpochSec": 1798395778.0,
+      "endUtc": "2026-12-27T18:22:58.000Z",
+      "index": 4,
+      "startEpochSec": 1798395509.0,
+      "startUtc": "2026-12-27T18:18:29.000Z"
+    }
+  ]
+}

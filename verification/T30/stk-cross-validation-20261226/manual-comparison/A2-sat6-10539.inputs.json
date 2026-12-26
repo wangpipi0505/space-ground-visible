@@ -1,0 +1,107 @@
+{
+  "alignmentNotes": [
+    "D-sun：两侧本影豁免语义差已登记（对比数据.csv A2 约束口径注、测试报告.md §4.3）",
+    "软件窗界为 1 s 采样整秒，STK 窗界为连续传播毫秒值；逐窗对照按 Δ=STK−软件 秒差读取"
+  ],
+  "analysisWindowUtc": {
+    "end": "2026-12-28T00:00:00.000Z",
+    "start": "2026-12-27T00:00:00.000Z",
+    "stkScenarioPeriodUtc": [
+      "2026-12-27T00:00:00.000Z",
+      "2026-12-28T00:00:00.000Z"
+    ],
+    "timeSystem": "UTC"
+  },
+  "commonInputs": {
+    "observer": {
+      "catalogId": 6,
+      "kind": "目录卫星（TLE_SGP4）+ 内联统一约束载荷",
+      "name": "OBJECT G",
+      "stkObject": "OB_G_A2",
+      "tle": {
+        "line1": "1 A0209U 26176G   26222.88781889 -.00000106  00000-0  39847-4 0  9997",
+        "line2": "2 A0209  49.9995  10.4854 0009076 268.3176  91.6662 13.42426004   887",
+        "name": "OB_G",
+        "sourceFile": "results/stk/tle/OB_G.tle"
+      }
+    },
+    "propagator": {
+      "software": "目录 TLE → SGP4（Orekit 12.0）",
+      "stk": "场景对象 TLE → SGP4（STK 11，.sc 装载）"
+    },
+    "target": {
+      "catalogId": "10539",
+      "kind": "目录目标（TLE_SGP4）",
+      "name": "TGT_ONEWEB_0552_10539",
+      "stkObject": "TGT_ONEWEB_0552_10539",
+      "tle": {
+        "line1": "1 56054U 23043J   26222.95223705  .00000068  00000-0  13344-3 0  9991",
+        "line2": "2 56054  87.9223 233.0792 0002299  93.8897 266.2500 13.21824675165467",
+        "name": "TGT_ONEWEB_0552_10539",
+        "sourceFile": "results/stk/tle/TGT_ONEWEB_0552_10539.tle"
+      }
+    }
+  },
+  "csvPath": "A",
+  "group": "A2",
+  "key": "A2-sat6-10539",
+  "ourFile": "A2-sat6-10539.our.json",
+  "pairId": "A2-sat6-10539",
+  "software": {
+    "constraint": {
+      "payload": {
+        "angleRateDegPerSec": 0.3,
+        "azimuthMaxDeg": null,
+        "azimuthMinDeg": null,
+        "elevationMaxDeg": 60,
+        "elevationMinDeg": -60,
+        "maxDistanceKm": 12000,
+        "minDistanceKm": 500,
+        "payloadId": "PAYLOAD-A2",
+        "payloadName": "对空统一约束",
+        "payloadType": "SPACE",
+        "startupAngleRateDegPerSec": null,
+        "sunAvoidHalfAngleDeg": 30
+      },
+      "source": "results/our/STK03-A2-satN-req.json satellites[0].payloads[0]"
+    },
+    "extraction": {
+      "offsetSecond": 0,
+      "payloadId": "PAYLOAD-A2",
+      "zeroWindowNote": "目标无可见弧：①响应仅回显有弧目标，本对 0 窗（与 CSV 软件窗数断言一致）"
+    },
+    "interface": {
+      "endpoint": "POST /api/v1/space/visibility/search",
+      "no": "①",
+      "page": "SpaceWindowSearchView.vue"
+    },
+    "params": {
+      "coarseStepSec": 60,
+      "fineStepSec": 1,
+      "numCalculations": 1,
+      "startOffsetSec": 0,
+      "stepSizeSec": 3600
+    },
+    "requestFile": "results/our/STK03-A2-sat6-req.json",
+    "requestWindowUtc": {
+      "end": "2026-12-28T00:00:00.000Z",
+      "start": "2026-12-27T00:00:00.000Z"
+    },
+    "responseFile": "results/our/STK03-A2-sat6-resp.json"
+  },
+  "source": {
+    "csvRow": "对比数据.csv",
+    "generatedBy": "scripts/stk08_build_manual_pack.py"
+  },
+  "stk": {
+    "computedUtc": "2026-12-26T16:16:35Z",
+    "constraintReadback": "results/stk/stk04-constraints-sc1.json（运行时回读）",
+    "constraintsHeader": "Range Min 500 / Max 12000 km; ElevationAngle Min -60 / Max 60 deg; AngularRate Max 0.3 deg/s (EnableMin=false); LOSSunExclusion 30 deg",
+    "exportFile": "results/stk/STK04_A2_OB_G_A2__TGT_ONEWEB_0552_10539.txt",
+    "observerObject": "OB_G_A2",
+    "pairHeader": "OB_G_A2 -> TGT_ONEWEB_0552_10539",
+    "scenarioFile": "results/stk/stk-save/scenario-1-space.sc",
+    "targetObject": "TGT_ONEWEB_0552_10539"
+  },
+  "stkFile": "A2-sat6-10539.stk.txt"
+}

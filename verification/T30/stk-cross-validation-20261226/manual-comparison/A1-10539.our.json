@@ -1,0 +1,82 @@
+{
+  "constraintMode": "目录口径 Range1000-4000/俯仰[-4,60]/ω<0.3/太阳90/方位(90,270]",
+  "csvPath": "A",
+  "csvRemark": "STK 未表达方位窗（D-az），STK 为方位超集",
+  "csvRow": {
+    "1:1匹配窗数": "5",
+    "STK窗数(移位后)": "12",
+    "平均|边界差|s": "8.15",
+    "最大边界差s": "24.649",
+    "窗数一致": "N",
+    "软件总时长s": "550.0",
+    "软件窗数": "5",
+    "重叠率IoU": "0.4685"
+  },
+  "detailDoc": "对比明细.md#A1-10539",
+  "extraction": {
+    "offsetSecond": 0,
+    "payloadName": "对空载荷"
+  },
+  "group": "A1",
+  "interface": {
+    "endpoint": "POST /api/v1/space/visibility/search",
+    "no": "①",
+    "page": "SpaceWindowSearchView.vue"
+  },
+  "key": "A1-10539",
+  "observer": {
+    "softwareName": "sat1 OBJECT B",
+    "stkObject": "OB_B_A1"
+  },
+  "pairId": "A1-10539",
+  "responseFile": "results/our/STK03-A1-sat1-resp.json",
+  "target": {
+    "name": "ONEWEB-0552",
+    "softwareId": "10539",
+    "stkObject": "TGT_ONEWEB_0552_10539"
+  },
+  "totalDurationSec": 550.0,
+  "windowCount": 5,
+  "windows": [
+    {
+      "durationSec": 56.0,
+      "endEpochSec": 1798356747.0,
+      "endUtc": "2026-12-27T07:32:27.000Z",
+      "index": 1,
+      "startEpochSec": 1798356691.0,
+      "startUtc": "2026-12-27T07:31:31.000Z"
+    },
+    {
+      "durationSec": 84.0,
+      "endEpochSec": 1798359934.0,
+      "endUtc": "2026-12-27T08:25:34.000Z",
+      "index": 2,
+      "startEpochSec": 1798359850.0,
+      "startUtc": "2026-12-27T08:24:10.000Z"
+    },
+    {
+      "durationSec": 144.0,
+      "endEpochSec": 1798366257.0,
+      "endUtc": "2026-12-27T10:10:57.000Z",
+      "index": 3,
+      "startEpochSec": 1798366113.0,
+      "startUtc": "2026-12-27T10:08:33.000Z"
+    },
+    {
+      "durationSec": 101.0,
+      "endEpochSec": 1798372516.0,
+      "endUtc": "2026-12-27T11:55:16.000Z",
+      "index": 4,
+      "startEpochSec": 1798372415.0,
+      "startUtc": "2026-12-27T11:53:35.000Z"
+    },
+    {
+      "durationSec": 165.0,
+      "endEpochSec": 1798378688.0,
+      "endUtc": "2026-12-27T13:38:08.000Z",
+      "index": 5,
+      "startEpochSec": 1798378523.0,
+      "startUtc": "2026-12-27T13:35:23.000Z"
+    }
+  ]
+}
