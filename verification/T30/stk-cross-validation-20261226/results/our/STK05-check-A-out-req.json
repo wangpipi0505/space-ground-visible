@@ -1,0 +1,43 @@
+{
+ "simulationTimeUtc": "2026-12-27T00:20:00Z",
+ "satellites": [
+  {
+   "satelliteId": "3",
+   "name": "CZ-8A R/B",
+   "propMode": "TLE",
+   "tle": {
+    "modelType": "TLE_SGP4",
+    "line1": "1 A0212U 26176K   26222.84439980 -.00001459  00000-0 -14658-2 0  9993",
+    "line2": "2 A0212  49.9977   9.6253 0142937 273.3480  85.1067 13.67085576   892"
+   },
+   "payloads": [
+    {
+     "payloadId": "PAYLOAD-A2",
+     "payloadName": "对空统一约束",
+     "payloadType": "SPACE",
+     "minDistanceKm": 500,
+     "maxDistanceKm": 12000,
+     "azimuthMinDeg": null,
+     "azimuthMaxDeg": null,
+     "elevationMinDeg": -60,
+     "elevationMaxDeg": 60,
+     "angleRateDegPerSec": 0.3,
+     "sunAvoidHalfAngleDeg": 30,
+     "startupAngleRateDegPerSec": null
+    }
+   ]
+  }
+ ],
+ "targets": [
+  {
+   "targetId": "2397",
+   "name": "CARBSAR",
+   "type": "SATELLITE",
+   "tle": {
+    "modelType": "TLE_SGP4",
+    "line1": "1 67397U 26004AL  26222.95191653  .00003186  00000-0  15032-3 0  9999",
+    "line2": "2 67397  97.4569 221.4757 0007011 131.5707 228.6130 15.20168053 32081"
+   }
+  }
+ ]
+}

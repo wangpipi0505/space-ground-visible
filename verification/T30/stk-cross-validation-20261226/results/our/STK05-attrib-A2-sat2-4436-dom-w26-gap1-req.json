@@ -1,0 +1,43 @@
+{
+ "simulationTimeUtc": "2026-12-27T16:14:39.500Z",
+ "satellites": [
+  {
+   "satelliteId": "2",
+   "name": "OBJECT A",
+   "propMode": "TLE",
+   "tle": {
+    "modelType": "TLE_SGP4",
+    "line1": "1 A0237U 26178A   26220.37078167 -.00323578  00000-0 -12898+0 0  9994",
+    "line2": "2 A0237  98.5530 294.7165 0016324 286.5935  73.3454 14.30540908   473"
+   },
+   "payloads": [
+    {
+     "payloadId": "PAYLOAD-A2",
+     "payloadName": "对空统一约束",
+     "payloadType": "SPACE",
+     "minDistanceKm": 500,
+     "maxDistanceKm": 12000,
+     "azimuthMinDeg": null,
+     "azimuthMaxDeg": null,
+     "elevationMinDeg": -60,
+     "elevationMaxDeg": 60,
+     "angleRateDegPerSec": 0.3,
+     "sunAvoidHalfAngleDeg": 30,
+     "startupAngleRateDegPerSec": null
+    }
+   ]
+  }
+ ],
+ "targets": [
+  {
+   "targetId": "4436",
+   "name": "COSMOS 970 DEB",
+   "type": "SATELLITE",
+   "tle": {
+    "modelType": "TLE_SGP4",
+    "line1": "1 65006U 77121DT  26222.89334206  .00000157  00000-0  24099-3 0  9994",
+    "line2": "2 65006  65.4942 280.9334 0135690 248.3096 110.3470 13.73557089637116"
+   }
+  }
+ ]
+}

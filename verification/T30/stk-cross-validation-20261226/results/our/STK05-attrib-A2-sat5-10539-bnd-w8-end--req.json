@@ -1,0 +1,43 @@
+{
+ "simulationTimeUtc": "2026-12-27T23:34:32.500Z",
+ "satellites": [
+  {
+   "satelliteId": "5",
+   "name": "OBJECT H",
+   "propMode": "TLE",
+   "tle": {
+    "modelType": "TLE_SGP4",
+    "line1": "1 A0210U 26176H   26222.88739134 -.00000056  00000-0  12734-3 0  9994",
+    "line2": "2 A0210  49.9969  10.4821 0008186 265.5843  94.4100 13.42532646   883"
+   },
+   "payloads": [
+    {
+     "payloadId": "PAYLOAD-A2",
+     "payloadName": "对空统一约束",
+     "payloadType": "SPACE",
+     "minDistanceKm": 500,
+     "maxDistanceKm": 12000,
+     "azimuthMinDeg": null,
+     "azimuthMaxDeg": null,
+     "elevationMinDeg": -60,
+     "elevationMaxDeg": 60,
+     "angleRateDegPerSec": 0.3,
+     "sunAvoidHalfAngleDeg": 30,
+     "startupAngleRateDegPerSec": null
+    }
+   ]
+  }
+ ],
+ "targets": [
+  {
+   "targetId": "10539",
+   "name": "ONEWEB-0552",
+   "type": "SATELLITE",
+   "tle": {
+    "modelType": "TLE_SGP4",
+    "line1": "1 56054U 23043J   26222.95223705  .00000068  00000-0  13344-3 0  9991",
+    "line2": "2 56054  87.9223 233.0792 0002299  93.8897 266.2500 13.21824675165467"
+   }
+  }
+ ]
+}

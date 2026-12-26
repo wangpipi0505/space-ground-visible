@@ -1,0 +1,43 @@
+{
+ "simulationTimeUtc": "2026-12-27T19:31:29.500Z",
+ "satellites": [
+  {
+   "satelliteId": "3",
+   "name": "CZ-8A R/B",
+   "propMode": "TLE",
+   "tle": {
+    "modelType": "TLE_SGP4",
+    "line1": "1 A0212U 26176K   26222.84439980 -.00001459  00000-0 -14658-2 0  9993",
+    "line2": "2 A0212  49.9977   9.6253 0142937 273.3480  85.1067 13.67085576   892"
+   },
+   "payloads": [
+    {
+     "payloadId": "PAYLOAD-A2",
+     "payloadName": "对空统一约束",
+     "payloadType": "SPACE",
+     "minDistanceKm": 500,
+     "maxDistanceKm": 12000,
+     "azimuthMinDeg": null,
+     "azimuthMaxDeg": null,
+     "elevationMinDeg": -60,
+     "elevationMaxDeg": 60,
+     "angleRateDegPerSec": 0.3,
+     "sunAvoidHalfAngleDeg": 30,
+     "startupAngleRateDegPerSec": null
+    }
+   ]
+  }
+ ],
+ "targets": [
+  {
+   "targetId": "8639",
+   "name": "AAC-AIS-SAT3",
+   "type": "SATELLITE",
+   "tle": {
+    "modelType": "TLE_SGP4",
+    "line1": "1 58997U 23174DJ  26222.98899155  .00001638  00000-0  19785-3 0  9994",
+    "line2": "2 58997  97.6212 269.2822 0007848 132.2308 227.9575 14.85022287149284"
+   }
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "simulationTimeUtc": "2026-12-22T00:36:08.000Z",
+ "satellites": [
+  {
+   "satelliteId": "D-SAT",
+   "name": "D-SAT六根数星",
+   "elements": {
+    "modelType": "KEPLER_6",
+    "semiMajorAxisM": 7530612,
+    "eccentricity": 0.00085,
+    "inclinationDeg": 64.8,
+    "raanDeg": 120,
+    "argumentOfPerigeeDeg": 270,
+    "meanAnomalyDeg": 30,
+    "epochUtc": "2026-12-22T00:00:00Z"
+   },
+   "payloads": [
+    {
+     "payloadId": "PAYLOAD-A2",
+     "payloadName": "对空统一约束",
+     "payloadType": "SPACE",
+     "minDistanceKm": 500,
+     "maxDistanceKm": 12000,
+     "azimuthMinDeg": null,
+     "azimuthMaxDeg": null,
+     "elevationMinDeg": -60,
+     "elevationMaxDeg": 60,
+     "angleRateDegPerSec": 0.3,
+     "sunAvoidHalfAngleDeg": 30,
+     "startupAngleRateDegPerSec": null
+    }
+   ]
+  }
+ ],
+ "targets": [
+  {
+   "targetId": "BLUE-2397",
+   "name": "蓝方星-CARBSAR",
+   "type": "SATELLITE",
+   "tle": {
+    "modelType": "TLE_SGP4",
+    "line1": "1 67397U 26004AL  26222.95191653  .00003186  00000-0  15032-3 0  9999",
+    "line2": "2 67397  97.4569 221.4757 0007011 131.5707 228.6130 15.20168053 32081"
+   }
+  }
+ ]
+}
