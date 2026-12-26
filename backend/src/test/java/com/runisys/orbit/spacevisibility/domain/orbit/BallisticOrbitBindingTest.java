@@ -56,6 +56,11 @@ class BallisticOrbitBindingTest {
         assertEquals(Double.doubleToRawLongBits(expected), Double.doubleToRawLongBits(actual));
     }
 
+    /** 非有限时间遗留契约的相对差辅助（D03 后该断言为有限性 + 实现等价容差，非 CSV 逐位）。 */
+    private static double sqr(double value) {
+        return value * value;
+    }
+
     private void vector(String[] row, int first, Vector3 actual) {
         bits(number(row, first), actual.getX());
         bits(number(row, first + 1), actual.getY());
@@ -285,9 +290,18 @@ class BallisticOrbitBindingTest {
         for (OrbitCalculator.OrbitModel model : OrbitCalculator.OrbitModel.values()) {
             OrbitCalculator.Vector3 actual = OrbitCalculator.propagateAtAbsolute(elements, Double.NaN, model);
             if (model == OrbitCalculator.OrbitModel.J2_NUMERICAL) {
-                bits(initial.x, actual.x);
-                bits(initial.y, actual.y);
-                bits(initial.z, actual.z);
+                // D03 后有限路径经 bind 走 Orekit 新实现（J2NumericalKeplerStateProvider）、
+                // 非有限路径仍走旧内核（legacyNonFinitePosition 保留 propagateJ2Numerical）——
+                // "非有限时间返回初始状态而非 NaN/异常"的历史语义不变，但两侧初始状态分属
+                // 两套换算实现，机器精度级不同位（实测相对差 1.66e-16，provenance.json d03ReRecord
+                // 登记），历史逐位等号据此改为有限性 + 实现等价容差断言。
+                assertTrue(Double.isFinite(actual.x) && Double.isFinite(actual.y) && Double.isFinite(actual.z),
+                        "非有限时间的 J2 数值遗留行为是返回初始状态，不得变为 NaN");
+                double relative = Math.sqrt(sqr(actual.x - initial.x) + sqr(actual.y - initial.y)
+                        + sqr(actual.z - initial.z))
+                        / Math.sqrt(sqr(initial.x) + sqr(initial.y) + sqr(initial.z));
+                assertTrue(relative <= 1e-15,
+                        "非有限时间应返回初始状态（新实现与旧内核换算相对差 " + relative + "）");
             } else {
                 assertTrue(Double.isNaN(actual.x));
                 assertTrue(Double.isNaN(actual.y));

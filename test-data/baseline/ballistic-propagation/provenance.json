@@ -51,7 +51,16 @@
     "rows": "satellite-position.csv 的 24 条 TWO_BODY 行 px/py/pz",
     "newImplementation": "TwoBodyKeplerStateProvider（Orekit KeplerianPropagator，mu=3.986004418e14）",
     "equivalence": "对照 D01 冻结基准最大相对差 7.829e-14（判据 1e-9 内，1 ULP 级）",
-    "untouched": "J2_SECULAR/J2_NUMERICAL 行、satellite-j2-state.csv、fitter-state.csv 保持原版工具位模式",
+    "untouched": "J2_SECULAR 行、satellite-j2-state.csv、fitter-state.csv 保持原版工具位模式",
     "originalBits": "原版工具位模式完整保留在 git 历史（本文件此节之前的版本）"
+  },
+  "d03ReRecord": {
+    "date": "2026-12-26",
+    "rows": "satellite-position.csv 的 24 条 J2_NUMERICAL 行 px/py/pz；satellite-j2-state.csv 全部 24 行 px/py/pz/vx/vy/vz",
+    "newImplementation": "J2NumericalKeplerStateProvider（Orekit NumericalPropagator + HolmesFeatherstone J2-only 归一化场，mu=3.986004418e14、C̄20=-J2/√5，DP853 位置误差 1 m、步长 0.001~300 s，1800 s 规范网格星历——覆盖区间为 dt 的纯函数，同一 dt 跨实例/跨线程逐位一致）",
+    "equivalence": "状态级对照 D01 冻结基准 S1-A（最终代码复跑）：+600s pRel=3.338e-09、+3600s pRel=7.083e-08、+21600s pRel=4.992e-07（积分路径级，参考值）；窗口级判据由地面探针最终代码重跑 ground-probe-d03.out 实测零漂移通过（STEP1/2 候选与弧段行 diff=0、STEP6 汇总 best standard offset=+2610 dur=1328.9s 与基线逐字一致）",
+    "untouched": "J2_SECULAR 行、TWO_BODY 行（D02 重录版）、fitter-state.csv 不动；行分隔符按原文件保持（position=CRLF、j2-state=LF）",
+    "originalBits": "原版工具（自研 RK4 ≤30s 步长）位模式完整保留在 git 历史（本文件此节之前的版本）",
+    "dt0InitialState": "dt=0 处新实现与旧内核初始状态相对差 1.661330293107085E-16（机器精度级，供非有限时间遗留契约容差定标）"
   }
 }

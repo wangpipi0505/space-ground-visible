@@ -7,10 +7,18 @@ import com.runisys.orbit.spacevisibility.domain.orbit.OrbitState;
 import com.runisys.orbit.spacevisibility.domain.orbit.OrbitTime;
 
 /**
- * 弹道卫星原传播计算的唯一实现，源自冻结 OrbitCalculator 的三种模型。
+ * 弹道卫星原传播计算，源自冻结 OrbitCalculator 的三种模型。
  * 普通 Java 可直接用六根数定义绑定公共工具；不依赖旧业务 DTO、Spring 或文件解析。
  * 每次查询从不可变定义重新计算，没有历史缓存或全局参考历元，实例可独立并发使用。
  * 时间为旧 UTC 日历 J2000 秒；坐标为原 J2000，位置米、速度米/秒。
+ *
+ * <p>D02/D03 底座统一后的承载范围：{@code bind} 对 TWO_BODY 分发到
+ * {@link TwoBodyKeplerStateProvider}（Orekit 解析开普勒）、对 J2_NUMERICAL 分发到
+ * {@link J2NumericalKeplerStateProvider}（Orekit 数值传播），本类实例仅承载
+ * J2_SECULAR（自研长期解析摄动，Orekit 无同模型等价物，等价判据不适用故保留自研）。
+ * {@link #rk4StepJ2} 单步公式继续公开，供模拟专用动力学（OrbitCalculator）复用；
+ * {@link #propagateJ2Numerical} 旧多步循环仅保留给 {@link #legacyNonFinitePosition}
+ * 的非有限时间历史契约，不再作为任何生产档位的位置/速度来源。</p>
  */
 public final class BallisticOrbitPropagation implements OrbitPropagationTool.NativePropagation {
     /** 弹道域原版 μ（决策点 3.1：保留原版常数；TwoBodyKeplerStateProvider 单源引用）。 */
@@ -36,6 +44,10 @@ public final class BallisticOrbitPropagation implements OrbitPropagationTool.Nat
         if (elements.model == OrbitDefinition.Model.TWO_BODY) {
             return new OrbitPropagationTool(elements, new TwoBodyKeplerStateProvider(elements));
         }
+        // D03 底座统一：J2 数值档位切换为 Orekit 数值传播（窗口级判据见台账，超阈不切换）
+        if (elements.model == OrbitDefinition.Model.J2_NUMERICAL) {
+            return new OrbitPropagationTool(elements, new J2NumericalKeplerStateProvider(elements));
+        }
         return new OrbitPropagationTool(elements, new BallisticOrbitPropagation(elements));
     }
 
@@ -48,6 +60,8 @@ public final class BallisticOrbitPropagation implements OrbitPropagationTool.Nat
         if (elements.model == OrbitDefinition.Model.J2_SECULAR) {
             return propagateJ2Secular(elements, tSec, epochSec);
         }
+        // J2 数值档位：生产查询已经 bind 切换为 Orekit 数值传播；此处保留旧多步循环
+        // 仅为非有限时间的遗留契约（NaN 语义与历史逐位一致，见 propagateJ2Numerical 注释）。
         if (elements.model == OrbitDefinition.Model.J2_NUMERICAL) {
             return propagateJ2Numerical(elements, tSec, epochSec).position;
         }
@@ -55,40 +69,47 @@ public final class BallisticOrbitPropagation implements OrbitPropagationTool.Nat
         return TwoBodyKeplerStateProvider.positionAtRawDt(elements, tSec - epochSec);
     }
 
-    /** 只计算位置；旧窗口扫描不会为了工具状态额外调用速度。 */
+    /**
+     * 只计算位置；旧窗口扫描不会为了工具状态额外调用速度。
+     *
+     * <p>D03 底座统一：bind 已把 J2_NUMERICAL 分发到 {@link J2NumericalKeplerStateProvider}，
+     * 本类实例仅承载 J2_SECULAR，位置只走长期解析公式；旧自研 RK4 多步循环不再作为
+     * 位置来源（非有限时间的遗留契约由 {@link #legacyNonFinitePosition} 单独保留）。</p>
+     */
     @Override
     public Vector3 positionAt(OrbitTime time) {
-        double seconds = time.legacySeconds();
-        if (elements.model == OrbitDefinition.Model.J2_SECULAR) {
-            return propagateJ2Secular(elements, seconds, elements.epoch.legacySeconds());
+        if (elements.model != OrbitDefinition.Model.J2_SECULAR) {
+            throw new IllegalArgumentException("BallisticOrbitPropagation 仅承载 J2_SECULAR，"
+                    + "J2 数值档位请经 bind 获取 J2NumericalKeplerStateProvider");
         }
-        return propagateJ2Numerical(elements, seconds, elements.epoch.legacySeconds()).position;
+        return propagateJ2Secular(elements, time.legacySeconds(), elements.epoch.legacySeconds());
     }
 
     /**
-     * 三种弹道模型全部返回显式瞬时速度（米/秒），不再使用位置中心差分（改动方案 A1/T33）。
+     * 返回显式瞬时速度（米/秒），不使用位置中心差分（改动方案 A1/T33）。
      *
-     * <p>数值 J2 返回原 RK4 状态速度；解析二体返回偏近点角 E(t) 处的解析速度（与位置同一旋转链）；
-     * 解析 J2 长期返回其位置公式对时间的精确导数——三个长期漂移角（升交点 Ω̇、近地点幅角 ω̇、
-     * 平近点角 Ṁ）的漂移项一并计入，禁止只对速度向量做静态旋转。中心差分口径保留在
-     * {@code OrbitStateProvider.centralDifferenceVelocityAt} 供测试对照，本方法不再使用差分。</p>
+     * <p>解析 J2 长期返回其位置公式对时间的精确导数——三个长期漂移角（升交点 Ω̇、近地点幅角 ω̇、
+     * 平近点角 Ṁ）的漂移项一并计入，禁止只对速度向量做静态旋转；D03 后二体与数值 J2 两档的
+     * 显式速度分别由 TwoBodyKeplerStateProvider 与 J2NumericalKeplerStateProvider（bind 分发）
+     * 返回。中心差分口径保留在 {@code OrbitStateProvider.centralDifferenceVelocityAt}
+     * 供测试对照，本方法不再使用差分。</p>
      */
     @Override
     public Vector3 velocityAt(OrbitTime time) {
-        double seconds = time.legacySeconds();
-        if (elements.model == OrbitDefinition.Model.J2_SECULAR) {
-            return j2SecularVelocity(elements, seconds, elements.epoch.legacySeconds());
+        if (elements.model != OrbitDefinition.Model.J2_SECULAR) {
+            throw new IllegalArgumentException("BallisticOrbitPropagation 仅承载 J2_SECULAR，"
+                    + "J2 数值档位请经 bind 获取 J2NumericalKeplerStateProvider");
         }
-        return propagateJ2Numerical(elements, seconds, elements.epoch.legacySeconds()).velocity;
+        return j2SecularVelocity(elements, time.legacySeconds(), elements.epoch.legacySeconds());
     }
 
-    /** 数值模型一次积分返回完整状态；解析模型同样一次求根同时给出位置与解析速度。 */
+    /**
+     * J2 长期档一次求根同时给出位置与解析速度（经 NativePropagation 默认实现组合）。
+     * D03 后本类不再承载 J2 数值模型——bind 已分发到 {@link J2NumericalKeplerStateProvider}，
+     * 其完整状态由积分星历给出。
+     */
     @Override
     public OrbitState stateAt(OrbitTime time, OrbitDefinition.Frame frame) {
-        if (elements.model == OrbitDefinition.Model.J2_NUMERICAL) {
-            StateVector state = propagateJ2Numerical(elements, time.legacySeconds(), elements.epoch.legacySeconds());
-            return new OrbitState(time, frame, state.position, state.velocity);
-        }
         return OrbitPropagationTool.NativePropagation.super.stateAt(time, frame);
     }
 
