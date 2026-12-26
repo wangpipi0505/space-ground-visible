@@ -1,6 +1,7 @@
 package com.runisys.orbit.spacevisibility.domain.ballistic.trajectory;
 
 import com.runisys.orbit.spacevisibility.domain.ballistic.propagation.BallisticCartesianPropagation;
+import com.runisys.orbit.spacevisibility.domain.ballistic.propagation.TwoBodyKeplerExtrapolation;
 import com.runisys.orbit.spacevisibility.domain.ballistic.visibility.OrbitCalculator;
 import java.io.BufferedWriter;
 import java.io.IOException;
@@ -23,9 +24,11 @@ import java.util.Map;
 /**
  * 目标轨迹拟合、模拟与重定时的数值入口，包含公开请求、样本和结果类型。
  *
- * <p>package102点作为硬状态约束，以二体RK4外推重建请求任务区间；
- * 精确观测时刻回填源样本，确保输出严格经过观测点。传播主体调用独立领域工具，
- * 插值、端点、事件求根及模拟专用动力学沿用已验证的Swing版计算口径。</p>
+ * <p>package102点作为硬状态约束，以二体动力学外推重建请求任务区间；区间外外推引擎自 D04
+ * 底座统一起换用 Orekit 解析开普勒（{@link TwoBodyKeplerExtrapolation}，μ 与弹道域原版一致），
+ * 区间内仍为受端点约束的Hermite插值、原始时刻回填源样本以确保输出严格经过观测点；
+ * dt原值语义与短间隔阈值不变。端点速度拟合、事件求根及模拟专用动力学沿用已验证的
+ * Swing版二体RK4计算口径（见各类方法注释），输出列格式与警告文本保持既有合同。</p>
  */
 public final class TargetTrajectoryFitter {
     public static final double PACKAGE102_POSITION_UNIT_M = 0.1;
@@ -630,7 +633,11 @@ public final class TargetTrajectoryFitter {
         }
     }
 
-    /** 从首尾观测状态沿二体轨迹估计地面交点，保留搜索上限、任务边界和原警告策略。 */
+    /**
+     * 从首尾观测状态沿二体轨迹估计地面交点，保留搜索上限、任务边界和原警告策略。
+     * 事件搜索（单步行进与求根）沿用原二体RK4口径（不改为新积分模型）；
+     * 命中事件时刻后的发射/落地状态与输出弹道同引擎，按D04统一换用区间外解析开普勒外推。
+     */
     private static PhysicalWindow estimatePhysicalWindow(List<TrajectorySample> observedSamples,
                                                          BoundaryInfo launch,
                                                          BoundaryInfo impact,
@@ -645,14 +652,14 @@ public final class TargetTrajectoryFitter {
         if (launchEvent.found && launchEvent.timeSec <= first.absoluteTimeSec + TIME_UNIQUE_EPS_SEC) {
             double launchSec = normalizeEstimatedEventTime(launchEvent.timeSec, launch);
             window.launchSec = launchSec;
-            window.launchState = propagateTwoBody(stateForPropagation(observedSamples, 0), launchSec - first.absoluteTimeSec);
+            window.launchState = propagateTwoBodyExtrapolation(stateForPropagation(observedSamples, 0), launchSec - first.absoluteTimeSec);
             window.warnings.add("已根据package102状态通过二体反向地面交点推算发射时间。推算发射时间="
                     + labelTime(window.launchSec)
                     + ", 第一个package102时间=" + labelTime(first.absoluteTimeSec)
                     + ", 反推秒数=" + String.format(Locale.US, "%.3f", first.absoluteTimeSec - window.launchSec));
         } else if (launch.present && launch.timeSec <= first.absoluteTimeSec + TIME_UNIQUE_EPS_SEC) {
             window.launchSec = launch.timeSec;
-            window.launchState = propagateTwoBody(stateForPropagation(observedSamples, 0), window.launchSec - first.absoluteTimeSec);
+            window.launchState = propagateTwoBodyExtrapolation(stateForPropagation(observedSamples, 0), window.launchSec - first.absoluteTimeSec);
             window.warnings.add("在搜索范围内未能推算发射地面交点，使用launch_time_code作为兜底参考。发射时间="
                     + labelTime(window.launchSec));
         } else {
@@ -667,14 +674,14 @@ public final class TargetTrajectoryFitter {
         if (impactEvent.found && impactEvent.timeSec >= last.absoluteTimeSec - TIME_UNIQUE_EPS_SEC) {
             double impactSec = normalizeEstimatedEventTime(impactEvent.timeSec, impact);
             window.impactSec = impactSec;
-            window.impactState = propagateTwoBody(stateForPropagation(observedSamples, observedSamples.size() - 1), impactSec - last.absoluteTimeSec);
+            window.impactState = propagateTwoBodyExtrapolation(stateForPropagation(observedSamples, observedSamples.size() - 1), impactSec - last.absoluteTimeSec);
             window.warnings.add("已根据package102状态通过二体正向地面交点推算落点时间。推算落点时间="
                     + labelTime(window.impactSec)
                     + ", 最后一个package102时间=" + labelTime(last.absoluteTimeSec)
                     + ", 正推秒数=" + String.format(Locale.US, "%.3f", window.impactSec - last.absoluteTimeSec));
         } else if (impact.present && impact.timeSec >= last.absoluteTimeSec - TIME_UNIQUE_EPS_SEC && impact.secondPrecision) {
             window.impactSec = impact.timeSec;
-            window.impactState = propagateTwoBody(stateForPropagation(observedSamples, observedSamples.size() - 1), window.impactSec - last.absoluteTimeSec);
+            window.impactState = propagateTwoBodyExtrapolation(stateForPropagation(observedSamples, observedSamples.size() - 1), window.impactSec - last.absoluteTimeSec);
             window.warnings.add("在搜索范围内未能推算落地交点，使用秒级精度impact_time_code作为兜底参考。落点时间="
                     + labelTime(window.impactSec));
         } else {
@@ -899,12 +906,12 @@ public final class TargetTrajectoryFitter {
         return b.positionEciM.subtract(a.positionEciM).scale(1.0 / dt);
     }
 
-    /** 原样本拟合入口：按时间排序及校验，原时刻硬约束回填，区间内插值、区间外原二体RK4；未提供边界时用观测首尾时刻。 */
+    /** 原样本拟合入口：按时间排序及校验，原时刻硬约束回填，区间内插值、区间外二体外推（D04起为Orekit解析开普勒）；未提供边界时用观测首尾时刻。 */
     public static FittedTrajectory fitSamples(List<TrajectorySample> input, double interpolationStepSec) {
         return fitSamples(input, interpolationStepSec, Double.NaN, Double.NaN);
     }
 
-    /** 原样本拟合入口：按时间排序及校验，原时刻硬约束回填，区间内插值、区间外原二体RK4；未提供边界时用观测首尾时刻。 */
+    /** 原样本拟合入口：按时间排序及校验，原时刻硬约束回填，区间内插值、区间外二体外推（D04起为Orekit解析开普勒）；未提供边界时用观测首尾时刻。 */
     public static FittedTrajectory fitSamples(List<TrajectorySample> input,
                                               double interpolationStepSec,
                                               double outputStartSec,
@@ -1119,7 +1126,12 @@ public final class TargetTrajectoryFitter {
         return result;
     }
 
-    /** 生成排序输出时间，原观测时刻回填位置/速度，区间内约束插值，首尾外按端点状态二体外推；随后填充地固列与几何诊断。 */
+    /**
+     * 生成排序输出时间，原观测时刻回填位置/速度，区间内约束插值，首尾外按端点状态二体外推；
+     * 随后填充地固列与几何诊断。区间外外推引擎自D04底座统一起换用Orekit解析开普勒
+     * （{@link TwoBodyKeplerExtrapolation}，与原自研RK4同μ数学等价，差异为RK4步进截断误差级）；
+     * 原始时刻硬约束回填、区间内Hermite插值、dt原值语义与警告文本均保持原行为。
+     */
     private static FittedTrajectory generateTrajectory(List<TrajectorySample> samples,
                                                        double interpolationStepSec,
                                                        FittingPolicy policy,
@@ -1181,7 +1193,8 @@ public final class TargetTrajectoryFitter {
                 } else {
                     TrajectorySample anchor = samples.get(anchorIndex);
                     State anchorState = stateForPropagation(samples, anchorIndex);
-                    point = pointFromState(t, propagateTwoBody(anchorState, t - anchor.absoluteTimeSec));
+                    // 区间外输出点：D04 底座统一后经 Orekit 解析开普勒外推（dt 原值语义不变）。
+                    point = pointFromState(t, propagateTwoBodyExtrapolation(anchorState, t - anchor.absoluteTimeSec));
                 }
                 point.original = false;
             }
@@ -1522,7 +1535,12 @@ public final class TargetTrajectoryFitter {
         return new State(sample.positionEciM, velocity == null ? zero() : velocity);
     }
 
-    /** 自治二体时间平移后通过公共工具外推，保留dt原值及原短间隔返回初始对象行为。 */
+    /**
+     * 原二体RK4外推（Swing口径保留）：D04底座统一后仅供端点速度拟合残差、事件求根
+     * 及模拟专用动力学使用——这些环节按类注释明确沿用已验证的原积分模型；
+     * 区间外输出外推已换用 {@link #propagateTwoBodyExtrapolation}（Orekit解析开普勒）。
+     * dt原值语义及原短间隔返回初始对象行为不变。
+     */
     private static State propagateTwoBody(State initial, double dt) {
         BallisticCartesianPropagation.State result = BallisticCartesianPropagation.propagateRelative(
                 initial == null ? null : new BallisticCartesianPropagation.State(toDomain(initial.r), toDomain(initial.v)), dt);
@@ -1530,9 +1548,22 @@ public final class TargetTrajectoryFitter {
         return new State(fromDomain(result.r), fromDomain(result.v));
     }
 
+    /**
+     * 拟合区间外外推（D04底座统一）：经 {@link TwoBodyKeplerExtrapolation} 的Orekit解析开普勒
+     * 外推，替换原自研二体RK4引擎；同μ下两者数学等价，差异为RK4步进截断误差级
+     * （对照冻结基准fitter-state.csv，见TwoBodyKeplerExtrapolationEquivalenceTest）。
+     * 校验次序、错误文本、短间隔阈值、dt原值语义与原引擎合同一致。
+     */
+    private static State propagateTwoBodyExtrapolation(State initial, double dt) {
+        BallisticCartesianPropagation.State result = TwoBodyKeplerExtrapolation.propagateRelative(
+                initial == null ? null : new BallisticCartesianPropagation.State(toDomain(initial.r), toDomain(initial.v)), dt);
+        if (Math.abs(dt) <= TIME_UNIQUE_EPS_SEC) return initial;
+        return new State(fromDomain(result.r), fromDomain(result.v));
+    }
 
 
-    /** 事件搜索沿用原单步调用节点，复用与外推完全相同的抽取RK4，不额外改变校验。 */
+
+    /** 事件搜索沿用原单步调用节点，复用原抽取RK4（D04后事件求根保留原积分口径；区间外输出外推已换Orekit解析开普勒），不额外改变校验。 */
     private static State rk4TwoBodyStep(State state, double h) {
         BallisticCartesianPropagation.State result = BallisticCartesianPropagation.rk4TwoBodyStep(
                 new BallisticCartesianPropagation.State(toDomain(state.r), toDomain(state.v)), h);

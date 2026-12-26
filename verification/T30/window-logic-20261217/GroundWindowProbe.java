@@ -120,22 +120,29 @@ public final class GroundWindowProbe {
         System.out.println("phase arcs:");
         printArcs(phaseFixed);
 
-        // 第四步：单点中间量。
-        System.out.println("== STEP4 single points ==");
-        step4(parsed, request(csv, true).toSatellites(), bestGround);
-        if (bestSpace.offsetSecond != bestGround.offsetSecond) {
-            step4(parsed, request(csv, true).toSatellites(), bestSpace);
+        // 第四步：单点中间量；第五步俯仰普查与第六步视锥量化为高耗普查段
+        // （逐候选 fresh-bind 全程积分），窗口级判据只需 STEP1-3，可用
+        // -Dprobe.surveys=false 跳过（D03 判据实测使用）。
+        boolean surveys = !"false".equals(System.getProperty("probe.surveys", "true"));
+        if (surveys) {
+            System.out.println("== STEP4 single points ==");
+            step4(parsed, request(csv, true).toSatellites(), bestGround);
+            if (bestSpace.offsetSecond != bestGround.offsetSecond) {
+                step4(parsed, request(csv, true).toSatellites(), bestSpace);
+            }
+
+            // 第五步：普查全部 361 个候选、两颗卫星中斜距落在 1000~4000 km 的采样点，看俯仰角是否进入过默认对空窗口。
+            System.out.println("== STEP5 elevation survey over all candidates ==");
+            step5(parsed, request(csv, false).toSatellites());
+
+            // 第六步：视锥影响量化。在全部 361 个候选上按产品同款标准对地判定逐点复算，
+            // 统计判可见采样点落在旧视锥（57.5°/65.0° 天底半角）内外的数量，
+            // 并按“可见 且 在锥内”重算逐候选累计时长与最优偏移，与不加锥的标准结果对照。
+            System.out.println("== STEP6 cone impact survey over all candidates ==");
+            step6(parsed, request(csv, false).toSatellites());
+        } else {
+            System.out.println("== STEP4/5/6 skipped by -Dprobe.surveys=false（D03 窗口级判据仅用 STEP1-3） ==");
         }
-
-        // 第五步：普查全部 361 个候选、两颗卫星中斜距落在 1000~4000 km 的采样点，看俯仰角是否进入过默认对空窗口。
-        System.out.println("== STEP5 elevation survey over all candidates ==");
-        step5(parsed, request(csv, false).toSatellites());
-
-        // 第六步：视锥影响量化。在全部 361 个候选上按产品同款标准对地判定逐点复算，
-        // 统计判可见采样点落在旧视锥（57.5°/65.0° 天底半角）内外的数量，
-        // 并按“可见 且 在锥内”重算逐候选累计时长与最优偏移，与不加锥的标准结果对照。
-        System.out.println("== STEP6 cone impact survey over all candidates ==");
-        step6(parsed, request(csv, false).toSatellites());
     }
 
     private static void step6(ParsedBallisticCsv parsed, List<OrbitElements> satellites) {
