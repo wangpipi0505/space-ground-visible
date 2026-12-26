@@ -1,0 +1,68 @@
+﻿{
+    "samples":  [
+                    {
+                        "nadirAngleDeg":  58.4734,
+                        "time":  "00:33:10",
+                        "elevRadialDeg":  31.5266,
+                        "rangeKm":  7901.404
+                    },
+                    {
+                        "nadirAngleDeg":  58.5053,
+                        "time":  "00:33:14",
+                        "elevRadialDeg":  31.4947,
+                        "rangeKm":  7872.37
+                    },
+                    {
+                        "nadirAngleDeg":  58.5511,
+                        "time":  "00:33:20",
+                        "elevRadialDeg":  31.4489,
+                        "rangeKm":  7828.708
+                    },
+                    {
+                        "nadirAngleDeg":  58.7904,
+                        "time":  "00:34:00",
+                        "elevRadialDeg":  31.2096,
+                        "rangeKm":  7534.438
+                    },
+                    {
+                        "nadirAngleDeg":  58.8892,
+                        "time":  "00:34:32",
+                        "elevRadialDeg":  31.1108,
+                        "rangeKm":  7295.464
+                    },
+                    {
+                        "nadirAngleDeg":  58.8159,
+                        "time":  "00:35:30",
+                        "elevRadialDeg":  31.1841,
+                        "rangeKm":  6856.179
+                    },
+                    {
+                        "nadirAngleDeg":  58.5837,
+                        "time":  "00:36:05",
+                        "elevRadialDeg":  31.4163,
+                        "rangeKm":  6588.658
+                    },
+                    {
+                        "nadirAngleDeg":  58.5276,
+                        "time":  "00:36:11",
+                        "elevRadialDeg":  31.4724,
+                        "rangeKm":  6542.712
+                    },
+                    {
+                        "nadirAngleDeg":  58.4874,
+                        "time":  "00:36:15",
+                        "elevRadialDeg":  31.5126,
+                        "rangeKm":  6512.075
+                    }
+                ],
+    "softwareWindow":  "2026-12-22 00:33:14 ~ 00:36:11 UTC (177s), software alphaDeg 59.05~59.40 at 5 interior samples (STK07-check-T500-*)",
+    "offset0Sanity":  0,
+    "computedUtc":  "2026-12-26T18:39:23Z",
+    "band":  "software ring-cone theta [59,79] deg (geocentric radial); STK constraint ElevationAngle [11,31] deg (geodetic horizon)",
+    "formula":  "nadirAngleDeg = arccos(dot(-r_sat_hat, LOS_hat)); elevRadialDeg = 90 - nadirAngleDeg",
+    "offset0SanityIvs":  [
+
+                         ],
+    "pair":  "A0176_DCONE x MIS_HONOLULU_T500_EPH",
+    "runVersion":  "v9 (stk.v.5.0 + DistanceUnit Kilometers ephemerides; DP unit check passed; satellite StkExternal carriers)"
+}
