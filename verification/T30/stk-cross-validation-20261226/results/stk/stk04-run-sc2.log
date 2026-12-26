@@ -1,0 +1,42 @@
+[2026-12-27 00:16:59.777] PRE-STK-PIDS 
+[2026-12-27 00:17:14.156] LAUNCH-OK attempt=1
+[2026-12-27 00:17:15.209] CLOSE-EXISTING-SCENARIO-OK
+[2026-12-27 00:18:02.314] LOADED children=17 name=scenario-2-ground loadMs=46981
+[2026-12-27 00:18:04.060] CSTR-READBACK DSAT_BSPACE : avail=[SAFEARRAY(Variant) AvailableConstraints ()]; item0(): EnableMin= Min= EnableMax= Max= Angle=; item1(): EnableMin=True Min=500 EnableMax=True Max=12000 Angle=; item2(): EnableMin=True Min=-60 EnableMax=True Max=60 Angle=; item3(): EnableMin=False Min=0 EnableMax=True Max=0.3 Angle=; item4(): EnableMin= Min= EnableMax= Max= Angle=30
+[2026-12-27 00:18:05.097] CSTR-READBACK A0176_BSPACE : avail=[SAFEARRAY(Variant) AvailableConstraints ()]; item0(): EnableMin= Min= EnableMax= Max= Angle=; item1(): EnableMin=True Min=500 EnableMax=True Max=12000 Angle=; item2(): EnableMin=True Min=-60 EnableMax=True Max=60 Angle=; item3(): EnableMin=False Min=0 EnableMax=True Max=0.3 Angle=; item4(): EnableMin= Min= EnableMax= Max= Angle=30
+[2026-12-27 00:18:06.195] CSTR-READBACK A0174_BSPACE : avail=[SAFEARRAY(Variant) AvailableConstraints ()]; item0(): EnableMin= Min= EnableMax= Max= Angle=; item1(): EnableMin=True Min=500 EnableMax=True Max=12000 Angle=; item2(): EnableMin=True Min=-60 EnableMax=True Max=60 Angle=; item3(): EnableMin=False Min=0 EnableMax=True Max=0.3 Angle=; item4(): EnableMin= Min= EnableMax= Max= Angle=30
+[2026-12-27 00:18:07.264] CSTR-READBACK DSAT_BGROUND : avail=[SAFEARRAY(Variant) AvailableConstraints ()]; item0(): EnableMin= Min= EnableMax= Max= Angle=; item1(): EnableMin=False Min=0 EnableMax=True Max=2500 Angle=; item2(): EnableMin=True Min=-85 EnableMax=True Max=-10 Angle=; item3(): EnableMin=False Min=0 EnableMax=True Max=0.5 Angle=; item4(): EnableMin= Min= EnableMax= Max= Angle=20
+[2026-12-27 00:18:08.281] CSTR-READBACK A0176_BGROUND : avail=[SAFEARRAY(Variant) AvailableConstraints ()]; item0(): EnableMin= Min= EnableMax= Max= Angle=; item1(): EnableMin=False Min=0 EnableMax=True Max=2500 Angle=; item2(): EnableMin=True Min=-85 EnableMax=True Max=-10 Angle=; item3(): EnableMin=False Min=0 EnableMax=True Max=0.5 Angle=; item4(): EnableMin= Min= EnableMax= Max= Angle=20
+[2026-12-27 00:18:09.291] CSTR-READBACK A0174_BGROUND : avail=[SAFEARRAY(Variant) AvailableConstraints ()]; item0(): EnableMin= Min= EnableMax= Max= Angle=; item1(): EnableMin=False Min=0 EnableMax=True Max=2500 Angle=; item2(): EnableMin=True Min=-85 EnableMax=True Max=-10 Angle=; item3(): EnableMin=False Min=0 EnableMax=True Max=0.5 Angle=; item4(): EnableMin= Min= EnableMax= Max= Angle=20
+[2026-12-27 00:18:09.995] CSTR-READBACK DSAT_DCONE : avail=[SAFEARRAY(Variant) AvailableConstraints ()]; item0(): EnableMin= Min= EnableMax= Max= Angle=; item1(): EnableMin=True Min=11 EnableMax=True Max=31 Angle=; item2(): EnableMin= Min= EnableMax= Max= Angle=45
+[2026-12-27 00:18:10.725] CSTR-READBACK A0176_DCONE : avail=[SAFEARRAY(Variant) AvailableConstraints ()]; item0(): EnableMin= Min= EnableMax= Max= Angle=; item1(): EnableMin=True Min=11 EnableMax=True Max=31 Angle=; item2(): EnableMin= Min= EnableMax= Max= Angle=45
+[2026-12-27 00:18:11.448] CSTR-READBACK A0174_DCONE : avail=[SAFEARRAY(Variant) AvailableConstraints ()]; item0(): EnableMin= Min= EnableMax= Max= Angle=; item1(): EnableMin=True Min=11 EnableMax=True Max=31 Angle=; item2(): EnableMin= Min= EnableMax= Max= Angle=45
+[2026-12-27 00:18:11.754] CSTR-READBACK CARBSAR_COPY : avail=[SAFEARRAY(Variant) AvailableConstraints ()]; item0(): EnableMin= Min= EnableMax= Max= Angle=
+[2026-12-27 00:18:12.131] CSTR-READBACK G_URUMQI : avail=[SAFEARRAY(Variant) AvailableConstraints ()]; item0(): EnableMin= Min= EnableMax= Max= Angle=
+[2026-12-27 00:18:12.517] CSTR-READBACK MISSILE_URUMQI : avail=[SAFEARRAY(Variant) AvailableConstraints ()]; item0(): EnableMin= Min= EnableMax= Max= Angle=
+[2026-12-27 00:18:12.647] PAIR-OK DCONE DSAT_DCONE x MISSILE_URUMQI windows=0 computeMs=90 totalSec=0 file=STK04_DCONE_DSAT_DCONE__MISSILE_URUMQI.txt
+[2026-12-27 00:18:12.731] SANITY-MATCH DSAT_DCONE x MISSILE_URUMQI windows=0
+[2026-12-27 00:18:12.758] PAIR-OK DCONE A0176_DCONE x MISSILE_HONOLULU windows=0 computeMs=20 totalSec=0 file=STK04_DCONE_A0176_DCONE__MISSILE_HONOLULU.txt
+[2026-12-27 00:18:12.758] SANITY-MATCH A0176_DCONE x MISSILE_HONOLULU windows=0
+[2026-12-27 00:18:12.831] PAIR-OK BBLUE DSAT_BSPACE x CARBSAR_COPY windows=5 computeMs=48 totalSec=1804.296 file=STK04_BBLUE_DSAT_BSPACE__CARBSAR_COPY.txt
+[2026-12-27 00:18:12.831] SANITY-MATCH DSAT_BSPACE x CARBSAR_COPY windows=5
+[2026-12-27 00:18:12.922] PAIR-OK BGPOINT A0176_BGROUND x G_URUMQI windows=0 computeMs=81 totalSec=0 file=STK04_BGPOINT_A0176_BGROUND__G_URUMQI.txt
+[2026-12-27 00:18:12.923] SANITY-MATCH A0176_BGROUND x G_URUMQI windows=0
+[2026-12-27 00:18:12.957] PAIR-OK BMISSILE DSAT_BSPACE x MISSILE_URUMQI windows=0 computeMs=30 totalSec=0 file=STK04_BMISSILE_DSAT_BSPACE__MISSILE_URUMQI.txt
+[2026-12-27 00:18:12.989] PAIR-OK BMISSILE DSAT_BSPACE x MISSILE_HONOLULU windows=0 computeMs=28 totalSec=0 file=STK04_BMISSILE_DSAT_BSPACE__MISSILE_HONOLULU.txt
+[2026-12-27 00:18:13.022] PAIR-OK BMISSILE A0176_BSPACE x MISSILE_URUMQI windows=0 computeMs=30 totalSec=0 file=STK04_BMISSILE_A0176_BSPACE__MISSILE_URUMQI.txt
+[2026-12-27 00:18:13.047] PAIR-OK BMISSILE A0176_BSPACE x MISSILE_HONOLULU windows=0 computeMs=22 totalSec=0 file=STK04_BMISSILE_A0176_BSPACE__MISSILE_HONOLULU.txt
+[2026-12-27 00:18:13.068] PAIR-OK BMISSILE A0174_BSPACE x MISSILE_URUMQI windows=0 computeMs=28 totalSec=0 file=STK04_BMISSILE_A0174_BSPACE__MISSILE_URUMQI.txt
+[2026-12-27 00:18:13.098] PAIR-OK BMISSILE A0174_BSPACE x MISSILE_HONOLULU windows=0 computeMs=24 totalSec=0 file=STK04_BMISSILE_A0174_BSPACE__MISSILE_HONOLULU.txt
+[2026-12-27 00:18:13.131] PAIR-OK BBLUE A0176_BSPACE x CARBSAR_COPY windows=0 computeMs=25 totalSec=0 file=STK04_BBLUE_A0176_BSPACE__CARBSAR_COPY.txt
+[2026-12-27 00:18:13.165] PAIR-OK BBLUE A0174_BSPACE x CARBSAR_COPY windows=0 computeMs=21 totalSec=0 file=STK04_BBLUE_A0174_BSPACE__CARBSAR_COPY.txt
+[2026-12-27 00:18:13.198] PAIR-OK BGPOINT DSAT_BGROUND x G_URUMQI windows=1 computeMs=38 totalSec=122.579 file=STK04_BGPOINT_DSAT_BGROUND__G_URUMQI.txt
+[2026-12-27 00:18:13.231] PAIR-OK BGPOINT A0174_BGROUND x G_URUMQI windows=0 computeMs=27 totalSec=0 file=STK04_BGPOINT_A0174_BGROUND__G_URUMQI.txt
+[2026-12-27 00:18:13.265] PAIR-OK DCONE DSAT_DCONE x MISSILE_HONOLULU windows=0 computeMs=30 totalSec=0 file=STK04_DCONE_DSAT_DCONE__MISSILE_HONOLULU.txt
+[2026-12-27 00:18:13.323] PAIR-OK DCONE A0176_DCONE x MISSILE_URUMQI windows=0 computeMs=44 totalSec=0 file=STK04_DCONE_A0176_DCONE__MISSILE_URUMQI.txt
+[2026-12-27 00:18:13.365] PAIR-OK DCONE A0174_DCONE x MISSILE_URUMQI windows=0 computeMs=38 totalSec=0 file=STK04_DCONE_A0174_DCONE__MISSILE_URUMQI.txt
+[2026-12-27 00:18:13.387] PAIR-OK DCONE A0174_DCONE x MISSILE_HONOLULU windows=0 computeMs=20 totalSec=0 file=STK04_DCONE_A0174_DCONE__MISSILE_HONOLULU.txt
+[2026-12-27 00:18:13.424] DONE pairs=18 ok=18 windowsTotal=6
+[2026-12-27 00:18:13.975] APP-QUIT-OK
+[2026-12-27 00:18:17.013] KILLED-LEFTOVER 35156
+[2026-12-27 00:18:17.027] FINAL-STK-PIDS(mine-left) 35156
