@@ -122,7 +122,144 @@ python -I -X utf8 读 ALG02_windows.csv（1055 行）：
 
 ---
 
-## 修订文件清单
+# ALG05 审读响应（第 2 轮，2026-12-28）
+
+- 处理人：ALG05 文档修订员（第 2 轮，独立于撰写链）。
+- 输入：独立审读员第 2 轮 Readback 反馈——必改 1 项（MF-1）、建议澄清 5 项（SC1—SC5）；反馈同时附"本轮实查通过清单"（源码引用抽查 45+ 处、第 10 章数字独立复算、7.5 中间量自洽、哈希与基准、附录 B/D 与 ALG01/ALG03 一致性、跨章一致性等，全部通过，本节不重复转述）。
+- 修订对象：`docs/可见窗口算法说明-20261228.md`（修订前 1178 行）；本文追加第 2 轮节。未改任何产品代码。
+- 原则：每条意见先实读源码/实跑核实，再决定采纳与否。本轮全部采纳，其中对 MF-1 反馈中的两处细节按实证收窄/订正（见 MF-1 节"对反馈的订正"）。
+- 本轮新增实跑（均为第 2 轮修订期间在本机实际执行）：JDK 8（Temurin 1.8.0_472-b08）`javac`/`java` 对 Alg04DetProbe 的编译与多组类路径运行、`mvn -o dependency:build-classpath` 离线生成依赖清单、GroundWindowProbe 全 STEP0—STEP6 完整重跑并与冻结基准逐行比对。仍未运行：Maven 测试套件、8080 服务调用、STK 复跑。
+
+## 处理总表（第 2 轮）
+
+| 意见 | 判定核实结论 | 处理 | 修订落点 |
+| --- | --- | --- | --- |
+| MF-1 C.2 类路径描述按字面不可复现 | **属实**（JDK 8 实跑复现同一失败；classpath.txt 确不入库） | 采纳，C.2/C.6 全部改写为实证配方 | 新文档 C.2 类路径段（重写）、C.3 后补第 2 轮复现注记、C.6 引言类路径句；另对齐 :210/:460/:730 的"当前类路径"指称 |
+| SC1 EPOCH_SEC 与 EPOCH 并非同历元 | **属实**（python 复算：836 172 000 vs 839 000 000，差 2 828 000 s≈32.73 天） | 采纳 | C.6 代码块前新增"历元说明"注（不改代码块，保 SHA-256 有效） |
+| SC2 "两条缓存共用上限 2²⁰"易误读 | **属实**（SolarGeometry.java:90,131-132,162-163 各自计数/清空） | 采纳 | 8.1 缓存句改写 |
+| SC3 正则缺 (?i) | **属实**（OrekitDataInitializer.java:32 实为 `"(?i)^unx[mp]\\d{4}\\.405$"`） | 采纳 | 8.1 正则文本补 `(?i)` 并注明不区分大小写 |
+| SC4 e² 未定义 | **属实**（全文无 e² 定义/数值；5.1 公式使用） | 采纳 | 5.1 公式下补 e²=1−(b/a)²=2f−f²≈0.00669438 |
+| SC5 STEP6 普查未等完、证据未闭合 | **属实** | 采纳并以实测闭合 | GroundWindowProbe 完整重跑至 STEP6 结束，与冻结基准归一化后逐行一致（mismatch=0）；C.5 改写 |
+
+## MF-1（第 2 轮）C.2 类路径描述按字面不可复现
+
+**核实 1——复现审读所述失败**（本机 JDK 8，非审读机的 JDK 17）：
+
+```
+# 从文档 C.6 代码块提取（sed -n '1027,1124p' → tr -d '\r'），98 行，
+# SHA-256 = 29f1bbb76a5b46dbbc1a96dd97cce33e1d988cc065efd83d5f3d1061abb4fcac（与文中登记值逐位一致）
+
+# 按初版 C.2 字面编译（backend/target/classes + orekit-12.0 + hipparchus core/ode/geometry）：
+javac -encoding UTF-8 -cp "<classes>;orekit-12.0.jar;hipparchus-{core,ode,geometry}-3.0.jar" Alg04DetProbe.java
+→ COMPILE_OK
+
+# 同类路径运行（工作目录 backend）：
+→ == SPACE KEPLER_6 J2_RK4 (10 s step) ==
+→ Exception in thread "main" java.lang.NoClassDefFoundError: org/slf4j/LoggerFactory
+→   at com.runisys.orbit.spacevisibility.domain.space.orbit.OrekitDataInitializer.<clinit>(OrekitDataInitializer.java:27)
+→   at com.runisys.orbit.spacevisibility.domain.space.orbit.KeplerOrbitStateProvider.<init>(KeplerOrbitStateProvider.java:83)
+```
+
+即：初版 C.2 的类路径按字面操作**编译可过、运行必失败**——审读指认成立（审读机 JDK 17 报错栈顶同为 `KeplerOrbitStateProvider.java:83`）。
+
+**核实 2——补 slf4j 后完整复现 C.3**（追加项目自用 `slf4j-api-1.7.30.jar`，JDK 8 运行）：A/B/C/F `bitsEqual=true diffM=0.0`、E `bitsEqual=false diffM=4.219191232231285E-6` 与 C.3 逐字符一致；弹道 8 个网格 dt 全 true、4 线程 true、TWO_BODY/J2_SECULAR true；TIMING 本机 332 ms（初版 325 ms；机器时延差异）。slf4j 无绑定时打 NOP 警告，不影响输出。
+
+**核实 3——hipparchus 模块最小化**（每组去一个模块重跑，错误即证必需性）：
+
+```
+core+ode（去 geometry）→ NoClassDefFoundError: org/hipparchus/geometry/Vector
+core+geometry（去 ode）→ NoClassDefFoundError: org/hipparchus/ode/ODEIntegrator
+仅 core                → NoClassDefFoundError: org/hipparchus/ode/ODEIntegrator
+```
+
+→ 对本探针组必需模块 = **core/ode/geometry 三模块**；filtering/fitting/optim/stat 不需要。
+
+**核实 4——三个窗口探针需全量依赖**（仅最小集 + slf4j 运行 `GroundWindowProbe`）：
+
+```
+→ Exception in thread "main" java.lang.NoClassDefFoundError: io/minio/GetObjectResponse
+→   at com.runisys.orbit.spacevisibility.domain.ballistic.visibility.GroundWindowProbe.main(GroundWindowProbe.java:61)
+```
+
+→ 服务栈探针需全量运行时依赖。可复现生成方式（JDK 8 离线实测成功）：
+
+```
+cd backend && mvn -o dependency:build-classpath -Dmdep.outputFile=target/classpath-build.txt
+→ 111 个 jar；jar 名清单与 gitignored 的 verification/runtime/window-logic-20261217/classpath.txt
+  完全一致（后者仅另含 target/test-classes、target/classes 两个类目录前缀）
+```
+
+**核实 5——classpath.txt 不在仓库内属实**：`git check-ignore -v` 命中 `.gitignore:15: verification/runtime/`，`git ls-files verification/runtime/` 为空。（订正一处表述：审读称 `find . -name classpath.txt` 无结果——实查仓库内有 49 个同名文件（均在 `verification/runtime/**`），只是全部被 gitignore 不入库；审读的结论"所指 classpath.txt 不在仓库内"仍然成立。）
+
+**对反馈的订正**（据实登记，非拒绝意见）：
+
+1. 审读建议"hipparchus 需 core/ode/geometry/filtering/fitting/optim/statistics/migration 全模块"——按核实 3 实证收窄：本探针组仅需 core/ode/geometry；且本项目依赖树中无 migration 模块（classpath.txt 与 `.m2/org/hipparchus/` 均无），stat 模块名为 hipparchus-stat（非 statistics）。文档按实证的 3 模块口径书写，并注明 orekit 完整传递依赖为 7 模块。
+2. 审读所用 slf4j-api-1.7.36 为其本地版本；项目实际解析版本为 1.7.30（classpath.txt 第 88 项、新清单一致），文档按 1.7.30 书写（版本仅影响日志门面、不影响 C.3 数值）。
+
+**处理**：
+
+- C.2 类路径段全部改写为实证配方（编译 3 模块 / 运行 C.3 探针 +slf4j-api / 窗口探针全量依赖 + `mvn -o dependency:build-classpath` 重建指引），并写明初版描述失效原因与 gitignore 出处。
+- C.3 代码块后新增"【ALG05 第 2 轮复核】"注记（JDK 8 复现结果与 TIMING 差异口径）。
+- C.6 引言的类路径句同步更正；:991 的"第三方可按 C.2 的编译/类路径方式复跑"随 C.2 更正后成立。
+- 第 1 轮响应节的 SC5 条目追加指针（说明该轮的类路径描述已被第 2 轮更正）。
+- :210/:460/:730 三处"当前类路径"改为指向附录 C.2 的明确指称。
+
+## SC1（第 2 轮）EPOCH_SEC 并非 EPOCH 的旧 J2000 秒
+
+**核实**（本机实际运行）：
+
+```
+python -I -X utf8（2000-01-01T12:00Z → 2026-07-01T10:00Z）：
+old-J2000-sec of 2026-07-01T10:00Z = 836172000.0
+EPOCH_SEC - that = 2828000.0
+diff days = 32.73148148148148
+EPOCH_SEC date = 2026-08-03 03:33:20+00:00   （同一 86400 s 日历折算）
+```
+
+与审读所述（应为 836 172 000、相差 2 828 000 s ≈ 32.7 天）一致；源码两历元并存属实（C.6 源码 :12 `EPOCH`、:13 `EPOCH_SEC`，空间链 :21/:24 用 EPOCH、弹道链 :24/:25 用 EPOCH_SEC）。
+
+**处理**：采纳。在 C.6 代码块**前**新增"历元说明"注——`EPOCH_SEC` 为任取确定性常量、两链独立计时、C.3 各实验链内比较故不影响确定性结论、第三方对照 7.5 复跑勿当同一历元。不动代码块本身，保持已登记 SHA-256（`29f1bbb7…`）与代码块的一致性有效。
+
+## SC2（第 2 轮）"两条缓存共用上限 2²⁰ 条"易误读
+
+**核实**：`SolarGeometry.java:90` `SUN_CACHE_MAX_ENTRIES = 1 << 20`；`:131-132` TEME 缓存 `if (TEME_SUN_BY_UTC_SECOND.size() >= SUN_CACHE_MAX_ENTRIES) TEME_SUN_BY_UTC_SECOND.clear();`；`:162-163` J2000 缓存同构——两 map 各自独立计数、各自清空，仅共用同一常量。审读指认属实。
+
+**处理**：采纳。8.1 改为"两缓存**各自独立计数、各自上限 2²⁰ 条、各自达到后各自整体清空**，共用同一常量 `SUN_CACHE_MAX_ENTRIES` 而非共享总预算（`SolarGeometry.java:90,131-132,162-163`）"。
+
+## SC3（第 2 轮）装载器正则缺 (?i)
+
+**核实**：`OrekitDataInitializer.java:32` `private static final String DE405_FILE_NAME_PATTERN = "(?i)^unx[mp]\\d{4}\\.405$";`——带 `(?i)`（大小写不敏感）。文档 8.1 原文写 `^unx[mp]\d{4}\.405$` 漏 `(?i)`，属实。
+
+**处理**：采纳。8.1 正则文本补 `(?i)` 并注明"不区分大小写"（原句本就引用 `OrekitDataInitializer.java:29-32`，行号引用无需改）。
+
+## SC4（第 2 轮）e² 未定义
+
+**核实**：全文检索 `e²|e^2|第一偏心率`：5.1 站址公式（原 :401/:404）使用 $e^2$，4.2（原 :284）仅给 $a$、$b=a(1-1/f)$，3.4 常数表仅给 $f$、$b$——全文无 $e^2$ 定义/数值。审读属实。
+
+**核实**（数值）：`python -I -X utf8`：`f = 1/298.257223563; e2 = 2*f - f*f` → `0.0066943799901413165` ≈ 0.00669438。
+
+**处理**：采纳。5.1 公式下补一句：$e$ 为 WGS84 第一偏心率，$e^2=1-(b/a)^2=2f-f^2\approx 0.00669438$（$f$、$a$、$b$ 来源指引 3.4 常数表与 4.2）。
+
+## SC5（第 2 轮）STEP6 普查"本次未等完"证据未闭合
+
+**核实与闭合**（本轮实际执行）：按 MF-1 核实 4 的完整类路径，在 JDK 8 把 `GroundWindowProbe` 全 STEP0—STEP6 两次独立重跑至进程正常结束（`exit=0`，实测 wall 分别 **2 214 s** 与 **3 538 s**——机器负载不同）。首次尝试曾以 3000 s 包装超时截断于 STEP6 中段，实测 STEP0—STEP4 约 18 min、STEP6 单段 ≥47 min（据此预计完整重跑约 40～60 min）。比对冻结基准 `verification/runtime/window-logic-20261217/ground-probe-d03.out`（gitignored，D03 收口复核记录；395 原始行）：剔除机器时延字段（STEP1/1b/2 的 `elapsedMs=` 与 logback 日志时间戳行 2 行）后逐行比对 **mismatch=0/393 行**（第 1 次标准命令重跑在中途即 386/386 全零差异，第 2 次全量 393/393）——STEP6 普查四数（standardVisibleSamples=141403、cone57.5=59835、cone65=99345、产品最优偏移复算 1328.9 s）与基准逐字一致。
+
+**本轮新增发现（如实登记）**：同命令追加 `-Xmx2g` 的一次运行出现 2 行 STEP4 诊断打印差异——t=855.9（utc 08:57:35.900，缓存整秒键 535；`SolarGeometry.java:125-133` 取整秒为键、按完整时刻计算）的 `sun` 向量第 9 位小数与 `losSunCos` 第 9 位有效数字（2.4248858776132134e-01 → 2.4248859291591116e-01，1e-9 量级）；该运行的全部窗口与普查统计数值仍与基准一致。同二进制、同数据的三次标准命令运行中两次达全零差异（另一次被超时截断，截断前 386/386 全零），判定为 JVM 执行态（JIT 编译状态等）尾位抖动、仅涉探针诊断打印；与 9.1/9.2 的 PV 确定性结论不冲突（各运行的卫星/弹道状态向量各行全部逐位一致）。未深挖到唯一机理，如实登记现象与边界。
+
+**处理**：采纳。C.5 第三条改写：不再写"未等完"，改为"第 2 轮已按 C.2 完整类路径两次独立重跑至 STEP6 结束（实测耗时、归一化比对口径、mismatch=0 与 -Xmx2g 尾差附注见本文档）"，证据链闭合。文档 C.2 的 GroundWindowProbe 条目与审读响应第 2 轮 SC5 条目同步。
+
+---
+
+## 第 2 轮修订文件清单
+
+| 文件 | 变更 |
+| --- | --- |
+| `docs/可见窗口算法说明-20261228.md` | MF-1（C.2 类路径段重写、C.3 后注记、C.6 引言句、:210/:460/:730 指称对齐）＋SC1（C.6 历元说明）＋SC2/SC3（8.1）＋SC4（5.1 e²）＋SC5（C.2 条目与 C.5 改写）；1178 行 → 1206 行；文末"审读响应"改两轮结构并新增第 2 轮要点 |
+| `docs/audit-20261228/ALG05-审读响应.md` | 本文件追加第 2 轮节 |
+
+---
+
+## 第 1 轮修订文件清单
 
 | 文件 | 变更 |
 | --- | --- |
