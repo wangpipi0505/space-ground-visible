@@ -334,9 +334,6 @@ fig.legend(handles=handles, loc="upper center", ncol=5, fontsize=9.0,
 
 fig.suptitle("S1  空间目标可见判断三维示意（含地影）", fontsize=17, weight="bold",
              color="#1B2631", x=0.5, y=0.995)
-fig.text(0.008, 0.008,
-         "依据：《可见窗口算法说明（2026-12-28）》§1.1（场景总览）、§4.1/§4.2/§4.4（几何与约束）、§8.2（三态地影）；示意画法，不承载新数值口径",
-         fontsize=9, color="#5A5A5A", ha="left", va="bottom")
 
 fig.savefig(OUT, dpi=200, facecolor="white")
 plt.close(fig)

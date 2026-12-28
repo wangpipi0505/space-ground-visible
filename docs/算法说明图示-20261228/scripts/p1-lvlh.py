@@ -235,8 +235,6 @@ ax2.text(0.03, 0.225, notes, fontsize=10.3, color="#4A4A4A", ha="left", va="top"
 
 fig.suptitle("P1  LVLH 坐标系与方位/俯仰角定义", fontsize=17, weight="bold",
              color="#1B2631", x=0.5, y=0.965)
-fig.text(0.008, 0.008, "依据：《可见窗口算法说明（2026-12-28）》§4.1（图示几何为示意，不承载任务数值口径）",
-         fontsize=9, color="#5A5A5A", ha="left", va="bottom")
 
 fig.savefig(OUT, dpi=200, facecolor="white")
 plt.close(fig)

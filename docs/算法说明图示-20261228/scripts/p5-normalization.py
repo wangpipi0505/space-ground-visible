@@ -220,9 +220,6 @@ axL.set_title("下图：validate-window 保护外扩与闭区间包含判定（�
 
 fig.suptitle("P5  窗口归一化四步与 validate-window 保护外扩", fontsize=17,
              weight="bold", color="#1B2631", x=0.5, y=0.96)
-fig.text(0.008, 0.008,
-         "依据：《可见窗口算法说明（2026-12-28）》§5.4（归一化顺序）、§5.5（validate-window 语义）、§5.7（算例数值）",
-         fontsize=9, color="#5A5A5A", ha="left", va="bottom")
 
 fig.savefig(OUT, dpi=200, facecolor="white")
 plt.close(fig)

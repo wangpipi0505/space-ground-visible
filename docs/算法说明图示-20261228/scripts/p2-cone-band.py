@@ -190,9 +190,6 @@ axR.set_title("右：θ=90°−E 与 α=E+90°（换算仅为数值对照）", f
 
 fig.suptitle("P2  环形锥（天底角）与仰角带换算关系", fontsize=17, weight="bold",
              color="#1B2631", x=0.5, y=0.955)
-fig.text(0.008, 0.008,
-         "依据：《可见窗口算法说明（2026-12-28）》§7.3（口径与常量表）、§4.8（α=E+90°）、§10.3（D-cone 测试口径）",
-         fontsize=9, color="#5A5A5A", ha="left", va="bottom")
 
 fig.savefig(OUT, dpi=200, facecolor="white")
 plt.close(fig)

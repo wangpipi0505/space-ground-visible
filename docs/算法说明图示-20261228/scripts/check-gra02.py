@@ -237,6 +237,14 @@ def check_chart(name, keywords):
     else:
         print(f'[OK]   {name}.png 尺寸 {w}×{h}px（宽 ≥ 1600）')
 
+    # DOC06 反向校验：页面文字不得再出现图内出处行（用户 2026-12-29 反馈②）
+    for neg in ('GRA02 Visio 绘制', '依据：《'):
+        if neg in text:
+            print(f'[FAIL] {name} 页面文字仍含出处行片段“{neg}”（应已从源头删除）')
+            ok = False
+        else:
+            print(f'[OK]   {name} 无图内出处行（{neg}）')
+
     # 关键要素
     missing = [k for k in keywords if k not in text]
     if missing:

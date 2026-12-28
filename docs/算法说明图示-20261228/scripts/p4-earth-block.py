@@ -223,9 +223,6 @@ axT.set_ylim(0, 1)
 
 fig.suptitle("P4  地球遮挡判别几何（线段—WGS84 椭球求交）", fontsize=17,
              weight="bold", color="#1B2631", x=0.5, y=0.965)
-fig.text(0.008, 0.008,
-         "依据：《可见窗口算法说明（2026-12-28）》§4.2（两口径对照表、两点如实说明、兼容球体口径）",
-         fontsize=9, color="#5A5A5A", ha="left", va="bottom")
 
 fig.savefig(OUT, dpi=200, facecolor="white")
 plt.close(fig)

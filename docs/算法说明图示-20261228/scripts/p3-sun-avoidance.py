@@ -207,9 +207,6 @@ axR.set_title("右：观测星本影豁免——只有 UMBRA 豁免（§4.4/§8.
 
 fig.suptitle("P3  太阳回避锥与观测星本影豁免", fontsize=17, weight="bold",
              color="#1B2631", x=0.5, y=0.955)
-fig.text(0.008, 0.008,
-         "依据：《可见窗口算法说明（2026-12-28）》§4.4（判定式与政策边界）、§4.7（G 缺省值）、§8.1/§8.2（DE405 与三态地影）",
-         fontsize=9, color="#5A5A5A", ha="left", va="bottom")
 
 fig.savefig(OUT, dpi=200, facecolor="white")
 plt.close(fig)
