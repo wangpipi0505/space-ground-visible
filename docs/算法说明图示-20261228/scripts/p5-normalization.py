@@ -13,6 +13,10 @@ SHADOW 窗2/3/4 终点被“出本影”截断（终点仰角 7.36°/18.91°/9.2
 执行一次完整下传规划 → 闭区间包含判定 s≤请求起点 且 e≥请求终点；
 外扩量与保护扣除量正好相抵，窗口明细全部落在所选时段之内。
 下图为示意时间轴，外扩/扣减几何按 §5.5 语义构造，时段长度为示意值。
+版面（DOC01 修正）：上图“归一化 4 步”说明框与“出本影截断”注记框整体上移至
+条块带之上的独立分区（原位与时间轴条块及窗徽相互遮挡）；时间轴在 SHADOW 窗1
+起点与 ANY 窗5 起点（+300 s）两处直接印出 16:40:50 / 16:45:50 刻度标注
+（小字号＋点线引导，与既有元素不重叠）。
 
 运行：python -X utf8 scripts/p5-normalization.py
 输出：docs/算法说明图示-20261228/P5-窗口归一化与保护时段示意.png（dpi=200）
@@ -100,8 +104,8 @@ axU.annotate("前保护 300 s（=5 min）：SHADOW 起点 +300 s = ANY 起点\n"
              bbox=dict(facecolor="#FDEBD0", edgecolor="#CA6F1E", alpha=0.95,
                        boxstyle="round,pad=0.4"))
 
-# 归一化 4 步（§5.4）
-axU.text(1148, -0.02,
+# 归一化 4 步（§5.4）——移至上图顶部左侧独立分区，移出时间轴条块所在带
+axU.text(894, 3.93,
          "窗口归一化固定顺序 4 步（§5.4，顺序影响结果，不可调换）：\n"
          "① 状态型前保护（仅 SUNLIT/SHADOW 且 preGuard>0）：\n"
          "    effectiveStart = max(状态进入+preGuard, 窗口起点)，ANY 不执行\n"
@@ -113,8 +117,8 @@ axU.text(1148, -0.02,
          bbox=dict(facecolor="#F4F6F9", edgecolor="#BCC7D6", alpha=0.95,
                    boxstyle="round,pad=0.45"))
 
-# 出本影截断注记
-axU.text(1345, 0.88,
+# 出本影截断注记——移至上图顶部右侧（原位与窗8 条块及 4 步框相互遮挡）
+axU.text(1362, 3.93,
          "SHADOW 窗2/3/4 终点被“出本影”截断\n"
          "（终点仰角 7.36°/18.91°/9.27°，非 5°）；\n"
          r"窗1 $\leftrightarrow$ 窗5 同终点 16:50:12；" + "\n"
@@ -124,8 +128,21 @@ axU.text(1345, 0.88,
          bbox=dict(facecolor="#F4F6F9", edgecolor="#BCC7D6", alpha=0.95,
                    boxstyle="round,pad=0.4"))
 
+# 首对窗口的两端时刻直接印在时间轴上（原仅以“SHADOW 起点 +300 s = ANY 起点”间接表达）：
+# SHADOW 窗1 起点 16:40:50 与 ANY 窗5 起点 16:45:50（=起点+300 s），小字号＋点线引导
+X_SH1 = SHADOW_W[0][1]            # 16:40:50
+X_ANY5 = ANY_W[0][1]              # 16:45:50
+axU.plot([X_SH1, X_SH1], [-0.02, -0.28], ls=(0, (2, 2)), color="#8A8A8A",
+         lw=0.9, zorder=3)
+axU.plot([X_ANY5, X_ANY5], [-0.02, -0.56], ls=(0, (2, 2)), color="#8A8A8A",
+         lw=0.9, zorder=3)
+axU.text(X_SH1 - 0.8, -0.30, "16:40:50", fontsize=8.6, color="#2E5E8C",
+         ha="right", va="top", zorder=7)
+axU.text(X_ANY5 + 0.8, -0.58, "16:45:50", fontsize=8.6, color="#1F618D",
+         ha="left", va="top", zorder=7)
+
 axU.set_xlim(890, 1368)
-axU.set_ylim(-1.38, 2.45)
+axU.set_ylim(-0.90, 4.05)
 axU.set_yticks([])
 ticks = [utc_to_min(h, 0, 0) for h in range(17, 23)]
 axU.set_xticks(ticks)

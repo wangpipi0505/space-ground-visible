@@ -95,9 +95,11 @@ corners = [sat + a * 0.95 * T_hat + b * 0.62 * N_hat for a in (-1, 1) for b in (
 ax.add_patch(Polygon(np.array([to2d(c) for c in [corners[0], corners[1], corners[3], corners[2]]]),
                      closed=True, facecolor="#C9D6E8", edgecolor="#7C93B0",
                      lw=1.0, ls="--", alpha=0.55, zorder=3))
-plane_lbl = to2d(sat + 0.95 * T_hat + 0.62 * N_hat)
-ax.text(plane_lbl[0] + 0.05, plane_lbl[1] + 0.10, "当地水平面（⊥R）：E=0°",
-        fontsize=10.5, color="#31465F", ha="left", va="bottom", zorder=7)
+# 标注置于水平面内部（卫星右侧、λ 弧线右侧空档），不再越过左栏面板边界——
+# 修正原版标注漂入右栏与 T 公式“‖v−(v·R)R‖/T 速度在水平面上的投影方向”重叠的问题
+s_sc = to2d(sat)
+ax.text(s_sc[0] + 0.47, s_sc[1] - 0.06, "当地水平面（⊥R）：E=0°",
+        fontsize=10, color="#31465F", ha="left", va="bottom", zorder=7)
 
 # ---------- 速度 v 与其水平投影（虚线，落在水平面内沿 T 方向） ----------
 v_dir = 0.80 * T_hat - 0.28 * R_hat          # 速度示意方向（含向内的径向分量）
