@@ -1,0 +1,3281 @@
+{
+ "endpoint": "http://127.0.0.1:8080/api/v1/space/visibility-check",
+ "timeoutSec": 30,
+ "retry": 0,
+ "mode": "serial",
+ "dryRun": false,
+ "generatedUtc": "2026-12-27T19:06:20Z",
+ "count": 30,
+ "results": [
+  {
+   "purpose": "(c2)Bblue-boundary-w1-end-2",
+   "key": "B-blue-D-SAT",
+   "timeUtc": "2026-12-22T00:01:37.000Z",
+   "request": {
+    "simulationTimeUtc": "2026-12-22T00:01:37.000Z",
+    "satellites": [
+     {
+      "satelliteId": "D-SAT",
+      "name": "D-SAT六根数星",
+      "elements": {
+       "modelType": "KEPLER_6",
+       "semiMajorAxisM": 7530612,
+       "eccentricity": 0.00085,
+       "inclinationDeg": 64.8,
+       "raanDeg": 120,
+       "argumentOfPerigeeDeg": 270,
+       "meanAnomalyDeg": 30,
+       "epochUtc": "2026-12-22T00:00:00Z"
+      },
+      "payloads": [
+       {
+        "payloadId": "P-SPACE",
+        "payloadName": "对空统一约束",
+        "payloadType": "SPACE",
+        "minDistanceKm": 500,
+        "maxDistanceKm": 12000,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -60,
+        "elevationMaxDeg": 60,
+        "angleRateDegPerSec": 0.3,
+        "sunAvoidHalfAngleDeg": 30,
+        "startupAngleRateDegPerSec": null
+       },
+       {
+        "payloadId": "P-GROUND",
+        "payloadName": "对地约束",
+        "payloadType": "GROUND",
+        "minDistanceKm": 0,
+        "maxDistanceKm": 2500,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -85,
+        "elevationMaxDeg": -10,
+        "angleRateDegPerSec": 0.5,
+        "sunAvoidHalfAngleDeg": 20,
+        "startupAngleRateDegPerSec": null
+       }
+      ]
+     }
+    ],
+    "targets": [
+     {
+      "targetId": "BLUE-2397",
+      "name": "蓝方星-CARBSAR",
+      "type": "SATELLITE",
+      "tle": {
+       "modelType": "TLE_SGP4",
+       "line1": "1 67397U 26004AL  26222.95191653  .00003186  00000-0  15032-3 0  9999",
+       "line2": "2 67397  97.4569 221.4757 0007011 131.5707 228.6130 15.20168053 32081"
+      }
+     }
+    ]
+   },
+   "http": 200,
+   "elapsedSec": 0.0373,
+   "response": {
+    "simulationTimeUtc": "2026-12-22T00:01:37Z",
+    "results": [
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-SPACE",
+      "payloadName": "对空统一约束",
+      "payloadType": "SPACE",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 6633191.067953345,
+      "alphaDeg": 57.796907,
+      "azimuthDeg": 166.333919,
+      "elevationDeg": -32.203093,
+      "sunAvoidanceAngleDeg": 48.299896,
+      "lineOfSightRateDegPerSec": 0.034353,
+      "visible": true,
+      "firstFailedCondition": null
+     },
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-GROUND",
+      "payloadName": "对地约束",
+      "payloadType": "GROUND",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 6633191.067953345,
+      "alphaDeg": 57.796907,
+      "azimuthDeg": 166.333919,
+      "elevationDeg": -32.203093,
+      "sunAvoidanceAngleDeg": 48.299896,
+      "lineOfSightRateDegPerSec": 0.034353,
+      "visible": false,
+      "firstFailedCondition": "DISTANCE"
+     }
+    ]
+   }
+  },
+  {
+   "purpose": "(c2)Bblue-boundary-w1-end-1",
+   "key": "B-blue-D-SAT",
+   "timeUtc": "2026-12-22T00:01:38.000Z",
+   "request": {
+    "simulationTimeUtc": "2026-12-22T00:01:38.000Z",
+    "satellites": [
+     {
+      "satelliteId": "D-SAT",
+      "name": "D-SAT六根数星",
+      "elements": {
+       "modelType": "KEPLER_6",
+       "semiMajorAxisM": 7530612,
+       "eccentricity": 0.00085,
+       "inclinationDeg": 64.8,
+       "raanDeg": 120,
+       "argumentOfPerigeeDeg": 270,
+       "meanAnomalyDeg": 30,
+       "epochUtc": "2026-12-22T00:00:00Z"
+      },
+      "payloads": [
+       {
+        "payloadId": "P-SPACE",
+        "payloadName": "对空统一约束",
+        "payloadType": "SPACE",
+        "minDistanceKm": 500,
+        "maxDistanceKm": 12000,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -60,
+        "elevationMaxDeg": 60,
+        "angleRateDegPerSec": 0.3,
+        "sunAvoidHalfAngleDeg": 30,
+        "startupAngleRateDegPerSec": null
+       },
+       {
+        "payloadId": "P-GROUND",
+        "payloadName": "对地约束",
+        "payloadType": "GROUND",
+        "minDistanceKm": 0,
+        "maxDistanceKm": 2500,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -85,
+        "elevationMaxDeg": -10,
+        "angleRateDegPerSec": 0.5,
+        "sunAvoidHalfAngleDeg": 20,
+        "startupAngleRateDegPerSec": null
+       }
+      ]
+     }
+    ],
+    "targets": [
+     {
+      "targetId": "BLUE-2397",
+      "name": "蓝方星-CARBSAR",
+      "type": "SATELLITE",
+      "tle": {
+       "modelType": "TLE_SGP4",
+       "line1": "1 67397U 26004AL  26222.95191653  .00003186  00000-0  15032-3 0  9999",
+       "line2": "2 67397  97.4569 221.4757 0007011 131.5707 228.6130 15.20168053 32081"
+      }
+     }
+    ]
+   },
+   "http": 200,
+   "elapsedSec": 0.0245,
+   "response": {
+    "simulationTimeUtc": "2026-12-22T00:01:38Z",
+    "results": [
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-SPACE",
+      "payloadName": "对空统一约束",
+      "payloadType": "SPACE",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 6644196.363633077,
+      "alphaDeg": 57.757639,
+      "azimuthDeg": 166.288926,
+      "elevationDeg": -32.242361,
+      "sunAvoidanceAngleDeg": 48.330255,
+      "lineOfSightRateDegPerSec": 0.034233,
+      "visible": true,
+      "firstFailedCondition": null
+     },
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-GROUND",
+      "payloadName": "对地约束",
+      "payloadType": "GROUND",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 6644196.363633077,
+      "alphaDeg": 57.757639,
+      "azimuthDeg": 166.288926,
+      "elevationDeg": -32.242361,
+      "sunAvoidanceAngleDeg": 48.330255,
+      "lineOfSightRateDegPerSec": 0.034233,
+      "visible": false,
+      "firstFailedCondition": "DISTANCE"
+     }
+    ]
+   }
+  },
+  {
+   "purpose": "(c2)Bblue-boundary-w1-end",
+   "key": "B-blue-D-SAT",
+   "timeUtc": "2026-12-22T00:01:39.000Z",
+   "request": {
+    "simulationTimeUtc": "2026-12-22T00:01:39.000Z",
+    "satellites": [
+     {
+      "satelliteId": "D-SAT",
+      "name": "D-SAT六根数星",
+      "elements": {
+       "modelType": "KEPLER_6",
+       "semiMajorAxisM": 7530612,
+       "eccentricity": 0.00085,
+       "inclinationDeg": 64.8,
+       "raanDeg": 120,
+       "argumentOfPerigeeDeg": 270,
+       "meanAnomalyDeg": 30,
+       "epochUtc": "2026-12-22T00:00:00Z"
+      },
+      "payloads": [
+       {
+        "payloadId": "P-SPACE",
+        "payloadName": "对空统一约束",
+        "payloadType": "SPACE",
+        "minDistanceKm": 500,
+        "maxDistanceKm": 12000,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -60,
+        "elevationMaxDeg": 60,
+        "angleRateDegPerSec": 0.3,
+        "sunAvoidHalfAngleDeg": 30,
+        "startupAngleRateDegPerSec": null
+       },
+       {
+        "payloadId": "P-GROUND",
+        "payloadName": "对地约束",
+        "payloadType": "GROUND",
+        "minDistanceKm": 0,
+        "maxDistanceKm": 2500,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -85,
+        "elevationMaxDeg": -10,
+        "angleRateDegPerSec": 0.5,
+        "sunAvoidHalfAngleDeg": 20,
+        "startupAngleRateDegPerSec": null
+       }
+      ]
+     }
+    ],
+    "targets": [
+     {
+      "targetId": "BLUE-2397",
+      "name": "蓝方星-CARBSAR",
+      "type": "SATELLITE",
+      "tle": {
+       "modelType": "TLE_SGP4",
+       "line1": "1 67397U 26004AL  26222.95191653  .00003186  00000-0  15032-3 0  9999",
+       "line2": "2 67397  97.4569 221.4757 0007011 131.5707 228.6130 15.20168053 32081"
+      }
+     }
+    ]
+   },
+   "http": 200,
+   "elapsedSec": 0.0029,
+   "response": {
+    "simulationTimeUtc": "2026-12-22T00:01:39Z",
+    "results": [
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-SPACE",
+      "payloadName": "对空统一约束",
+      "payloadType": "SPACE",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 6655197.083460081,
+      "alphaDeg": 57.718336,
+      "azimuthDeg": 166.24401,
+      "elevationDeg": -32.281664,
+      "sunAvoidanceAngleDeg": 48.360513,
+      "lineOfSightRateDegPerSec": 0.034113,
+      "visible": false,
+      "firstFailedCondition": "EARTH_BLOCK"
+     },
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-GROUND",
+      "payloadName": "对地约束",
+      "payloadType": "GROUND",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 6655197.083460081,
+      "alphaDeg": 57.718336,
+      "azimuthDeg": 166.24401,
+      "elevationDeg": -32.281664,
+      "sunAvoidanceAngleDeg": 48.360513,
+      "lineOfSightRateDegPerSec": 0.034113,
+      "visible": false,
+      "firstFailedCondition": "EARTH_BLOCK"
+     }
+    ]
+   }
+  },
+  {
+   "purpose": "(c2)Bblue-boundary-w1-end+1",
+   "key": "B-blue-D-SAT",
+   "timeUtc": "2026-12-22T00:01:40.000Z",
+   "request": {
+    "simulationTimeUtc": "2026-12-22T00:01:40.000Z",
+    "satellites": [
+     {
+      "satelliteId": "D-SAT",
+      "name": "D-SAT六根数星",
+      "elements": {
+       "modelType": "KEPLER_6",
+       "semiMajorAxisM": 7530612,
+       "eccentricity": 0.00085,
+       "inclinationDeg": 64.8,
+       "raanDeg": 120,
+       "argumentOfPerigeeDeg": 270,
+       "meanAnomalyDeg": 30,
+       "epochUtc": "2026-12-22T00:00:00Z"
+      },
+      "payloads": [
+       {
+        "payloadId": "P-SPACE",
+        "payloadName": "对空统一约束",
+        "payloadType": "SPACE",
+        "minDistanceKm": 500,
+        "maxDistanceKm": 12000,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -60,
+        "elevationMaxDeg": 60,
+        "angleRateDegPerSec": 0.3,
+        "sunAvoidHalfAngleDeg": 30,
+        "startupAngleRateDegPerSec": null
+       },
+       {
+        "payloadId": "P-GROUND",
+        "payloadName": "对地约束",
+        "payloadType": "GROUND",
+        "minDistanceKm": 0,
+        "maxDistanceKm": 2500,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -85,
+        "elevationMaxDeg": -10,
+        "angleRateDegPerSec": 0.5,
+        "sunAvoidHalfAngleDeg": 20,
+        "startupAngleRateDegPerSec": null
+       }
+      ]
+     }
+    ],
+    "targets": [
+     {
+      "targetId": "BLUE-2397",
+      "name": "蓝方星-CARBSAR",
+      "type": "SATELLITE",
+      "tle": {
+       "modelType": "TLE_SGP4",
+       "line1": "1 67397U 26004AL  26222.95191653  .00003186  00000-0  15032-3 0  9999",
+       "line2": "2 67397  97.4569 221.4757 0007011 131.5707 228.6130 15.20168053 32081"
+      }
+     }
+    ]
+   },
+   "http": 200,
+   "elapsedSec": 0.0022,
+   "response": {
+    "simulationTimeUtc": "2026-12-22T00:01:40Z",
+    "results": [
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-SPACE",
+      "payloadName": "对空统一约束",
+      "payloadType": "SPACE",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 6666193.202566802,
+      "alphaDeg": 57.678998,
+      "azimuthDeg": 166.199171,
+      "elevationDeg": -32.321002,
+      "sunAvoidanceAngleDeg": 48.390676,
+      "lineOfSightRateDegPerSec": 0.033994,
+      "visible": false,
+      "firstFailedCondition": "EARTH_BLOCK"
+     },
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-GROUND",
+      "payloadName": "对地约束",
+      "payloadType": "GROUND",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 6666193.202566802,
+      "alphaDeg": 57.678998,
+      "azimuthDeg": 166.199171,
+      "elevationDeg": -32.321002,
+      "sunAvoidanceAngleDeg": 48.390676,
+      "lineOfSightRateDegPerSec": 0.033994,
+      "visible": false,
+      "firstFailedCondition": "EARTH_BLOCK"
+     }
+    ]
+   }
+  },
+  {
+   "purpose": "(c2)Bblue-boundary-w5-stkStart-1",
+   "key": "B-blue-D-SAT",
+   "timeUtc": "2026-12-22T00:45:20.000Z",
+   "request": {
+    "simulationTimeUtc": "2026-12-22T00:45:20.000Z",
+    "satellites": [
+     {
+      "satelliteId": "D-SAT",
+      "name": "D-SAT六根数星",
+      "elements": {
+       "modelType": "KEPLER_6",
+       "semiMajorAxisM": 7530612,
+       "eccentricity": 0.00085,
+       "inclinationDeg": 64.8,
+       "raanDeg": 120,
+       "argumentOfPerigeeDeg": 270,
+       "meanAnomalyDeg": 30,
+       "epochUtc": "2026-12-22T00:00:00Z"
+      },
+      "payloads": [
+       {
+        "payloadId": "P-SPACE",
+        "payloadName": "对空统一约束",
+        "payloadType": "SPACE",
+        "minDistanceKm": 500,
+        "maxDistanceKm": 12000,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -60,
+        "elevationMaxDeg": 60,
+        "angleRateDegPerSec": 0.3,
+        "sunAvoidHalfAngleDeg": 30,
+        "startupAngleRateDegPerSec": null
+       },
+       {
+        "payloadId": "P-GROUND",
+        "payloadName": "对地约束",
+        "payloadType": "GROUND",
+        "minDistanceKm": 0,
+        "maxDistanceKm": 2500,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -85,
+        "elevationMaxDeg": -10,
+        "angleRateDegPerSec": 0.5,
+        "sunAvoidHalfAngleDeg": 20,
+        "startupAngleRateDegPerSec": null
+       }
+      ]
+     }
+    ],
+    "targets": [
+     {
+      "targetId": "BLUE-2397",
+      "name": "蓝方星-CARBSAR",
+      "type": "SATELLITE",
+      "tle": {
+       "modelType": "TLE_SGP4",
+       "line1": "1 67397U 26004AL  26222.95191653  .00003186  00000-0  15032-3 0  9999",
+       "line2": "2 67397  97.4569 221.4757 0007011 131.5707 228.6130 15.20168053 32081"
+      }
+     }
+    ]
+   },
+   "http": 200,
+   "elapsedSec": 0.0086,
+   "response": {
+    "simulationTimeUtc": "2026-12-22T00:45:20Z",
+    "results": [
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-SPACE",
+      "payloadName": "对空统一约束",
+      "payloadType": "SPACE",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 1491697.7188642654,
+      "alphaDeg": 58.121401,
+      "azimuthDeg": 181.488305,
+      "elevationDeg": -31.878599,
+      "sunAvoidanceAngleDeg": 125.37736,
+      "lineOfSightRateDegPerSec": 0.308195,
+      "visible": false,
+      "firstFailedCondition": "RATE_LIMIT"
+     },
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-GROUND",
+      "payloadName": "对地约束",
+      "payloadType": "GROUND",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 1491697.7188642654,
+      "alphaDeg": 58.121401,
+      "azimuthDeg": 181.488305,
+      "elevationDeg": -31.878599,
+      "sunAvoidanceAngleDeg": 125.37736,
+      "lineOfSightRateDegPerSec": 0.308195,
+      "visible": true,
+      "firstFailedCondition": null
+     }
+    ]
+   }
+  },
+  {
+   "purpose": "(c2)Bblue-boundary-w5-stkStart",
+   "key": "B-blue-D-SAT",
+   "timeUtc": "2026-12-22T00:45:21.157Z",
+   "request": {
+    "simulationTimeUtc": "2026-12-22T00:45:21.157Z",
+    "satellites": [
+     {
+      "satelliteId": "D-SAT",
+      "name": "D-SAT六根数星",
+      "elements": {
+       "modelType": "KEPLER_6",
+       "semiMajorAxisM": 7530612,
+       "eccentricity": 0.00085,
+       "inclinationDeg": 64.8,
+       "raanDeg": 120,
+       "argumentOfPerigeeDeg": 270,
+       "meanAnomalyDeg": 30,
+       "epochUtc": "2026-12-22T00:00:00Z"
+      },
+      "payloads": [
+       {
+        "payloadId": "P-SPACE",
+        "payloadName": "对空统一约束",
+        "payloadType": "SPACE",
+        "minDistanceKm": 500,
+        "maxDistanceKm": 12000,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -60,
+        "elevationMaxDeg": 60,
+        "angleRateDegPerSec": 0.3,
+        "sunAvoidHalfAngleDeg": 30,
+        "startupAngleRateDegPerSec": null
+       },
+       {
+        "payloadId": "P-GROUND",
+        "payloadName": "对地约束",
+        "payloadType": "GROUND",
+        "minDistanceKm": 0,
+        "maxDistanceKm": 2500,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -85,
+        "elevationMaxDeg": -10,
+        "angleRateDegPerSec": 0.5,
+        "sunAvoidHalfAngleDeg": 20,
+        "startupAngleRateDegPerSec": null
+       }
+      ]
+     }
+    ],
+    "targets": [
+     {
+      "targetId": "BLUE-2397",
+      "name": "蓝方星-CARBSAR",
+      "type": "SATELLITE",
+      "tle": {
+       "modelType": "TLE_SGP4",
+       "line1": "1 67397U 26004AL  26222.95191653  .00003186  00000-0  15032-3 0  9999",
+       "line2": "2 67397  97.4569 221.4757 0007011 131.5707 228.6130 15.20168053 32081"
+      }
+     }
+    ]
+   },
+   "http": 200,
+   "elapsedSec": 0.0079,
+   "response": {
+    "simulationTimeUtc": "2026-12-22T00:45:21.157Z",
+    "results": [
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-SPACE",
+      "payloadName": "对空统一约束",
+      "payloadType": "SPACE",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 1503923.4030493733,
+      "alphaDeg": 58.302377,
+      "azimuthDeg": 181.789832,
+      "elevationDeg": -31.697623,
+      "sunAvoidanceAngleDeg": 125.349487,
+      "lineOfSightRateDegPerSec": 0.303147,
+      "visible": false,
+      "firstFailedCondition": "RATE_LIMIT"
+     },
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-GROUND",
+      "payloadName": "对地约束",
+      "payloadType": "GROUND",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 1503923.4030493733,
+      "alphaDeg": 58.302377,
+      "azimuthDeg": 181.789832,
+      "elevationDeg": -31.697623,
+      "sunAvoidanceAngleDeg": 125.349487,
+      "lineOfSightRateDegPerSec": 0.303147,
+      "visible": true,
+      "firstFailedCondition": null
+     }
+    ]
+   }
+  },
+  {
+   "purpose": "(c2)Bblue-boundary-w5-stkStart+1",
+   "key": "B-blue-D-SAT",
+   "timeUtc": "2026-12-22T00:45:22.157Z",
+   "request": {
+    "simulationTimeUtc": "2026-12-22T00:45:22.157Z",
+    "satellites": [
+     {
+      "satelliteId": "D-SAT",
+      "name": "D-SAT六根数星",
+      "elements": {
+       "modelType": "KEPLER_6",
+       "semiMajorAxisM": 7530612,
+       "eccentricity": 0.00085,
+       "inclinationDeg": 64.8,
+       "raanDeg": 120,
+       "argumentOfPerigeeDeg": 270,
+       "meanAnomalyDeg": 30,
+       "epochUtc": "2026-12-22T00:00:00Z"
+      },
+      "payloads": [
+       {
+        "payloadId": "P-SPACE",
+        "payloadName": "对空统一约束",
+        "payloadType": "SPACE",
+        "minDistanceKm": 500,
+        "maxDistanceKm": 12000,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -60,
+        "elevationMaxDeg": 60,
+        "angleRateDegPerSec": 0.3,
+        "sunAvoidHalfAngleDeg": 30,
+        "startupAngleRateDegPerSec": null
+       },
+       {
+        "payloadId": "P-GROUND",
+        "payloadName": "对地约束",
+        "payloadType": "GROUND",
+        "minDistanceKm": 0,
+        "maxDistanceKm": 2500,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -85,
+        "elevationMaxDeg": -10,
+        "angleRateDegPerSec": 0.5,
+        "sunAvoidHalfAngleDeg": 20,
+        "startupAngleRateDegPerSec": null
+       }
+      ]
+     }
+    ],
+    "targets": [
+     {
+      "targetId": "BLUE-2397",
+      "name": "蓝方星-CARBSAR",
+      "type": "SATELLITE",
+      "tle": {
+       "modelType": "TLE_SGP4",
+       "line1": "1 67397U 26004AL  26222.95191653  .00003186  00000-0  15032-3 0  9999",
+       "line2": "2 67397  97.4569 221.4757 0007011 131.5707 228.6130 15.20168053 32081"
+      }
+     }
+    ]
+   },
+   "http": 200,
+   "elapsedSec": 0.0341,
+   "response": {
+    "simulationTimeUtc": "2026-12-22T00:45:22.157Z",
+    "results": [
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-SPACE",
+      "payloadName": "对空统一约束",
+      "payloadType": "SPACE",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 1514534.86482603,
+      "alphaDeg": 58.456096,
+      "azimuthDeg": 182.045595,
+      "elevationDeg": -31.543904,
+      "sunAvoidanceAngleDeg": 125.324498,
+      "lineOfSightRateDegPerSec": 0.298864,
+      "visible": true,
+      "firstFailedCondition": null
+     },
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-GROUND",
+      "payloadName": "对地约束",
+      "payloadType": "GROUND",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 1514534.86482603,
+      "alphaDeg": 58.456096,
+      "azimuthDeg": 182.045595,
+      "elevationDeg": -31.543904,
+      "sunAvoidanceAngleDeg": 125.324498,
+      "lineOfSightRateDegPerSec": 0.298864,
+      "visible": true,
+      "firstFailedCondition": null
+     }
+    ]
+   }
+  },
+  {
+   "purpose": "(c2)Bblue-boundary-w5-ourStart-1",
+   "key": "B-blue-D-SAT",
+   "timeUtc": "2026-12-22T00:45:21.000Z",
+   "request": {
+    "simulationTimeUtc": "2026-12-22T00:45:21.000Z",
+    "satellites": [
+     {
+      "satelliteId": "D-SAT",
+      "name": "D-SAT六根数星",
+      "elements": {
+       "modelType": "KEPLER_6",
+       "semiMajorAxisM": 7530612,
+       "eccentricity": 0.00085,
+       "inclinationDeg": 64.8,
+       "raanDeg": 120,
+       "argumentOfPerigeeDeg": 270,
+       "meanAnomalyDeg": 30,
+       "epochUtc": "2026-12-22T00:00:00Z"
+      },
+      "payloads": [
+       {
+        "payloadId": "P-SPACE",
+        "payloadName": "对空统一约束",
+        "payloadType": "SPACE",
+        "minDistanceKm": 500,
+        "maxDistanceKm": 12000,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -60,
+        "elevationMaxDeg": 60,
+        "angleRateDegPerSec": 0.3,
+        "sunAvoidHalfAngleDeg": 30,
+        "startupAngleRateDegPerSec": null
+       },
+       {
+        "payloadId": "P-GROUND",
+        "payloadName": "对地约束",
+        "payloadType": "GROUND",
+        "minDistanceKm": 0,
+        "maxDistanceKm": 2500,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -85,
+        "elevationMaxDeg": -10,
+        "angleRateDegPerSec": 0.5,
+        "sunAvoidHalfAngleDeg": 20,
+        "startupAngleRateDegPerSec": null
+       }
+      ]
+     }
+    ],
+    "targets": [
+     {
+      "targetId": "BLUE-2397",
+      "name": "蓝方星-CARBSAR",
+      "type": "SATELLITE",
+      "tle": {
+       "modelType": "TLE_SGP4",
+       "line1": "1 67397U 26004AL  26222.95191653  .00003186  00000-0  15032-3 0  9999",
+       "line2": "2 67397  97.4569 221.4757 0007011 131.5707 228.6130 15.20168053 32081"
+      }
+     }
+    ]
+   },
+   "http": 200,
+   "elapsedSec": 0.0252,
+   "response": {
+    "simulationTimeUtc": "2026-12-22T00:45:21Z",
+    "results": [
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-SPACE",
+      "payloadName": "对空统一约束",
+      "payloadType": "SPACE",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 1502261.144259795,
+      "alphaDeg": 58.278016,
+      "azimuthDeg": 181.749273,
+      "elevationDeg": -31.721984,
+      "sunAvoidanceAngleDeg": 125.353336,
+      "lineOfSightRateDegPerSec": 0.303826,
+      "visible": false,
+      "firstFailedCondition": "RATE_LIMIT"
+     },
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-GROUND",
+      "payloadName": "对地约束",
+      "payloadType": "GROUND",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 1502261.144259795,
+      "alphaDeg": 58.278016,
+      "azimuthDeg": 181.749273,
+      "elevationDeg": -31.721984,
+      "sunAvoidanceAngleDeg": 125.353336,
+      "lineOfSightRateDegPerSec": 0.303826,
+      "visible": true,
+      "firstFailedCondition": null
+     }
+    ]
+   }
+  },
+  {
+   "purpose": "(c2)Bblue-boundary-w5-ourStart",
+   "key": "B-blue-D-SAT",
+   "timeUtc": "2026-12-22T00:45:22.000Z",
+   "request": {
+    "simulationTimeUtc": "2026-12-22T00:45:22.000Z",
+    "satellites": [
+     {
+      "satelliteId": "D-SAT",
+      "name": "D-SAT六根数星",
+      "elements": {
+       "modelType": "KEPLER_6",
+       "semiMajorAxisM": 7530612,
+       "eccentricity": 0.00085,
+       "inclinationDeg": 64.8,
+       "raanDeg": 120,
+       "argumentOfPerigeeDeg": 270,
+       "meanAnomalyDeg": 30,
+       "epochUtc": "2026-12-22T00:00:00Z"
+      },
+      "payloads": [
+       {
+        "payloadId": "P-SPACE",
+        "payloadName": "对空统一约束",
+        "payloadType": "SPACE",
+        "minDistanceKm": 500,
+        "maxDistanceKm": 12000,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -60,
+        "elevationMaxDeg": 60,
+        "angleRateDegPerSec": 0.3,
+        "sunAvoidHalfAngleDeg": 30,
+        "startupAngleRateDegPerSec": null
+       },
+       {
+        "payloadId": "P-GROUND",
+        "payloadName": "对地约束",
+        "payloadType": "GROUND",
+        "minDistanceKm": 0,
+        "maxDistanceKm": 2500,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -85,
+        "elevationMaxDeg": -10,
+        "angleRateDegPerSec": 0.5,
+        "sunAvoidHalfAngleDeg": 20,
+        "startupAngleRateDegPerSec": null
+       }
+      ]
+     }
+    ],
+    "targets": [
+     {
+      "targetId": "BLUE-2397",
+      "name": "蓝方星-CARBSAR",
+      "type": "SATELLITE",
+      "tle": {
+       "modelType": "TLE_SGP4",
+       "line1": "1 67397U 26004AL  26222.95191653  .00003186  00000-0  15032-3 0  9999",
+       "line2": "2 67397  97.4569 221.4757 0007011 131.5707 228.6130 15.20168053 32081"
+      }
+     }
+    ]
+   },
+   "http": 200,
+   "elapsedSec": 0.0114,
+   "response": {
+    "simulationTimeUtc": "2026-12-22T00:45:22Z",
+    "results": [
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-SPACE",
+      "payloadName": "对空统一约束",
+      "payloadType": "SPACE",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 1512866.1599329452,
+      "alphaDeg": 58.432126,
+      "azimuthDeg": 182.005733,
+      "elevationDeg": -31.567874,
+      "sunAvoidanceAngleDeg": 125.328476,
+      "lineOfSightRateDegPerSec": 0.299531,
+      "visible": true,
+      "firstFailedCondition": null
+     },
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-GROUND",
+      "payloadName": "对地约束",
+      "payloadType": "GROUND",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 1512866.1599329452,
+      "alphaDeg": 58.432126,
+      "azimuthDeg": 182.005733,
+      "elevationDeg": -31.567874,
+      "sunAvoidanceAngleDeg": 125.328476,
+      "lineOfSightRateDegPerSec": 0.299531,
+      "visible": true,
+      "firstFailedCondition": null
+     }
+    ]
+   }
+  },
+  {
+   "purpose": "(c2)Bblue-boundary-w5-stkEnd",
+   "key": "B-blue-D-SAT",
+   "timeUtc": "2026-12-22T00:52:28.700Z",
+   "request": {
+    "simulationTimeUtc": "2026-12-22T00:52:28.700Z",
+    "satellites": [
+     {
+      "satelliteId": "D-SAT",
+      "name": "D-SAT六根数星",
+      "elements": {
+       "modelType": "KEPLER_6",
+       "semiMajorAxisM": 7530612,
+       "eccentricity": 0.00085,
+       "inclinationDeg": 64.8,
+       "raanDeg": 120,
+       "argumentOfPerigeeDeg": 270,
+       "meanAnomalyDeg": 30,
+       "epochUtc": "2026-12-22T00:00:00Z"
+      },
+      "payloads": [
+       {
+        "payloadId": "P-SPACE",
+        "payloadName": "对空统一约束",
+        "payloadType": "SPACE",
+        "minDistanceKm": 500,
+        "maxDistanceKm": 12000,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -60,
+        "elevationMaxDeg": 60,
+        "angleRateDegPerSec": 0.3,
+        "sunAvoidHalfAngleDeg": 30,
+        "startupAngleRateDegPerSec": null
+       },
+       {
+        "payloadId": "P-GROUND",
+        "payloadName": "对地约束",
+        "payloadType": "GROUND",
+        "minDistanceKm": 0,
+        "maxDistanceKm": 2500,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -85,
+        "elevationMaxDeg": -10,
+        "angleRateDegPerSec": 0.5,
+        "sunAvoidHalfAngleDeg": 20,
+        "startupAngleRateDegPerSec": null
+       }
+      ]
+     }
+    ],
+    "targets": [
+     {
+      "targetId": "BLUE-2397",
+      "name": "蓝方星-CARBSAR",
+      "type": "SATELLITE",
+      "tle": {
+       "modelType": "TLE_SGP4",
+       "line1": "1 67397U 26004AL  26222.95191653  .00003186  00000-0  15032-3 0  9999",
+       "line2": "2 67397  97.4569 221.4757 0007011 131.5707 228.6130 15.20168053 32081"
+      }
+     }
+    ]
+   },
+   "http": 200,
+   "elapsedSec": 0.0216,
+   "response": {
+    "simulationTimeUtc": "2026-12-22T00:52:28.700Z",
+    "results": [
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-SPACE",
+      "payloadName": "对空统一约束",
+      "payloadType": "SPACE",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 6635086.081147294,
+      "alphaDeg": 57.621191,
+      "azimuthDeg": 207.094764,
+      "elevationDeg": -32.378809,
+      "sunAvoidanceAngleDeg": 117.585904,
+      "lineOfSightRateDegPerSec": 0.012085,
+      "visible": true,
+      "firstFailedCondition": null
+     },
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-GROUND",
+      "payloadName": "对地约束",
+      "payloadType": "GROUND",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 6635086.081147294,
+      "alphaDeg": 57.621191,
+      "azimuthDeg": 207.094764,
+      "elevationDeg": -32.378809,
+      "sunAvoidanceAngleDeg": 117.585904,
+      "lineOfSightRateDegPerSec": 0.012085,
+      "visible": false,
+      "firstFailedCondition": "DISTANCE"
+     }
+    ]
+   }
+  },
+  {
+   "purpose": "(c2)Bblue-boundary-w5-ourEnd-1",
+   "key": "B-blue-D-SAT",
+   "timeUtc": "2026-12-22T00:52:31.000Z",
+   "request": {
+    "simulationTimeUtc": "2026-12-22T00:52:31.000Z",
+    "satellites": [
+     {
+      "satelliteId": "D-SAT",
+      "name": "D-SAT六根数星",
+      "elements": {
+       "modelType": "KEPLER_6",
+       "semiMajorAxisM": 7530612,
+       "eccentricity": 0.00085,
+       "inclinationDeg": 64.8,
+       "raanDeg": 120,
+       "argumentOfPerigeeDeg": 270,
+       "meanAnomalyDeg": 30,
+       "epochUtc": "2026-12-22T00:00:00Z"
+      },
+      "payloads": [
+       {
+        "payloadId": "P-SPACE",
+        "payloadName": "对空统一约束",
+        "payloadType": "SPACE",
+        "minDistanceKm": 500,
+        "maxDistanceKm": 12000,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -60,
+        "elevationMaxDeg": 60,
+        "angleRateDegPerSec": 0.3,
+        "sunAvoidHalfAngleDeg": 30,
+        "startupAngleRateDegPerSec": null
+       },
+       {
+        "payloadId": "P-GROUND",
+        "payloadName": "对地约束",
+        "payloadType": "GROUND",
+        "minDistanceKm": 0,
+        "maxDistanceKm": 2500,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -85,
+        "elevationMaxDeg": -10,
+        "angleRateDegPerSec": 0.5,
+        "sunAvoidHalfAngleDeg": 20,
+        "startupAngleRateDegPerSec": null
+       }
+      ]
+     }
+    ],
+    "targets": [
+     {
+      "targetId": "BLUE-2397",
+      "name": "蓝方星-CARBSAR",
+      "type": "SATELLITE",
+      "tle": {
+       "modelType": "TLE_SGP4",
+       "line1": "1 67397U 26004AL  26222.95191653  .00003186  00000-0  15032-3 0  9999",
+       "line2": "2 67397  97.4569 221.4757 0007011 131.5707 228.6130 15.20168053 32081"
+      }
+     }
+    ]
+   },
+   "http": 200,
+   "elapsedSec": 0.0317,
+   "response": {
+    "simulationTimeUtc": "2026-12-22T00:52:31Z",
+    "results": [
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-SPACE",
+      "payloadName": "对空统一约束",
+      "payloadType": "SPACE",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 6661163.61195553,
+      "alphaDeg": 57.529676,
+      "azimuthDeg": 207.152441,
+      "elevationDeg": -32.470324,
+      "sunAvoidanceAngleDeg": 117.570467,
+      "lineOfSightRateDegPerSec": 0.011962,
+      "visible": true,
+      "firstFailedCondition": null
+     },
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-GROUND",
+      "payloadName": "对地约束",
+      "payloadType": "GROUND",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 6661163.61195553,
+      "alphaDeg": 57.529676,
+      "azimuthDeg": 207.152441,
+      "elevationDeg": -32.470324,
+      "sunAvoidanceAngleDeg": 117.570467,
+      "lineOfSightRateDegPerSec": 0.011962,
+      "visible": false,
+      "firstFailedCondition": "DISTANCE"
+     }
+    ]
+   }
+  },
+  {
+   "purpose": "(c2)Bblue-boundary-w5-ourEnd",
+   "key": "B-blue-D-SAT",
+   "timeUtc": "2026-12-22T00:52:32.000Z",
+   "request": {
+    "simulationTimeUtc": "2026-12-22T00:52:32.000Z",
+    "satellites": [
+     {
+      "satelliteId": "D-SAT",
+      "name": "D-SAT六根数星",
+      "elements": {
+       "modelType": "KEPLER_6",
+       "semiMajorAxisM": 7530612,
+       "eccentricity": 0.00085,
+       "inclinationDeg": 64.8,
+       "raanDeg": 120,
+       "argumentOfPerigeeDeg": 270,
+       "meanAnomalyDeg": 30,
+       "epochUtc": "2026-12-22T00:00:00Z"
+      },
+      "payloads": [
+       {
+        "payloadId": "P-SPACE",
+        "payloadName": "对空统一约束",
+        "payloadType": "SPACE",
+        "minDistanceKm": 500,
+        "maxDistanceKm": 12000,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -60,
+        "elevationMaxDeg": 60,
+        "angleRateDegPerSec": 0.3,
+        "sunAvoidHalfAngleDeg": 30,
+        "startupAngleRateDegPerSec": null
+       },
+       {
+        "payloadId": "P-GROUND",
+        "payloadName": "对地约束",
+        "payloadType": "GROUND",
+        "minDistanceKm": 0,
+        "maxDistanceKm": 2500,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -85,
+        "elevationMaxDeg": -10,
+        "angleRateDegPerSec": 0.5,
+        "sunAvoidHalfAngleDeg": 20,
+        "startupAngleRateDegPerSec": null
+       }
+      ]
+     }
+    ],
+    "targets": [
+     {
+      "targetId": "BLUE-2397",
+      "name": "蓝方星-CARBSAR",
+      "type": "SATELLITE",
+      "tle": {
+       "modelType": "TLE_SGP4",
+       "line1": "1 67397U 26004AL  26222.95191653  .00003186  00000-0  15032-3 0  9999",
+       "line2": "2 67397  97.4569 221.4757 0007011 131.5707 228.6130 15.20168053 32081"
+      }
+     }
+    ]
+   },
+   "http": 200,
+   "elapsedSec": 0.0087,
+   "response": {
+    "simulationTimeUtc": "2026-12-22T00:52:32Z",
+    "results": [
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-SPACE",
+      "payloadName": "对空统一约束",
+      "payloadType": "SPACE",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 6672490.710597718,
+      "alphaDeg": 57.489834,
+      "azimuthDeg": 207.177526,
+      "elevationDeg": -32.510166,
+      "sunAvoidanceAngleDeg": 117.563786,
+      "lineOfSightRateDegPerSec": 0.011909,
+      "visible": false,
+      "firstFailedCondition": "EARTH_BLOCK"
+     },
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-GROUND",
+      "payloadName": "对地约束",
+      "payloadType": "GROUND",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 6672490.710597718,
+      "alphaDeg": 57.489834,
+      "azimuthDeg": 207.177526,
+      "elevationDeg": -32.510166,
+      "sunAvoidanceAngleDeg": 117.563786,
+      "lineOfSightRateDegPerSec": 0.011909,
+      "visible": false,
+      "firstFailedCondition": "EARTH_BLOCK"
+     }
+    ]
+   }
+  },
+  {
+   "purpose": "(c2)Bblue-boundary-w5-ourEnd+1",
+   "key": "B-blue-D-SAT",
+   "timeUtc": "2026-12-22T00:52:33.000Z",
+   "request": {
+    "simulationTimeUtc": "2026-12-22T00:52:33.000Z",
+    "satellites": [
+     {
+      "satelliteId": "D-SAT",
+      "name": "D-SAT六根数星",
+      "elements": {
+       "modelType": "KEPLER_6",
+       "semiMajorAxisM": 7530612,
+       "eccentricity": 0.00085,
+       "inclinationDeg": 64.8,
+       "raanDeg": 120,
+       "argumentOfPerigeeDeg": 270,
+       "meanAnomalyDeg": 30,
+       "epochUtc": "2026-12-22T00:00:00Z"
+      },
+      "payloads": [
+       {
+        "payloadId": "P-SPACE",
+        "payloadName": "对空统一约束",
+        "payloadType": "SPACE",
+        "minDistanceKm": 500,
+        "maxDistanceKm": 12000,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -60,
+        "elevationMaxDeg": 60,
+        "angleRateDegPerSec": 0.3,
+        "sunAvoidHalfAngleDeg": 30,
+        "startupAngleRateDegPerSec": null
+       },
+       {
+        "payloadId": "P-GROUND",
+        "payloadName": "对地约束",
+        "payloadType": "GROUND",
+        "minDistanceKm": 0,
+        "maxDistanceKm": 2500,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -85,
+        "elevationMaxDeg": -10,
+        "angleRateDegPerSec": 0.5,
+        "sunAvoidHalfAngleDeg": 20,
+        "startupAngleRateDegPerSec": null
+       }
+      ]
+     }
+    ],
+    "targets": [
+     {
+      "targetId": "BLUE-2397",
+      "name": "蓝方星-CARBSAR",
+      "type": "SATELLITE",
+      "tle": {
+       "modelType": "TLE_SGP4",
+       "line1": "1 67397U 26004AL  26222.95191653  .00003186  00000-0  15032-3 0  9999",
+       "line2": "2 67397  97.4569 221.4757 0007011 131.5707 228.6130 15.20168053 32081"
+      }
+     }
+    ]
+   },
+   "http": 200,
+   "elapsedSec": 0.0084,
+   "response": {
+    "simulationTimeUtc": "2026-12-22T00:52:33Z",
+    "results": [
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-SPACE",
+      "payloadName": "对空统一约束",
+      "payloadType": "SPACE",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 6683811.146873534,
+      "alphaDeg": 57.44996,
+      "azimuthDeg": 207.202616,
+      "elevationDeg": -32.55004,
+      "sunAvoidanceAngleDeg": 117.557125,
+      "lineOfSightRateDegPerSec": 0.011856,
+      "visible": false,
+      "firstFailedCondition": "EARTH_BLOCK"
+     },
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-GROUND",
+      "payloadName": "对地约束",
+      "payloadType": "GROUND",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 6683811.146873534,
+      "alphaDeg": 57.44996,
+      "azimuthDeg": 207.202616,
+      "elevationDeg": -32.55004,
+      "sunAvoidanceAngleDeg": 117.557125,
+      "lineOfSightRateDegPerSec": 0.011856,
+      "visible": false,
+      "firstFailedCondition": "EARTH_BLOCK"
+     }
+    ]
+   }
+  },
+  {
+   "purpose": "(c2)Bblue-boundary-w6-stkStart-1",
+   "key": "B-blue-D-SAT",
+   "timeUtc": "2026-12-22T01:25:40.819Z",
+   "request": {
+    "simulationTimeUtc": "2026-12-22T01:25:40.819Z",
+    "satellites": [
+     {
+      "satelliteId": "D-SAT",
+      "name": "D-SAT六根数星",
+      "elements": {
+       "modelType": "KEPLER_6",
+       "semiMajorAxisM": 7530612,
+       "eccentricity": 0.00085,
+       "inclinationDeg": 64.8,
+       "raanDeg": 120,
+       "argumentOfPerigeeDeg": 270,
+       "meanAnomalyDeg": 30,
+       "epochUtc": "2026-12-22T00:00:00Z"
+      },
+      "payloads": [
+       {
+        "payloadId": "P-SPACE",
+        "payloadName": "对空统一约束",
+        "payloadType": "SPACE",
+        "minDistanceKm": 500,
+        "maxDistanceKm": 12000,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -60,
+        "elevationMaxDeg": 60,
+        "angleRateDegPerSec": 0.3,
+        "sunAvoidHalfAngleDeg": 30,
+        "startupAngleRateDegPerSec": null
+       },
+       {
+        "payloadId": "P-GROUND",
+        "payloadName": "对地约束",
+        "payloadType": "GROUND",
+        "minDistanceKm": 0,
+        "maxDistanceKm": 2500,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -85,
+        "elevationMaxDeg": -10,
+        "angleRateDegPerSec": 0.5,
+        "sunAvoidHalfAngleDeg": 20,
+        "startupAngleRateDegPerSec": null
+       }
+      ]
+     }
+    ],
+    "targets": [
+     {
+      "targetId": "BLUE-2397",
+      "name": "蓝方星-CARBSAR",
+      "type": "SATELLITE",
+      "tle": {
+       "modelType": "TLE_SGP4",
+       "line1": "1 67397U 26004AL  26222.95191653  .00003186  00000-0  15032-3 0  9999",
+       "line2": "2 67397  97.4569 221.4757 0007011 131.5707 228.6130 15.20168053 32081"
+      }
+     }
+    ]
+   },
+   "http": 200,
+   "elapsedSec": 0.0251,
+   "response": {
+    "simulationTimeUtc": "2026-12-22T01:25:40.819Z",
+    "results": [
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-SPACE",
+      "payloadName": "对空统一约束",
+      "payloadType": "SPACE",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 6730251.347787296,
+      "alphaDeg": 57.447053,
+      "azimuthDeg": 334.209899,
+      "elevationDeg": -32.552947,
+      "sunAvoidanceAngleDeg": 118.924145,
+      "lineOfSightRateDegPerSec": 0.013779,
+      "visible": false,
+      "firstFailedCondition": "EARTH_BLOCK"
+     },
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-GROUND",
+      "payloadName": "对地约束",
+      "payloadType": "GROUND",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 6730251.347787296,
+      "alphaDeg": 57.447053,
+      "azimuthDeg": 334.209899,
+      "elevationDeg": -32.552947,
+      "sunAvoidanceAngleDeg": 118.924145,
+      "lineOfSightRateDegPerSec": 0.013779,
+      "visible": false,
+      "firstFailedCondition": "EARTH_BLOCK"
+     }
+    ]
+   }
+  },
+  {
+   "purpose": "(c2)Bblue-boundary-w6-stkStart",
+   "key": "B-blue-D-SAT",
+   "timeUtc": "2026-12-22T01:25:41.819Z",
+   "request": {
+    "simulationTimeUtc": "2026-12-22T01:25:41.819Z",
+    "satellites": [
+     {
+      "satelliteId": "D-SAT",
+      "name": "D-SAT六根数星",
+      "elements": {
+       "modelType": "KEPLER_6",
+       "semiMajorAxisM": 7530612,
+       "eccentricity": 0.00085,
+       "inclinationDeg": 64.8,
+       "raanDeg": 120,
+       "argumentOfPerigeeDeg": 270,
+       "meanAnomalyDeg": 30,
+       "epochUtc": "2026-12-22T00:00:00Z"
+      },
+      "payloads": [
+       {
+        "payloadId": "P-SPACE",
+        "payloadName": "对空统一约束",
+        "payloadType": "SPACE",
+        "minDistanceKm": 500,
+        "maxDistanceKm": 12000,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -60,
+        "elevationMaxDeg": 60,
+        "angleRateDegPerSec": 0.3,
+        "sunAvoidHalfAngleDeg": 30,
+        "startupAngleRateDegPerSec": null
+       },
+       {
+        "payloadId": "P-GROUND",
+        "payloadName": "对地约束",
+        "payloadType": "GROUND",
+        "minDistanceKm": 0,
+        "maxDistanceKm": 2500,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -85,
+        "elevationMaxDeg": -10,
+        "angleRateDegPerSec": 0.5,
+        "sunAvoidHalfAngleDeg": 20,
+        "startupAngleRateDegPerSec": null
+       }
+      ]
+     }
+    ],
+    "targets": [
+     {
+      "targetId": "BLUE-2397",
+      "name": "蓝方星-CARBSAR",
+      "type": "SATELLITE",
+      "tle": {
+       "modelType": "TLE_SGP4",
+       "line1": "1 67397U 26004AL  26222.95191653  .00003186  00000-0  15032-3 0  9999",
+       "line2": "2 67397  97.4569 221.4757 0007011 131.5707 228.6130 15.20168053 32081"
+      }
+     }
+    ]
+   },
+   "http": 200,
+   "elapsedSec": 0.0125,
+   "response": {
+    "simulationTimeUtc": "2026-12-22T01:25:41.819Z",
+    "results": [
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-SPACE",
+      "payloadName": "对空统一约束",
+      "payloadType": "SPACE",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 6718984.095257235,
+      "alphaDeg": 57.48749,
+      "azimuthDeg": 334.237216,
+      "elevationDeg": -32.51251,
+      "sunAvoidanceAngleDeg": 118.937833,
+      "lineOfSightRateDegPerSec": 0.013836,
+      "visible": false,
+      "firstFailedCondition": "EARTH_BLOCK"
+     },
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-GROUND",
+      "payloadName": "对地约束",
+      "payloadType": "GROUND",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 6718984.095257235,
+      "alphaDeg": 57.48749,
+      "azimuthDeg": 334.237216,
+      "elevationDeg": -32.51251,
+      "sunAvoidanceAngleDeg": 118.937833,
+      "lineOfSightRateDegPerSec": 0.013836,
+      "visible": false,
+      "firstFailedCondition": "EARTH_BLOCK"
+     }
+    ]
+   }
+  },
+  {
+   "purpose": "(c2)Bblue-boundary-w6-ourStart-1",
+   "key": "B-blue-D-SAT",
+   "timeUtc": "2026-12-22T01:25:44.000Z",
+   "request": {
+    "simulationTimeUtc": "2026-12-22T01:25:44.000Z",
+    "satellites": [
+     {
+      "satelliteId": "D-SAT",
+      "name": "D-SAT六根数星",
+      "elements": {
+       "modelType": "KEPLER_6",
+       "semiMajorAxisM": 7530612,
+       "eccentricity": 0.00085,
+       "inclinationDeg": 64.8,
+       "raanDeg": 120,
+       "argumentOfPerigeeDeg": 270,
+       "meanAnomalyDeg": 30,
+       "epochUtc": "2026-12-22T00:00:00Z"
+      },
+      "payloads": [
+       {
+        "payloadId": "P-SPACE",
+        "payloadName": "对空统一约束",
+        "payloadType": "SPACE",
+        "minDistanceKm": 500,
+        "maxDistanceKm": 12000,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -60,
+        "elevationMaxDeg": 60,
+        "angleRateDegPerSec": 0.3,
+        "sunAvoidHalfAngleDeg": 30,
+        "startupAngleRateDegPerSec": null
+       },
+       {
+        "payloadId": "P-GROUND",
+        "payloadName": "对地约束",
+        "payloadType": "GROUND",
+        "minDistanceKm": 0,
+        "maxDistanceKm": 2500,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -85,
+        "elevationMaxDeg": -10,
+        "angleRateDegPerSec": 0.5,
+        "sunAvoidHalfAngleDeg": 20,
+        "startupAngleRateDegPerSec": null
+       }
+      ]
+     }
+    ],
+    "targets": [
+     {
+      "targetId": "BLUE-2397",
+      "name": "蓝方星-CARBSAR",
+      "type": "SATELLITE",
+      "tle": {
+       "modelType": "TLE_SGP4",
+       "line1": "1 67397U 26004AL  26222.95191653  .00003186  00000-0  15032-3 0  9999",
+       "line2": "2 67397  97.4569 221.4757 0007011 131.5707 228.6130 15.20168053 32081"
+      }
+     }
+    ]
+   },
+   "http": 200,
+   "elapsedSec": 0.0278,
+   "response": {
+    "simulationTimeUtc": "2026-12-22T01:25:44Z",
+    "results": [
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-SPACE",
+      "payloadName": "对空统一约束",
+      "payloadType": "SPACE",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 6694387.275391821,
+      "alphaDeg": 57.575582,
+      "azimuthDeg": 334.296804,
+      "elevationDeg": -32.424418,
+      "sunAvoidanceAngleDeg": 118.967884,
+      "lineOfSightRateDegPerSec": 0.013961,
+      "visible": false,
+      "firstFailedCondition": "EARTH_BLOCK"
+     },
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-GROUND",
+      "payloadName": "对地约束",
+      "payloadType": "GROUND",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 6694387.275391821,
+      "alphaDeg": 57.575582,
+      "azimuthDeg": 334.296804,
+      "elevationDeg": -32.424418,
+      "sunAvoidanceAngleDeg": 118.967884,
+      "lineOfSightRateDegPerSec": 0.013961,
+      "visible": false,
+      "firstFailedCondition": "EARTH_BLOCK"
+     }
+    ]
+   }
+  },
+  {
+   "purpose": "(c2)Bblue-boundary-w6-ourStart",
+   "key": "B-blue-D-SAT",
+   "timeUtc": "2026-12-22T01:25:45.000Z",
+   "request": {
+    "simulationTimeUtc": "2026-12-22T01:25:45.000Z",
+    "satellites": [
+     {
+      "satelliteId": "D-SAT",
+      "name": "D-SAT六根数星",
+      "elements": {
+       "modelType": "KEPLER_6",
+       "semiMajorAxisM": 7530612,
+       "eccentricity": 0.00085,
+       "inclinationDeg": 64.8,
+       "raanDeg": 120,
+       "argumentOfPerigeeDeg": 270,
+       "meanAnomalyDeg": 30,
+       "epochUtc": "2026-12-22T00:00:00Z"
+      },
+      "payloads": [
+       {
+        "payloadId": "P-SPACE",
+        "payloadName": "对空统一约束",
+        "payloadType": "SPACE",
+        "minDistanceKm": 500,
+        "maxDistanceKm": 12000,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -60,
+        "elevationMaxDeg": 60,
+        "angleRateDegPerSec": 0.3,
+        "sunAvoidHalfAngleDeg": 30,
+        "startupAngleRateDegPerSec": null
+       },
+       {
+        "payloadId": "P-GROUND",
+        "payloadName": "对地约束",
+        "payloadType": "GROUND",
+        "minDistanceKm": 0,
+        "maxDistanceKm": 2500,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -85,
+        "elevationMaxDeg": -10,
+        "angleRateDegPerSec": 0.5,
+        "sunAvoidHalfAngleDeg": 20,
+        "startupAngleRateDegPerSec": null
+       }
+      ]
+     }
+    ],
+    "targets": [
+     {
+      "targetId": "BLUE-2397",
+      "name": "蓝方星-CARBSAR",
+      "type": "SATELLITE",
+      "tle": {
+       "modelType": "TLE_SGP4",
+       "line1": "1 67397U 26004AL  26222.95191653  .00003186  00000-0  15032-3 0  9999",
+       "line2": "2 67397  97.4569 221.4757 0007011 131.5707 228.6130 15.20168053 32081"
+      }
+     }
+    ]
+   },
+   "http": 200,
+   "elapsedSec": 0.0241,
+   "response": {
+    "simulationTimeUtc": "2026-12-22T01:25:45Z",
+    "results": [
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-SPACE",
+      "payloadName": "对空统一约束",
+      "payloadType": "SPACE",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 6683099.017957439,
+      "alphaDeg": 57.615926,
+      "azimuthDeg": 334.324131,
+      "elevationDeg": -32.384074,
+      "sunAvoidanceAngleDeg": 118.981746,
+      "lineOfSightRateDegPerSec": 0.014018,
+      "visible": true,
+      "firstFailedCondition": null
+     },
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-GROUND",
+      "payloadName": "对地约束",
+      "payloadType": "GROUND",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 6683099.017957439,
+      "alphaDeg": 57.615926,
+      "azimuthDeg": 334.324131,
+      "elevationDeg": -32.384074,
+      "sunAvoidanceAngleDeg": 118.981746,
+      "lineOfSightRateDegPerSec": 0.014018,
+      "visible": false,
+      "firstFailedCondition": "DISTANCE"
+     }
+    ]
+   }
+  },
+  {
+   "purpose": "(c2)Bblue-boundary-w6-stkEnd",
+   "key": "B-blue-D-SAT",
+   "timeUtc": "2026-12-22T01:32:50.216Z",
+   "request": {
+    "simulationTimeUtc": "2026-12-22T01:32:50.216Z",
+    "satellites": [
+     {
+      "satelliteId": "D-SAT",
+      "name": "D-SAT六根数星",
+      "elements": {
+       "modelType": "KEPLER_6",
+       "semiMajorAxisM": 7530612,
+       "eccentricity": 0.00085,
+       "inclinationDeg": 64.8,
+       "raanDeg": 120,
+       "argumentOfPerigeeDeg": 270,
+       "meanAnomalyDeg": 30,
+       "epochUtc": "2026-12-22T00:00:00Z"
+      },
+      "payloads": [
+       {
+        "payloadId": "P-SPACE",
+        "payloadName": "对空统一约束",
+        "payloadType": "SPACE",
+        "minDistanceKm": 500,
+        "maxDistanceKm": 12000,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -60,
+        "elevationMaxDeg": 60,
+        "angleRateDegPerSec": 0.3,
+        "sunAvoidHalfAngleDeg": 30,
+        "startupAngleRateDegPerSec": null
+       },
+       {
+        "payloadId": "P-GROUND",
+        "payloadName": "对地约束",
+        "payloadType": "GROUND",
+        "minDistanceKm": 0,
+        "maxDistanceKm": 2500,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -85,
+        "elevationMaxDeg": -10,
+        "angleRateDegPerSec": 0.5,
+        "sunAvoidHalfAngleDeg": 20,
+        "startupAngleRateDegPerSec": null
+       }
+      ]
+     }
+    ],
+    "targets": [
+     {
+      "targetId": "BLUE-2397",
+      "name": "蓝方星-CARBSAR",
+      "type": "SATELLITE",
+      "tle": {
+       "modelType": "TLE_SGP4",
+       "line1": "1 67397U 26004AL  26222.95191653  .00003186  00000-0  15032-3 0  9999",
+       "line2": "2 67397  97.4569 221.4757 0007011 131.5707 228.6130 15.20168053 32081"
+      }
+     }
+    ]
+   },
+   "http": 200,
+   "elapsedSec": 0.0254,
+   "response": {
+    "simulationTimeUtc": "2026-12-22T01:32:50.216Z",
+    "results": [
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-SPACE",
+      "payloadName": "对空统一约束",
+      "payloadType": "SPACE",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 1620246.8629907288,
+      "alphaDeg": 60.938381,
+      "azimuthDeg": 2.402835,
+      "elevationDeg": -29.061619,
+      "sunAvoidanceAngleDeg": 146.007376,
+      "lineOfSightRateDegPerSec": 0.288082,
+      "visible": true,
+      "firstFailedCondition": null
+     },
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-GROUND",
+      "payloadName": "对地约束",
+      "payloadType": "GROUND",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 1620246.8629907288,
+      "alphaDeg": 60.938381,
+      "azimuthDeg": 2.402835,
+      "elevationDeg": -29.061619,
+      "sunAvoidanceAngleDeg": 146.007376,
+      "lineOfSightRateDegPerSec": 0.288082,
+      "visible": true,
+      "firstFailedCondition": null
+     }
+    ]
+   }
+  },
+  {
+   "purpose": "(c2)Bblue-boundary-w6-ourEnd-1",
+   "key": "B-blue-D-SAT",
+   "timeUtc": "2026-12-22T01:32:53.000Z",
+   "request": {
+    "simulationTimeUtc": "2026-12-22T01:32:53.000Z",
+    "satellites": [
+     {
+      "satelliteId": "D-SAT",
+      "name": "D-SAT六根数星",
+      "elements": {
+       "modelType": "KEPLER_6",
+       "semiMajorAxisM": 7530612,
+       "eccentricity": 0.00085,
+       "inclinationDeg": 64.8,
+       "raanDeg": 120,
+       "argumentOfPerigeeDeg": 270,
+       "meanAnomalyDeg": 30,
+       "epochUtc": "2026-12-22T00:00:00Z"
+      },
+      "payloads": [
+       {
+        "payloadId": "P-SPACE",
+        "payloadName": "对空统一约束",
+        "payloadType": "SPACE",
+        "minDistanceKm": 500,
+        "maxDistanceKm": 12000,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -60,
+        "elevationMaxDeg": 60,
+        "angleRateDegPerSec": 0.3,
+        "sunAvoidHalfAngleDeg": 30,
+        "startupAngleRateDegPerSec": null
+       },
+       {
+        "payloadId": "P-GROUND",
+        "payloadName": "对地约束",
+        "payloadType": "GROUND",
+        "minDistanceKm": 0,
+        "maxDistanceKm": 2500,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -85,
+        "elevationMaxDeg": -10,
+        "angleRateDegPerSec": 0.5,
+        "sunAvoidHalfAngleDeg": 20,
+        "startupAngleRateDegPerSec": null
+       }
+      ]
+     }
+    ],
+    "targets": [
+     {
+      "targetId": "BLUE-2397",
+      "name": "蓝方星-CARBSAR",
+      "type": "SATELLITE",
+      "tle": {
+       "modelType": "TLE_SGP4",
+       "line1": "1 67397U 26004AL  26222.95191653  .00003186  00000-0  15032-3 0  9999",
+       "line2": "2 67397  97.4569 221.4757 0007011 131.5707 228.6130 15.20168053 32081"
+      }
+     }
+    ]
+   },
+   "http": 200,
+   "elapsedSec": 0.0143,
+   "response": {
+    "simulationTimeUtc": "2026-12-22T01:32:53Z",
+    "results": [
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-SPACE",
+      "payloadName": "对空统一约束",
+      "payloadType": "SPACE",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 1591335.7919487187,
+      "alphaDeg": 60.613686,
+      "azimuthDeg": 3.156826,
+      "elevationDeg": -29.386314,
+      "sunAvoidanceAngleDeg": 146.70929,
+      "lineOfSightRateDegPerSec": 0.298755,
+      "visible": true,
+      "firstFailedCondition": null
+     },
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-GROUND",
+      "payloadName": "对地约束",
+      "payloadType": "GROUND",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 1591335.7919487187,
+      "alphaDeg": 60.613686,
+      "azimuthDeg": 3.156826,
+      "elevationDeg": -29.386314,
+      "sunAvoidanceAngleDeg": 146.70929,
+      "lineOfSightRateDegPerSec": 0.298755,
+      "visible": true,
+      "firstFailedCondition": null
+     }
+    ]
+   }
+  },
+  {
+   "purpose": "(c2)Bblue-boundary-w6-ourEnd",
+   "key": "B-blue-D-SAT",
+   "timeUtc": "2026-12-22T01:32:54.000Z",
+   "request": {
+    "simulationTimeUtc": "2026-12-22T01:32:54.000Z",
+    "satellites": [
+     {
+      "satelliteId": "D-SAT",
+      "name": "D-SAT六根数星",
+      "elements": {
+       "modelType": "KEPLER_6",
+       "semiMajorAxisM": 7530612,
+       "eccentricity": 0.00085,
+       "inclinationDeg": 64.8,
+       "raanDeg": 120,
+       "argumentOfPerigeeDeg": 270,
+       "meanAnomalyDeg": 30,
+       "epochUtc": "2026-12-22T00:00:00Z"
+      },
+      "payloads": [
+       {
+        "payloadId": "P-SPACE",
+        "payloadName": "对空统一约束",
+        "payloadType": "SPACE",
+        "minDistanceKm": 500,
+        "maxDistanceKm": 12000,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -60,
+        "elevationMaxDeg": 60,
+        "angleRateDegPerSec": 0.3,
+        "sunAvoidHalfAngleDeg": 30,
+        "startupAngleRateDegPerSec": null
+       },
+       {
+        "payloadId": "P-GROUND",
+        "payloadName": "对地约束",
+        "payloadType": "GROUND",
+        "minDistanceKm": 0,
+        "maxDistanceKm": 2500,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -85,
+        "elevationMaxDeg": -10,
+        "angleRateDegPerSec": 0.5,
+        "sunAvoidHalfAngleDeg": 20,
+        "startupAngleRateDegPerSec": null
+       }
+      ]
+     }
+    ],
+    "targets": [
+     {
+      "targetId": "BLUE-2397",
+      "name": "蓝方星-CARBSAR",
+      "type": "SATELLITE",
+      "tle": {
+       "modelType": "TLE_SGP4",
+       "line1": "1 67397U 26004AL  26222.95191653  .00003186  00000-0  15032-3 0  9999",
+       "line2": "2 67397  97.4569 221.4757 0007011 131.5707 228.6130 15.20168053 32081"
+      }
+     }
+    ]
+   },
+   "http": 200,
+   "elapsedSec": 0.0135,
+   "response": {
+    "simulationTimeUtc": "2026-12-22T01:32:54Z",
+    "results": [
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-SPACE",
+      "payloadName": "对空统一约束",
+      "payloadType": "SPACE",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 1581030.2898012572,
+      "alphaDeg": 60.4937,
+      "azimuthDeg": 3.435593,
+      "elevationDeg": -29.5063,
+      "sunAvoidanceAngleDeg": 146.966496,
+      "lineOfSightRateDegPerSec": 0.302702,
+      "visible": false,
+      "firstFailedCondition": "RATE_LIMIT"
+     },
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-GROUND",
+      "payloadName": "对地约束",
+      "payloadType": "GROUND",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 1581030.2898012572,
+      "alphaDeg": 60.4937,
+      "azimuthDeg": 3.435593,
+      "elevationDeg": -29.5063,
+      "sunAvoidanceAngleDeg": 146.966496,
+      "lineOfSightRateDegPerSec": 0.302702,
+      "visible": true,
+      "firstFailedCondition": null
+     }
+    ]
+   }
+  },
+  {
+   "purpose": "(c2)Bblue-boundary-w6-ourEnd+1",
+   "key": "B-blue-D-SAT",
+   "timeUtc": "2026-12-22T01:32:55.000Z",
+   "request": {
+    "simulationTimeUtc": "2026-12-22T01:32:55.000Z",
+    "satellites": [
+     {
+      "satelliteId": "D-SAT",
+      "name": "D-SAT六根数星",
+      "elements": {
+       "modelType": "KEPLER_6",
+       "semiMajorAxisM": 7530612,
+       "eccentricity": 0.00085,
+       "inclinationDeg": 64.8,
+       "raanDeg": 120,
+       "argumentOfPerigeeDeg": 270,
+       "meanAnomalyDeg": 30,
+       "epochUtc": "2026-12-22T00:00:00Z"
+      },
+      "payloads": [
+       {
+        "payloadId": "P-SPACE",
+        "payloadName": "对空统一约束",
+        "payloadType": "SPACE",
+        "minDistanceKm": 500,
+        "maxDistanceKm": 12000,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -60,
+        "elevationMaxDeg": 60,
+        "angleRateDegPerSec": 0.3,
+        "sunAvoidHalfAngleDeg": 30,
+        "startupAngleRateDegPerSec": null
+       },
+       {
+        "payloadId": "P-GROUND",
+        "payloadName": "对地约束",
+        "payloadType": "GROUND",
+        "minDistanceKm": 0,
+        "maxDistanceKm": 2500,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -85,
+        "elevationMaxDeg": -10,
+        "angleRateDegPerSec": 0.5,
+        "sunAvoidHalfAngleDeg": 20,
+        "startupAngleRateDegPerSec": null
+       }
+      ]
+     }
+    ],
+    "targets": [
+     {
+      "targetId": "BLUE-2397",
+      "name": "蓝方星-CARBSAR",
+      "type": "SATELLITE",
+      "tle": {
+       "modelType": "TLE_SGP4",
+       "line1": "1 67397U 26004AL  26222.95191653  .00003186  00000-0  15032-3 0  9999",
+       "line2": "2 67397  97.4569 221.4757 0007011 131.5707 228.6130 15.20168053 32081"
+      }
+     }
+    ]
+   },
+   "http": 200,
+   "elapsedSec": 0.014,
+   "response": {
+    "simulationTimeUtc": "2026-12-22T01:32:55Z",
+    "results": [
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-SPACE",
+      "payloadName": "对空统一约束",
+      "payloadType": "SPACE",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 1570768.0489651195,
+      "alphaDeg": 60.371921,
+      "azimuthDeg": 3.718693,
+      "elevationDeg": -29.628079,
+      "sunAvoidanceAngleDeg": 147.226405,
+      "lineOfSightRateDegPerSec": 0.30671,
+      "visible": false,
+      "firstFailedCondition": "RATE_LIMIT"
+     },
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-GROUND",
+      "payloadName": "对地约束",
+      "payloadType": "GROUND",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 1570768.0489651195,
+      "alphaDeg": 60.371921,
+      "azimuthDeg": 3.718693,
+      "elevationDeg": -29.628079,
+      "sunAvoidanceAngleDeg": 147.226405,
+      "lineOfSightRateDegPerSec": 0.30671,
+      "visible": true,
+      "firstFailedCondition": null
+     }
+    ]
+   }
+  },
+  {
+   "purpose": "(c2)Bblue-boundary-w7-stkStart-2",
+   "key": "B-blue-D-SAT",
+   "timeUtc": "2026-12-22T01:35:53.157Z",
+   "request": {
+    "simulationTimeUtc": "2026-12-22T01:35:53.157Z",
+    "satellites": [
+     {
+      "satelliteId": "D-SAT",
+      "name": "D-SAT六根数星",
+      "elements": {
+       "modelType": "KEPLER_6",
+       "semiMajorAxisM": 7530612,
+       "eccentricity": 0.00085,
+       "inclinationDeg": 64.8,
+       "raanDeg": 120,
+       "argumentOfPerigeeDeg": 270,
+       "meanAnomalyDeg": 30,
+       "epochUtc": "2026-12-22T00:00:00Z"
+      },
+      "payloads": [
+       {
+        "payloadId": "P-SPACE",
+        "payloadName": "对空统一约束",
+        "payloadType": "SPACE",
+        "minDistanceKm": 500,
+        "maxDistanceKm": 12000,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -60,
+        "elevationMaxDeg": 60,
+        "angleRateDegPerSec": 0.3,
+        "sunAvoidHalfAngleDeg": 30,
+        "startupAngleRateDegPerSec": null
+       },
+       {
+        "payloadId": "P-GROUND",
+        "payloadName": "对地约束",
+        "payloadType": "GROUND",
+        "minDistanceKm": 0,
+        "maxDistanceKm": 2500,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -85,
+        "elevationMaxDeg": -10,
+        "angleRateDegPerSec": 0.5,
+        "sunAvoidHalfAngleDeg": 20,
+        "startupAngleRateDegPerSec": null
+       }
+      ]
+     }
+    ],
+    "targets": [
+     {
+      "targetId": "BLUE-2397",
+      "name": "蓝方星-CARBSAR",
+      "type": "SATELLITE",
+      "tle": {
+       "modelType": "TLE_SGP4",
+       "line1": "1 67397U 26004AL  26222.95191653  .00003186  00000-0  15032-3 0  9999",
+       "line2": "2 67397  97.4569 221.4757 0007011 131.5707 228.6130 15.20168053 32081"
+      }
+     }
+    ]
+   },
+   "http": 200,
+   "elapsedSec": 0.0272,
+   "response": {
+    "simulationTimeUtc": "2026-12-22T01:35:53.157Z",
+    "results": [
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-SPACE",
+      "payloadName": "对空统一约束",
+      "payloadType": "SPACE",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 1528145.387003529,
+      "alphaDeg": 59.848208,
+      "azimuthDeg": 117.987272,
+      "elevationDeg": -30.151792,
+      "sunAvoidanceAngleDeg": 107.962897,
+      "lineOfSightRateDegPerSec": 0.32457,
+      "visible": false,
+      "firstFailedCondition": "RATE_LIMIT"
+     },
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-GROUND",
+      "payloadName": "对地约束",
+      "payloadType": "GROUND",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 1528145.387003529,
+      "alphaDeg": 59.848208,
+      "azimuthDeg": 117.987272,
+      "elevationDeg": -30.151792,
+      "sunAvoidanceAngleDeg": 107.962897,
+      "lineOfSightRateDegPerSec": 0.32457,
+      "visible": true,
+      "firstFailedCondition": null
+     }
+    ]
+   }
+  },
+  {
+   "purpose": "(c2)Bblue-boundary-w7-stkStart",
+   "key": "B-blue-D-SAT",
+   "timeUtc": "2026-12-22T01:35:55.157Z",
+   "request": {
+    "simulationTimeUtc": "2026-12-22T01:35:55.157Z",
+    "satellites": [
+     {
+      "satelliteId": "D-SAT",
+      "name": "D-SAT六根数星",
+      "elements": {
+       "modelType": "KEPLER_6",
+       "semiMajorAxisM": 7530612,
+       "eccentricity": 0.00085,
+       "inclinationDeg": 64.8,
+       "raanDeg": 120,
+       "argumentOfPerigeeDeg": 270,
+       "meanAnomalyDeg": 30,
+       "epochUtc": "2026-12-22T00:00:00Z"
+      },
+      "payloads": [
+       {
+        "payloadId": "P-SPACE",
+        "payloadName": "对空统一约束",
+        "payloadType": "SPACE",
+        "minDistanceKm": 500,
+        "maxDistanceKm": 12000,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -60,
+        "elevationMaxDeg": 60,
+        "angleRateDegPerSec": 0.3,
+        "sunAvoidHalfAngleDeg": 30,
+        "startupAngleRateDegPerSec": null
+       },
+       {
+        "payloadId": "P-GROUND",
+        "payloadName": "对地约束",
+        "payloadType": "GROUND",
+        "minDistanceKm": 0,
+        "maxDistanceKm": 2500,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -85,
+        "elevationMaxDeg": -10,
+        "angleRateDegPerSec": 0.5,
+        "sunAvoidHalfAngleDeg": 20,
+        "startupAngleRateDegPerSec": null
+       }
+      ]
+     }
+    ],
+    "targets": [
+     {
+      "targetId": "BLUE-2397",
+      "name": "蓝方星-CARBSAR",
+      "type": "SATELLITE",
+      "tle": {
+       "modelType": "TLE_SGP4",
+       "line1": "1 67397U 26004AL  26222.95191653  .00003186  00000-0  15032-3 0  9999",
+       "line2": "2 67397  97.4569 221.4757 0007011 131.5707 228.6130 15.20168053 32081"
+      }
+     }
+    ]
+   },
+   "http": 200,
+   "elapsedSec": 0.0146,
+   "response": {
+    "simulationTimeUtc": "2026-12-22T01:35:55.157Z",
+    "results": [
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-SPACE",
+      "payloadName": "对空统一约束",
+      "payloadType": "SPACE",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 1548343.9036140086,
+      "alphaDeg": 60.105372,
+      "azimuthDeg": 118.578496,
+      "elevationDeg": -29.894628,
+      "sunAvoidanceAngleDeg": 107.349748,
+      "lineOfSightRateDegPerSec": 0.316091,
+      "visible": false,
+      "firstFailedCondition": "RATE_LIMIT"
+     },
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-GROUND",
+      "payloadName": "对地约束",
+      "payloadType": "GROUND",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 1548343.9036140086,
+      "alphaDeg": 60.105372,
+      "azimuthDeg": 118.578496,
+      "elevationDeg": -29.894628,
+      "sunAvoidanceAngleDeg": 107.349748,
+      "lineOfSightRateDegPerSec": 0.316091,
+      "visible": true,
+      "firstFailedCondition": null
+     }
+    ]
+   }
+  },
+  {
+   "purpose": "(c2)Bblue-boundary-w7-stkStart+2",
+   "key": "B-blue-D-SAT",
+   "timeUtc": "2026-12-22T01:35:57.157Z",
+   "request": {
+    "simulationTimeUtc": "2026-12-22T01:35:57.157Z",
+    "satellites": [
+     {
+      "satelliteId": "D-SAT",
+      "name": "D-SAT六根数星",
+      "elements": {
+       "modelType": "KEPLER_6",
+       "semiMajorAxisM": 7530612,
+       "eccentricity": 0.00085,
+       "inclinationDeg": 64.8,
+       "raanDeg": 120,
+       "argumentOfPerigeeDeg": 270,
+       "meanAnomalyDeg": 30,
+       "epochUtc": "2026-12-22T00:00:00Z"
+      },
+      "payloads": [
+       {
+        "payloadId": "P-SPACE",
+        "payloadName": "对空统一约束",
+        "payloadType": "SPACE",
+        "minDistanceKm": 500,
+        "maxDistanceKm": 12000,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -60,
+        "elevationMaxDeg": 60,
+        "angleRateDegPerSec": 0.3,
+        "sunAvoidHalfAngleDeg": 30,
+        "startupAngleRateDegPerSec": null
+       },
+       {
+        "payloadId": "P-GROUND",
+        "payloadName": "对地约束",
+        "payloadType": "GROUND",
+        "minDistanceKm": 0,
+        "maxDistanceKm": 2500,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -85,
+        "elevationMaxDeg": -10,
+        "angleRateDegPerSec": 0.5,
+        "sunAvoidHalfAngleDeg": 20,
+        "startupAngleRateDegPerSec": null
+       }
+      ]
+     }
+    ],
+    "targets": [
+     {
+      "targetId": "BLUE-2397",
+      "name": "蓝方星-CARBSAR",
+      "type": "SATELLITE",
+      "tle": {
+       "modelType": "TLE_SGP4",
+       "line1": "1 67397U 26004AL  26222.95191653  .00003186  00000-0  15032-3 0  9999",
+       "line2": "2 67397  97.4569 221.4757 0007011 131.5707 228.6130 15.20168053 32081"
+      }
+     }
+    ]
+   },
+   "http": 200,
+   "elapsedSec": 0.0138,
+   "response": {
+    "simulationTimeUtc": "2026-12-22T01:35:57.157Z",
+    "results": [
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-SPACE",
+      "payloadName": "对空统一约束",
+      "payloadType": "SPACE",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 1568727.7001810158,
+      "alphaDeg": 60.355223,
+      "azimuthDeg": 119.150991,
+      "elevationDeg": -29.644777,
+      "sunAvoidanceAngleDeg": 106.752339,
+      "lineOfSightRateDegPerSec": 0.307864,
+      "visible": false,
+      "firstFailedCondition": "RATE_LIMIT"
+     },
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-GROUND",
+      "payloadName": "对地约束",
+      "payloadType": "GROUND",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 1568727.7001810158,
+      "alphaDeg": 60.355223,
+      "azimuthDeg": 119.150991,
+      "elevationDeg": -29.644777,
+      "sunAvoidanceAngleDeg": 106.752339,
+      "lineOfSightRateDegPerSec": 0.307864,
+      "visible": true,
+      "firstFailedCondition": null
+     }
+    ]
+   }
+  },
+  {
+   "purpose": "(c2)Bblue-boundary-w7-ourStart-1",
+   "key": "B-blue-D-SAT",
+   "timeUtc": "2026-12-22T01:35:59.000Z",
+   "request": {
+    "simulationTimeUtc": "2026-12-22T01:35:59.000Z",
+    "satellites": [
+     {
+      "satelliteId": "D-SAT",
+      "name": "D-SAT六根数星",
+      "elements": {
+       "modelType": "KEPLER_6",
+       "semiMajorAxisM": 7530612,
+       "eccentricity": 0.00085,
+       "inclinationDeg": 64.8,
+       "raanDeg": 120,
+       "argumentOfPerigeeDeg": 270,
+       "meanAnomalyDeg": 30,
+       "epochUtc": "2026-12-22T00:00:00Z"
+      },
+      "payloads": [
+       {
+        "payloadId": "P-SPACE",
+        "payloadName": "对空统一约束",
+        "payloadType": "SPACE",
+        "minDistanceKm": 500,
+        "maxDistanceKm": 12000,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -60,
+        "elevationMaxDeg": 60,
+        "angleRateDegPerSec": 0.3,
+        "sunAvoidHalfAngleDeg": 30,
+        "startupAngleRateDegPerSec": null
+       },
+       {
+        "payloadId": "P-GROUND",
+        "payloadName": "对地约束",
+        "payloadType": "GROUND",
+        "minDistanceKm": 0,
+        "maxDistanceKm": 2500,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -85,
+        "elevationMaxDeg": -10,
+        "angleRateDegPerSec": 0.5,
+        "sunAvoidHalfAngleDeg": 20,
+        "startupAngleRateDegPerSec": null
+       }
+      ]
+     }
+    ],
+    "targets": [
+     {
+      "targetId": "BLUE-2397",
+      "name": "蓝方星-CARBSAR",
+      "type": "SATELLITE",
+      "tle": {
+       "modelType": "TLE_SGP4",
+       "line1": "1 67397U 26004AL  26222.95191653  .00003186  00000-0  15032-3 0  9999",
+       "line2": "2 67397  97.4569 221.4757 0007011 131.5707 228.6130 15.20168053 32081"
+      }
+     }
+    ]
+   },
+   "http": 200,
+   "elapsedSec": 0.0259,
+   "response": {
+    "simulationTimeUtc": "2026-12-22T01:35:59Z",
+    "results": [
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-SPACE",
+      "payloadName": "对空统一约束",
+      "payloadType": "SPACE",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 1587668.9631011328,
+      "alphaDeg": 60.579055,
+      "azimuthDeg": 119.662609,
+      "elevationDeg": -29.420945,
+      "sunAvoidanceAngleDeg": 106.215369,
+      "lineOfSightRateDegPerSec": 0.300501,
+      "visible": false,
+      "firstFailedCondition": "RATE_LIMIT"
+     },
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-GROUND",
+      "payloadName": "对地约束",
+      "payloadType": "GROUND",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 1587668.9631011328,
+      "alphaDeg": 60.579055,
+      "azimuthDeg": 119.662609,
+      "elevationDeg": -29.420945,
+      "sunAvoidanceAngleDeg": 106.215369,
+      "lineOfSightRateDegPerSec": 0.300501,
+      "visible": true,
+      "firstFailedCondition": null
+     }
+    ]
+   }
+  },
+  {
+   "purpose": "(c2)Bblue-boundary-w7-ourStart",
+   "key": "B-blue-D-SAT",
+   "timeUtc": "2026-12-22T01:36:00.000Z",
+   "request": {
+    "simulationTimeUtc": "2026-12-22T01:36:00.000Z",
+    "satellites": [
+     {
+      "satelliteId": "D-SAT",
+      "name": "D-SAT六根数星",
+      "elements": {
+       "modelType": "KEPLER_6",
+       "semiMajorAxisM": 7530612,
+       "eccentricity": 0.00085,
+       "inclinationDeg": 64.8,
+       "raanDeg": 120,
+       "argumentOfPerigeeDeg": 270,
+       "meanAnomalyDeg": 30,
+       "epochUtc": "2026-12-22T00:00:00Z"
+      },
+      "payloads": [
+       {
+        "payloadId": "P-SPACE",
+        "payloadName": "对空统一约束",
+        "payloadType": "SPACE",
+        "minDistanceKm": 500,
+        "maxDistanceKm": 12000,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -60,
+        "elevationMaxDeg": 60,
+        "angleRateDegPerSec": 0.3,
+        "sunAvoidHalfAngleDeg": 30,
+        "startupAngleRateDegPerSec": null
+       },
+       {
+        "payloadId": "P-GROUND",
+        "payloadName": "对地约束",
+        "payloadType": "GROUND",
+        "minDistanceKm": 0,
+        "maxDistanceKm": 2500,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -85,
+        "elevationMaxDeg": -10,
+        "angleRateDegPerSec": 0.5,
+        "sunAvoidHalfAngleDeg": 20,
+        "startupAngleRateDegPerSec": null
+       }
+      ]
+     }
+    ],
+    "targets": [
+     {
+      "targetId": "BLUE-2397",
+      "name": "蓝方星-CARBSAR",
+      "type": "SATELLITE",
+      "tle": {
+       "modelType": "TLE_SGP4",
+       "line1": "1 67397U 26004AL  26222.95191653  .00003186  00000-0  15032-3 0  9999",
+       "line2": "2 67397  97.4569 221.4757 0007011 131.5707 228.6130 15.20168053 32081"
+      }
+     }
+    ]
+   },
+   "http": 200,
+   "elapsedSec": 0.034,
+   "response": {
+    "simulationTimeUtc": "2026-12-22T01:36:00Z",
+    "results": [
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-SPACE",
+      "payloadName": "对空统一约束",
+      "payloadType": "SPACE",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 1598007.564712275,
+      "alphaDeg": 60.697959,
+      "azimuthDeg": 119.934019,
+      "elevationDeg": -29.302041,
+      "sunAvoidanceAngleDeg": 105.929322,
+      "lineOfSightRateDegPerSec": 0.296593,
+      "visible": true,
+      "firstFailedCondition": null
+     },
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-GROUND",
+      "payloadName": "对地约束",
+      "payloadType": "GROUND",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 1598007.564712275,
+      "alphaDeg": 60.697959,
+      "azimuthDeg": 119.934019,
+      "elevationDeg": -29.302041,
+      "sunAvoidanceAngleDeg": 105.929322,
+      "lineOfSightRateDegPerSec": 0.296593,
+      "visible": true,
+      "firstFailedCondition": null
+     }
+    ]
+   }
+  },
+  {
+   "purpose": "(c2)Bblue-boundary-w7-stkEnd",
+   "key": "B-blue-D-SAT",
+   "timeUtc": "2026-12-22T01:42:57.420Z",
+   "request": {
+    "simulationTimeUtc": "2026-12-22T01:42:57.420Z",
+    "satellites": [
+     {
+      "satelliteId": "D-SAT",
+      "name": "D-SAT六根数星",
+      "elements": {
+       "modelType": "KEPLER_6",
+       "semiMajorAxisM": 7530612,
+       "eccentricity": 0.00085,
+       "inclinationDeg": 64.8,
+       "raanDeg": 120,
+       "argumentOfPerigeeDeg": 270,
+       "meanAnomalyDeg": 30,
+       "epochUtc": "2026-12-22T00:00:00Z"
+      },
+      "payloads": [
+       {
+        "payloadId": "P-SPACE",
+        "payloadName": "对空统一约束",
+        "payloadType": "SPACE",
+        "minDistanceKm": 500,
+        "maxDistanceKm": 12000,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -60,
+        "elevationMaxDeg": 60,
+        "angleRateDegPerSec": 0.3,
+        "sunAvoidHalfAngleDeg": 30,
+        "startupAngleRateDegPerSec": null
+       },
+       {
+        "payloadId": "P-GROUND",
+        "payloadName": "对地约束",
+        "payloadType": "GROUND",
+        "minDistanceKm": 0,
+        "maxDistanceKm": 2500,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -85,
+        "elevationMaxDeg": -10,
+        "angleRateDegPerSec": 0.5,
+        "sunAvoidHalfAngleDeg": 20,
+        "startupAngleRateDegPerSec": null
+       }
+      ]
+     }
+    ],
+    "targets": [
+     {
+      "targetId": "BLUE-2397",
+      "name": "蓝方星-CARBSAR",
+      "type": "SATELLITE",
+      "tle": {
+       "modelType": "TLE_SGP4",
+       "line1": "1 67397U 26004AL  26222.95191653  .00003186  00000-0  15032-3 0  9999",
+       "line2": "2 67397  97.4569 221.4757 0007011 131.5707 228.6130 15.20168053 32081"
+      }
+     }
+    ]
+   },
+   "http": 200,
+   "elapsedSec": 0.0151,
+   "response": {
+    "simulationTimeUtc": "2026-12-22T01:42:57.420Z",
+    "results": [
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-SPACE",
+      "payloadName": "对空统一约束",
+      "payloadType": "SPACE",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 6579417.814728065,
+      "alphaDeg": 57.961063,
+      "azimuthDeg": 141.359335,
+      "elevationDeg": -32.038937,
+      "sunAvoidanceAngleDeg": 76.887447,
+      "lineOfSightRateDegPerSec": 0.015866,
+      "visible": true,
+      "firstFailedCondition": null
+     },
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-GROUND",
+      "payloadName": "对地约束",
+      "payloadType": "GROUND",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 6579417.814728065,
+      "alphaDeg": 57.961063,
+      "azimuthDeg": 141.359335,
+      "elevationDeg": -32.038937,
+      "sunAvoidanceAngleDeg": 76.887447,
+      "lineOfSightRateDegPerSec": 0.015866,
+      "visible": false,
+      "firstFailedCondition": "DISTANCE"
+     }
+    ]
+   }
+  },
+  {
+   "purpose": "(c2)Bblue-boundary-w7-ourEnd-1",
+   "key": "B-blue-D-SAT",
+   "timeUtc": "2026-12-22T01:43:01.000Z",
+   "request": {
+    "simulationTimeUtc": "2026-12-22T01:43:01.000Z",
+    "satellites": [
+     {
+      "satelliteId": "D-SAT",
+      "name": "D-SAT六根数星",
+      "elements": {
+       "modelType": "KEPLER_6",
+       "semiMajorAxisM": 7530612,
+       "eccentricity": 0.00085,
+       "inclinationDeg": 64.8,
+       "raanDeg": 120,
+       "argumentOfPerigeeDeg": 270,
+       "meanAnomalyDeg": 30,
+       "epochUtc": "2026-12-22T00:00:00Z"
+      },
+      "payloads": [
+       {
+        "payloadId": "P-SPACE",
+        "payloadName": "对空统一约束",
+        "payloadType": "SPACE",
+        "minDistanceKm": 500,
+        "maxDistanceKm": 12000,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -60,
+        "elevationMaxDeg": 60,
+        "angleRateDegPerSec": 0.3,
+        "sunAvoidHalfAngleDeg": 30,
+        "startupAngleRateDegPerSec": null
+       },
+       {
+        "payloadId": "P-GROUND",
+        "payloadName": "对地约束",
+        "payloadType": "GROUND",
+        "minDistanceKm": 0,
+        "maxDistanceKm": 2500,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -85,
+        "elevationMaxDeg": -10,
+        "angleRateDegPerSec": 0.5,
+        "sunAvoidHalfAngleDeg": 20,
+        "startupAngleRateDegPerSec": null
+       }
+      ]
+     }
+    ],
+    "targets": [
+     {
+      "targetId": "BLUE-2397",
+      "name": "蓝方星-CARBSAR",
+      "type": "SATELLITE",
+      "tle": {
+       "modelType": "TLE_SGP4",
+       "line1": "1 67397U 26004AL  26222.95191653  .00003186  00000-0  15032-3 0  9999",
+       "line2": "2 67397  97.4569 221.4757 0007011 131.5707 228.6130 15.20168053 32081"
+      }
+     }
+    ]
+   },
+   "http": 200,
+   "elapsedSec": 0.0398,
+   "response": {
+    "simulationTimeUtc": "2026-12-22T01:43:01Z",
+    "results": [
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-SPACE",
+      "payloadName": "对空统一约束",
+      "payloadType": "SPACE",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 6620148.473299925,
+      "alphaDeg": 57.816542,
+      "azimuthDeg": 141.346855,
+      "elevationDeg": -32.183458,
+      "sunAvoidanceAngleDeg": 76.831033,
+      "lineOfSightRateDegPerSec": 0.01566,
+      "visible": true,
+      "firstFailedCondition": null
+     },
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-GROUND",
+      "payloadName": "对地约束",
+      "payloadType": "GROUND",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 6620148.473299925,
+      "alphaDeg": 57.816542,
+      "azimuthDeg": 141.346855,
+      "elevationDeg": -32.183458,
+      "sunAvoidanceAngleDeg": 76.831033,
+      "lineOfSightRateDegPerSec": 0.01566,
+      "visible": false,
+      "firstFailedCondition": "DISTANCE"
+     }
+    ]
+   }
+  },
+  {
+   "purpose": "(c2)Bblue-boundary-w7-ourEnd",
+   "key": "B-blue-D-SAT",
+   "timeUtc": "2026-12-22T01:43:02.000Z",
+   "request": {
+    "simulationTimeUtc": "2026-12-22T01:43:02.000Z",
+    "satellites": [
+     {
+      "satelliteId": "D-SAT",
+      "name": "D-SAT六根数星",
+      "elements": {
+       "modelType": "KEPLER_6",
+       "semiMajorAxisM": 7530612,
+       "eccentricity": 0.00085,
+       "inclinationDeg": 64.8,
+       "raanDeg": 120,
+       "argumentOfPerigeeDeg": 270,
+       "meanAnomalyDeg": 30,
+       "epochUtc": "2026-12-22T00:00:00Z"
+      },
+      "payloads": [
+       {
+        "payloadId": "P-SPACE",
+        "payloadName": "对空统一约束",
+        "payloadType": "SPACE",
+        "minDistanceKm": 500,
+        "maxDistanceKm": 12000,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -60,
+        "elevationMaxDeg": 60,
+        "angleRateDegPerSec": 0.3,
+        "sunAvoidHalfAngleDeg": 30,
+        "startupAngleRateDegPerSec": null
+       },
+       {
+        "payloadId": "P-GROUND",
+        "payloadName": "对地约束",
+        "payloadType": "GROUND",
+        "minDistanceKm": 0,
+        "maxDistanceKm": 2500,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -85,
+        "elevationMaxDeg": -10,
+        "angleRateDegPerSec": 0.5,
+        "sunAvoidHalfAngleDeg": 20,
+        "startupAngleRateDegPerSec": null
+       }
+      ]
+     }
+    ],
+    "targets": [
+     {
+      "targetId": "BLUE-2397",
+      "name": "蓝方星-CARBSAR",
+      "type": "SATELLITE",
+      "tle": {
+       "modelType": "TLE_SGP4",
+       "line1": "1 67397U 26004AL  26222.95191653  .00003186  00000-0  15032-3 0  9999",
+       "line2": "2 67397  97.4569 221.4757 0007011 131.5707 228.6130 15.20168053 32081"
+      }
+     }
+    ]
+   },
+   "http": 200,
+   "elapsedSec": 0.0406,
+   "response": {
+    "simulationTimeUtc": "2026-12-22T01:43:02Z",
+    "results": [
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-SPACE",
+      "payloadName": "对空统一约束",
+      "payloadType": "SPACE",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 6631511.039258875,
+      "alphaDeg": 57.776099,
+      "azimuthDeg": 141.343166,
+      "elevationDeg": -32.223901,
+      "sunAvoidanceAngleDeg": 76.815403,
+      "lineOfSightRateDegPerSec": 0.015604,
+      "visible": false,
+      "firstFailedCondition": "EARTH_BLOCK"
+     },
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-GROUND",
+      "payloadName": "对地约束",
+      "payloadType": "GROUND",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 6631511.039258875,
+      "alphaDeg": 57.776099,
+      "azimuthDeg": 141.343166,
+      "elevationDeg": -32.223901,
+      "sunAvoidanceAngleDeg": 76.815403,
+      "lineOfSightRateDegPerSec": 0.015604,
+      "visible": false,
+      "firstFailedCondition": "EARTH_BLOCK"
+     }
+    ]
+   }
+  },
+  {
+   "purpose": "(c2)Bblue-boundary-w7-ourEnd+1",
+   "key": "B-blue-D-SAT",
+   "timeUtc": "2026-12-22T01:43:03.000Z",
+   "request": {
+    "simulationTimeUtc": "2026-12-22T01:43:03.000Z",
+    "satellites": [
+     {
+      "satelliteId": "D-SAT",
+      "name": "D-SAT六根数星",
+      "elements": {
+       "modelType": "KEPLER_6",
+       "semiMajorAxisM": 7530612,
+       "eccentricity": 0.00085,
+       "inclinationDeg": 64.8,
+       "raanDeg": 120,
+       "argumentOfPerigeeDeg": 270,
+       "meanAnomalyDeg": 30,
+       "epochUtc": "2026-12-22T00:00:00Z"
+      },
+      "payloads": [
+       {
+        "payloadId": "P-SPACE",
+        "payloadName": "对空统一约束",
+        "payloadType": "SPACE",
+        "minDistanceKm": 500,
+        "maxDistanceKm": 12000,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -60,
+        "elevationMaxDeg": 60,
+        "angleRateDegPerSec": 0.3,
+        "sunAvoidHalfAngleDeg": 30,
+        "startupAngleRateDegPerSec": null
+       },
+       {
+        "payloadId": "P-GROUND",
+        "payloadName": "对地约束",
+        "payloadType": "GROUND",
+        "minDistanceKm": 0,
+        "maxDistanceKm": 2500,
+        "azimuthMinDeg": null,
+        "azimuthMaxDeg": null,
+        "elevationMinDeg": -85,
+        "elevationMaxDeg": -10,
+        "angleRateDegPerSec": 0.5,
+        "sunAvoidHalfAngleDeg": 20,
+        "startupAngleRateDegPerSec": null
+       }
+      ]
+     }
+    ],
+    "targets": [
+     {
+      "targetId": "BLUE-2397",
+      "name": "蓝方星-CARBSAR",
+      "type": "SATELLITE",
+      "tle": {
+       "modelType": "TLE_SGP4",
+       "line1": "1 67397U 26004AL  26222.95191653  .00003186  00000-0  15032-3 0  9999",
+       "line2": "2 67397  97.4569 221.4757 0007011 131.5707 228.6130 15.20168053 32081"
+      }
+     }
+    ]
+   },
+   "http": 200,
+   "elapsedSec": 0.015,
+   "response": {
+    "simulationTimeUtc": "2026-12-22T01:43:03Z",
+    "results": [
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-SPACE",
+      "payloadName": "对空统一约束",
+      "payloadType": "SPACE",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 6642867.151740349,
+      "alphaDeg": 57.735625,
+      "azimuthDeg": 141.339389,
+      "elevationDeg": -32.264375,
+      "sunAvoidanceAngleDeg": 76.79983,
+      "lineOfSightRateDegPerSec": 0.015548,
+      "visible": false,
+      "firstFailedCondition": "EARTH_BLOCK"
+     },
+     {
+      "satelliteId": "D-SAT",
+      "satelliteName": "D-SAT六根数星",
+      "payloadId": "P-GROUND",
+      "payloadName": "对地约束",
+      "payloadType": "GROUND",
+      "targetId": "BLUE-2397",
+      "targetName": "蓝方星-CARBSAR",
+      "targetType": "SATELLITE",
+      "distanceM": 6642867.151740349,
+      "alphaDeg": 57.735625,
+      "azimuthDeg": 141.339389,
+      "elevationDeg": -32.264375,
+      "sunAvoidanceAngleDeg": 76.79983,
+      "lineOfSightRateDegPerSec": 0.015548,
+      "visible": false,
+      "firstFailedCondition": "EARTH_BLOCK"
+     }
+    ]
+   }
+  }
+ ]
+}
