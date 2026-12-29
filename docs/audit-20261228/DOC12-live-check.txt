@@ -1,0 +1,13 @@
+PASS  STK03-B3-A0174 保存请求实测 HTTP 200，解析后 live==saved 响应逐位一致
+PASS  STK03-B3-DSAT 保存请求实测 HTTP 200，解析后 live==saved 响应逐位一致（含 14 条窗口行）
+PASS  响应顶层键与 ###37 字段表一致（J2_RK4 无 propagationDetails）
+PASS  satellites[] 行头键与字段表一致
+PASS  windows[] 详情行键与字段表一致
+PASS  HIGH_FIDELITY 实测 propagationDetails 七个子键与字段表一致
+PASS  durationSec=7200 实测 endTimeUtc 推算回显 2026-07-01T12:00:00Z 样式（endTimeUtc=开始+时长）
+PASS  endTimeUtc+durationSec 同供实测 400，错误体 {code:INVALID_ARGUMENT,error:endTimeUtc 与 durationSec 二选一，不能同时提供}
+PASS  保存请求键为 ###37 请求字段表子集
+PASS  正文 curl 示例实测 HTTP 200（durationSec 输入、零窗口卫星同样输出）
+
+实测方式：本机 8080 正在运行的服务，curl.exe 串行 -m 30 不重试；样例取自 verification/T30/stk-cross-validation-20261226/results/our/STK03-B3-*.json
+ALL PASS

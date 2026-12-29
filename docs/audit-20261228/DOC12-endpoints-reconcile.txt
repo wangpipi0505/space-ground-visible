@@ -1,0 +1,43 @@
+PASS POST   /api/v1/ballistic/files                              -> 接口文档.md#fullpath, 接口使用说明.md#fullpath, ORBIT_VISIBILITY_API.md#fullpath
+PASS POST   /api/v1/ballistic/files/register-result              -> 接口文档.md#fullpath, 接口使用说明.md#fullpath, ORBIT_VISIBILITY_API.md#fullpath
+PASS GET    /api/v1/ballistic/files/{fileId}/preview             -> 接口文档.md#fullpath, 接口使用说明.md#fullpath, ORBIT_VISIBILITY_API.md#fullpath
+PASS GET    /api/v1/ballistic/files/{fileId}/download            -> 接口文档.md#fullpath, 接口使用说明.md#fullpath, ORBIT_VISIBILITY_API.md#fullpath
+PASS GET    /api/trajectory/health                               -> 接口文档.md#fullpath, 接口使用说明.md#fullpath
+PASS POST   /api/trajectory/fit/package102                       -> 接口文档.md#fullpath, 接口使用说明.md#fullpath, TARGET_TRAJECTORY_FIT_API.md#fullpath
+PASS POST   /api/v1/ballistic/payloads/preview                   -> 接口文档.md#fullpath, 接口使用说明.md#fullpath, ORBIT_VISIBILITY_API.md#fullpath
+PASS POST   /api/trajectory/retime                               -> 接口文档.md#fullpath, 接口使用说明.md#fullpath, TARGET_TRAJECTORY_FIT_API.md#fullpath
+PASS POST   /api/trajectory/simulate                             -> 接口文档.md#fullpath, 接口使用说明.md#fullpath, TARGET_TRAJECTORY_FIT_API.md#fullpath
+PASS GET    /api/orbit/health                                    -> 接口文档.md#fullpath, 接口使用说明.md#fullpath, ORBIT_VISIBILITY_API.md#fullpath
+PASS POST   /api/orbit/visibility/search                         -> 接口文档.md#fullpath, 接口使用说明.md#fullpath, ORBIT_VISIBILITY_API.md#fullpath, 目标阶段注记后端实施方案.md#fullpath
+PASS POST   /api/v1/ballistic/phase-notes/validate               -> 接口文档.md#fullpath, ORBIT_VISIBILITY_API.md#fullpath, 目标阶段注记后端实施方案.md#fullpath
+PASS POST   /api/v1/ballistic/phase-notes/export                 -> 接口文档.md#fullpath, ORBIT_VISIBILITY_API.md#fullpath, 目标阶段注记后端实施方案.md#fullpath
+PASS POST   /api/v1/space/visibility/tasks                       -> 接口文档.md#fullpath, 接口使用说明.md#空间路由表(POST /visibility/tasks)
+PASS GET    /api/v1/space/visibility/tasks/{taskId}              -> 接口文档.md#fullpath, 接口使用说明.md#空间路由表(GET /visibility/tasks/{taskId})
+PASS GET    /api/v1/space/visibility/tasks/{taskId}/result       -> 接口文档.md#fullpath, 接口使用说明.md#空间路由表(GET /visibility/tasks/{taskId}/result)
+PASS DELETE /api/v1/space/visibility/tasks/{taskId}              -> 接口文档.md#fullpath, 接口使用说明.md#空间路由表(DELETE /visibility/tasks/{taskId})
+PASS GET    /api/v1/space/health                                 -> 接口文档.md#fullpath, 接口使用说明.md#fullpath, 接口使用说明.md#空间路由表(GET /health)
+PASS GET    /api/v1/space/satellites                             -> 接口文档.md#fullpath, 接口使用说明.md#空间路由表(GET /satellites)
+PASS GET    /api/v1/space/satellites/page                        -> 接口文档.md#fullpath, 接口使用说明.md#空间路由表(GET /satellites/page)
+PASS GET    /api/v1/space/satellites/options                     -> 接口文档.md#fullpath, 接口使用说明.md#空间路由表(GET /satellites/options)
+PASS GET    /api/v1/space/satellites/{satelliteId}/payload       -> 接口文档.md#fullpath, 接口使用说明.md#空间路由表(GET /satellites/{satelliteId}/payload)
+PASS PUT    /api/v1/space/satellites/{satelliteId}/payload       -> 接口文档.md#fullpath, 接口使用说明.md#空间路由表(PUT /satellites/{satelliteId}/payload)
+PASS GET    /api/v1/space/satellites/{satelliteId}/payload-profiles -> 接口文档.md#fullpath, 接口使用说明.md#空间路由表(GET /satellites/{satelliteId}/payload-profiles)
+PASS PUT    /api/v1/space/satellites/{satelliteId}/payload-profiles -> 接口文档.md#fullpath, 接口使用说明.md#空间路由表(PUT /satellites/{satelliteId}/payload-profiles)
+PASS GET    /api/v1/space/stations                               -> 接口文档.md#fullpath, 接口使用说明.md#空间路由表(GET /stations)
+PASS GET    /api/v1/space/defaults                               -> 接口文档.md#fullpath, 接口使用说明.md#空间路由表(GET /defaults)
+PASS POST   /api/v1/space/targets/query                          -> 接口文档.md#fullpath, 接口使用说明.md#空间路由表(POST /targets/query)
+PASS GET    /api/v1/space/targets/belong-options                 -> 接口文档.md#fullpath, 接口使用说明.md#空间路由表(GET /targets/belong-options)
+PASS POST   /api/v1/space/downlink/plan                          -> 接口文档.md#fullpath, 接口使用说明.md#空间路由表(POST /downlink/plan)
+PASS POST   /api/v1/space/downlink/validate-window               -> 接口文档.md#fullpath, 接口使用说明.md#空间路由表(POST /downlink/validate-window)
+PASS POST   /api/v1/space/visibility/plan                        -> 接口文档.md#fullpath, 接口使用说明.md#空间路由表(POST /visibility/plan)
+PASS POST   /api/v1/space/visibility/search/compat               -> 接口文档.md#fullpath, 接口使用说明.md#空间路由表(POST /visibility/search/compat)
+PASS POST   /api/v1/space/visibility/search                      -> 接口文档.md#fullpath, 接口使用说明.md#空间路由表(POST /visibility/search)
+PASS POST   /api/v1/space/visibility-check                       -> 接口文档.md#fullpath, 接口使用说明.md#空间路由表(POST /visibility-check)
+PASS GET    /api/v1/space/visibility/task-results                -> 接口文档.md#fullpath, 接口使用说明.md#空间路由表(GET /visibility/task-results)
+PASS GET    /api/v1/space/visibility/task-results/{id}           -> 接口文档.md#fullpath, 接口使用说明.md#空间路由表(GET /visibility/task-results/{id})
+PASS PUT    /api/v1/space/visibility/task-results/{id}           -> 接口文档.md#fullpath, 接口使用说明.md#空间路由表(PUT /visibility/task-results/{id})
+PASS PUT    /api/v1/space/visibility/task-results/{id}/selection -> 接口文档.md#fullpath, 接口使用说明.md#空间路由表(PUT /visibility/task-results/{id}/selection)
+PASS DELETE /api/v1/space/visibility/task-results/{id}           -> 接口文档.md#fullpath, 接口使用说明.md#空间路由表(DELETE /visibility/task-results/{id})
+PASS POST   /api/v1/space/visibility-windows                     -> 接口文档.md#fullpath, 接口使用说明.md#空间路由表(POST /visibility-windows)
+
+端点全集=41，缺失=0
