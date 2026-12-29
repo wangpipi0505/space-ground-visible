@@ -108,7 +108,7 @@ Vue2 中已接入本节请求和响应的客户端，可通过[空间目标可�
 }
 ```
 
-每颗卫星在自身的 `payloads[]` 内配置载荷，推荐使用本章的 `GROUND/SPACE` 标准字段。原中文分类请求样例保留于 `test-data/reference/examples/orbit_visibility_multi_payload_default.json`，用于兼容回归；网页默认扫描次数361与HTTP缺省101分别属于界面与接口默认值。
+每颗卫星在自身的 `payloads[]` 内配置载荷，推荐使用本章的 `GROUND/SPACE` 标准字段。原中文分类请求样例保留于 `test-data/reference/ballistic/orbit_visibility_multi_payload_default.json`，用于兼容回归；网页默认扫描次数361与HTTP缺省101分别属于界面与接口默认值。
 
 ### 请求字段
 
@@ -423,9 +423,9 @@ visibleSatellites[]（卫星平台）
 1. 目标以文件ECEF轨迹描述地面相对路径；发射偏移后，按新的绝对时刻将ECEF位置重算到J2000/ECI参与可见性判断。
 2. 目标点按 `targetSampleStepSec` 进行线性插值采样，用于控制可见性遍历密度。
 3. 卫星位置按六根数历元传播到每个目标绝对时刻。
-4. `TWO_BODY` 使用二体 Kepler 传播。
+4. `TWO_BODY` 使用二体 Kepler 解析传播（D02 底座统一后由 Orekit KeplerianPropagator 承载，μ 不变）。
 5. `J2_SECULAR` 使用 J2 长期项修正 RAAN、近地点幅角和平近点角。
-6. `J2_NUMERICAL` 使用 RK4 数值积分 J2 摄动加速度。
+6. `J2_NUMERICAL` 使用 Orekit 数值传播积分二体加 J2 摄动加速度（HolmesFeatherstone J2-only 归一化引力场、Dormand–Prince 8(5,3)；D03 底座统一后替换原自研 RK4 循环，RK4 步进保留供模拟弹道专用）。
 7. 标准GROUND/SPACE载荷使用空间标准LVLH方位/俯仰与角速度约束；历史中文分类分支继续使用圆锥/环锥。
 8. 在视场约束之外，继续判断最远探测距离、视线方向与太阳方向夹角和 WGS84 椭球遮挡；任一条件不满足则判为不可见。
 9. 连续可见采样点合并为一个 `visibleArc`，不可见后再次可见则开启新的弧段。
