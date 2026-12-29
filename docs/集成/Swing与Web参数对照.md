@@ -1,6 +1,6 @@
 # Swing与Web参数对照（A07）
 
-以只读原版 `G:/Code/Code-V3/alg/deliverables/alg-0723` 的 `Main.java`、`trajectory/TargetTrajectoryFitPanel.java`、`TargetTrajectoryFitter.java` 与当前 HTTP DTO/服务调用为依据。各来源路径、原字节 SHA256 及大小见 [来源绑定](../verification/A06/source-bindings.json)。本项恢复弹道输入和导航；空间“规划工作台”“任务结果记录”及其业务组件保持。
+以只读原版 `G:/Code/Code-V3/alg/deliverables/alg-0723` 的 `Main.java`、`trajectory/TargetTrajectoryFitPanel.java`、`TargetTrajectoryFitter.java` 与当前 HTTP DTO/服务调用为依据。各来源路径、原字节 SHA256 及大小见 [来源绑定](../../verification/A06/source-bindings.json)。本项恢复弹道输入和导航；空间“规划工作台”“任务结果记录”及其业务组件保持。
 
 ## A07示例载荷与工作台
 
@@ -60,4 +60,4 @@ A07仅整理拟合三页呈现：桌面左侧输入、右侧结果，初始结�
 | 显示视场锥、播放/时间轴、3D拖拽 | Main:146、152—160、810 | 原GUI交互专用；Web沿真实窗口点展示，不实现原Swing3D传播 |
 | 历史全局UTC偏移utcOffsetSec，默认0 | Main:143、796绘图/842扫描设置；OrbitCalculator:58、3472—3507解析加偏移、3533—3542格式化反向补偿 | 历史全局时间补偿会影响原解析/格式化，不只是GUI显示参数；旧HTTP无此字段。当前服务以0为标准，不新增字段、不进行客户端时区加减；非零旧历史场景本项未恢复，不能冒称相同含义 |
 
-默认0的UTC字面流、原积分/模型/文件格式/接口保持。非零历史全局补偿及原独立3D功能在既有HTTP边界外。验证事实与实际命令见 [A06参数验证报告](../verification/A06/参数对照与验证报告.md)；旧A01—A05/Txx精度报告与冻结副本未倒填为本项新运行。
+默认0的UTC字面流、原积分/模型/文件格式/接口保持。非零历史全局补偿及原独立3D功能在既有HTTP边界外。验证事实与实际命令见 [A06参数验证报告](../../verification/A06/参数对照与验证报告.md)；旧A01—A05/Txx精度报告与冻结副本未倒填为本项新运行。

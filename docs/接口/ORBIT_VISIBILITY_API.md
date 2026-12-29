@@ -209,7 +209,7 @@ Content-Type: application/json
 | `minimumAltitudeM` | 人工录入的最低海拔高度，单位米。 |
 | `phaseUtc` | 上述时间对应的毫秒精度 UTC，键为 `boostEndUtc`、`reentryStartUtc`，以及高超类型的 `glideStartUtc`、`glideEndUtc`。 |
 
-集成方分别调用 `POST /api/v1/ballistic/phase-notes/validate` 和 `POST /api/v1/ballistic/phase-notes/export`。两者均接收单个目标的原始注记字段，响应补齐 `schemaVersion` 与 `phaseUtc`。校验失败返回 HTTP 400 和中文错误文案。窗口计算的“下载原始响应 JSON”使用相应的 HTTP 响应原文。详见[完整注记契约](目标阶段注记后端实施方案.md#2-http-接口)和[请求样例](openapi/examples/phase-notes-request.json)。
+集成方分别调用 `POST /api/v1/ballistic/phase-notes/validate` 和 `POST /api/v1/ballistic/phase-notes/export`。两者均接收单个目标的原始注记字段，响应补齐 `schemaVersion` 与 `phaseUtc`。校验失败返回 HTTP 400 和中文错误文案。窗口计算的“下载原始响应 JSON”使用相应的 HTTP 响应原文。详见[完整注记契约](../方案与审核/目标阶段注记后端实施方案.md#2-http-接口)和[请求样例](openapi/examples/phase-notes-request.json)。
 
 ## 三、弹道文件格式
 
