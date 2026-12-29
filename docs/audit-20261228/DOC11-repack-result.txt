@@ -1,0 +1,5 @@
+PASS 1 集合预检：zip=10414 条目 == 磁盘=10414 文件
+PASS 2 整包重建：10414 条目，testzip 通过
+PASS 3 SHA256SUMS 重建：10416 行，覆盖=顶层2件+内容文件夹10414文件；dist.zip 两处哈希一致且未变
+PASS 4 全量自检：sums 10416 行逐行复算全 OK；zip 10414 条目与磁盘逐字节一致
+DONE：space-ground-visible.zip 已重建（dist.zip 未动）

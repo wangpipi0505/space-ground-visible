@@ -12,19 +12,19 @@ com.runisys.orbit.spacevisibility.domain.ballistic.visibility.OrbitCalculator
 com.runisys.orbit.spacevisibility.api.ballistic.BallisticVisibilityController
 ```
 
-本分册沿用原交付 `ORBIT_VISIBILITY_API.md` 的章节、参数表及输入输出示例形式。A11代码重构未改变计算HTTP路径、参数、响应或文件格式；相对最初弹道软件，载荷已按空间标准增加配置，浏览器增加上传/预览/下载流程。全部空间及辅助操作另见[完整接口文档](接口文档.md)。文中路径为服务端路径示意，JSON输出展示结构，不作为该示例请求的实测精度或统计基准。
+本分册按主题组织章节、参数表及输入输出示例，覆盖弹道可见窗口计算的完整HTTP合同：载荷按空间标准十业务字段配置，浏览器提供上传/预览/下载文件流程。全部空间及辅助操作另见[完整接口文档](接口文档.md)。文中路径为服务端路径示意，JSON输出展示结构，不作为该示例请求的实测精度或统计基准。
 
 ## 一、功能范围
 
 模块根据目标弹道文件、卫星六根数、标准载荷约束和发射时间偏移搜索参数，计算每个偏移量下所有目标、所有卫星的可见弧段，并给出最优偏移量。目标弹道文件支持 CSV 和 Excel，系统会根据文件扩展名自动识别。
 
-2026-10-28起，Vue2分支地面/弹道HTTP输出采用a.json结构，顶层仅含`referenceUtc`与`payloadResults`，后者按载荷类型首次配置顺序分组。原独立Java序列化和空间目标接口保持。每组包含：
+Vue2分支地面/弹道HTTP输出采用a.json结构，顶层仅含`referenceUtc`与`payloadResults`，后者按载荷类型首次配置顺序分组。独立Java序列化输出与空间目标接口保持各自结构。每组包含：
 
 - `payloadType`：本组载荷类型。
 - `best`：本组所有候选中累计可见时长最大的结果；并列保留首项，无候选为null。
 - `allResults`：所有偏移量结果，数组顺序与偏移量搜索顺序一致。
 
-多目标输入时，`payloadResults[g].allResults[i]`表示同类型、同偏移下所有目标和卫星的聚合结果。已配置但不可见的类型也保留全部零计数候选，窗口为null、卫星数组为空；目标源信息保留，窗口和卫星载荷明细仅含本组类型。摘要随本组重映射，同类型不同载荷的真实约束仍在卫星明细中。前端可切换载荷组，下载保留HTTP原字节。
+多目标输入时，`payloadResults[g].allResults[i]`表示同类型、同偏移下所有目标和卫星的聚合结果。已配置但不可见的类型也保留全部零计数候选，窗口为null、卫星数组为空；目标源信息保留，窗口和卫星载荷明细仅含本组类型。摘要随本组重映射，同类型不同载荷的真实约束仍在卫星明细中。前端可切换载荷组，下载内容与HTTP响应字节一致。
 
 ## 二、Spring Boot 接口示例
 
@@ -41,7 +41,7 @@ POST /api/orbit/visibility/search
 Content-Type: application/json
 ```
 
-Vue2 中已接入本节请求和响应的客户端，可通过[空间目标可见窗口兼容接口](接口文档.md#空间目标可见窗口兼容接口vue2)复用标准卫星、载荷和窗口结果模型。迁移时替换目标轨道与基准观测时段。
+弹道客户端可通过[空间目标可见窗口兼容接口](接口文档.md#空间目标可见窗口兼容接口vue2)复用标准卫星、载荷和窗口结果模型：将目标轨道替换为空间目标输入并提供基准观测时段即可。
 
 请求示例：
 
@@ -108,7 +108,7 @@ Vue2 中已接入本节请求和响应的客户端，可通过[空间目标可�
 }
 ```
 
-每颗卫星在自身的 `payloads[]` 内配置载荷，推荐使用本章的 `GROUND/SPACE` 标准字段。原中文分类请求样例保留于 `test-data/reference/ballistic/orbit_visibility_multi_payload_default.json`，用于兼容回归；网页默认扫描次数361与HTTP缺省101分别属于界面与接口默认值。
+每颗卫星在自身的 `payloads[]` 内配置载荷，推荐使用本章的 `GROUND/SPACE` 标准字段。中文分类请求样例见 `test-data/reference/ballistic/orbit_visibility_multi_payload_default.json`，用于兼容回归；网页默认扫描次数361与HTTP缺省101分别属于界面与接口默认值。
 
 ### 请求字段
 
@@ -120,10 +120,10 @@ Vue2 中已接入本节请求和响应的客户端，可通过[空间目标可�
 | `startOffsetSec`        | long   | `-500`                         | 发射偏移搜索起点，单位秒。                                             |
 | `stepSizeSec`           | long   | `10`                           | 发射偏移搜索步长，单位秒，必须大于 0。                                      |
 | `numCalculations`       | long   | `101`                          | 搜索次数，必须大于 0。                                              |
-| `sensorFovDeg` | double | `140.0` | 历史兼容字段，范围(0,180]；标准载荷使用内嵌LVLH方位/俯仰，不由本字段定义圆锥视场。 |
-| `payloadType` | string | `对地监视` | 每个平台payloads为空时的历史分类回退；不是内嵌标准GROUND/SPACE的替代字段。 |
-| `maxDetectRangeKm`      | double | `0.0`                          | 旧版单载荷兼容字段。仅在未配置平台内嵌载荷时生效；小于等于 0 表示不限制探测距离。                            |
-| `sunExclusionAngleDeg`  | double | `45.0`                         | 旧版单载荷兼容字段。仅在未配置平台内嵌载荷时生效；视线与太阳夹角小于该值判为不可见。                          |
+| `sensorFovDeg` | double | `140.0` | 兼容字段，范围(0,180]；标准载荷使用内嵌LVLH方位/俯仰，不由本字段定义圆锥视场。 |
+| `payloadType` | string | `对地监视` | 每个平台payloads为空时的分类回退；不是内嵌标准GROUND/SPACE的替代字段。 |
+| `maxDetectRangeKm`      | double | `0.0`                          | 单载荷兼容字段。仅在未配置平台内嵌载荷时生效；小于等于 0 表示不限制探测距离。                            |
+| `sunExclusionAngleDeg`  | double | `45.0`                         | 单载荷兼容字段。仅在未配置平台内嵌载荷时生效；视线与太阳夹角小于该值判为不可见。                          |
 | `targetSampleStepSec`   | double | `1.0`                          | 目标轨迹可见性采样步长，单位秒；小于等于 0 时使用算法自动步长。                         |
 | `trajectoryPointOutput` | int    | `1`                            | `1` 输出窗口内轨迹点明细；`0` 只输出窗口时间、点数和摘要。                         |
 | `orbitModel`            | string | `J2_NUMERICAL`                 | 卫星轨道传播模型：`TWO_BODY`、`J2_SECULAR`、`J2_NUMERICAL`。          |
@@ -136,7 +136,7 @@ Vue2 中已接入本节请求和响应的客户端，可通过[空间目标可�
 | `csvPath` | string | 是 | 当前目标弹道文件位置：本地路径、http(s):// 直链或 minio:// 地址，文件支持 `.csv`、`.xls`、`.xlsx`、`.xlsm`。远程地址由服务端解析时下载到本地临时文件后解析。 |
 | `baseLaunchUTC` | string | 否 | 当前目标基准发射 UTC。为空时使用该目标弹道文件首行 UTC。 |
 | `baseLaunchUtc` | string | 否 | 同 `baseLaunchUTC`，用于兼容不同命名风格。 |
-| `baselaunchUTC` | string | 否 | 同 `baseLaunchUTC`，用于兼容历史命名。 |
+| `baselaunchUTC` | string | 否 | 同 `baseLaunchUTC`，小写变体命名兼容。 |
 | `targetId` | string | 否 | 目标 ID，默认 `TGT-{序号}`。 |
 | `targetName` | string | 否 | 目标名称，默认同 `targetId`。 |
 | `targetType` | string | 否 | 目标类型：`BALLISTIC`（弹道）或 `HYPERSONIC`（高超）；留空时不启用该目标的阶段与海拔过滤。 |
@@ -149,7 +149,7 @@ Vue2 中已接入本节请求和响应的客户端，可通过[空间目标可�
 阶段与海拔字段的填写规则：
 
 - 六个字段全部缺省表示该目标不启用阶段约束。只要出现任意一个，`targetType` 就必须为 `BALLISTIC` 或 `HYPERSONIC`，且 `boostDurationSec`、`reentryStartSec`、`minimumAltitudeM` 必填；高超目标另须给出滑翔起止。`minimumAltitudeM` 允许零与负值。
-- 这些字段只认 `ballistics[i]` 内的位置。省略 `ballistics` 的旧单目标请求（使用顶层 `ballisticCsvPath`）可以把同名六个字段放在顶层，含义相同；`ballistics` 非空时若顶层仍带有任一阶段字段，返回 HTTP 400，提示字段须填写在各 `ballistics[i]` 内，不会静默忽略。
+- 这些字段只认 `ballistics[i]` 内的位置。单目标请求（使用顶层 `ballisticCsvPath`）可以把同名六个字段放在顶层，含义相同；`ballistics` 非空时若顶层仍带有任一阶段字段，返回 HTTP 400，提示字段须填写在各 `ballistics[i]` 内，不会静默忽略。
 - 校验失败一律为 HTTP 400 与单字段 `{"error"}`，多目标错误文案以“目标名称：”开头。校验先于弹道文件解析执行。
 - 多目标请求中只要有一个目标配置了阶段参数，`phasePayloadResults` 即返回；未配置阶段的目标在其中不做任何阶段或海拔过滤，弧段与 `payloadResults` 中该目标的弧段逐点相同，仅 `targetType`、`minimumAltitudeM` 为 `null`、逐点 `flightPhase` 为 `null`、`flightPhases` 为空数组。
 
@@ -184,11 +184,11 @@ Vue2 中已接入本节请求和响应的客户端，可通过[空间目标可�
 | `angleRateDegPerSec` | number | 是 | 跟踪角速度°/s；SPACE的0或-1不限，GROUND的0是真零上限且不接受-1。 |
 | `sunAvoidHalfAngleDeg` | number | 是 | 太阳回避半角°，有限且0～180；0关闭，等于边界允许。 |
 | `startupAngleRateDegPerSec` | number/null | 否 | 启动角速度元数据°/s；null/-1禁用，其他有限非负值只回显，不参与窗口判定。 |
-| `cameraRole` | string/null | 否 | 相机细分角色：`SURVEILLANCE_GUIDANCE`（监视引导）或 `FINE_TRACKING`（精跟），忽略首尾空白与大小写；未传时标准载荷默认按 `SURVEILLANCE_GUIDANCE` 兼容，旧中文四类按 对地跟踪=精跟、对地监视=监视引导、对空跟踪=精跟、对空监视=监视引导 映射，历史别名“对地引导”按监视引导处理。角色只在启用阶段约束时参与判定，不改变载荷十字段的几何约束；对空载荷两类角色的阶段规则相同。非法取值返回 HTTP 400。 |
+| `cameraRole` | string/null | 否 | 相机细分角色：`SURVEILLANCE_GUIDANCE`（监视引导）或 `FINE_TRACKING`（精跟），忽略首尾空白与大小写；未传时标准载荷默认按 `SURVEILLANCE_GUIDANCE` 兼容，中文四类按 对地跟踪=精跟、对地监视=监视引导、对空跟踪=精跟、对空监视=监视引导 映射，别名“对地引导”按监视引导处理。角色只在启用阶段约束时参与判定，不改变载荷十字段的几何约束；对空载荷两类角色的阶段规则相同。非法取值返回 HTTP 400。 |
 
-平台标识、六根数及历元仍属于 `satellites[]`。标准载荷按LVLH方位/俯仰范围、距离、角速度、太阳回避及地球遮挡组合判定，不使用历史圆锥角代替方位/俯仰参数。完整配置可通过 `POST /api/v1/ballistic/payloads/preview` 校验回显。
+平台标识、六根数及历元仍属于 `satellites[]`。标准载荷按LVLH方位/俯仰范围、距离、角速度、太阳回避及地球遮挡组合判定，不使用圆锥角代替方位/俯仰参数。完整配置可通过 `POST /api/v1/ballistic/payloads/preview` 校验回显。
 
-历史 `对地监视/对空监视/对地跟踪/对空跟踪` 输入仍按分类兼容，仅读取 `payloadType/maxDetectRangeKm/sunExclusionAngleDeg`，它们不是GROUND/SPACE的别名。历史分支的内嵌载荷仍使用57.5°/65°对地圆锥或59～79°/53～150°对空环锥；每个平台的payloads为空时单独回退顶层历史配置。`sensorFovDeg`仍按(0,180]校验；HTTP的分类配置不会因此变成Java `legacySimpleCone` 调用。新标准输入应完整提供本表必填字段。
+中文 `对地监视/对空监视/对地跟踪/对空跟踪` 输入按分类兼容，仅读取 `payloadType/maxDetectRangeKm/sunExclusionAngleDeg`，它们不是GROUND/SPACE的别名。中文分类分支的内嵌载荷使用57.5°/65°对地圆锥或59～79°/53～150°对空环锥；每个平台的payloads为空时回退顶层配置。`sensorFovDeg`仍按(0,180]校验；HTTP的分类配置不会因此变成Java `legacySimpleCone` 调用。标准输入应完整提供本表必填字段。
 
 ### Vue2 目标阶段注记下载
 
@@ -209,7 +209,7 @@ Vue2 中已接入本节请求和响应的客户端，可通过[空间目标可�
 | `minimumAltitudeM` | 人工录入的最低海拔高度，单位米。 |
 | `phaseUtc` | 上述时间对应的毫秒精度 UTC，键为 `boostEndUtc`、`reentryStartUtc`，以及高超类型的 `glideStartUtc`、`glideEndUtc`。 |
 
-集成方分别调用 `POST /api/v1/ballistic/phase-notes/validate` 和 `POST /api/v1/ballistic/phase-notes/export`。两者均接收单个目标的原始注记字段，响应补齐 `schemaVersion` 与 `phaseUtc`。校验失败返回 HTTP 400 和中文错误文案。窗口计算的“下载原始响应 JSON”继续使用相应的 HTTP 原始响应。详见[完整注记契约](目标阶段注记后端实施方案.md#2-http-接口)和[请求样例](openapi/examples/phase-notes-request.json)。
+集成方分别调用 `POST /api/v1/ballistic/phase-notes/validate` 和 `POST /api/v1/ballistic/phase-notes/export`。两者均接收单个目标的原始注记字段，响应补齐 `schemaVersion` 与 `phaseUtc`。校验失败返回 HTTP 400 和中文错误文案。窗口计算的“下载原始响应 JSON”使用相应的 HTTP 响应原文。详见[完整注记契约](目标阶段注记后端实施方案.md#2-http-接口)和[请求样例](openapi/examples/phase-notes-request.json)。
 
 ## 三、弹道文件格式
 
@@ -252,7 +252,7 @@ YYYY MM dd HH mm ss.SSS ECEF_X ECEF_Y ECEF_Z energy dt ECI_X ECI_Y ECI_Z ECI_VX 
 | --- | --- | --- |
 | 上传 | `POST /api/v1/ballistic/files` | multipart上传，成功201；从响应取fileId/serverPath。 |
 | 登记已有结果 | `POST /api/v1/ballistic/files/register-result` | JSON `{ "csvPath": "实际计算响应路径" }`，成功201取得fileId。 |
-| 预览 | `GET /api/v1/ballistic/files/{fileId}/preview` | 查询参数 `page=1,limit=50`；保留CSV原表头及单元格文本。 |
+| 预览 | `GET /api/v1/ballistic/files/{fileId}/preview` | 查询参数 `page=1,limit=50`；按CSV表头及单元格原文文本返回。 |
 | 下载 | `GET /api/v1/ballistic/files/{fileId}/download` | 返回原文件字节。 |
 
 接口前缀及参数以[完整接口文档](接口文档.md)的文件操作为准。路径示例需替换成当前服务响应，过期引用需重新上传/登记。
@@ -261,7 +261,7 @@ YYYY MM dd HH mm ss.SSS ECEF_X ECEF_Y ECEF_Z energy dt ECI_X ECI_Y ECI_Z ECI_VX 
 
 `csvPath` / `ballisticCsvPath` 仍支持三种服务端位置形式，按扩展名自动识别CSV或Excel：
 
-- 本地路径：JVM 可访问的文件系统路径，行为与旧版本一致。
+- 本地路径：JVM 可访问的文件系统路径。
 - `http://` / `https://` 直链：服务端解析时下载到本地临时文件后解析；连接超时 15 秒、读超时 60 秒，跟随重定向，非 2xx 响应按错误返回。
 - `minio://` 地址：通过 MinIO SDK 拉取对象到本地临时文件后解析，地址语法如下。
 
@@ -297,22 +297,22 @@ parseBallisticCsvWithReference(InputStream inputStream)
 parseBallisticCsvWithReference(Reader reader)
 ```
 
-同类的`parseBallisticCsv(Path/InputStream/Reader)`入口保留。字符串地址（本地路径、HTTP/HTTPS、MinIO）由`infrastructure.ballistic.files.TrajectoryFileResolver.parseBallisticCsvWithReference(String location)`或`parseBallisticCsv(String location)`加载后委托领域解析；正式Web通过BallisticTrajectoryService管理文件租约与临时文件作用域。
+同类的`parseBallisticCsv(Path/InputStream/Reader)`入口同时提供。字符串地址（本地路径、HTTP/HTTPS、MinIO）由`infrastructure.ballistic.files.TrajectoryFileResolver.parseBallisticCsvWithReference(String location)`或`parseBallisticCsv(String location)`加载后委托领域解析；正式Web通过BallisticTrajectoryService管理文件租约与临时文件作用域。
 
 多目标Java搜索使用带显式`BallisticCsvLoader`的重载，调用方提供加载策略；例如将`TrajectoryFileResolver::parseBallisticCsvWithReference`作为最后一个参数。正式Web的应用服务已注入带资源管理的加载器。
 
 ## 五、输出结构
 
-标准载荷的 `visibilityConstraint` 保留历史摘要结构：类型映射为GROUND/SPACE，最远距离和太阳半角映射到 `maxDetectRangeKm/sunExclusionAngleDeg`，四个圆锥角字段均为null。该摘要不包含方位/俯仰、最近距离和角速度的全部配置；不能据此恢复完整载荷参数。
+标准载荷的 `visibilityConstraint` 为窄摘要结构：类型映射为GROUND/SPACE，最远距离和太阳半角映射到 `maxDetectRangeKm/sunExclusionAngleDeg`，四个圆锥角字段均为null。该摘要不包含方位/俯仰、最近距离和角速度的全部配置；不能据此恢复完整载荷参数。
 
-窗口控制器内捕获的失败仍使用HTTP400/500及 `{ "error": "错误说明" }`，不新增成功包装；JSON无法解析等控制器外异常可进入既有全局兜底，返回500及code/error/requestId。文件辅助接口有各自的错误合同，见完整文档。
+窗口控制器内捕获的失败使用HTTP400/500及 `{ "error": "错误说明" }`，无成功包装；JSON无法解析等控制器外异常可进入全局兜底，返回500及code/error/requestId。文件辅助接口有各自的错误合同，见完整文档。
 
 返回顶层对象：
 
 | 字段 | 说明 |
 | --- | --- |
 | `referenceUtc` | 第一个目标弹道文件首行 UTC，只表示输入文件参考时间。 |
-| `payloadResults` | 原有窗口结果：按载荷类型分组的结果数组，顺序为请求中类型首次出现的顺序；窗口、累计时长和 `best` 保留既有几何/载荷可见含义。 |
+| `payloadResults` | 常规窗口结果：按载荷类型分组的结果数组，顺序为请求中类型首次出现的顺序；窗口、累计时长和 `best` 保留既有几何/载荷可见含义。 |
 | `phasePayloadResults` | 阶段与最低海拔高度约束结果：与 `payloadResults` 同构并列返回，每组独立重算 `best`、`allResults` 与累计时长，弧段附带 `cameraRole`、`flightPhases`；请求未配置目标阶段参数时为 `null`。 |
 
 阶段与海拔约束规则（仅作用于 `phasePayloadResults`）：
@@ -323,10 +323,10 @@ parseBallisticCsvWithReference(Reader reader)
 
 阶段结果的补充说明：
 
-- 采样点可见条件是“原几何/载荷约束可见 **且** 当前飞行阶段允许该大类与角色的相机观测 **且** 采样点海拔不低于门槛”，三者同时满足才记入阶段弧段；阶段切换或海拔跌破门槛都会结束当前阶段弧段。
-- 阶段弧段与原弧段套用同一稳定弧段规则：至少 2 个采样点且连续时长不小于 0.001 秒。阶段切分后任一侧只剩 1 个采样点的碎片不作为窗口输出，默认 1 秒采样下短于 1 秒的阶段片段不会出现。
+- 采样点可见条件是“基础几何/载荷约束可见 **且** 当前飞行阶段允许该大类与角色的相机观测 **且** 采样点海拔不低于门槛”，三者同时满足才记入阶段弧段；阶段切换或海拔跌破门槛都会结束当前阶段弧段。
+- 阶段弧段与常规弧段套用同一稳定弧段规则：至少 2 个采样点且连续时长不小于 0.001 秒。阶段切分后任一侧只剩 1 个采样点的碎片不作为窗口输出，默认 1 秒采样下短于 1 秒的阶段片段不会出现。
 - 阶段以采样点相对该目标发射时刻的秒数 `relativeTimeSec` 划分，边界容差 1e-9 秒；`boostDurationSec` 为 0 时不划分助推段。海拔取采样点 WGS84 椭球高，不使用地形高程。
-- `payloadResults` 不含任何阶段元数据，其字节与未提供阶段参数时完全相同；`best` 仍按原累计时长在原始结果中独立选取，与 `phasePayloadResults` 中各组独立选取的 `best` 可以是不同偏移。
+- `payloadResults` 不含任何阶段元数据，其字节与未提供阶段参数时完全相同；`best` 按累计时长在 `payloadResults` 中独立选取，与 `phasePayloadResults` 中各组独立选取的 `best` 可以是不同偏移。
 
 `phasePayloadResults[]` 在 `payloadResults[]` 同构字段之外增加的字段（`payloadResults` 中不存在这些字段）：
 
@@ -345,7 +345,7 @@ parseBallisticCsvWithReference(Reader reader)
 
 | 字段 | 说明 |
 | --- | --- |
-| `payloadType` | 本组载荷分类；标准类型为GROUND/SPACE，旧中文四类保持原显示名称。已配置但无窗口的类型也保留。 |
+| `payloadType` | 本组载荷分类；标准类型为GROUND/SPACE，中文四类显示其分类名称。已配置但无窗口的类型也保留。 |
 | `best` | 本组独立选出的最优偏移结果；累计时长并列时取首项，无候选时为null。 |
 | `allResults` | 本组所有偏移量结果，长度为 `numCalculations`，保留零计数候选和搜索顺序。 |
 
@@ -423,10 +423,10 @@ visibleSatellites[]（卫星平台）
 1. 目标以文件ECEF轨迹描述地面相对路径；发射偏移后，按新的绝对时刻将ECEF位置重算到J2000/ECI参与可见性判断。
 2. 目标点按 `targetSampleStepSec` 进行线性插值采样，用于控制可见性遍历密度。
 3. 卫星位置按六根数历元传播到每个目标绝对时刻。
-4. `TWO_BODY` 使用二体 Kepler 解析传播（D02 底座统一后由 Orekit KeplerianPropagator 承载，μ 不变）。
+4. `TWO_BODY` 使用二体 Kepler 解析传播，由 Orekit KeplerianPropagator 承载，μ 不变。
 5. `J2_SECULAR` 使用 J2 长期项修正 RAAN、近地点幅角和平近点角。
-6. `J2_NUMERICAL` 使用 Orekit 数值传播积分二体加 J2 摄动加速度（HolmesFeatherstone J2-only 归一化引力场、Dormand–Prince 8(5,3)；D03 底座统一后替换原自研 RK4 循环，RK4 步进保留供模拟弹道专用）。
-7. 标准GROUND/SPACE载荷使用空间标准LVLH方位/俯仰与角速度约束；历史中文分类分支继续使用圆锥/环锥。
+6. `J2_NUMERICAL` 使用 Orekit 数值传播积分二体加 J2 摄动加速度（HolmesFeatherstone J2-only 归一化引力场、Dormand–Prince 8(5,3) 积分器；RK4 步进用于模拟弹道）。
+7. 标准GROUND/SPACE载荷使用空间标准LVLH方位/俯仰与角速度约束；中文分类分支使用圆锥/环锥。
 8. 在视场约束之外，继续判断最远探测距离、视线方向与太阳方向夹角和 WGS84 椭球遮挡；任一条件不满足则判为不可见。
 9. 连续可见采样点合并为一个 `visibleArc`，不可见后再次可见则开启新的弧段。
 10. 最优偏移量按 `totalObservableDurationSec()` 最大选择；该时长按“卫星平台 × 载荷 × 目标 × 弧段”累计，不对不同载荷的重叠观测去重。
@@ -444,7 +444,7 @@ visibleSatellites[]（卫星平台）
 
 ## 八、Java 调用示例
 
-以下演示保留的历史分类单目标Java调用，该单目标重载的参数与数值口径保持；Java import使用本版domain.ballistic包。正式浏览器应用使用前述HTTP及标准载荷JSON。该代码中的本地路径必须是调用JVM可访问的路径。
+以下演示中文分类单目标Java调用，该单目标重载的参数与数值口径如前文所述；Java import使用domain.ballistic包。浏览器应用使用前述HTTP及标准载荷JSON。该代码中的本地路径必须是调用JVM可访问的路径。
 
 ```java
 OrbitCalculator.ParsedBallisticCsv parsed =

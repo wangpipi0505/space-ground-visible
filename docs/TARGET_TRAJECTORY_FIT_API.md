@@ -1,8 +1,8 @@
 # 目标轨迹拟合模块接口文档
 
-本文档描述目标轨迹拟合模块的接口结构和输入输出约束。算法设计沿用原交付说明；当前HTTP完整字段另见[完整接口文档](接口文档.md)。
+本文档描述目标轨迹拟合模块的接口结构和输入输出约束。HTTP完整字段另见[完整接口文档](接口文档.md)。
 
-请求Java类型位于`api.ballistic.BallisticTrajectoryRequests`：FitRequest、SimulationRequest、RetimeRequest，分别继承领域FitInput、SimulationInput、RetimeInput。以下Java DTO块展开字段供阅读；JSON字段和原章节表格保持，OpenAPI仍使用既有schema名称。
+请求Java类型位于`api.ballistic.BallisticTrajectoryRequests`：FitRequest、SimulationRequest、RetimeRequest，分别继承领域FitInput、SimulationInput、RetimeInput。以下Java DTO块展开字段供阅读；JSON字段和章节表格保持如下，OpenAPI使用既有schema名称。
 
 核心算法类：
 
@@ -18,7 +18,7 @@ com.runisys.orbit.spacevisibility.api.ballistic.BallisticSimulationController
 com.runisys.orbit.spacevisibility.api.ballistic.BallisticRetimeController
 ```
 
-本分册沿用原交付 `TARGET_TRAJECTORY_FIT_API.md` 的章节、请求结构、字段表及输入输出示例。A11重构没有改动下面三个接口；102单位、模型、CSV及响应字段继续保持。文中JSON输出用于展示结构，路径、点数、警告和时间戳不是该输入的固定计算期望值；实际值以当次响应为准。
+本分册按主题组织章节、请求结构、字段表及输入输出示例，覆盖拟合、模拟、重定时三个接口；102单位、模型、CSV及响应字段如正文所述。文中JSON输出用于展示结构，路径、点数、警告和时间戳不是该输入的固定计算期望值；实际值以当次响应为准。
 
 HTTP省略 `outputDir` 时，正式服务使用受管理的独立结果目录。显式提交该字段时，按既有服务端目录规则处理；Java DTO中的 `outputDir="."` 默认值不表示浏览器文件会保存到用户电脑当前目录。通过[文件辅助接口](ORBIT_VISIBILITY_API.md#四网络路径与文件流)登记实际 `csvPath` 后，用fileId预览/下载；完整错误及字段合同见[完整接口文档](接口文档.md)。
 
@@ -56,7 +56,7 @@ HTTP省略 `outputDir` 时，正式服务使用受管理的独立结果目录。
 YYYY MM dd HH mm ss.SSS ECEF_X ECEF_Y ECEF_Z energy dt ECI_X ECI_Y ECI_Z ECI_VX ECI_VY ECI_VZ ECEF_Vx ECEF_Vy ECEF_Vz isOriginal
 ```
 
-`isOriginal=1`表示原始102硬约束点，0表示生成点。位置单位m、速度m/s；拟合/模拟dt为相邻间隔ms且首行0，重定时已有dt改为距新首点累计ms。ECEF速度沿用原STK Fixed分量约定，不能与包含地球自转修正的地固导数混用。重定时保留未知列及顺序，并新增或更新timeIntervalMs。
+`isOriginal=1`表示原始102硬约束点，0表示生成点。位置单位m、速度m/s；拟合/模拟dt为相邻间隔ms且首行0，重定时已有dt改为距新首点累计ms。ECEF速度沿用STK Fixed分量约定，不能与包含地球自转修正的地固导数混用。重定时保留未知列及顺序，并新增或更新timeIntervalMs。
 
 ## 二、102 包拟合接口
 
